@@ -2,6 +2,8 @@
 
 *A Structured Study Companion*: an olympiad-level textbook on inequalities, in LaTeX.
 
+**[Download the PDF](https://github.com/aacharya-cs/inequalities/releases/latest/download/Mastering-Inequalities.pdf)** (always the latest build)
+
 - **Part I** Some Basic Inequalities: AM–GM and the power means, Cauchy–Schwarz, Chebyshev, rearrangement,
   Hölder and Minkowski, convexity and Jensen, Newton–Maclaurin.
 - **Part II** Techniques: induction, the tangent line trick, trigonometric and Ravi substitutions, Schur,
@@ -23,6 +25,7 @@ With TeX Live 2023 or later and Python 3 with `numpy` and `sympy`:
 make pdf        # -> Mastering-Inequalities.pdf (intermediate files in build/)
 make check      # runs every verification script
 tools/chapter.sh 3   # one chapter on its own -> build/test-ch3.pdf
+make release    # rebuild and replace the PDF behind the download link
 ```
 
 See `CLAUDE.md` for the source layout and writing conventions.
