@@ -9,7 +9,7 @@ check:
 clean:
 	latexmk -C -outdir=build main.tex
 
-# Replace the PDF on the v1.0 release; the fixed link always serves it:
-# https://github.com/aacharya-cs/inequalities/releases/latest/download/Mastering-Inequalities.pdf
+# Publish the PDF: GitHub Pages (opens in the browser) and the v1.0 release (download).
+# https://aacharya-cs.github.io/inequalities/Mastering-Inequalities.pdf
 release: pdf
-	gh release upload v1.0 Mastering-Inequalities.pdf --clobber
+	tools/publish.sh
