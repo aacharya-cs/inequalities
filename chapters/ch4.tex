@@ -1,17 +1,84 @@
-\chapter{Applications and Mixed Problems}
+\chapter{Applications and Mixed Problems}\label{ch:applications}
 
-\section{Applications Involving Inequalities}
+\chapterlead{The first three chapters built a toolkit: AM--GM, Cauchy--Schwarz, Chebyshev, rearrangement, H\"older,
+Jensen, Schur, majorisation and the geometry of the triangle. This closing chapter puts the toolkit to work outside the
+tidy world of symmetric three-variable inequalities: in optimisation, in the theory of polynomials, in estimating sums and
+sequences, in number theory, in counting arguments, in integrals and in probability. It ends with sixty mixed problems,
+graded in three groups, with hints and full solutions.}
 
-\subsection*{Optimisation without calculus}
+\begin{outcomes}
+\begin{itemize}
+\item Solve optimisation problems without calculus by arranging a constant sum or a constant product for AM--GM, or a
+  fixed linear form for Cauchy--Schwarz.
+\item Use Vieta's formulas together with AM--GM and Newton's inequality to locate, bound or rule out real roots.
+\item Estimate sums and recursions by telescoping and by comparison with integrals, sharply enough to find integer parts.
+\item Bound factorials, central binomial coefficients, divisor functions and products of primes.
+\item Count with inequalities: Mantel's theorem, the $K_{2,2}$-free bound and tournaments, by Cauchy--Schwarz and Jensen.
+\item Apply the integral forms of Cauchy--Schwarz and Chebyshev, the Hermite--Hadamard inequality, and Jensen's
+  inequality read as $\mathbb E f(X)\ge f(\mathbb E X)$.
+\item Recognise, in a mixed problem, which technique to try first.
+\end{itemize}
+\end{outcomes}
+
+\section{Applications Involving Inequalities}\label{sec:c4-applications}
+
+An inequality is rarely the goal in itself. Engineers want the cheapest can, number theorists want to know how large $n!$
+is, combinatorialists want the largest graph with no triangle. In each case the answer is an inequality together with its
+equality case: the bound says ``no better is possible'', and the equality case says ``and this is how to achieve it''.
+The sections below show the same few tools at work in six different settings.
+
+%-----------------------------------------------------
+\subsection{Optimisation without calculus}\label{sec:c4-opt}
+\index{optimisation without calculus}
+
+Calculus finds a maximum by solving $f'(x)=0$ and then checking that the critical point really is a maximum. An
+inequality does both jobs at once: it proves the bound for \emph{every} admissible input, and its equality case
+delivers the optimiser. The price is that the inequality has to be arranged so that equality is actually attainable.
+
+\begin{strategy}[Strategy: make the sum constant, make equality possible]
+\index{AM--GM!in optimisation}
+To \textbf{maximise a product} $\prod f_i$, split the factors (with weights if necessary) so that their \emph{sum} is a
+constant; AM--GM then bounds the product. To \textbf{minimise a sum}, split the terms so that their \emph{product} is a
+constant. In both cases choose the split so that all the pieces can be equal at once: that is the equality case, and
+hence the optimiser. For a quadratic objective under a linear constraint, Cauchy--Schwarz plays the same role.
+\end{strategy}
+
 \begin{example}{The open box}{box}
 Squares of side $x$ are cut from the corners of a square sheet of side $a$ and the flaps folded up. Find the maximum volume.
 \tcblower
 \begin{solution}
 $V=x(a-2x)^2$ with $0<x<\frac a2$. To use AM--GM we need factors with constant sum: $4x+(a-2x)+(a-2x)=2a$. So
 \[4V=4x(a-2x)(a-2x)\le\left(\frac{2a}{3}\right)^3,\qquad V\le\frac{2a^3}{27},\]
-with equality at $4x=a-2x$, i.e.\ $x=\frac a6$.
+with equality at $4x=a-2x$, i.e.\ $x=\frac a6$. Figure~\ref{fig:c4-box} shows the case $a=6$: the maximum volume $16$ is
+reached at $x=1$.
 \end{solution}
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{scope}[scale=0.62]
+  \draw[thick] (0,0) rectangle (6,6);
+  \foreach \p in {(0,0),(5,0),(0,5),(5,5)} \fill[gray!35] \p rectangle ++(1,1);
+  \draw[dashed] (1,1) rectangle (5,5);
+  \draw (1,0) -- (1,1) -- (0,1); \draw (5,0) -- (5,1) -- (6,1);
+  \draw (0,5) -- (1,5) -- (1,6); \draw (6,5) -- (5,5) -- (5,6);
+  \node[below] at (0.5,0) {$x$}; \node[below] at (3,0) {$a-2x$}; \node[left] at (0,3) {$a$};
+  \node at (3,3) {base};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+\begin{axis}[width=7.2cm,height=5.2cm,xmin=0,xmax=3,ymin=0,ymax=20,axis lines=left,
+  xlabel={$x$},ylabel={$V$},xtick={0,1,2,3},ytick={0,8,16},every axis plot/.append style={thick}]
+  \addplot[domain=0:3,samples=120,NavyBlue] {x*(6-2*x)^2};
+  \addplot[only marks,mark=*,BrickRed] coordinates {(1,16)};
+  \draw[dashed,gray] (axis cs:1,0) -- (axis cs:1,16) -- (axis cs:0,16);
+  \node[anchor=south west,font=\small] at (axis cs:1.05,16) {$V_{\max}=\frac{2a^3}{27}=16$};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{The open box with $a=6$: the cut squares (shaded) and the volume $V=x(6-2x)^2$, maximal at $x=\frac a6=1$.}
+\label{fig:c4-box}
+\end{figure}
 
 \begin{example}{The economical can}{can}
 A closed cylinder has fixed volume $V$. Minimise its surface area.
@@ -22,7 +89,45 @@ with equality at $2\pi\rho^2=\frac V\rho$, i.e.\ $h=2\rho$: the height equals th
 \end{solution}
 \end{example}
 
-\subsection*{Polynomials}
+\begin{example}{Fencing against a wall}{c4-fence}
+A rectangular enclosure is built against a long straight wall, using fencing of total length $L$ for the other three
+sides. Find the largest possible area.
+\tcblower
+\begin{solution}
+If the two sides perpendicular to the wall have length $x$, the side parallel to it has length $L-2x$, and the area is
+$x(L-2x)=\frac12\cdot 2x\,(L-2x)$. The factors $2x$ and $L-2x$ have constant sum $L$, so by AM--GM
+\[x(L-2x)\le\frac12\left(\frac{L}{2}\right)^2=\frac{L^2}{8}.\]
+Equality holds when $2x=L-2x$, i.e.\ $x=\frac L4$: the side along the wall is twice as long as each of the other two.
+\end{solution}
+\end{example}
+
+\begin{example}{A quadratic under a linear constraint}{c4-linear}
+Real numbers satisfy $x+2y+3z=14$. Find the minimum of $x^2+y^2+z^2$.
+\tcblower
+\begin{solution}
+By Cauchy--Schwarz, $14^2=(1\cdot x+2\cdot y+3\cdot z)^2\le(1+4+9)(x^2+y^2+z^2)$, so $x^2+y^2+z^2\ge\frac{196}{14}=14$.
+Equality holds when $(x,y,z)$ is proportional to $(1,2,3)$; the constraint then forces $(x,y,z)=(1,2,3)$. Geometrically,
+$\sqrt{14}$ is the distance from the origin to the plane $x+2y+3z=14$.
+\end{solution}
+\end{example}
+
+%-----------------------------------------------------
+\subsection{Polynomials and their roots}\label{sec:c4-poly}
+\index{Vieta's formulas}\index{polynomials!real roots}
+
+Vieta's formulas turn the coefficients of a polynomial into the elementary symmetric functions $e_1,e_2,\dots$ of its
+roots. Any inequality between symmetric functions of real numbers therefore becomes a statement about coefficients. Read
+in one direction, it bounds the coefficients of a polynomial whose roots are known to be real (or positive); read in the
+other, it shows that certain polynomials \emph{cannot} have all their roots real.
+
+\begin{insight}
+For real numbers $x_1,\dots,x_n$, the inequality $\sum x_i^2\ge\frac1n\left(\sum x_i\right)^2$ reads
+$e_1^2-2e_2\ge\frac{e_1^2}{n}$, that is,
+\[(n-1)\,e_1^2\ \ge\ 2n\,e_2,\qquad\text{equivalently}\qquad S_1^2\ge S_2,\]
+the first of Newton's inequalities (Theorem~\ref{thm:newton}), now valid for all real roots, not only positive ones.
+Positivity of the roots unlocks AM--GM: $\frac{e_1}{n}\ge e_n^{1/n}$, with equality only when all the roots coincide.
+\end{insight}
+
 \begin{example}{IMO 1973, Problem 6}{imo73}
 Find the minimum of $a^2+b^2$ over real $a,b$ for which $x^4+ax^3+bx^2+ax+1=0$ has a real root.
 \tcblower
@@ -34,7 +139,84 @@ Attained at $t=2$ (root $x=1$) with $(a,b)\propto(t,1)$: $a=-\frac45$, $b=-\frac
 \end{solution}
 \end{example}
 
-\subsection*{Sequences and estimates}
+\begin{example}{Four positive roots}{c4-vieta}
+The equation $x^4-8x^3+ax^2+bx+16=0$ has four positive real roots. Find $a$ and $b$.
+\tcblower
+\begin{solution}
+Let the roots be $r_1,\dots,r_4>0$. By Vieta, $r_1+r_2+r_3+r_4=8$ and $r_1r_2r_3r_4=16$, so the arithmetic mean
+of the roots is $2$ and their geometric mean is $16^{1/4}=2$. AM--GM holds with equality, which forces
+$r_1=r_2=r_3=r_4=2$. Hence the polynomial is $(x-2)^4=x^4-8x^3+24x^2-32x+16$, and $a=24$, $b=-32$. Here the equality
+case of AM--GM is not an afterthought: it is the whole solution.
+\end{solution}
+\end{example}
+
+\begin{example}{A polynomial that cannot have only real roots}{c4-newton}
+\index{Newton's inequalities!applied}
+Show that $x^5-5x^4+11x^3+cx^2+dx+f$ has a non-real root, whatever the real numbers $c,d,f$.
+\tcblower
+\begin{solution}
+Suppose all five roots are real. By Vieta, $e_1=5$ and $e_2=11$, so $S_1=\frac{e_1}{5}=1$ and
+$S_2=\frac{e_2}{\binom52}=\frac{11}{10}$. The insight above gives $S_1^2\ge S_2$, i.e.\ $1\ge\frac{11}{10}$, which is false.
+So at least one root is non-real. (Equality $S_1^2=S_2$ would require all roots equal; the test is sharp for
+$(x-1)^5=x^5-5x^4+10x^3-\cdots$, whose coefficient $10$ is the largest allowed.)
+\end{solution}
+\end{example}
+
+\begin{example}{Where can the largest root be?}{c4-samuelson}
+\index{Samuelson's inequality}
+Real numbers $a,b,c,d$ satisfy $a+b+c+d=6$ and $a^2+b^2+c^2+d^2=12$. Find the largest possible value of $d$.
+More generally, if $x_1,\dots,x_n$ are real with $\sum x_i=S$ and $\sum x_i^2=Q$, show that every $x_i$ lies within
+$\frac{1}{n}\sqrt{(n-1)(nQ-S^2)}$ of the mean $\frac Sn$.
+\tcblower
+\begin{solution}
+Fix one of the numbers, $x_1$ say. By Cauchy--Schwarz (or QM--AM) on the other $n-1$,
+\[Q-x_1^2=\sum_{i\ge2}x_i^2\ \ge\ \frac{(S-x_1)^2}{n-1}.\]
+Rearranged, $nx_1^2-2Sx_1+S^2-(n-1)Q\le0$, a quadratic inequality whose roots are
+$\frac Sn\pm\frac1n\sqrt{(n-1)(nQ-S^2)}$. For $n=4$, $S=6$, $Q=12$ the largest value is
+$\frac64+\frac14\sqrt{3\cdot12}=3$. Equality needs the other three numbers equal: $a=b=c=1$, $d=3$, which indeed satisfies
+both conditions. Applied to the roots of a polynomial, this bounds every real root in terms of the first two coefficients.
+\end{solution}
+\end{example}
+
+%-----------------------------------------------------
+\subsection{Sequences, sums and estimates}\label{sec:c4-seq}
+\index{integral comparison}\index{telescoping}
+
+Most sums cannot be evaluated in closed form, but they can be trapped. Two devices do almost all the work. The first is
+\textbf{telescoping}: replace each term by a slightly larger (or smaller) term of the form $g(k)-g(k+1)$, whose sum
+collapses. The second is \textbf{comparison with an integral}, which is telescoping in disguise with $g$ an antiderivative.
+
+\begin{lemma}{Integral comparison}{c4-intcomp}
+If $f$ is positive and decreasing on $[1,\infty)$, then for every $n\ge1$
+\[\int_1^{n+1}f(x)\,dx\ \le\ \sum_{k=1}^n f(k)\ \le\ f(1)+\int_1^n f(x)\,dx,\]
+with equality throughout only if $f$ is constant on $[1,n+1]$.
+\end{lemma}
+\textit{Proof.} For $k\le x\le k+1$ we have $f(k+1)\le f(x)\le f(k)$; integrate over $[k,k+1]$ and sum. Figure~\ref{fig:c4-intcomp}
+shows the left inequality for $f(x)=\frac1x$: the rectangles of height $\frac1k$ cover the area under the curve.\hfill$\square$
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.2cm,xmin=0.5,xmax=7.4,ymin=0,ymax=1.15,axis lines=left,
+  xlabel={$x$},ylabel={$y$},xtick={1,2,3,4,5,6,7},ytick={0,0.5,1}]
+  \foreach \k in {1,...,6} {
+    \edef\temp{\noexpand\addplot[fill=Goldenrod!35,draw=Goldenrod!80!black] coordinates
+      {(\k,0) (\k,1/\k) (\k+1,1/\k) (\k+1,0)} -- cycle;}
+    \temp
+  }
+  \addplot[domain=0.85:7.3,samples=150,very thick,NavyBlue] {1/x};
+  \node[NavyBlue,font=\small] at (axis cs:2.3,0.75) {$y=\frac1x$};
+\end{axis}
+\end{tikzpicture}
+\caption{Integral comparison: $\sum_{k=1}^{6}\frac1k$ (shaded area) exceeds $\int_1^7\frac{dx}x=\ln7$.}
+\label{fig:c4-intcomp}
+\end{figure}
+
+\begin{strategy}[Strategy: sharpen by starting later]
+A comparison bound loses most at the first few terms, where the function changes fastest. To sharpen it, keep the first
+few terms exactly and compare only the tail. Example~\ref{ex:c4-basel} below gains this way.
+\end{strategy}
+
 \begin{example}{Estimating a recursion}{recursion}
 $a_1=1$, $a_{n+1}=a_n+\frac1{a_n}$. Prove $44<a_{1000}<45$.
 \tcblower
@@ -43,22 +225,391 @@ Squaring, $a_{n+1}^2=a_n^2+2+\frac1{a_n^2}$, so $a_n^2=2n-1+\sum_{k=1}^{n-1}\fra
 $a_{1000}^2>1999>44^2$. For the upper bound, $\frac1{a_k^2}\le\frac1{2k-1}$ and, comparing with an integral,
 $\sum_{k=2}^{m}\frac1{2k-1}\le\frac12\ln(2m-1)$. Hence
 \[a_{1000}^2\le1999+1+\tfrac12\ln1997<1999+1+4<2025=45^2.\]
-(Numerically $a_{1000}\approx44.757$.)
+(Numerically $a_{1000}\approx44.757$.) Neither bound is attained.
 \end{solution}
 \end{example}
 
 \begin{example}{Harmonic numbers}{harmonic}
+\index{harmonic numbers}
 Prove $\ln(n+1)<H_n=1+\frac12+\cdots+\frac1n\le1+\ln n$.
 \tcblower
 \begin{solution}
 From $\ln(1+x)<x$ for $x>0$: $\ln\frac{k+1}{k}<\frac1k$; sum $k=1..n$ for the left bound. From $\ln(1-x)<-x$, i.e.\ $\frac1k<\ln\frac{k}{k-1}$ for $k\ge2$;
-sum $k=2..n$ and add $1$ for the right bound.
+sum $k=2..n$ and add $1$ for the right bound. Equality on the right holds only for $n=1$.
 \end{solution}
 \end{example}
 
+\begin{example}{An integer part}{c4-sqrtsum}
+Find the integer part of $S=\displaystyle\sum_{k=1}^{10^6}\frac1{\sqrt k}$.
+\tcblower
+\begin{solution}
+Rationalising, $2(\sqrt{k+1}-\sqrt k)=\frac{2}{\sqrt{k+1}+\sqrt k}$, which lies strictly between $\frac1{\sqrt{k+1}}$ and
+$\frac1{\sqrt k}$. Hence
+\[2\left(\sqrt{k+1}-\sqrt k\right)<\frac1{\sqrt k}<2\left(\sqrt k-\sqrt{k-1}\right)\qquad(k\ge1).\]
+Summing the left inequality over $1\le k\le10^6$ gives $S>2(\sqrt{10^6+1}-1)>1998$. Summing the right one over
+$2\le k\le10^6$ and adding the first term $1$ gives $S<1+2(1000-1)=1999$. So $\lfloor S\rfloor=1998$ (in fact
+$S\approx1998.54$). Both bounds are strict, because each termwise inequality is.
+\end{solution}
+\end{example}
+
+\begin{example}{A sharper bound for $\sum 1/k^2$}{c4-basel}
+Prove that $\displaystyle\sum_{k=1}^n\frac1{k^2}<\frac53$ for every $n$.
+\tcblower
+\begin{solution}
+For $k\ge2$, $\frac1{k^2}<\frac1{k^2-\frac14}=\frac1{k-\frac12}-\frac1{k+\frac12}$, which telescopes:
+\[\sum_{k=2}^n\frac1{k^2}<\frac1{3/2}-\frac1{n+\frac12}<\frac23 .\]
+Keeping the first term exactly, the sum is less than $1+\frac23=\frac53$. The cruder estimate
+$\frac1{k^2}<\frac1{k(k-1)}$ gives only $2$ (Exercise~\exref{e4-08}); the true value of the infinite sum is
+$\frac{\pi^2}{6}\approx1.645$. No equality: every step is strict.
+\end{solution}
+\end{example}
+
+%-----------------------------------------------------
+\subsection{Inequalities in number theory}\label{sec:c4-nt}
+\index{number theory, inequalities in}
+
+Number theory constantly needs to know how large things are: how big $n!$ is, how many divisors $n$ can have, how much
+the primes up to $n$ can multiply to. Exact formulas are rare, but AM--GM, pairing arguments and induction give bounds
+that are often all that is needed.
+
+\begin{insight}[Why it works: pair from the ends]
+The factors of $n!$, or the divisors of $n$, come in natural pairs $k\leftrightarrow n+1-k$ and
+$d\leftrightarrow\frac nd$. Each pair has a fixed sum or a fixed product, which is exactly what AM--GM needs. The
+equality cases of these bounds are small or degenerate, which shows that the bounds are honest but not tight for large $n$.
+\end{insight}
+
+\begin{example}{Two-sided bounds for $n!$}{c4-factorial}
+\index{factorial, bounds for}
+Prove $n^{n/2}\le n!\le\left(\frac{n+1}{2}\right)^n$ for every positive integer $n$.
+\tcblower
+\begin{solution}
+\emph{Upper bound.} AM--GM on $1,2,\dots,n$: $\sqrt[n]{n!}\le\frac{1+2+\cdots+n}{n}=\frac{n+1}2$.
+Equality would need $1=2=\cdots=n$, so it holds only for $n=1$.
+
+\emph{Lower bound.} Pair $k$ with $n+1-k$: $k(n+1-k)-n=(k-1)(n-k)\ge0$ for $1\le k\le n$. Multiplying over all $k$,
+$(n!)^2=\prod_{k=1}^n k(n+1-k)\ge n^n$. Equality needs $(k-1)(n-k)=0$ for every $k$, which happens exactly for $n=1,2$.
+\end{solution}
+\end{example}
+
+\begin{example}{The central binomial coefficient}{c4-central}
+\index{binomial coefficient!central}
+Prove $\displaystyle\frac{4^n}{2\sqrt n}\le\binom{2n}{n}\le\frac{4^n}{\sqrt{3n+1}}$ for $n\ge1$.
+\tcblower
+\begin{solution}
+Write $P_n=\binom{2n}{n}4^{-n}=\frac12\cdot\frac34\cdots\frac{2n-1}{2n}$, so $P_{n+1}=P_n\cdot\frac{2n+1}{2n+2}$. We prove
+$\frac1{4n}\le P_n^2\le\frac1{3n+1}$ by induction; at $n=1$ both sides equal $\frac14$.
+
+\emph{Upper.} It suffices that $\frac{(2n+1)^2}{(3n+1)(2n+2)^2}\le\frac1{3n+4}$, i.e.\
+$(2n+1)^2(3n+4)\le(3n+1)(2n+2)^2$. Expanding, the right side minus the left side is exactly $n>0$.
+
+\emph{Lower.} It suffices that $\frac{(2n+1)^2}{4n(2n+2)^2}\ge\frac1{4(n+1)}$, i.e.\ $(2n+1)^2\ge4n(n+1)$, true since the
+difference is $1$.
+
+Equality holds in both bounds only at $n=1$ (where $\binom21=2$); for $n\ge2$ both are strict. (The upper bound is
+Exercise~\exref{e2-02} again.) So $\binom{2n}{n}$ is $4^n$ divided by a quantity of order $\sqrt n$.
+\end{solution}
+\end{example}
+
+\begin{example}{Divisors}{c4-divisors}
+\index{divisor function}
+Let $d(n)$ be the number of positive divisors of $n$ and $\sigma(n)$ their sum. Prove $d(n)<2\sqrt n$ and
+$\sigma(n)\ge d(n)\sqrt n$.
+\tcblower
+\begin{solution}
+The divisors pair off as $d\leftrightarrow\frac nd$, and in each pair the smaller member is at most $\sqrt n$. If $n$ is not
+a square there are at most $\lfloor\sqrt n\rfloor$ pairs, so $d(n)\le2\lfloor\sqrt n\rfloor<2\sqrt n$ (since $\sqrt n$ is
+irrational). If $n=m^2$, then $m$ pairs with itself and $d(n)\le2(m-1)+1<2\sqrt n$.
+
+For the second bound, the product of all divisors is $\prod_{d\mid n}d=\prod_{d\mid n}\frac nd$, so its square is
+$n^{d(n)}$ and the geometric mean of the divisors is $\sqrt n$. AM--GM gives $\frac{\sigma(n)}{d(n)}\ge\sqrt n$. Equality
+requires all divisors equal, i.e.\ $n=1$.
+\end{solution}
+\end{example}
+
+\begin{example}{The product of the primes up to $n$}{c4-primorial}
+\index{primorial}
+Prove that $\displaystyle\prod_{p\le n}p<4^n$ for every $n\ge1$, the product being over primes.
+\tcblower
+\begin{solution}
+Induction on $n$; the cases $n=1,2$ are clear ($1<4$, $2<16$). If $n\ge4$ is even it is not prime, so the product equals the
+one for $n-1$, which is $<4^{n-1}<4^n$. Let $n=2m+1\ge3$ be odd.
+
+Every prime $p$ with $m+2\le p\le2m+1$ divides $(2m+1)!$ but not $m!\,(m+1)!$, so it divides
+$\binom{2m+1}{m}=\frac{(2m+1)!}{m!\,(m+1)!}$. Also $\binom{2m+1}{m}=\binom{2m+1}{m+1}$, and these two equal terms appear in
+$\sum_j\binom{2m+1}{j}=2^{2m+1}$, so $\binom{2m+1}{m}\le4^m$. By the induction hypothesis for $m+1<n$,
+\[\prod_{p\le2m+1}p=\prod_{p\le m+1}p\cdot\prod_{m+2\le p\le2m+1}p<4^{m+1}\cdot4^m=4^{2m+1}.\]
+The inequality is always strict. Bounds of this kind, due to Erd\H{o}s, are the first step towards Chebyshev-type
+estimates for the number of primes, and need nothing beyond the binomial theorem.
+\end{solution}
+\end{example}
+
+%-----------------------------------------------------
+\subsection{Inequalities in combinatorics}\label{sec:c4-comb}
+\index{combinatorics, inequalities in}\index{double counting}
+
+In extremal combinatorics the typical question is: how large can a structure be if it avoids some configuration? The
+standard method is \textbf{double counting}: count some set of small objects (edges, paths of length two, triangles) in two
+ways, and compare the two counts with Cauchy--Schwarz or Jensen.
+
+\begin{strategy}[Strategy: count, then convexify]
+\index{Cauchy--Schwarz!in counting}
+Express the forbidden configuration as an upper bound on a sum such as $\sum_v\binom{d(v)}{2}$ or $\sum_v d(v)^2$. The
+other side of the comparison comes from convexity: for a fixed total $\sum d(v)=2e$, such sums are smallest when all the
+$d(v)$ are equal. The extremal structures are those in which the degrees are (nearly) equal and the counting is tight.
+\end{strategy}
+
+\begin{example}{Mantel's theorem}{c4-mantel}
+\index{Mantel's theorem}
+A graph on $n$ vertices contains no triangle. Prove that it has at most $\frac{n^2}4$ edges.
+\tcblower
+\begin{solution}
+Let $e$ be the number of edges and $d(v)$ the degree of $v$. If $uv$ is an edge, $u$ and $v$ have no common neighbour (that
+would make a triangle), so $d(u)+d(v)\le n$. Summing over the $e$ edges, each vertex $v$ appears $d(v)$ times:
+\[\sum_v d(v)^2=\sum_{uv\in E}\bigl(d(u)+d(v)\bigr)\le ne.\]
+By Cauchy--Schwarz, $\sum_v d(v)^2\ge\frac1n\left(\sum_v d(v)\right)^2=\frac{4e^2}{n}$. Hence $\frac{4e^2}n\le ne$, so
+$e\le\frac{n^2}4$. Equality requires all degrees equal to $\frac n2$ and $d(u)+d(v)=n$ on every edge: the complete
+bipartite graph $K_{n/2,n/2}$ (Figure~\ref{fig:c4-k33}). For odd $n$ the bound becomes $\lfloor n^2/4\rfloor$, attained by
+$K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$.
+\end{solution}
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[v/.style={circle,fill=NavyBlue,inner sep=2pt},w/.style={circle,fill=BrickRed,inner sep=2pt}]
+  \foreach \i in {0,1,2} { \node[v] (a\i) at (2*\i,1.6) {}; \node[w] (b\i) at (2*\i,0) {}; }
+  \foreach \i in {0,1,2} \foreach \j in {0,1,2} \draw (a\i) -- (b\j);
+  \node[right] at (4.4,1.6) {$A$}; \node[right] at (4.4,0) {$B$};
+\end{tikzpicture}
+\caption{$K_{3,3}$: $6$ vertices, $9=\frac{6^2}{4}$ edges and no triangle, since every edge joins $A$ to $B$.}
+\label{fig:c4-k33}
+\end{figure}
+
+\begin{example}{Graphs without a four-cycle}{c4-c4free}
+\index{Zarankiewicz problem}
+A graph on $n$ vertices contains no $4$-cycle (no $K_{2,2}$). Prove that it has at most $\frac n4\left(1+\sqrt{4n-3}\right)$ edges.
+\tcblower
+\begin{solution}
+Count \emph{cherries}: pairs of edges $\{vu,vw\}$ sharing a vertex $v$, recorded as the triple $(v;\{u,w\})$. Vertex $v$ is the
+centre of $\binom{d(v)}2$ cherries. Two distinct vertices $u,w$ have at most one common neighbour (two would close a
+$4$-cycle), so each pair $\{u,w\}$ occurs in at most one cherry:
+\[\sum_v\binom{d(v)}{2}\le\binom n2.\]
+The function $x\mapsto\binom x2=\frac{x(x-1)}2$ is convex, so by Jensen the left side is at least $n\binom t2$ with
+$t=\frac{2e}n$ the average degree. Thus $t(t-1)\le n-1$, whence $t\le\frac{1+\sqrt{4n-3}}2$ and
+$e=\frac{nt}2\le\frac n4\left(1+\sqrt{4n-3}\right)$. Equality needs every vertex of degree $t$ and every pair of vertices
+with exactly one common neighbour; this happens, for instance, for $n=3$ (a triangle). The bound shows that a
+$4$-cycle-free graph has only of order $n^{3/2}$ edges, far fewer than the $\frac{n^2}{4}$ allowed without triangles.
+\end{solution}
+\end{example}
+
+\begin{example}{Cyclic triangles in a tournament}{c4-tournament}
+\index{tournament}
+In a tournament on $n$ players every pair plays once and there are no draws. A \emph{cyclic triangle} is a set of three
+players each of whom beats exactly one of the other two. Prove there are at most $\frac{n(n^2-1)}{24}$ cyclic triangles.
+\tcblower
+\begin{solution}
+Let $s_i$ be the number of wins of player $i$; $\sum s_i=\binom n2$. A triple that is not cyclic has exactly one player
+who beats both others, and player $i$ is that player in $\binom{s_i}2$ triples. Hence the number of cyclic triangles is
+\[\binom n3-\sum_i\binom{s_i}2\ \le\ \binom n3-n\binom{(n-1)/2}{2}=\frac{n(n-1)(n-2)}6-\frac{n(n-1)(n-3)}8=\frac{n(n^2-1)}{24},\]
+using Jensen for the convex function $\binom x2$ at the mean score $\frac{n-1}2$. Equality holds exactly when every player
+wins $\frac{n-1}2$ games, which is possible for odd $n$ (a \emph{regular} tournament, e.g.\ the $5$ players seated in a circle,
+each beating the next two clockwise, giving $5$ cyclic triangles).
+\end{solution}
+\end{example}
+
+%-----------------------------------------------------
+\subsection{Functional and integral inequalities}\label{sec:c4-integral}
+\index{integral inequalities}
+
+An integral is a limit of sums, so every inequality for sums that survives the limit has an integral form. The two most
+useful are Cauchy--Schwarz and Chebyshev. A third, the Hermite--Hadamard inequality, compares the average of a convex
+function with its values at the midpoint and the endpoints.
+
+\begin{theorem}{Integral Cauchy--Schwarz and Chebyshev}{c4-integral}
+\index{Cauchy--Schwarz!integral form}\index{Chebyshev's inequality!integral form}
+Let $f,g$ be continuous on $[a,b]$.
+\begin{enumerate}
+\item $\displaystyle\left(\int_a^bfg\right)^2\le\int_a^bf^2\int_a^bg^2$, with equality iff $f$ and $g$ are proportional.
+\item If $f$ and $g$ are both increasing (or both decreasing), then $\displaystyle(b-a)\int_a^bfg\ge\int_a^bf\int_a^bg$;
+  the inequality reverses if one increases and the other decreases. Equality iff $f$ or $g$ is constant.
+\end{enumerate}
+\end{theorem}
+\textit{Proof.} (1) The quadratic $\lambda\mapsto\int_a^b(\lambda f-g)^2$ is non-negative, so its discriminant is $\le0$.
+(2) Expand the double integral
+$\int_a^b\!\int_a^b\bigl(f(x)-f(y)\bigr)\bigl(g(x)-g(y)\bigr)\,dx\,dy=2(b-a)\int fg-2\int f\int g$; the integrand is
+$\ge0$ when $f,g$ are similarly ordered.\hfill$\square$
+
+\begin{theorem}{Hermite--Hadamard}{c4-hh}
+\index{Hermite--Hadamard inequality}
+If $f$ is convex and continuous on $[a,b]$, $a<b$, then
+\[f\!\left(\frac{a+b}2\right)\ \le\ \frac1{b-a}\int_a^bf(x)\,dx\ \le\ \frac{f(a)+f(b)}2,\]
+with equality in either place iff $f$ is linear on $[a,b]$.
+\end{theorem}
+\textit{Proof.} The graph lies below the chord, so integrating the chord gives the right inequality. For the left, with
+$m=\frac{a+b}2$, convexity gives $f(m-t)+f(m+t)\ge2f(m)$; integrate over $0\le t\le\frac{b-a}2$.\hfill$\square$
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5.6cm,xmin=-0.2,xmax=2.3,ymin=0,ymax=8.5,axis lines=left,
+  xlabel={$x$},ylabel={$y$},xtick={0,1,2},xticklabels={$a$,$\frac{a+b}2$,$b$},ytick=\empty]
+  \addplot[domain=0:2,samples=80,fill=NavyBlue!10,draw=none] {exp(x)} \closedcycle;
+  \addplot[domain=-0.1:2.2,samples=100,very thick,NavyBlue] {exp(x)};
+  \addplot[thick,BrickRed] coordinates {(0,1) (2,{exp(2)})};
+  \addplot[thick,ForestGreen!70!black,domain=-0.1:2.2] {exp(1)*(1+(x-1))};
+  \addplot[only marks,mark=*] coordinates {(0,1) (2,{exp(2)}) (1,{exp(1)})};
+  \node[BrickRed,font=\small,anchor=east] at (axis cs:0.95,5.2) {chord};
+  \node[ForestGreen!70!black,font=\small,anchor=west] at (axis cs:1.55,3.0) {tangent at $\frac{a+b}2$};
+\end{axis}
+\end{tikzpicture}
+\caption{Hermite--Hadamard for $f=e^x$: the area under the curve lies between the area under the tangent at the midpoint
+(which is $(b-a)f(\frac{a+b}2)$) and the area under the chord.}
+\label{fig:c4-hh}
+\end{figure}
+
+\begin{example}{A function and its reciprocal}{c4-intcs}
+If $f$ is continuous and positive on $[a,b]$, prove $\displaystyle\int_a^bf\cdot\int_a^b\frac1f\ge(b-a)^2$. Deduce
+$e+\frac1e>3$ from $f(x)=e^x$ on $[0,1]$.
+\tcblower
+\begin{solution}
+Apply Theorem~\ref{thm:c4-integral}(1) to $\sqrt f$ and $\frac1{\sqrt f}$:
+$(b-a)^2=\left(\int_a^b\sqrt f\cdot\frac1{\sqrt f}\right)^2\le\int_a^bf\int_a^b\frac1f$. Equality iff $\sqrt f$ is proportional to
+$\frac1{\sqrt f}$, i.e.\ $f$ is constant. For $f=e^x$: $(e-1)(1-e^{-1})>1$ (strict, as $e^x$ is not constant), i.e.\
+$\frac{(e-1)^2}{e}>1$, which rearranges to $e^2-3e+1>0$, i.e.\ $e+\frac1e>3$ (numerically $3.086$).
+\end{solution}
+\end{example}
+
+\begin{example}{Weighting towards the right end}{c4-chebint}
+If $f$ is continuous and increasing on $[0,1]$, prove $\displaystyle\int_0^1xf(x)\,dx\ge\frac12\int_0^1f(x)\,dx$.
+\tcblower
+\begin{solution}
+The functions $x$ and $f(x)$ are both increasing, so Chebyshev's integral inequality (Theorem~\ref{thm:c4-integral}(2))
+on $[0,1]$ gives $\int_0^1xf\ge\int_0^1x\,dx\int_0^1f=\frac12\int_0^1f$. Equality holds iff $f$ is constant. In words: an
+increasing function puts more weight on the right half, so the weighted average with weight $2x$ is at least the plain one.
+\end{solution}
+\end{example}
+
+\begin{example}{The logarithmic mean}{c4-logmean}
+\index{logarithmic mean}
+For $0<a<b$ prove $\displaystyle\sqrt{ab}<\frac{b-a}{\ln b-\ln a}<\frac{a+b}2$.
+\tcblower
+\begin{solution}
+Apply Hermite--Hadamard to the strictly convex function $e^t$ on $[\ln a,\ln b]$. The average of $e^t$ over this interval is
+$\frac{b-a}{\ln b-\ln a}$, the value at the midpoint is $e^{(\ln a+\ln b)/2}=\sqrt{ab}$, and the average of the endpoint values
+is $\frac{a+b}2$. Since $e^t$ is not linear, both inequalities are strict; equality would require $a=b$. The middle quantity,
+the \emph{logarithmic mean}, thus sits strictly between the geometric and arithmetic means (Exercise~\exref{e4-15}).
+\end{solution}
+\end{example}
+
+%-----------------------------------------------------
+\subsection{Expectation and Jensen's inequality}\label{sec:c4-prob}
+\index{Jensen's inequality!probabilistic form}\index{expectation}
+
+If a random variable $X$ takes the values $x_1,\dots,x_n$ with probabilities $p_1,\dots,p_n$, then
+$\mathbb E X=\sum p_ix_i$ is exactly a weighted mean. Weighted Jensen (Theorem~\ref{thm:jensen}) therefore becomes a statement
+about random variables, and in this language many inequalities acquire a meaning.
+
+\begin{theorem}{Jensen, probabilistic form}{c4-jensenprob}
+If $X$ takes finitely many values in an interval $I$ and $f$ is convex on $I$, then
+\[\mathbb E\,f(X)\ \ge\ f(\mathbb E X).\]
+If $f$ is strictly convex, equality holds iff $X$ is constant (takes a single value with probability $1$). For concave $f$
+the inequality reverses.
+\end{theorem}
+
+\begin{insight}
+Two special cases are worth memorising. With $f(x)=x^2$: $\mathbb E X^2\ge(\mathbb E X)^2$, i.e.\ the variance
+$\mathbb E X^2-(\mathbb E X)^2$ is non-negative (this is QM--AM). With $f=-\ln$: $\mathbb E\ln X\le\ln\mathbb E X$, which is
+weighted AM--GM. A convex function ``penalises spread'': the average of $f$ over a spread-out distribution exceeds $f$ of
+the average.
+\end{insight}
+
+\begin{example}{AM--GM as a statement about expectation}{c4-amgm-jensen}
+Deduce weighted AM--GM, $\prod x_i^{p_i}\le\sum p_ix_i$ for $x_i>0$, $p_i>0$, $\sum p_i=1$, from Theorem~\ref{thm:c4-jensenprob}.
+\tcblower
+\begin{solution}
+Let $X$ take the value $x_i$ with probability $p_i$. Since $\ln$ is strictly concave, $\mathbb E\ln X\le\ln\mathbb EX$, that is
+$\sum p_i\ln x_i\le\ln\sum p_ix_i$. Exponentiate. Equality iff $X$ is constant, i.e.\ all the $x_i$ are equal.
+\end{solution}
+\end{example}
+
+\begin{example}{Average speed}{c4-speed}
+A car drives several stages of equal length at constant speeds $v_1,\dots,v_n$. Show that its average speed over the whole
+journey is at most the average $\frac1n\sum v_i$ of the speeds. For two stages at $40$ and $60$, what is the average speed?
+\tcblower
+\begin{solution}
+If each stage has length $\ell$, the total time is $\sum\frac{\ell}{v_i}$, so the average speed is
+$\frac{n\ell}{\sum\ell/v_i}=\left(\frac1n\sum\frac1{v_i}\right)^{-1}$, the harmonic mean. Let $V$ be the speed on a uniformly
+chosen stage. As $\frac1x$ is strictly convex on $(0,\infty)$, $\mathbb E\frac1V\ge\frac1{\mathbb EV}$, i.e.\ the harmonic mean is
+at most $\mathbb EV=\frac1n\sum v_i$. Equality iff all the speeds are equal. For $40$ and $60$ the average speed is
+$\frac{2}{1/40+1/60}=48$, not $50$: the slow stage takes longer, so it carries more weight.
+\end{solution}
+\end{example}
+
+\begin{example}{Collisions}{c4-collision}
+\index{collision probability}
+Two people independently pick one of $n$ items, each choosing item $i$ with the same probability $p_i$. Show that the
+probability that they pick the same item is at least $\frac1n$.
+\tcblower
+\begin{solution}
+The collision probability is $\sum_ip_i^2$. By Cauchy--Schwarz (or Jensen with $x^2$),
+$\sum p_i^2\ge\frac1n\left(\sum p_i\right)^2=\frac1n$, with equality iff all $p_i=\frac1n$. So a uniform choice minimises
+collisions, and any bias increases them. This is why the birthday problem, computed with uniform birthdays, is a
+\emph{best case}: already with $23$ people the probability that two share a birthday exceeds $\frac12$ (it is about
+$0.507$), and non-uniform birthdays only make a coincidence more likely.
+\end{solution}
+\end{example}
+
+%-----------------------------------------------------
+\subsection*{Exercises}\label{sec:c4-exercises}
+
+\exer{e4-01}\level{$\star$} A rectangle is inscribed in a circle of radius $R$. Prove that its area is at most $2R^2$, with
+equality only for the square.
+
+\exer{e4-02}\level{$\star$} For $x,y>0$ with $x+y=10$, find the maximum of $x^2y^3$ and where it is attained.
+
+\exer{e4-03}\level{$\star\star$} A window consists of a rectangle of width $2r$ and height $h$ surmounted by a semicircle of
+radius $r$; its whole perimeter is a fixed $P$. Show that its area is largest when $h=r$, and find the largest area.
+
+\exer{e4-04}\level{$\star\star$} Prove that a triangle with semi-perimeter $s$ has area at most $\frac{s^2}{3\sqrt3}$, with
+equality only for the equilateral triangle. \emph{(Use Heron's formula.)}
+
+\exer{e4-05}\level{$\star$} Show that for no real $c$ does $x^3-x^2+x-c$ have three real roots.
+
+\exer{e4-06}\level{$\star\star$} If $x^4+ax^3+bx^2+cx+d$ has four real roots, prove $3a^2\ge8b$. When does equality hold?
+
+\exer{e4-07}\level{$\star\star$} (Cauchy's bound) Prove that every complex root $z$ of $x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$
+satisfies $|z|<1+M$, where $M=\max_i|a_i|$.
+
+\exer{e4-08}\level{$\star$} Prove $\displaystyle\sum_{k=1}^n\frac1{k^2}<2-\frac1n$ for every $n\ge2$.
+
+\exer{e4-09}\level{$\star\star$} Let $x_1=\frac12$ and $x_{n+1}=x_n-x_n^2$. Prove $x_n\le\frac1{n+1}$ for every $n\ge1$, with
+equality only for $n=1$.
+
+\exer{e4-10}\level{$\star\star$} Prove $\sigma(n)\le n(1+\ln n)$ for every positive integer $n$, with equality only for $n=1$.
+
+\exer{e4-11}\level{$\star\star$} Prove that Euler's function satisfies $\varphi(n)\ge\sqrt{n/2}$, with equality only for $n=2$.
+
+\exer{e4-12}\level{$\star\star\star$} A graph has $n$ vertices and $e$ edges. Prove that it contains at least
+$\frac{e(4e-n^2)}{3n}$ triangles. (When $e>\frac{n^2}4$ this is positive: a quantitative Mantel theorem.)
+
+\exer{e4-13}\level{$\star\star$} Use Chebyshev's integral inequality to prove $\displaystyle\int_0^{\pi/2}x\sin x\,dx\ge\frac\pi4$,
+and compare with the exact value.
+
+\exer{e4-14}\level{$\star\star\star$} A continuous function $f$ on $[0,1]$ satisfies $\int_0^1f=\int_0^1xf=1$. Prove
+$\int_0^1f^2\ge4$, and find when equality holds.
+
+\exer{e4-15}\level{$\star\star$} Deduce from Example~\ref{ex:c4-logmean} that
+$\frac{2(x-1)}{x+1}<\ln x<\frac{x-1}{\sqrt x}$ for every $x>1$.
+
+\exer{e4-16}\level{$\star$} A fair die is rolled. Use $\mathbb E\ln X\le\ln\mathbb EX$ to show that the geometric mean of the
+six outcomes is less than $3.5$, and compute it.
+
 %=====================================================
-\section{Problems on Inequalities}
-Problems are roughly in increasing order of difficulty. Solutions follow in the next section.
+\section{Problems on Inequalities}\label{sec:c4-problems}
+The problems fall into three groups: warm-up problems that need one idea, olympiad problems that need the right idea, and
+hard problems that need several. Within each group they are roughly in increasing order of difficulty. Hints are in
+Section~\ref{sec:c4-hints}; full solutions follow them.
+
+\subsection*{Warm-up}
 
 \prob{p01}\level{$\star$} $a,b>0$, $a+b=1$. Prove $\left(1+\frac1a\right)\left(1+\frac1b\right)\ge9$.
 \prob{p02}\level{$\star$} $a,b,c>0$. Prove $\frac{a+b}{c}+\frac{b+c}{a}+\frac{c+a}{b}\ge6$.
@@ -68,6 +619,24 @@ Problems are roughly in increasing order of difficulty. Solutions follow in the 
 \prob{p06}\level{$\star\star$} $a,b,c>0$. Prove $\frac{a^2}{a^2+2bc}+\frac{b^2}{b^2+2ca}+\frac{c^2}{c^2+2ab}\ge1$.
 \prob{p07}\level{$\star\star$} $a,b,c>0$, $a^2+b^2+c^2=3$. Prove $\frac1{1+ab}+\frac1{1+bc}+\frac1{1+ca}\ge\frac32$.
 \prob{p08}\level{$\star\star$} Find the maximum of $xy+yz$ subject to $x^2+y^2+z^2=1$.
+\prob{p24}\level{$\star$} Prove that $x^4-x+\frac12>0$ for every real $x$.
+\prob{p25}\level{$\star$} (IMO 1975) Let $x_1\ge x_2\ge\cdots\ge x_n$ and $y_1\ge y_2\ge\cdots\ge y_n$ be real numbers, and
+let $z_1,\dots,z_n$ be any permutation of $y_1,\dots,y_n$. Prove $\displaystyle\sum_{i=1}^n(x_i-y_i)^2\le\sum_{i=1}^n(x_i-z_i)^2$.
+\prob{p26}\level{$\star$} (APMO 1991) Positive reals $a_1,\dots,a_n,b_1,\dots,b_n$ satisfy $\sum a_k=\sum b_k$. Prove
+$\displaystyle\sum_{k=1}^n\frac{a_k^2}{a_k+b_k}\ge\frac12\sum_{k=1}^na_k$.
+\prob{p27}\level{$\star$} (USAMO 1997) For $a,b,c>0$ prove
+$\displaystyle\frac1{a^3+b^3+abc}+\frac1{b^3+c^3+abc}+\frac1{c^3+a^3+abc}\le\frac1{abc}$.
+\prob{p28}\level{$\star$} $a,b\ge0$ with $a+b=2$. Prove $a^2b^2(a^2+b^2)\le2$.
+\prob{p29}\level{$\star$} Real numbers satisfy $x+y+z=1$. Find the minimum of $x^2+2y^2+3z^2$.
+\prob{p30}\level{$\star$} A random variable $X$ takes finitely many values, all in $[0,1]$. Prove that its variance is at
+most $\frac14$, and find when equality holds.
+\prob{p31}\level{$\star$} Prove $\displaystyle\frac23n\sqrt n<\sum_{k=1}^n\sqrt k<\frac23(n+1)\sqrt{n+1}$ for every $n\ge1$.
+\prob{p32}\level{$\star\star$} (IMO 1974) Determine all possible values of
+$\displaystyle S=\frac a{a+b+d}+\frac b{a+b+c}+\frac c{b+c+d}+\frac d{a+c+d}$ for positive reals $a,b,c,d$.
+\prob{p33}\level{$\star$} (Jordan's inequality) Prove $\sin x>\frac{2x}\pi$ for $0<x<\frac\pi2$.
+
+\subsection*{Olympiad}
+
 \prob{p09}\level{$\star\star$} (Russia 2002) $a,b,c>0$, $a+b+c=3$. Prove $\sqrt a+\sqrt b+\sqrt c\ge ab+bc+ca$.
 \prob{p10}\level{$\star\star$} $a,b,c>0$. Prove $\frac ab+\frac bc+\frac ca\ge\frac{a+b+c}{\sqrt[3]{abc}}$.
 \prob{p11}\level{$\star\star$} $a,b,c>0$, $abc=1$. Prove $(a+b)(b+c)(c+a)\ge2(1+a+b+c)$.
@@ -78,9 +647,164 @@ Problems are roughly in increasing order of difficulty. Solutions follow in the 
 \prob{p16}\level{$\star\star$} $a,b,c\in[0,1]$. Prove $\frac a{bc+1}+\frac b{ca+1}+\frac c{ab+1}\le2$.
 \prob{p17}\level{$\star\star$} (Iran 1998) $x,y,z>1$ with $\frac1x+\frac1y+\frac1z=2$. Prove $\sqrt{x+y+z}\ge\sqrt{x-1}+\sqrt{y-1}+\sqrt{z-1}$.
 \prob{p18}\level{$\star\star$} In any triangle prove $1<\cos A+\cos B+\cos C\le\frac32$.
+\prob{p34}\level{$\star\star$} $a,b,c>0$ with $a+b+c=3$. Prove $\displaystyle\frac1{a^2+b+c}+\frac1{b^2+c+a}+\frac1{c^2+a+b}\le1$.
+\prob{p35}\level{$\star\star$} $a,b,c>0$ with $a+b+c=3$. Prove $\displaystyle\frac a{1+b^2}+\frac b{1+c^2}+\frac c{1+a^2}\ge\frac32$.
+\prob{p36}\level{$\star\star$} $a,b,c>0$ with $a^2+b^2+c^2=3$. Prove $\displaystyle\frac1{2-a}+\frac1{2-b}+\frac1{2-c}\ge3$.
+\prob{p37}\level{$\star\star$} Prove $\displaystyle\sum_{k=1}^n\frac1{k\sqrt k}<3$ for every $n$.
+\prob{p38}\level{$\star\star$} Prove $\left(\frac ne\right)^n<n!\le en\left(\frac ne\right)^n$ for every positive integer $n$.
+\prob{p39}\level{$\star\star$} The polynomial $P(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+1$ has non-negative coefficients and $n$
+real roots. Prove $P(2)\ge3^n$.
+\prob{p40}\level{$\star\star$} Positive reals $x_1,\dots,x_n$ ($n\ge2$) have sum $1$. Prove
+$\displaystyle\sum_{i=1}^n\frac{x_i}{\sqrt{1-x_i}}\ge\sqrt{\frac n{n-1}}$.
+\prob{p41}\level{$\star\star$} A continuous function $f$ on $[0,1]$ has $\int_0^1f=0$. Prove
+$\displaystyle\int_0^1f^2\ge12\left(\int_0^1xf(x)\,dx\right)^2$.
+\prob{p42}\level{$\star\star$} A family of $m$ subsets of an $n$-element set is such that every subset has exactly $k\ge2$
+elements and any two subsets share at most one element. Prove $m\le\frac{n(n-1)}{k(k-1)}$.
+\prob{p43}\level{$\star\star$} Numbers $x_1,\dots,x_n$ lie in $[0,1]$. Prove $\displaystyle\sum_{1\le i<j\le n}|x_i-x_j|\le\left\lfloor\frac{n^2}4\right\rfloor$.
+\prob{p44}\level{$\star\star$} $a,b,c>0$ with $abc=1$. Prove
+$\displaystyle\frac1{a^2+2b^2+3}+\frac1{b^2+2c^2+3}+\frac1{c^2+2a^2+3}\le\frac12$.
+\prob{p45}\level{$\star\star$} $x,y,z>0$ with $x+y+z=xyz$. Prove
+$\displaystyle\frac1{\sqrt{1+x^2}}+\frac1{\sqrt{1+y^2}}+\frac1{\sqrt{1+z^2}}\le\frac32$.
+\prob{p46}\level{$\star\star$} (APMO 1998) For $a,b,c>0$ prove
+$\displaystyle\left(1+\frac ab\right)\left(1+\frac bc\right)\left(1+\frac ca\right)\ge2\left(1+\frac{a+b+c}{\sqrt[3]{abc}}\right)$.
+\prob{p47}\level{$\star\star$} (IMO 1982) Positive reals satisfy $1=x_0\ge x_1\ge x_2\ge\cdots$. (a) Prove that for some $n\ge1$,
+$\displaystyle\frac{x_0^2}{x_1}+\frac{x_1^2}{x_2}+\cdots+\frac{x_{n-1}^2}{x_n}\ge3.999$. (b) Find such a sequence for which this
+sum is less than $4$ for every $n$.
+\prob{p48}\level{$\star\star$} (IMO 2014) Let $a_0<a_1<a_2<\cdots$ be positive integers. Prove that there is exactly one
+integer $n\ge1$ with $\displaystyle a_n<\frac{a_0+a_1+\cdots+a_n}{n}\le a_{n+1}$.
+\prob{p49}\level{$\star\star$} (USAMO 2004) For $a,b,c>0$ prove $(a^5-a^2+3)(b^5-b^2+3)(c^5-c^2+3)\ge(a+b+c)^3$.
+\prob{p50}\level{$\star\star\star$} (IMO 1988) Show that the set of real $x$ with $\displaystyle\sum_{k=1}^{70}\frac{k}{x-k}\ge\frac54$
+is a union of disjoint intervals whose total length is $1988$.
+\prob{p51}\level{$\star\star\star$} (IMO 1999) Let $n\ge2$. Find the least constant $C$ such that
+$\displaystyle\sum_{1\le i<j\le n}x_ix_j(x_i^2+x_j^2)\le C\left(\sum_{i=1}^nx_i\right)^4$ for all $x_1,\dots,x_n\ge0$, and
+determine when equality holds.
+
+\subsection*{Hard}
+
 \prob{p19}\level{$\star\star\star$} (IMO 2000) $a,b,c>0$, $abc=1$. Prove $\left(a-1+\frac1b\right)\left(b-1+\frac1c\right)\left(c-1+\frac1a\right)\le1$.
 \prob{p20}\level{$\star\star\star$} (IMO 2008) Real $x,y,z\ne1$ with $xyz=1$. Prove $\frac{x^2}{(x-1)^2}+\frac{y^2}{(y-1)^2}+\frac{z^2}{(z-1)^2}\ge1$.
 \prob{p21}\level{$\star\star\star$} (IMO 2005) $x,y,z>0$ with $xyz\ge1$. Prove $\displaystyle\cyc\frac{x^5-x^2}{x^5+y^2+z^2}\ge0$.
 \prob{p22}\level{$\star\star\star$} (IMO 2012) $n\ge3$ and $a_2,\dots,a_n>0$ with $a_2a_3\cdots a_n=1$. Prove $(1+a_2)^2(1+a_3)^3\cdots(1+a_n)^n>n^n$.
 \prob{p23}\level{$\star\star\star$} (France 1996) Prove $x^y+y^x>1$ for all $x,y>0$.
+\prob{p52}\level{$\star\star\star$} Prove that $(a^2+b^2+c^2)^2\ge3(a^3b+b^3c+c^3a)$ for all real $a,b,c$.
+\prob{p53}\level{$\star\star\star$} (Carleman's inequality) For positive reals $a_1,\dots,a_n$ prove
+$\displaystyle\sum_{k=1}^n\sqrt[k]{a_1a_2\cdots a_k}<e\sum_{k=1}^na_k$.
+\prob{p54}\level{$\star\star\star$} Given $n$ points in the plane, prove that at most $\frac n4\left(1+\sqrt{8n-7}\right)$ pairs
+of them are at distance exactly $1$.
+\prob{p55}\level{$\star\star\star$} An $n\times n$ table of $0$s and $1$s contains no rectangle with $1$s at all four corners
+(rows $i\ne i'$, columns $j\ne j'$). Prove that it contains at most $\frac n2\left(1+\sqrt{4n-3}\right)$ ones.
+\prob{p56}\level{$\star\star\star$} (USAMO 2001) $a,b,c\ge0$ satisfy $a^2+b^2+c^2+abc=4$. Prove $0\le ab+bc+ca-abc\le2$.
+\prob{p57}\level{$\star\star\star$} (IMO 2003) Real numbers satisfy $x_1\le x_2\le\cdots\le x_n$. Prove
+$\displaystyle\Bigl(\sum_{i,j=1}^n|x_i-x_j|\Bigr)^2\le\frac{2(n^2-1)}3\sum_{i,j=1}^n(x_i-x_j)^2$, with equality iff the $x_i$
+form an arithmetic progression.
+\prob{p58}\level{$\star\star\star$} (IMO 2004) Let $n\ge3$ and let $t_1,\dots,t_n$ be positive reals with
+$\displaystyle n^2+1>(t_1+\cdots+t_n)\left(\frac1{t_1}+\cdots+\frac1{t_n}\right)$. Prove that $t_i,t_j,t_k$ are the sides of a
+triangle for all $i<j<k$.
+\prob{p59}\level{$\star\star\star$} (IMO 2020) Reals $a\ge b\ge c\ge d>0$ satisfy $a+b+c+d=1$. Prove
+$(a+2b+3c+4d)\,a^ab^bc^cd^d<1$.
+\prob{p60}\level{$\star\star\star$} (IMO 2023) Pairwise different positive reals $x_1,\dots,x_{2023}$ are such that
+\[a_n=\sqrt{(x_1+\cdots+x_n)\left(\frac1{x_1}+\cdots+\frac1{x_n}\right)}\]
+is an integer for every $n=1,\dots,2023$. Prove $a_{2023}\ge3034$.
 
+%=====================================================
+\section{Summary}\label{sec:c4-summary}
+
+The applications in this chapter used no new inequality; they used the old ones in new places. The decisive step was
+always a \emph{translation}: volume into a product with constant sum, coefficients into symmetric functions of roots, a sum
+into an integral, a graph into a degree sequence, a probability into a weighted mean. The table records which tool solved
+which problem; several problems admit more than one route.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Technique} & \textbf{Problems (and examples)}\\
+\midrule
+AM--GM, plain or weighted & \pref{p01}, \pref{p04}, \pref{p09}, \pref{p10}, \pref{p22}, \pref{p27}, \pref{p39}, \pref{p46}, \pref{p47};
+  Examples~\ref{ex:box}, \ref{ex:can}, \ref{ex:c4-vieta}, \ref{ex:c4-divisors}\\
+Cauchy--Schwarz / Engel & \pref{p05}, \pref{p06}, \pref{p07}, \pref{p08}, \pref{p17}, \pref{p26}, \pref{p29}, \pref{p34}, \pref{p41}, \pref{p57};
+  Examples~\ref{ex:c4-linear}, \ref{ex:c4-samuelson}, \ref{ex:c4-mantel}\\
+H\"older & \pref{p49}\\
+Rearrangement, Chebyshev & \pref{p25}; Example~\ref{ex:c4-chebint}\\
+Jensen and convexity & \pref{p30}, \pref{p33}, \pref{p40}, \pref{p43}, \pref{p58}; Examples~\ref{ex:c4-c4free}, \ref{ex:c4-tournament}, \ref{ex:c4-speed}\\
+Tangent line / local estimate & \pref{p21}, \pref{p35}, \pref{p36}, \pref{p49}\\
+Sum of squares, quadratic forms & \pref{p24}, \pref{p52}, \pref{p51}\\
+Substitution (Ravi, $\tan$, $\frac x{x-1}$) & \pref{p19}, \pref{p20}, \pref{p45}\\
+Telescoping, integral comparison & \pref{p12}, \pref{p31}, \pref{p37}, \pref{p38}; Examples~\ref{ex:c4-sqrtsum}, \ref{ex:c4-basel}\\
+Vieta, symmetric functions & \pref{p11}, \pref{p39}, \pref{p50}; Examples~\ref{ex:c4-vieta}, \ref{ex:c4-newton}\\
+Double counting & \pref{p42}, \pref{p54}, \pref{p55}; Examples~\ref{ex:c4-mantel}, \ref{ex:c4-c4free}\\
+Monotone sequences, integrality & \pref{p48}, \pref{p60}\\
+Case analysis, pigeonhole on signs & \pref{p16}, \pref{p23}, \pref{p32}, \pref{p56}, \pref{p59}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Problem Types}\label{sec:c4-types}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.38\textwidth}p{0.36\textwidth}p{0.18\textwidth}@{}}
+\toprule
+\textbf{Shape of the statement} & \textbf{First technique to try} & \textbf{See}\\
+\midrule
+Maximise a product, sum fixed & AM--GM with equal pieces & Ex.~\ref{ex:box}\\
+Quadratic objective, linear constraint & Cauchy--Schwarz & Ex.~\ref{ex:c4-linear}\\
+Polynomial with all roots real/positive & Vieta + Newton or AM--GM & Ex.~\ref{ex:c4-newton}\\
+Integer part of a long sum & Telescoping bounds & Ex.~\ref{ex:c4-sqrtsum}\\
+Recursion $a_{n+1}=a_n+g(a_n)$ & Square, or invert, and telescope & Ex.~\ref{ex:recursion}\\
+Size of $n!$, $\binom{2n}n$, $\prod p$ & Pairing, induction on ratio & Ex.~\ref{ex:c4-central}\\
+Largest graph avoiding $H$ & Double count, then Jensen & Ex.~\ref{ex:c4-mantel}\\
+Integral of a product & Integral C--S or Chebyshev & Thm.~\ref{thm:c4-integral}\\
+Average of a convex function & Jensen / Hermite--Hadamard & Thm.~\ref{thm:c4-hh}\\
+$\sum\frac{x_{k-1}^2}{x_k}$, $\sum\frac{a^2}{a+b}$ & Engel, or $\frac{x^2}y\ge2x-y$ & \pref{p26}, \pref{p47}\\
+Cyclic, constraint $a+b+c=3$ & Tangent line at $a=b=c=1$ & \pref{p35}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{review}
+\begin{enumerate}
+\item In the open box, why is AM--GM applied to $4x$, $a-2x$, $a-2x$ rather than to $x$, $a-2x$, $a-2x$?
+\item Which real-rooted polynomial attains equality in $(n-1)e_1^2\ge2ne_2$?
+\item Why does the integral comparison for $\sum\frac1{\sqrt k}$ determine $\lfloor S\rfloor$ for $n=10^6$ but would not for
+  a much smaller gap between the bounds?
+\item In Mantel's theorem, where exactly is the hypothesis ``no triangle'' used?
+\item What does Jensen's inequality say about the variance of a random variable, and when is it zero?
+\item State the equality case of the Hermite--Hadamard inequality.
+\end{enumerate}
+\textbf{Answers.} 1. The pieces must have a constant sum ($2a$) \emph{and} be able to be equal; $x+2(a-2x)$ is not constant.
+2. $(x-r)^n$: all roots equal. 3. The bounds $1998.001$ and $1999$ trap $S$ between consecutive integers; if an integer lay
+between the bounds, the floor would be undetermined. 4. In $d(u)+d(v)\le n$ for every edge $uv$: the neighbourhoods of
+adjacent vertices are disjoint. 5. $\operatorname{Var}X=\mathbb EX^2-(\mathbb EX)^2\ge0$, with equality iff $X$ is constant.
+6. Equality (in either inequality) iff $f$ is linear on $[a,b]$.
+\end{review}
+
+\begin{revision}[Chapter 4]
+\small
+\textbf{Optimisation.} Product with fixed sum: AM--GM with \emph{equalisable} pieces (box: $4x,a-2x,a-2x$; can: $2\pi\rho^2,\frac V\rho,\frac V\rho$,
+so $h=2\rho$). Quadratic under linear constraint: Cauchy--Schwarz, optimiser proportional to the coefficients.
+
+\textbf{Polynomials.} Real roots $\Rightarrow(n-1)e_1^2\ge2ne_2$ ($S_1^2\ge S_2$). Positive roots $\Rightarrow\frac{e_1}n\ge e_n^{1/n}$.
+Samuelson: each $x_i\in\frac Sn\pm\frac1n\sqrt{(n-1)(nQ-S^2)}$. Cauchy's bound $|z|<1+\max|a_i|$.
+
+\textbf{Sums.} $\int_1^{n+1}f\le\sum_1^nf(k)\le f(1)+\int_1^nf$ ($f\downarrow$). $2(\sqrt{k+1}-\sqrt k)<\frac1{\sqrt k}<2(\sqrt k-\sqrt{k-1})$.
+$\ln(n+1)<H_n\le1+\ln n$. $\sum\frac1{k^2}<\frac53$ via $\frac1{k^2}<\frac1{k-\frac12}-\frac1{k+\frac12}$.
+
+\textbf{Number theory.} $n^{n/2}\le n!\le(\frac{n+1}2)^n$; $(\frac ne)^n<n!\le en(\frac ne)^n$;
+$\frac{4^n}{2\sqrt n}\le\binom{2n}n\le\frac{4^n}{\sqrt{3n+1}}$; $\prod_{p\le n}p<4^n$; $d(n)<2\sqrt n$; $\sigma(n)\ge d(n)\sqrt n$;
+$\varphi(n)\ge\sqrt{n/2}$.
+
+\textbf{Combinatorics.} Triangle-free: $e\le\frac{n^2}4$ ($K_{n/2,n/2}$). $C_4$-free: $e\le\frac n4(1+\sqrt{4n-3})$, from
+$\sum\binom{d(v)}2\le\binom n2$ and Jensen. Tournaments: $\le\frac{n(n^2-1)}{24}$ cyclic triangles. Block designs:
+$m\binom k2\le\binom n2$.
+
+\textbf{Integrals.} $(\int fg)^2\le\int f^2\int g^2$; similarly ordered: $(b-a)\int fg\ge\int f\int g$.
+Hermite--Hadamard: $f(\frac{a+b}2)\le\frac1{b-a}\int_a^bf\le\frac{f(a)+f(b)}2$. $\sqrt{ab}<\frac{b-a}{\ln b-\ln a}<\frac{a+b}2$.
+
+\textbf{Probability.} $\mathbb Ef(X)\ge f(\mathbb EX)$ for convex $f$; equality iff $X$ constant (strict convexity).
+$\operatorname{Var}X\ge0$; harmonic mean $\le$ arithmetic mean; collision probability $\sum p_i^2\ge\frac1n$.
+
+\textbf{Problem-solving checklist.} (1) Find the equality case first (try equal variables, then boundary cases such as a
+variable $=0$). (2) Choose the tool whose equality case matches. (3) For cyclic constraints try the tangent line at the
+equality point. (4) For extremal structures, count something twice. (5) Check every step for strictness.
+\end{revision}

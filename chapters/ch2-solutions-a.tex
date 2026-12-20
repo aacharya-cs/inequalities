@@ -3,61 +3,247 @@
 \addcontentsline{toc}{section}{Solutions to Chapter 2 exercises}
 
 \sol{e2-01} $\frac1{\sqrt k}=\frac{2}{\sqrt k+\sqrt k}>\frac{2}{\sqrt{k+1}+\sqrt k}=2(\sqrt{k+1}-\sqrt k)$. Sum and telescope.
+The inequality is strict for every $n$.
 
 \sol{e2-02} Let $P_n$ be the product. $P_1=\frac12=\frac1{\sqrt4}$. If $P_n\le\frac1{\sqrt{3n+1}}$ then $P_{n+1}\le\frac{2n+1}{(2n+2)\sqrt{3n+1}}$, and we need this
 $\le\frac1{\sqrt{3n+4}}$, i.e.\ $(2n+1)^2(3n+4)\le(2n+2)^2(3n+1)$. Expanding: $12n^3+28n^2+19n+4\le12n^3+28n^2+20n+4$, i.e.\ $0\le n$. \emph{(The weaker
-bound $\frac1{\sqrt{3n}}$ cannot be proved by induction directly; this is the strengthening trick.)}
+bound $\frac1{\sqrt{3n}}$ cannot be proved by induction directly; this is the strengthening trick.)} Equality only at $n=1$.
 
 \sol{e2-03} With $u=a_n\le A\le a_{n+1}=v$, replacing $u,v$ by $A$ and $u+v-A$ keeps the sum, and $A(u+v-A)-uv=(A-u)(v-A)\ge0$
 increases the product. The new list contains $A$; the other $n$ numbers have mean $A$, so by hypothesis their product is $\le A^n$.
-Hence $\prod a_i\le A^{n}\cdot A=A^{n+1}$.
+Hence $\prod a_i\le A^{n}\cdot A=A^{n+1}$. Equality forces $(A-u)(v-A)=0$ at every stage, i.e.\ all numbers equal.
 
-\sol{e2-04} $\frac{a^2+b^2}{a+b}\ge\frac{a+b}{2}$ is $2(a^2+b^2)\ge(a+b)^2$. Sum the three.
+\sol{e2-a01} Let $P_n$ be the product and $S_n$ the sum. $P_1=1+x_1$. If $P_n\ge1+S_n$, then, as $1+x_{n+1}>0$,
+$P_{n+1}\ge(1+S_n)(1+x_{n+1})=1+S_{n+1}+S_nx_{n+1}\ge1+S_{n+1}$. Equality iff $S_kx_{k+1}=0$ at every step, i.e.\ at most one $x_i$ is non-zero.
+
+\sol{e2-a02} By AM--GM on $1,2,\dots,n$: $n!=\prod_{k=1}^nk\le\left(\frac{1+2+\cdots+n}{n}\right)^n=\left(\frac{n+1}{2}\right)^n$.
+Equality iff all factors are equal, i.e.\ $n=1$.
+
+\sol{e2-a03} For $n=2$: $1+\frac14=\frac54=\frac74-\frac12$ (equality). If $\sum_{k\le n}\frac1{k^2}\le\frac74-\frac1n$, then adding $\frac1{(n+1)^2}$ we need
+$\frac1{(n+1)^2}\le\frac1n-\frac1{n+1}=\frac1{n(n+1)}$, which is true. Hence $\sum_{k\le n}\frac1{k^2}\le\frac74-\frac1n<\frac74$. Starting the
+induction at $n=2$ instead of $n=1$ is what improves the constant from $2$ to $\frac74$.
+
+\sol{e2-a04} $\ln$ is increasing, so $\ln k\ge\int_{k-1}^k\ln x\,dx$ for $k\ge2$. Summing over $2\le k\le n$:
+$\ln(n!)\ge\int_1^n\ln x\,dx=\big[x\ln x-x\big]_1^n=n\ln n-n+1$. Exponentiating, $n!\ge e\left(\frac ne\right)^n$. Equality only for $n=1$.
+
+\sol{e2-a05} Let $g(x)=x^{-1/3}$, decreasing and convex on $(0,\infty)$, and $S=\sum_{k=1}^{N}g(k)$ with $N=10^6$, so
+$N^{2/3}=10^4$ and $g(N)=10^{-2}$; also $\int_1^Ng=\frac32\left(N^{2/3}-1\right)=14998.5$.
+
+\emph{Upper bound.} $g(k)\le\int_{k-1}^kg$ for $k\ge2$, so $S\le g(1)+\int_1^Ng=14999.5$.
+
+\emph{Lower bound.} The plain bound $\int_1^{N+1}g\approx14998.5$ is too weak. By convexity the chord over $[k,k+1]$ lies above
+the graph, so $\int_k^{k+1}g\le\frac{g(k)+g(k+1)}2$. Summing over $1\le k\le N-1$:
+$\int_1^Ng\le S-\frac{g(1)+g(N)}{2}$, so $S\ge14998.5+\frac{1+0.01}{2}=14999.005$.
+
+Hence $14999<S<15000$ and the answer is $14999$.
+
+\sol{e2-a06} $S_{n+1}-S_n=\frac1{2n+1}+\frac1{2n+2}-\frac1{n+1}=\frac1{2n+1}-\frac1{2n+2}>0$, so $S_n$ increases and
+$S_n\ge S_2=\frac13+\frac14=\frac7{12}$, with equality iff $n=2$. For the upper bound, $\frac1{n+k}<\int_{n+k-1}^{n+k}\frac{dx}{x}$, and summing over
+$1\le k\le n$ gives $S_n<\int_n^{2n}\frac{dx}x=\ln2$.
+
+\sol{e2-04} $\frac{a^2+b^2}{a+b}\ge\frac{a+b}{2}$ is $2(a^2+b^2)\ge(a+b)^2$. Sum the three. Equality iff $a=b=c$.
 
 \sol{e2-05} $(a+b)(b+c)(c+a)=pq-r=pq-1$ with $p=a+b+c$, $q=ab+bc+ca$. By AM--GM $q\ge3\sqrt[3]{(abc)^2}=3$ and $p\ge3$.
 We need $pq-1\ge4p-4$, i.e.\ $pq-4p+3\ge0$. Since $q\ge3$: $pq-4p+3\ge3p-4p+3=3-p$, which is useless when $p>3$. Instead use
 $q^2\ge3pr=3p$, so $q\ge\sqrt{3p}$; then $pq-4p+3\ge p\sqrt{3p}-4p+3$. With $p=3s^2$ ($s\ge1$): $9s^3-12s^2+3=3(s-1)(3s^2-s-1)\ge0$, since
-$3s^2-s-1\ge1>0$ for $s\ge1$.
+$3s^2-s-1\ge1>0$ for $s\ge1$. Equality iff $a=b=c=1$.
 
 \sol{e2-06} $a^3+b^3+c^3\ge\frac{(a+b+c)^3}{9}$ is power mean ($M_3\ge M_1$). With $t=\frac{p^3}{abc}\ge27$, LHS $\ge\frac t9+\frac{54}{t}$.
-The function $g(t)=\frac t9+\frac{54}t$ is increasing for $t\ge\sqrt{486}\approx22$, so on $t\ge27$, $g(t)\ge g(27)=3+2=5$.
+The function $g(t)=\frac t9+\frac{54}t$ is increasing for $t\ge\sqrt{486}\approx22$, so on $t\ge27$, $g(t)\ge g(27)=3+2=5$. Equality iff $a=b=c$.
+
+\sol{e2-a07} $(a+b)(b+c)(c+a)=pq-r$ (expand). By AM--GM on each factor, $pq\ge3\sqrt[3]{abc}\cdot3\sqrt[3]{(abc)^2}=9r$, so
+$r\le\frac{pq}9$ and $pq-r\ge\frac89pq$. Equality iff $a=b=c$.
+
+\sol{e2-a08} By AM--GM, $\frac ab+\frac ab+\frac bc\ge3\sqrt[3]{\frac{a^2}{bc}}=3\sqrt[3]{\frac{a^3}{abc}}=\frac{3a}{\sqrt[3]{abc}}$. Adding the three
+cyclic versions gives $3\cyc\frac ab\ge\frac{3(a+b+c)}{\sqrt[3]{abc}}$. Equality iff $\frac ab=\frac bc=\frac ca$, i.e.\ $a=b=c$.
+
+\sol{e2-a09} Let $t=xy\in[0,1]$ (AM--GM). Then $x^2+y^2=4-2t$ and the claim is $t^2(4-2t)\le2$, i.e.\
+$2(t^3-2t^2+1)=2(t-1)(t^2-t-1)\ge0$. On $[0,1]$, $t-1\le0$ and $t^2-t-1=t(t-1)-1<0$, so the product is $\ge0$. Equality iff $t=1$, i.e.\ $x=y=1$.
+
+\sol{e2-a10} Each term satisfies $\frac{x^2+1}{x+1}-1=\frac{x(x-1)}{x+1}$. If $x\ge1$, then $\frac{x}{x+1}\ge\frac12$ and $x-1\ge0$, so this is $\ge\frac{x-1}2$.
+If $0<x<1$, then $x-1<0$ and $\frac x{x+1}<\frac12$, so again it is $>\frac{x-1}{2}$. In both cases, with $x-1\ge\ln x$ (\exref{e2-07}),
+$\frac{x^2+1}{x+1}\ge1+\frac12\ln x$. Summing, the left side is $\ge3+\frac12\ln(abc)=3$. Equality iff $a=b=c=1$.
+
+\sol{e2-a11} By Example~\ref{ex:apmo04} and $(a+b+c)^2\ge3(ab+bc+ca)$: $(a^2+2)(b^2+2)(c^2+2)\ge3(a+b+c)^2\ge9(ab+bc+ca)$.
+Equality iff $a=b=c=1$.
+
+\sol{e2-a12} The exponent vector $(2,1,1)$ is $\frac12(4,0,0)+\frac14(0,4,0)+\frac14(0,0,4)$, so by AM--GM
+$\frac{a^4+a^4+b^4+c^4}{4}\ge\sqrt[4]{a^8b^4c^4}=a^2bc$. Adding the three cyclic versions, $a^4+b^4+c^4\ge a^2bc+b^2ca+c^2ab=abc(a+b+c)$.
+Equality iff $a=b=c$.
 
 \sol{e2-07} $g(x)=e^x-1-x$ has $g'(x)=e^x-1$, negative for $x<0$, positive for $x>0$; minimum $g(0)=0$. Then for $x>0$, put $x-1$: $e^{x-1}\ge x$; take logs.
+Equality iff $x=0$ (respectively $x=1$).
 
 \sol{e2-08} Tangent line at $x=\frac13$: $f(x)=\frac{x}{1+x^2}\le\frac{36x+3}{50}$, because
-$\frac{36x+3}{50}-f(x)=\frac{(3x-1)^2(4x+3)}{50(1+x^2)}\ge0$. Summing: $\le\frac{36+9}{50}=\frac9{10}$.
+$\frac{36x+3}{50}-f(x)=\frac{(3x-1)^2(4x+3)}{50(1+x^2)}\ge0$. Summing: $\le\frac{36+9}{50}=\frac9{10}$. Equality iff $a=b=c=\frac13$.
 
 \sol{e2-09} Normalise $a+b+c=3$; the $a$-term is $f(a)=\frac{(3-2a)^2}{2a^2-6a+9}$, $f(1)=\frac15$, $f'(1)=-\frac{18}{25}$. Then
 $f(a)-\left(\frac15-\frac{18}{25}(a-1)\right)=\frac{18(a-1)^2(2a+1)}{25(2a^2-6a+9)}\ge0$ (the denominator is $2(a-\frac32)^2+\frac92>0$). Summing gives $\ge\frac35$.
+Equality iff $a=b=c$.
+
+\sol{e2-a13} $g(x)=\frac xe-\ln x$ has $g'(x)=\frac1e-\frac1x$, negative on $(0,e)$ and positive on $(e,\infty)$, so $g(x)\ge g(e)=1-1=0$.
+Equality iff $x=e$. (Equivalently, $\ln y\le y-1$ with $y=\frac xe$.)
+
+\sol{e2-a14} First, $k(x)=\cos x-1+\frac{x^2}2$ has $k(0)=0$ and $k'(x)=x-\sin x\ge0$ for $x\ge0$, so $\cos x\ge1-\frac{x^2}{2}$. Then
+$h(x)=\sin x-x+\frac{x^3}6$ has $h(0)=0$ and $h'(x)=\cos x-1+\frac{x^2}2\ge0$, so $h(x)\ge0$ for $x\ge0$. Equality iff $x=0$.
+
+\sol{e2-a15} With $f(x)=\frac1{x^2+x+1}$: $f(1)=\frac13$, $f'(1)=-\frac13$, $T(x)=\frac{2-x}3$, and
+\[ f(x)-T(x)=\frac{(x-1)^2(x+1)}{3(x^2+x+1)}\ge0\qquad(x>-1). \]
+Summing, $\sum f(a)\ge\frac{6-3}{3}=1$. Equality iff $a=b=c=1$.
+
+\sol{e2-a16} With $f(x)=\frac1{1+x^2}$, $m=\frac13$: $f(\frac13)=\frac9{10}$, $f'(\frac13)=-\frac{27}{50}$, $T(x)=\frac{54-27x}{50}$, and
+\[ T(x)-f(x)=\frac{(3x-1)^2(4-3x)}{50(1+x^2)}. \]
+This is $\ge0$ for $x\le\frac43$, in particular on $(0,1)$, which contains every variable because $a+b+c=1$. Summing,
+$\sum f(a)\le\frac{3\cdot54-27}{50}=\frac{27}{10}$. Equality iff $a=b=c=\frac13$. Without the bound $x<1$ (for example with
+$a+b+c=1$ but negative values allowed) the tangent line would fail for $x>\frac43$.
+
+\sol{e2-a17} Take $(a,b,c)=(-1,2,2)$: $\frac12+\frac15+\frac15=\frac9{10}<\frac32$. The proof of Example~\ref{ex:tlt1} breaks because
+$f(x)-T(x)=\frac{x(x-1)^2}{2(1+x^2)}<0$ for $x<0$.
+
+\sol{e2-a18} \emph{Guess.} With $F=\ln x+\ln y+\ln z$ and $G=x+2y+3z$, $\nabla F=\lambda\nabla G$ gives $\frac1x=\lambda$, $\frac1y=2\lambda$,
+$\frac1z=3\lambda$, so $x=2y=3z$; the constraint makes each equal to $2$: $(x,y,z)=(2,1,\frac23)$ and $xyz=\frac43$.
+\emph{Proof.} By AM--GM on $x,2y,3z$: $6=x+2y+3z\ge3\sqrt[3]{6xyz}$, so $6xyz\le8$ and $xyz\le\frac43$. Equality iff $x=2y=3z=2$.
+
+\sol{e2-a19} Let $g(x)=\sin x(\cos x)^{-1/3}-x$ on $[0,\frac\pi2)$. Then
+$g'(x)=(\cos x)^{2/3}+\frac13\sin^2x(\cos x)^{-4/3}-1$. Put $u=(\cos x)^{2/3}\in(0,1)$, so that $\sin^2x=1-u^3$ and
+$(\cos x)^{-4/3}=u^{-2}$:
+\[ g'(x)=u+\frac{1-u^3}{3u^2}-1=\frac{2u^3-3u^2+1}{3u^2}=\frac{(u-1)^2(2u+1)}{3u^2}>0. \]
+So $g$ is strictly increasing and $g(x)>g(0)=0$ on $(0,\frac\pi2)$: $\sin x>x(\cos x)^{1/3}$. Both sides are positive; cubing gives
+$\sin^3x>x^3\cos x$, the claim. The inequality is strict throughout; it becomes an equality only in the limit $x\to0$.
 
 \sol{e2-10} $x=\tan\frac A2$: $\frac{x}{1+x^2}=\sin\frac A2\cos\frac A2=\frac12\sin A$. So the sum is $\frac12\sum\sin A\le\frac12\cdot\frac{3\sqrt3}{2}$ (Example~\ref{ex:sines}).
+Equality iff $x=y=z=\frac1{\sqrt3}$.
 
-\sol{e2-11} $x=\cos A$ etc.\ for an acute triangle; Lemma~\ref{lem:cos32}.
+\sol{e2-11} $x=\cos A$ etc.\ for an acute triangle; Lemma~\ref{lem:cos32}. Equality iff $x=y=z=\frac12$.
 
 \sol{e2-12} $x=\tan\theta$, $\theta\in(-\frac\pi2,\frac\pi2)$: $\frac{2x}{1+x^2}=\sin2\theta\in[-1,1]$ and $\frac{1-x^2}{1+x^2}=\cos2\theta\in(-1,1]$ ($-1$ is not attained since $2\theta\ne\pm\pi$).
+
+\sol{e2-a20} Let $p=x+y+z$, $q=xy+yz+zx$, $r=xyz$, so $p=r$. AM--GM gives $p\ge3r^{1/3}$, i.e.\ $r\ge3r^{1/3}$, so $r^{2/3}\ge3$ and
+$r\ge3\sqrt3$. Then $q^2\ge3pr=3r^2$ gives $q\ge\sqrt3\,r\ge9$. Equality iff $x=y=z=\sqrt3$. (In trigonometric form: $\tan A\tan B\tan C\ge3\sqrt3$
+in an acute triangle.)
+
+\sol{e2-a21} \emph{First.} $\tan C=-\tan(A+B)=-\frac{\tan A+\tan B}{1-\tan A\tan B}$; clearing the denominator,
+$\tan C-\tan A\tan B\tan C=-\tan A-\tan B$, which rearranges to the identity.
+\emph{Second.} $\frac A2+\frac B2=\frac\pi2-\frac C2$, so $\frac{\tan\frac A2+\tan\frac B2}{1-\tan\frac A2\tan\frac B2}=\cot\frac C2=\frac1{\tan\frac C2}$;
+clearing denominators gives $\tan\frac C2\left(\tan\frac A2+\tan\frac B2\right)=1-\tan\frac A2\tan\frac B2$.
+\emph{Third.} $\cos C=-\cos(A+B)=\sin A\sin B-\cos A\cos B$, so $(\cos C+\cos A\cos B)^2=(1-\cos^2A)(1-\cos^2B)$; expanding and
+cancelling $\cos^2A\cos^2B$ gives $\cos^2C+2\cos A\cos B\cos C=1-\cos^2A-\cos^2B$.
+
+\sol{e2-a22} By \exref{e2-11}, $x+y+z\le\frac32$, so $xy+yz+zx\le\frac{(x+y+z)^2}{3}\le\frac34$. Equality iff $x=y=z=\frac12$.
+
+\sol{e2-a23} Expanding $(1+ia)(1+ib)(1+ic)=\bigl(1-(ab+bc+ca)\bigr)+i\,(a+b+c-abc)$ and taking squared moduli,
+\[ (1+a^2)(1+b^2)(1+c^2)=(ab+bc+ca-1)^2+(a+b+c-abc)^2\ \ge\ (ab+bc+ca-1)^2. \]
+Equality iff $a+b+c=abc$. (Trigonometric reading: with $a=\tan\alpha$ etc., the identity is
+$\cos^2(\alpha+\beta+\gamma)+\sin^2(\alpha+\beta+\gamma)=1$ divided by $\cos^2\alpha\cos^2\beta\cos^2\gamma$.)
+
+\sol{e2-a24} Put $x=\tan A$ etc.\ for an acute triangle; $\frac1{1+x^2}=\cos^2A$. By the third identity of \exref{e2-a21},
+$\cos^2A+\cos^2B+\cos^2C=1-2\cos A\cos B\cos C\ge1-\frac28=\frac34$, using Example~\ref{ex:c2-cos-xyz} (the cosines satisfy its
+constraint). Equality iff the triangle is equilateral: $x=y=z=\sqrt3$.
 
 \sol{e2-13} As a quadratic in $x$: $x^2+(y-3)x+(y^2-3y+3)$; discriminant $(y-3)^2-4(y^2-3y+3)=-3(y-1)^2\le0$. Equality at $x=y=1$.
 
 \sol{e2-14} Cauchy--Schwarz: $(a+b+c+d)^2\le4(a^2+b^2+c^2+d^2)$, i.e.\ $(8-e)^2\le4(16-e^2)$, i.e.\ $5e^2-16e\le0$, so $e\le\frac{16}{5}$, attained at $a=b=c=d=\frac65$.
 
-\sol{e2-15} Quadratic in $x$: $x^2-(y+z)x+(y^2+z^2-yz)$; discriminant $(y+z)^2-4(y^2-yz+z^2)=-3(y-z)^2\le0$.
+\sol{e2-15} Quadratic in $x$: $x^2-(y+z)x+(y^2+z^2-yz)$; discriminant $(y+z)^2-4(y^2-yz+z^2)=-3(y-z)^2\le0$. Equality iff $x=y=z$.
+
+\sol{e2-a25} A value $y$ is attained iff $(y-1)x^2+(y+1)x+(y-1)=0$ has a real root. For $y=1$ take $x=0$. Otherwise we need
+$(y+1)^2-4(y-1)^2=(3-y)(3y-1)\ge0$, i.e.\ $\frac13\le y\le3$. The range is $\left[\frac13,3\right]$: $3$ at $x=-1$ and $\frac13$ at $x=1$.
+
+\sol{e2-a26} With $S=b+c+d+e$ and $Q=b^2+c^2+d^2+e^2$, the difference is $a^2-Sa+Q$, a quadratic in $a$ with discriminant
+$S^2-4Q\le0$ by Cauchy--Schwarz ($S^2\le4Q$). So it is $\ge0$ for all $a$. Equality iff $b=c=d=e$ and $a=\frac S2$, i.e.\ $b=c=d=e=\frac a2$.
+
+\sol{e2-a27} $b+c=6-a$ and $bc=9-a(b+c)=9-6a+a^2=(a-3)^2$. Real $b,c$ exist iff $(6-a)^2\ge4(a-3)^2$, i.e.\
+$(12-3a)\,a\ge0$, i.e.\ $0\le a\le4$. Both ends are attained: $a=0$ with $b=c=3$, and $a=4$ with $b=c=1$.
+
+\sol{e2-a28} As a quadratic in $z$, the difference is
+\[ z^2-(x+y)z+\Bigl(x^2+y^2-xy-\tfrac34(x-y)^2\Bigr)=z^2-(x+y)z+\frac{(x+y)^2}{4}=\left(z-\frac{x+y}2\right)^2\ge0. \]
+Its discriminant is exactly $0$. Equality iff $z=\frac{x+y}2$: $z$ is the midpoint of $x$ and $y$.
+
+\sol{e2-a29} Let $A=a_1^2-\sum_{i\ge2}a_i^2>0$, $B=b_1^2-\sum_{i\ge2}b_i^2$, $C=a_1b_1-\sum_{i\ge2}a_ib_i$. Then
+\[ f(t)=(a_1t-b_1)^2-\sum_{i\ge2}(a_it-b_i)^2=At^2-2Ct+B. \]
+Since $a_1\ne0$, $f\left(\frac{b_1}{a_1}\right)=-\sum_{i\ge2}\left(\frac{a_ib_1}{a_1}-b_i\right)^2\le0$. A quadratic with positive leading coefficient
+that takes a value $\le0$ has a real root, so its discriminant is $\ge0$: $4C^2-4AB\ge0$, which is the claim. If equality holds, $f\ge0$
+everywhere, so $f\left(\frac{b_1}{a_1}\right)=0$ and $b_i=\frac{b_1}{a_1}a_i$ for all $i$; conversely proportional vectors give equality. So equality
+holds iff $\mathbf b$ is a multiple of $\mathbf a$.
 
 \sol{e2-16} Ravi: $\frac{y+z}{2x}+\frac{z+x}{2y}+\frac{x+y}{2z}=\frac12\left[\left(\frac yx+\frac xy\right)+\left(\frac zx+\frac xz\right)+\left(\frac zy+\frac yz\right)\right]\ge\frac12\cdot6=3$.
+Equality iff $x=y=z$: equilateral.
 
 \sol{e2-17} With $a=y+z$, $b=z+x$, $c=x+y$ one computes (symbolically verified)
 \[a^2b(a-b)+b^2c(b-c)+c^2a(c-a)=2\big(xy^3+yz^3+zx^3-xyz(x+y+z)\big).\]
 Dividing by $xyz$, we need $\frac{y^2}{z}+\frac{z^2}{x}+\frac{x^2}{y}\ge x+y+z$, which is Engel (\exref{e1-12}). Equality iff $x=y=z$, i.e.\ equilateral.
 
-\sol{e2-18} It is $p^3-4pq+9r\ge0$, Schur with $t=1$.
+\sol{e2-a30} From $a<b+c$ we get $a+b+c<2(b+c)$, so $\frac a{b+c}<\frac{2a}{a+b+c}$. Adding the three, the sum is $<2$. The inequality is
+strict; the bound $2$ is approached by degenerate triangles such as $(1,1,\varepsilon)$ with $\varepsilon\to0$.
+
+\sol{e2-a31} Let $c$ be the largest side. Then $(\sqrt a+\sqrt b)^2=a+b+2\sqrt{ab}>a+b>c$, so $\sqrt a+\sqrt b>\sqrt c$; the other two
+triangle inequalities hold because $\sqrt c$ is the largest of the three roots. For squares, the triangle $(2,3,4)$ gives $4+9<16$.
+
+\sol{e2-a32} In Ravi variables the left side is $\sqrt{2x}+\sqrt{2y}+\sqrt{2z}$. By concavity of $\sqrt{\ }$ (or $M_1\ge M_{1/2}$),
+$\sqrt{\frac{y+z}2}\ge\frac{\sqrt y+\sqrt z}2$, i.e.\ $\sqrt a=\sqrt{y+z}\ge\frac{\sqrt{2y}+\sqrt{2z}}2$. Adding the three such inequalities gives
+$\sqrt a+\sqrt b+\sqrt c\ge\sqrt{2x}+\sqrt{2y}+\sqrt{2z}$. Equality iff $x=y=z$: equilateral.
+
+\sol{e2-a33} With $s=x+y+z$, Heron gives $\Delta^2=sxyz$; also $R=\frac{abc}{4\Delta}$ and $r=\frac{\Delta}{s}$. Then
+$R\ge2r\iff abc\,s\ge8\Delta^2=8sxyz\iff abc\ge8xyz=(a+b-c)(b+c-a)(c+a-b)$, which is Padoa's inequality (Example~\ref{ex:padoa}).
+Equality iff the triangle is equilateral.
+
+\sol{e2-a34} Let $p=a+b+c$. Taking logarithms, the claim is $\cyc\frac ap\ln\frac{b+c-a}{a}\le0$. The weights $\frac ap$ are positive with
+sum $1$, and $\ln$ is concave, so by weighted Jensen
+\[ \cyc\frac ap\ln\frac{b+c-a}{a}\ \le\ \ln\Bigl(\cyc\frac ap\cdot\frac{b+c-a}{a}\Bigr)=\ln\frac{(b+c-a)+(c+a-b)+(a+b-c)}{p}=\ln1=0. \]
+Equality iff the three ratios $\frac{b+c-a}{a}$ are equal, to $\lambda$ say; adding $b+c=(1+\lambda)a$ and its cyclic versions gives
+$2p=(1+\lambda)p$, so $\lambda=1$ and $b+c=2a$, $c+a=2b$: the triangle is equilateral.
+
+\sol{e2-18} It is $p^3-4pq+9r\ge0$, Schur with $t=1$. Equality at $a=b=c$ and at $(1,1,0)$ up to scale and order.
 
 \sol{e2-19} Homogenise with $p=a+b+c=1$: $5(p^2-2q)p\le6(p^3-3pq+3r)+p^3$, i.e.\ $0\le2p^3-8pq+18r=2(p^3-4pq+9r)$: Schur.
+Equality at $a=b=c=\frac13$ (the case $(\frac12,\frac12,0)$ is excluded by $a,b,c>0$).
 
 \sol{e2-20} By AM--GM, $2abc+1=abc+abc+1\ge3(abc)^{2/3}$. So it suffices that $a^2+b^2+c^2+3(abc)^{2/3}\ge2(ab+bc+ca)$.
 Put $a=x^3,b=y^3,c=z^3$; the claim is $x^6+y^6+z^6+3x^2y^2z^2\ge2(x^3y^3+y^3z^3+z^3x^3)$.
 Schur ($t=1$) for $u=x^2,v=y^2,w=z^2$ gives $u^3+v^3+w^3+3uvw\ge\sym u^2v=\sum_{\text{pairs}}uv(u+v)$, and $uv(u+v)=x^2y^2(x^2+y^2)\ge2x^3y^3$ by AM--GM. Done.
+Equality iff $a=b=c=1$.
+
+\sol{e2-a35} Expanding, $3abc-\cyc a^2(b+c-a)=a^3+b^3+c^3+3abc-\sym a^2b$, which is Schur's expression for $t=1$, hence $\ge0$ for all
+$a,b,c\ge0$. For a genuine triangle, equality holds iff it is equilateral.
+
+\sol{e2-a36} Expanding, $(a+b-c)(b+c-a)(c+a-b)=-(a^3+b^3+c^3)+\sym a^2b-2abc$, so
+$abc-(a+b-c)(b+c-a)(c+a-b)=a^3+b^3+c^3+3abc-\sym a^2b=\cyc a(a-b)(a-c)$. Thus Padoa's inequality is Schur's inequality, and it
+holds for all $a,b,c\ge0$, not only for triangle sides (if one factor is negative, the others are positive, and the claim is trivial
+anyway). Equality iff $a=b=c$ or, for non-negative reals, $(a,b,c)$ is a permutation of $(t,t,0)$.
+
+\sol{e2-a37} With $p=3$: $a^2+b^2+c^2+abc=9-2q+r$, so we need $r\ge2q-5$. Schur gives $r\ge\frac{p(4q-p^2)}{9}=\frac{4q-9}{3}$, and
+$\frac{4q-9}{3}-(2q-5)=\frac{2(3-q)}{3}\ge0$ because $q\le\frac{p^2}3=3$. Equality needs $q=3$, i.e.\ $a=b=c=1$.
+
+\sol{e2-a38} $(a,b,c)=(-1,0,0)$: $a(a-b)(a-c)=(-1)(-1)(-1)=-1$ and the other two terms vanish, so the sum is $-1<0$.
+
+\sol{e2-a39} Homogenise with $p=1$: the claim is $p(p^2-2q)+9r\ge2pq$, i.e.\ $p^3-4pq+9r\ge0$, Schur's inequality. Equality at
+$a=b=c=\frac13$ and at the permutations of $\left(\frac12,\frac12,0\right)$.
+
+\sol{e2-a40} At $a=b=c=\frac13$ the condition reads $\frac13-\frac k{27}\le\frac14$, so $k\ge\frac94$ is necessary. For $k=\frac94$ the claim is
+$4q-9r\le1=p^3$, i.e.\ $p^3-4pq+9r\ge0$: Schur. A larger $k$ only decreases the left side. So the smallest $k$ is $\frac94$; with it,
+equality holds at $\left(\frac13,\frac13,\frac13\right)$ and at the permutations of $\left(\frac12,\frac12,0\right)$.
 
 \sol{e2-21} The three vectors are sorted; partial sums $1\ge\frac12\ge\frac13$, $1\ge1\ge\frac23$, totals $1$. Karamata gives both inequalities.
 
 \sol{e2-22} Acute means $\frac\pi2>A$, so $A\le\frac\pi2$, $A+B\le\pi$, and the totals are $\pi$: $(\frac\pi2,\frac\pi2,0)\succ(A,B,C)$.
 $\sin$ is \emph{concave} on $[0,\pi]$, so Karamata reverses: $\sin A+\sin B+\sin C\ge\sin\frac\pi2+\sin\frac\pi2+\sin0=2$, and equality would need $(A,B,C)=(\frac\pi2,\frac\pi2,0)$, impossible; so $>2$.
 
+\sol{e2-a41} First partial sums: $4>3$; second: $4+1=5<6=3+3$. So neither vector majorises the other. With $f(t)=t^3$:
+$64+1+1=66>54=27+27+0$. With $g(t)=\max\left(t-\frac32,0\right)$, which is convex: $g(4)+2g(1)=\frac52<3=2g(3)+g(0)$.
+(With $t^2$ the two sides are equal, $18=18$.) So for incomparable vectors the sign of the comparison depends on $f$.
+
+\sol{e2-a42} Sorting, $(1,0,0)\succ(a,b,c)$ because $a\le1$, $a+b\le1$ and the totals agree (Example~\ref{ex:c2-maj-simplex}). With the convex
+$t^4$, $a^4+b^4+c^4\le1$. Equality iff $(a,b,c)$ is a permutation of $(1,0,0)$.
+
+\sol{e2-a43} For sorted $a\ge b\ge c$ in $[0,2]$: $a\le2$, $a+b=3-c\le3$, and the totals agree, so $(2,1,0)\succ(a,b,c)$. Karamata with
+the strictly convex $t^2$ gives $a^2+b^2+c^2\le4+1+0=5$, with equality iff $(a,b,c)$ is a permutation of $(2,1,0)$.
+
+\sol{e2-a44} Use the Abel summation of the proof of Karamata's inequality:
+$\sum(f(x_i)-f(y_i))=\sum_{k=1}^{n-1}(c_k-c_{k+1})(X_k-Y_k)+c_n(X_n-Y_n)$. As before $c_k-c_{k+1}\ge0$ and $X_k-Y_k\ge0$. The only
+change is the last term: now $X_n-Y_n\ge0$ need not vanish, but $c_n\ge0$ because chords of an increasing function have
+non-negative slopes (if $x_n=y_n$, choose a non-negative subgradient). So every term is $\ge0$.
+
+\sol{e2-a45} Put $\alpha_i=\ln a_i$ and $\beta_i=\ln b_i$, both sorted decreasingly. The hypotheses say
+$\alpha_1\ge\beta_1$, $\alpha_1+\alpha_2\ge\beta_1+\beta_2$, $\alpha_1+\alpha_2+\alpha_3\ge\beta_1+\beta_2+\beta_3$. The function $e^t$ is convex and
+increasing, so by \exref{e2-a44}, $\sum e^{\alpha_i}\ge\sum e^{\beta_i}$, i.e.\ $a_1+a_2+a_3\ge b_1+b_2+b_3$. Since $e^t$ is strictly increasing
+and strictly convex, equality forces $\alpha_1+\alpha_2+\alpha_3=\beta_1+\beta_2+\beta_3$ and then $\boldsymbol\alpha=\boldsymbol\beta$: equality iff $a_i=b_i$ for all $i$.

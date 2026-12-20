@@ -1,7 +1,25 @@
-\chapter{Some Basic Inequalities}
+\chapter{Some Basic Inequalities}\label{chap:basic}
+
+\chapterlead{Almost every olympiad inequality is proved by a short chain of a few classical results: AM--GM,
+Cauchy--Schwarz, Chebyshev, rearrangement, H\"older, Minkowski and Jensen. This chapter builds each of them from
+the single fact that squares are non-negative, explains what each one ``sees'', and trains the two habits that
+matter most in practice: locating the equality case first, and choosing the tool whose equality case matches it.}
+
+\begin{outcomes}
+\begin{itemize}
+\item Prove inequalities by writing a difference as a sum of squares, and handle absolute values with the triangle inequality.
+\item State and prove AM--GM (with weights), Bernoulli's inequality and the chain $\QM\ge\AM\ge\GM\ge\HM$, and use
+the equality case to split terms correctly.
+\item Apply Cauchy--Schwarz in its vector and Engel (``Titu'') forms, and read it geometrically as $\cos\theta\le1$.
+\item Recognise when Chebyshev or the rearrangement inequality applies (``big with big'') and when the ordering reverses.
+\item Use H\"older, Young and Minkowski, including the three-sequence H\"older that dominates olympiad practice.
+\item Test convexity, apply Jensen's inequality and the power-mean inequality, and know when Jensen cannot be used.
+\item Translate symmetric inequalities in three variables into $p,q,r$ and apply Newton's and Maclaurin's inequalities.
+\end{itemize}
+\end{outcomes}
 
 %=====================================================
-\section{Introduction}
+\section{Introduction}\label{sec:c1-intro}
 Everything in this book rests on two facts about the real numbers:
 \begin{enumerate}
 \item \textbf{Order.} If $a\ge b$ and $c\ge0$ then $ac\ge bc$; if $a\ge b$ then $a+c\ge b+c$.
@@ -10,7 +28,14 @@ Everything in this book rests on two facts about the real numbers:
 From the second fact alone, with $x=\sqrt a-\sqrt b$, we get the two-variable AM--GM inequality
 \[ \frac{a+b}{2}\ \ge\ \sqrt{ab}\qquad(a,b\ge0), \]
 with equality iff $a=b$. A large share of olympiad inequalities reduce, after the right
-manipulation, to a sum of squares (``SOS'') being non-negative.
+manipulation, to a sum of squares (``SOS'') being non-negative.\index{sum of squares (SOS)}
+
+\begin{insight}
+A square is the simplest certificate of non-negativity: once $f=\sum(\text{real expression})^2$ is written down,
+the inequality $f\ge0$ is proved, and the equality case can be read off by setting every square to zero.
+Most of the named inequalities of this chapter are, at bottom, a cleverly chosen sum of squares; the
+Lagrange identity for Cauchy--Schwarz and the double sum for Chebyshev are explicit instances.
+\end{insight}
 
 \begin{example}{Sum of squares}{sos-basic}
 Prove that $a^2+b^2+c^2\ge ab+bc+ca$ for all real $a,b,c$.
@@ -20,7 +45,7 @@ $2(a^2+b^2+c^2)-2(ab+bc+ca)=(a-b)^2+(b-c)^2+(c-a)^2\ge0.$ Equality iff $a=b=c$.
 \end{solution}
 \end{example}
 
-This inequality has four useful equivalent forms; memorise them all:
+This inequality has four useful equivalent forms; all four are worth memorising:
 \[
 a^2+b^2+c^2\ge ab+bc+ca,\quad (a+b+c)^2\ge 3(ab+bc+ca),\quad 3(a^2+b^2+c^2)\ge (a+b+c)^2,
 \]
@@ -29,21 +54,113 @@ a^2+b^2+c^2\ge ab+bc+ca,\quad (a+b+c)^2\ge 3(ab+bc+ca),\quad 3(a^2+b^2+c^2)\ge (
 \]
 
 \begin{strategy}[Vocabulary]
-An expression $f(a,b,c)$ is \textbf{symmetric} if it is unchanged under every permutation of the
-variables, and \textbf{cyclic} if unchanged under $a\to b\to c\to a$. We write
+An expression $f(a,b,c)$ is \textbf{symmetric}\index{symmetric expression} if it is unchanged under every permutation of the
+variables, and \textbf{cyclic}\index{cyclic expression} if unchanged under $a\to b\to c\to a$. We write
 $\cyc f(a,b,c)=f(a,b,c)+f(b,c,a)+f(c,a,b)$ and $\sym$ for the sum over all $3!=6$ permutations.
 For example $\sym a^2b=a^2b+a^2c+b^2a+b^2c+c^2a+c^2b$.
-$f$ is \textbf{homogeneous of degree $d$} if $f(ta,tb,tc)=t^d f(a,b,c)$.
+$f$ is \textbf{homogeneous of degree $d$}\index{homogeneous} if $f(ta,tb,tc)=t^d f(a,b,c)$.
 \end{strategy}
 
+\subsection{The two-variable SOS trick and its generalisations}\label{sec:c1-sos}
+For two variables the method is mechanical: move everything to one side, and if the expression vanishes at $x=y$,
+factor out $(x-y)$; if it vanishes \emph{doubly} there, a factor $(x-y)^2$ appears and the remaining factor
+is usually visibly non-negative.
+
+\begin{example}{Factor out the square}{c1-x4y4}
+Prove that $x^4+y^4\ge x^3y+xy^3$ for all real $x,y$.
+\tcblower
+\begin{solution}
+The difference vanishes at $x=y$, so we look for the factor $x-y$:
+\[x^4+y^4-x^3y-xy^3=x^3(x-y)-y^3(x-y)=(x-y)(x^3-y^3)=(x-y)^2(x^2+xy+y^2).\]
+Finally $x^2+xy+y^2=\left(x+\frac y2\right)^2+\frac34y^2\ge0$. Equality iff $x=y$.
+\end{solution}
+\end{example}
+
+With three or more variables we aim for a sum of squares with non-negative coefficients. The most useful
+identity of this kind turns Example~\ref{ex:sos-basic} into the three-variable AM--GM inequality.
+
+\begin{example}{Three cubes}{c1-cubes}
+Prove the identity
+$a^3+b^3+c^3-3abc=\tfrac12(a+b+c)\big[(a-b)^2+(b-c)^2+(c-a)^2\big]$
+and deduce that $x+y+z\ge3\sqrt[3]{xyz}$ for $x,y,z\ge0$.
+\tcblower
+\begin{solution}
+Expanding, $(a+b+c)(a^2+b^2+c^2-ab-bc-ca)=a^3+b^3+c^3-3abc$, and the second factor is half the sum of the three squares
+(Example~\ref{ex:sos-basic}). For $a,b,c\ge0$ both factors are non-negative, so $a^3+b^3+c^3\ge3abc$.
+Now put $a=\sqrt[3]x$, $b=\sqrt[3]y$, $c=\sqrt[3]z$. Equality iff $x=y=z$ (the other possibility, $a+b+c=0$, forces
+$a=b=c=0$ for non-negative numbers).
+\end{solution}
+\end{example}
+
+\begin{strategy}[SOS bookkeeping]
+\begin{itemize}
+\item Find the equality case first; every square in the final expression must vanish there.
+\item For symmetric expressions in $a,b,c$ try to write $f=S_a(b-c)^2+S_b(c-a)^2+S_c(a-b)^2$; if the coefficients
+$S_a,S_b,S_c$ are non-negative, the proof is finished. (The full ``SOS method'' with sign conditions on the $S$'s is
+developed later in the book.)
+\item An inequality between quartics often follows by applying a quadratic inequality twice, to $a^2,b^2,c^2$
+and then to $ab,bc,ca$.
+\end{itemize}
+\end{strategy}
+
+\subsection{Absolute values and the triangle inequality}\label{sec:c1-abs}
+Squares control signs; absolute values measure distance. The basic tool is the following.
+
+\begin{theorem}{Triangle inequality}{c1-triangle}\index{triangle inequality}
+For real numbers $a,b$ and $a_1,\dots,a_n$,
+\[ |a+b|\le|a|+|b|,\qquad \Big|\sum_{i=1}^n a_i\Big|\le\sum_{i=1}^n|a_i|,\qquad \big||a|-|b|\big|\le|a-b|. \]
+Equality in the first holds iff $ab\ge0$; in the second iff all non-zero $a_i$ have the same sign.
+\end{theorem}
+\textit{Proof.} Both sides of the first inequality are non-negative, and
+$(|a|+|b|)^2-(a+b)^2=2(|ab|-ab)\ge0$, with equality iff $ab\ge0$. The second follows by induction. For the third,
+$|a|=|(a-b)+b|\le|a-b|+|b|$ gives $|a|-|b|\le|a-b|$; swap $a$ and $b$. \qed
+
+\begin{insight}
+On the number line $|x-y|$ is the distance from $x$ to $y$, so $|a-c|\le|a-b|+|b-c|$ says that a detour through $b$
+is never shorter. The same statement for vectors in the plane is Minkowski's inequality (Section~\ref{sec:c1-holder}).
+\end{insight}
+
+\begin{example}{A sum of distances}{c1-median}
+Find the minimum of $f(x)=|x-1|+|x-4|+|x-6|$ over real $x$.
+\tcblower
+\begin{solution}
+Pair the outermost points: $|x-1|+|x-6|=|x-1|+|6-x|\ge|(x-1)+(6-x)|=5$, with equality iff $1\le x\le6$.
+Also $|x-4|\ge0$, with equality iff $x=4$. Hence $f(x)\ge5$, and both equality conditions hold at $x=4$, where
+$f(4)=3+0+2=5$. The minimum is $5$, attained only at $x=4$, the \emph{median} of $1,4,6$.\index{median}
+\end{solution}
+\end{example}
+
+\subsection*{Exercises}
+\exer{e1-31}\level{$\star$} For real $a,b$ prove $a^2+b^2+1\ge ab+a+b$. When does equality hold?
+\exer{e1-32}\level{$\star$} For real $a,b,c$ prove $|a-c|\le|a-b|+|b-c|$ and $\big||a|-|b|\big|\le|a-b|$.
+\exer{e1-33}\level{$\star\star$} For real $a,b,c$ prove $a^4+b^4+c^4\ge abc(a+b+c)$.
+\exer{e1-34}\level{$\star\star$} Find the minimum of $|x-1|+|x-2|+\cdots+|x-10|$ over real $x$, and all $x$ where it is attained.
+\exer{e1-35}\level{$\star\star$} Prove that $x^2-xy+y^2\ge\frac14(x+y)^2$ for real $x,y$, and deduce
+$x^3+y^3\ge\frac14(x+y)^3$ for $x,y\ge0$.
+\exer{e1-36}\level{$\star\star\star$} Prove that for all real $a,b,c$,
+\[(a^2+1)(b^2+1)(c^2+1)\ge(ab+bc+ca-1)^2,\]
+and find exactly when equality holds. \emph{(Hint: expand $(a+i)(b+i)(c+i)$.)}
+
 %=====================================================
-\section{The Arithmetic Mean--Geometric Mean Inequality}
+\section{The Arithmetic Mean--Geometric Mean Inequality}\label{sec:c1-amgm}
+
+Among all rectangles of perimeter $4$, the square has the largest area: if the sides are $1+t$ and $1-t$, the area is
+$1-t^2\le1$. In general, \emph{for a fixed sum, a product of non-negative numbers is largest when the numbers are
+equal}. That is the content of AM--GM, the single most used inequality in this book.\index{AM--GM inequality}
 
 \begin{theorem}{AM--GM}{amgm}
 For non-negative reals $a_1,\dots,a_n$,
 \[ \frac{a_1+a_2+\cdots+a_n}{n}\ \ge\ \sqrt[n]{a_1a_2\cdots a_n}, \]
 with equality if and only if $a_1=a_2=\cdots=a_n$.
 \end{theorem}
+
+\begin{insight}
+\emph{Spreading out lowers the product.} If two of the numbers differ, say $a\ne b$, replace both by their average
+$m=\frac{a+b}2$. The sum is unchanged, and the product goes up, because $m^2-ab=\left(\frac{a-b}{2}\right)^2>0$.
+So an unequal list never maximises the product for its sum, and the maximum, $\left(\frac{a_1+\cdots+a_n}{n}\right)^n$,
+occurs when all the numbers are equal. (Turning this ``smoothing'' idea into a full proof needs a little care,
+which the two proofs below avoid.)\index{smoothing}
+\end{insight}
 
 \textbf{Proof 1 (Cauchy's forward--backward induction).}
 \emph{Forward:} the case $n=2$ is the square argument above. If the result holds for $n$, it holds
@@ -59,7 +176,13 @@ Let $A$ be the arithmetic mean (assume all $a_i>0$). Then
 \[\prod_i\frac{a_i}{A}\le\prod_i e^{a_i/A-1}=e^{\sum a_i/A-n}=e^0=1.\]
 Equality needs $a_i/A=1$ for every $i$. \qed
 
-\begin{theorem}{Weighted AM--GM}{wamgm}
+\begin{history}
+The forward--backward induction is due to Augustin-Louis Cauchy, who gave it in his \emph{Cours d'analyse} of 1821.
+The semicircle construction of the mean proportional $\sqrt{ab}$, used in the figure below, goes back to Euclid's
+\emph{Elements} (Book~VI, Proposition~13).
+\end{history}
+
+\begin{theorem}{Weighted AM--GM}{wamgm}\index{AM--GM inequality!weighted}
 If $a_i\ge0$ and weights $w_i>0$ with $\sum w_i=1$, then
 \[ w_1a_1+w_2a_2+\cdots+w_na_n\ \ge\ a_1^{w_1}a_2^{w_2}\cdots a_n^{w_n}, \]
 with equality iff all $a_i$ with $w_i>0$ are equal.
@@ -67,7 +190,7 @@ with equality iff all $a_i$ with $w_i>0$ are equal.
 This follows from the concavity of $\ln$ (Section~\ref{sec:jensen}), or from P\'olya's proof verbatim.
 For rational weights it is plain AM--GM with repeated terms: e.g.\ $\frac{2a+b}{3}=\frac{a+a+b}{3}\ge\sqrt[3]{a^2b}$.
 
-\begin{theorem}{The mean chain}{qamgmhm}
+\begin{theorem}{The mean chain}{qamgmhm}\index{mean chain}\index{quadratic mean}\index{harmonic mean}
 For positive $a_1,\dots,a_n$,
 \[
 \underbrace{\sqrt{\frac{\sum a_i^2}{n}}}_{\QM}\ \ge\ \underbrace{\frac{\sum a_i}{n}}_{\AM}\ \ge\ \underbrace{\sqrt[n]{\textstyle\prod a_i}}_{\GM}\ \ge\ \underbrace{\frac{n}{\sum 1/a_i}}_{\HM},
@@ -75,8 +198,36 @@ For positive $a_1,\dots,a_n$,
 with equality throughout iff all $a_i$ are equal. ($\GM\ge\HM$ is AM--GM applied to the $1/a_i$.)
 \end{theorem}
 
-More generally the \textbf{power mean} $M_p=\left(\frac1n\sum a_i^p\right)^{1/p}$ (with $M_0=\GM$) is
-non-decreasing in $p$; QM, AM, GM, HM are $M_2,M_1,M_0,M_{-1}$. See Example~\ref{ex:powermean}.
+For two numbers the whole chain can be seen in one picture. On a diameter $AB$ of length $a+b$, mark $P$ with
+$AP=a$, $PB=b$. The radius is the AM; the half-chord $PD$ perpendicular to $AB$ is the GM (since $PD^2=AP\cdot PB$);
+the foot $E$ of the perpendicular from $P$ to $OD$ cuts off $DE=PD^2/OD$, the HM; and $PC$, with $C$ the top of the
+circle, has $PC^2=OC^2+OP^2=\frac{a^2+b^2}{2}$, the QM.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\coordinate (A) at (-3,0); \coordinate (B) at (3,0); \coordinate (O) at (0,0);
+\coordinate (P) at (1.5,0); \coordinate (D) at (1.5,2.598); \coordinate (E) at (0.375,0.6495); \coordinate (C) at (0,3);
+\draw (3,0) arc (0:180:3);
+\draw (A)--(B);
+\draw[thick,NavyBlue] (O)--(C) node[midway,left] {\small AM};
+\draw[thick,ForestGreen!70!black] (P)--(D) node[midway,right] {\small GM};
+\draw[gray] (O)--(E);
+\draw[very thick,Plum] (E)--(D) node[pos=0.25,above left=-1pt] {\small HM};
+\draw[dashed] (P)--(E);
+\draw[thick,BrickRed] (P)--(C) node[pos=0.82,right=2pt] {\small QM};
+\draw (P) ++(0,0.2) -- ++(-0.2,0) -- ++(0,-0.2);
+\foreach \p/\l/\d in {A/A/below,B/B/below,O/O/below,P/P/below,D/D/above right,E/E/below right,C/C/above}
+  \fill (\p) circle (1.3pt) node[\d] {\small $\l$};
+\draw[|<->|] (-3,-0.6)--(1.5,-0.6) node[midway,fill=white,inner sep=1pt] {$a$};
+\draw[|<->|] (1.5,-0.6)--(3,-0.6) node[midway,fill=white,inner sep=1pt] {$b$};
+\end{tikzpicture}
+\end{center}
+Reading the figure: $PC\ge OC$ (hypotenuse), $OC=OD\ge PD$ (radius against half-chord), $PD\ge DE$ (hypotenuse against leg
+in the right triangle $PED$). Equality throughout exactly when $P=O$, that is $a=b$.
+
+More generally the \textbf{power mean}\index{power mean} $M_p=\left(\frac1n\sum a_i^p\right)^{1/p}$ (with $M_0=\GM$) is
+non-decreasing in $p$; QM, AM, GM, HM are $M_2,M_1,M_0,M_{-1}$. See Example~\ref{ex:powermean} and, for the full
+statement with proof, Theorem~\ref{thm:c1-powermean}.
 
 \begin{example}{Splitting terms to match the equality case}{amgm-split}
 Find the minimum of $f(x)=x^2+\dfrac{16}{x}$ for $x>0$.
@@ -89,10 +240,10 @@ Equality at $x^2=8/x$, i.e.\ $x=2$. Minimum $12$.
 \end{solution}
 \end{example}
 
-\begin{strategy}[Equality-case bookkeeping]
-When applying AM--GM, the terms you average must be \emph{equal at the equality point} of the
+\begin{strategy}[Equality-case bookkeeping]\index{equality case}
+When applying AM--GM, the terms being averaged must be \emph{equal at the equality point} of the
 original problem. Find that point first (by symmetry, by testing, or by calculus), then split or
-weight the terms so that they agree there. If they do not agree, your bound is valid but not sharp,
+weight the terms so that they agree there. If they do not agree, the resulting bound is valid but not sharp,
 and the argument fails.
 \end{strategy}
 
@@ -117,7 +268,74 @@ By Cauchy--Schwarz (next section), $(\sum a_i^2)^2=(\sum a_i^{1/2}\cdot a_i^{3/2
 $\sum a_i\le\sqrt{n\sum a_i^2}$ by $M_1\le M_2$. Combining,
 $(\sum a_i^2)^2\le\sqrt{n}\,(\sum a_i^2)^{1/2}\sum a_i^3$, i.e.\ $(\sum a_i^2)^{3/2}\le\sqrt n\sum a_i^3$,
 which rearranges to the claim. The general case $M_p\ge M_q$ ($p>q$) is Jensen's inequality for
-$t\mapsto t^{p/q}$ (Section~\ref{sec:jensen}).
+$t\mapsto t^{p/q}$ (Theorem~\ref{thm:c1-powermean}). Equality in both iff all $a_i$ are equal.
+\end{solution}
+\end{example}
+
+\begin{example}{The largest box}{c1-box}
+Equal squares of side $x$ are cut from the corners of a $12\times12$ sheet and the sides are folded up to make an open
+box. Find the largest possible volume.
+\tcblower
+\begin{solution}
+The volume is $V=x(12-2x)^2$ for $0<x<6$. The factors $x,\ 12-2x,\ 12-2x$ do not have constant sum, but
+$4x+(12-2x)+(12-2x)=24$ does. AM--GM on $4x,\ 12-2x,\ 12-2x$:
+\[4V=4x(12-2x)(12-2x)\le\left(\frac{24}{3}\right)^3=512,\]
+so $V\le128$. Equality needs $4x=12-2x$, i.e.\ $x=2$, and indeed $V(2)=2\cdot8^2=128$.
+The maximum volume is $128$, at $x=2$.
+\end{solution}
+\end{example}
+
+\begin{example}{Splitting a variable}{c1-split-var}
+Prove that $a+\dfrac{1}{b(a-b)}\ge3$ whenever $a>b>0$.
+\tcblower
+\begin{solution}
+The denominator involves $b$ and $a-b$, so write $a=(a-b)+b$. AM--GM on three positive terms gives
+\[(a-b)+b+\frac{1}{b(a-b)}\ge3\sqrt[3]{(a-b)\cdot b\cdot\frac{1}{b(a-b)}}=3.\]
+Equality iff $a-b=b=\frac{1}{b(a-b)}$, i.e.\ $b=1$, $a=2$.
+\end{solution}
+\end{example}
+
+\begin{example}{IMO 2012, Problem 2}{c1-imo2012}
+Let $n\ge3$ and let $a_2,a_3,\dots,a_n$ be positive reals with $a_2a_3\cdots a_n=1$. Prove that
+\[(1+a_2)^2(1+a_3)^3\cdots(1+a_n)^n>n^n.\]
+\tcblower
+\begin{solution}
+The exponent $k$ on $1+a_k$ suggests AM--GM with $k$ terms. Split $1$ into $k-1$ equal parts:
+\[1+a_k=\underbrace{\tfrac{1}{k-1}+\cdots+\tfrac{1}{k-1}}_{k-1}+a_k\ \ge\ k\sqrt[k]{\frac{a_k}{(k-1)^{k-1}}},
+\qquad\text{so}\qquad (1+a_k)^k\ge\frac{k^k}{(k-1)^{k-1}}\,a_k.\]
+Multiplying for $k=2,\dots,n$, the factors $\frac{k^k}{(k-1)^{k-1}}$ telescope to $\frac{n^n}{1^1}$, and
+$\prod a_k=1$, so the product is at least $n^n$. Equality would need $a_k=\frac1{k-1}$ for every $k$, and then
+$\prod a_k=\frac{1}{(n-1)!}<1$ for $n\ge3$, a contradiction. So the inequality is strict, and equality is never attained.
+\end{solution}
+\end{example}
+
+\subsection{Bernoulli's inequality}\label{sec:c1-bernoulli}
+Weighted AM--GM with two numbers already contains a very useful estimate for powers.\index{Bernoulli's inequality}
+
+\begin{theorem}{Bernoulli}{c1-bernoulli}
+Let $x>-1$. Then
+\[(1+x)^r\ge1+rx\quad\text{if } r\ge1 \text{ or } r\le0,\qquad (1+x)^r\le1+rx\quad\text{if } 0\le r\le1.\]
+For $r\notin\{0,1\}$ equality holds iff $x=0$.
+\end{theorem}
+\textit{Proof.} For $0<r<1$, weighted AM--GM with weights $r,1-r$ applied to $1+x$ and $1$ gives
+$(1+x)^r\cdot1^{1-r}\le r(1+x)+(1-r)\cdot1=1+rx$. For $r>1$, put $s=\frac1r\in(0,1)$ and $1+u=(1+x)^r$ (so $u>-1$):
+the case just proved gives $(1+u)^s\le1+su$, i.e.\ $1+x\le1+\frac{(1+x)^r-1}{r}$, which is $(1+x)^r\ge1+rx$.
+For $r<0$ the function $g(x)=(1+x)^r$ has $g''(x)=r(r-1)(1+x)^{r-2}>0$, so $g$ is convex and lies above its tangent
+line $y=1+rx$ at $x=0$ (Section~\ref{sec:jensen}). In every case equality forces $1+x=1$. \qed
+
+\begin{insight}
+$1+rx$ is the tangent line to $(1+x)^r$ at $x=0$. For $r\ge1$ or $r\le0$ the curve is convex and stays above its tangent;
+for $0\le r\le1$ it is concave and stays below. Bernoulli's inequality is the cheapest way to replace a power by
+something linear, and it is sharp to first order at $x=0$.
+\end{insight}
+
+\begin{example}{Bounding a root}{c1-bern-ex}
+Prove that $\left(1+\frac1n\right)^n\ge2$ for every positive integer $n$, and deduce $\sqrt[n]2\le1+\frac1n$.
+\tcblower
+\begin{solution}
+Bernoulli with $x=\frac1n$ and $r=n\ge1$ gives $\left(1+\frac1n\right)^n\ge1+n\cdot\frac1n=2$. Taking $n$-th roots
+(an increasing operation on positive numbers), $1+\frac1n\ge\sqrt[n]2$. Equality iff $n=1$ (for $n\ge2$ the exponent
+$r=n$ exceeds $1$ and $x\ne0$, so the inequality is strict).
 \end{solution}
 \end{example}
 
@@ -131,9 +349,24 @@ $t\mapsto t^{p/q}$ (Section~\ref{sec:jensen}).
 \exer{e1-07}\level{$\star\star$} Prove that $\left(1+\frac1n\right)^n<\left(1+\frac1{n+1}\right)^{n+1}$ for every positive integer $n$.
 \exer{e1-08}\level{$\star\star$} For $x,y>0$ with $x+y=1$, find the minimum of $\left(x+\frac1x\right)\left(y+\frac1y\right)$.
 \emph{Careful: the naive bound $x+\frac1x\ge2$ is not sharp here.}
+\exer{e1-37}\level{$\star$} For $a,b,c>0$ prove $(a+b)\left(\frac1a+\frac1b\right)\ge4$ and $(a+b+c)\left(\frac1a+\frac1b+\frac1c\right)\ge9$.
+\exer{e1-38}\level{$\star$} Find the maximum of $xy^2$ over $x,y>0$ with $x+y=3$.
+\exer{e1-39}\level{$\star$} If $a,b,c>0$ and $abc=1$, prove $(1+a)(1+b)(1+c)\ge8$.
+\exer{e1-40}\level{$\star\star$} For $a,b,c>0$ prove $\dfrac ab+\dfrac bc+\dfrac ca\ge\dfrac{a+b+c}{\sqrt[3]{abc}}$.
+\exer{e1-41}\level{$\star\star$} Use Bernoulli's inequality to show $\left(1-\frac1{n^2}\right)^n\ge1-\frac1n$ for $n\ge1$, and deduce
+again that $\left(1+\frac1n\right)^n$ is increasing in $n$.
+\exer{e1-42}\level{$\star\star$} Show that $x^r\le1+r(x-1)$ for $x>0$ and $0<r<1$, and deduce the two-term weighted AM--GM
+$a^rb^{1-r}\le ra+(1-r)b$ for $a,b>0$.
+\exer{e1-43}\level{$\star\star\star$} (IMO 1984) Let $x,y,z\ge0$ with $x+y+z=1$. Prove
+$0\le xy+yz+zx-2xyz\le\frac{7}{27}$.
 
 %=====================================================
-\section{The Cauchy--Schwarz Inequality}
+\section{The Cauchy--Schwarz Inequality}\label{sec:c1-cs}
+
+In the plane, the dot product of $\mathbf a=(a_1,a_2)$ and $\mathbf b=(b_1,b_2)$ is
+$a_1b_1+a_2b_2=|\mathbf a|\,|\mathbf b|\cos\theta$, where $\theta$ is the angle between them. Since $|\cos\theta|\le1$,
+the dot product never exceeds the product of the lengths. Cauchy--Schwarz is this observation in $n$ dimensions,
+written entirely in coordinates.\index{Cauchy--Schwarz inequality}
 
 \begin{theorem}{Cauchy--Schwarz}{cs}
 For real $a_1,\dots,a_n$ and $b_1,\dots,b_n$,
@@ -141,27 +374,56 @@ For real $a_1,\dots,a_n$ and $b_1,\dots,b_n$,
 with equality iff the vectors $(a_i)$ and $(b_i)$ are proportional.
 \end{theorem}
 
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\coordinate (O) at (0,0); \coordinate (U) at (4,1); \coordinate (V) at (2,2.5); \coordinate (F) at (2.4706,0.6176);
+\draw[->,thick,NavyBlue] (O)--(U) node[right] {$\mathbf a$};
+\draw[->,thick,ForestGreen!70!black] (O)--(V) node[above] {$\mathbf b$};
+\draw[dashed] (V)--(F);
+\draw[ultra thick,BrickRed] (O)--(F);
+\node[BrickRed,below right] at (1.3,0.3) {\small $|\mathbf b|\cos\theta$};
+\pic[draw,"$\theta$",angle radius=0.75cm,angle eccentricity=1.35] {angle=U--O--V};
+\draw (F) ++(-0.06,0.17) -- ++(0.23,0.06) -- ++(0.06,-0.23);
+\end{tikzpicture}
+\end{center}
+
+\begin{insight}
+The projection of $\mathbf b$ onto the line of $\mathbf a$ (red) has length $|\mathbf b|\,|\cos\theta|$, which is at most
+$|\mathbf b|$: a leg is never longer than the hypotenuse. Multiplying by $|\mathbf a|$ gives
+$|\mathbf a\cdot\mathbf b|\le|\mathbf a|\,|\mathbf b|$. Equality means the dashed perpendicular has length zero,
+that is, $\mathbf b$ lies on the line of $\mathbf a$: the vectors are proportional. The algebraic proofs below are
+this picture with the geometry removed, so they work in any number of dimensions.
+\end{insight}
+
 \textbf{Proof 1 (discriminant).} The quadratic $q(t)=\sum(a_it-b_i)^2=t^2\sum a_i^2-2t\sum a_ib_i+\sum b_i^2$
 is $\ge0$ for all $t$, so its discriminant is $\le0$: $4(\sum a_ib_i)^2-4\sum a_i^2\sum b_i^2\le0$.
+(Here $q(t)$ is the squared distance from $t\mathbf a$ to $\mathbf b$, and the minimising $t$ gives the projection.)
 
-\textbf{Proof 2 (Lagrange's identity).}
+\textbf{Proof 2 (Lagrange's identity).}\index{Lagrange's identity}
 \[\Big(\sum a_i^2\Big)\Big(\sum b_i^2\Big)-\Big(\sum a_ib_i\Big)^2=\sum_{i<j}(a_ib_j-a_jb_i)^2.\]
 This identity is worth knowing: it measures \emph{how much} slack there is.
 
-\begin{theorem}{Engel form (``Titu's lemma'', ``T2'')}{engel}
+\begin{history}
+Cauchy proved the inequality for finite sums in his \emph{Cours d'analyse} (1821). The version for integrals,
+$\left(\int fg\right)^2\le\int f^2\int g^2$, was published by Viktor Bunyakovsky in 1859 and found again,
+independently, by Hermann Amandus Schwarz in 1888. This is why the result is called the Cauchy--Bunyakovsky--Schwarz
+inequality in parts of Europe.
+\end{history}
+
+\begin{theorem}{Engel form (``Titu's lemma'', ``T2'')}{engel}\index{Engel form}\index{Titu's lemma|see{Engel form}}
 For reals $x_i$ and positive $y_i$,
 \[ \frac{x_1^2}{y_1}+\frac{x_2^2}{y_2}+\cdots+\frac{x_n^2}{y_n}\ \ge\ \frac{(x_1+x_2+\cdots+x_n)^2}{y_1+y_2+\cdots+y_n}, \]
 with equality iff $x_1/y_1=x_2/y_2=\cdots=x_n/y_n$.
 \end{theorem}
 \textit{Proof.} Cauchy--Schwarz with $a_i=x_i/\sqrt{y_i}$, $b_i=\sqrt{y_i}$. \qed
 
-\begin{strategy}[When you see a sum of fractions]
+\begin{strategy}[Faced with a sum of fractions]
 Engel form wants \emph{squares on top}. Make them: $\displaystyle\frac{a}{b+c}=\frac{a^2}{a(b+c)}$.
-After applying it you are left with a polynomial inequality, usually easy. The equality condition
-$x_i/y_i$ constant tells you whether you have lost sharpness.
+After applying it, what remains is a polynomial inequality, usually easy. The equality condition
+$x_i/y_i$ constant shows whether sharpness has been lost.
 \end{strategy}
 
-\begin{example}{Nesbitt's inequality}{nesbitt}
+\begin{example}{Nesbitt's inequality}{nesbitt}\index{Nesbitt's inequality}
 For $a,b,c>0$: $\displaystyle\frac a{b+c}+\frac b{c+a}+\frac c{a+b}\ge\frac32$.
 \tcblower
 \begin{solution}
@@ -177,6 +439,7 @@ Let $a,b,c>0$ with $abc=1$. Prove $\displaystyle\cyc\frac{1}{a^3(b+c)}\ge\frac32
 Substitute $x=1/a,\ y=1/b,\ z=1/c$, so $xyz=1$. Then
 \[\frac{1}{a^3(b+c)}=\frac{x^3}{\frac1y+\frac1z}=\frac{x^3yz}{y+z}=\frac{x^2}{y+z}.\]
 By Engel, $\displaystyle\cyc\frac{x^2}{y+z}\ge\frac{(x+y+z)^2}{2(x+y+z)}=\frac{x+y+z}{2}\ge\frac{3\sqrt[3]{xyz}}{2}=\frac32.$
+Equality iff $x=y=z$, i.e.\ $a=b=c=1$.
 \end{solution}
 \end{example}
 
@@ -186,6 +449,44 @@ gives $\frac{(\sum\sqrt a)^2}{\sum b}$, which is often too weak. Choose the nume
 equality condition $x_i/y_i=$ const holds at the intended equality case.
 \end{warning}
 
+\begin{example}{Weights in the numerators}{c1-cs-weights}
+Let $a,b,c>0$ with $a+b+c=1$. Find the minimum of $\dfrac1a+\dfrac4b+\dfrac9c$.
+\tcblower
+\begin{solution}
+The numerators are the squares $1^2,2^2,3^2$, so Engel applies directly:
+\[\frac{1^2}{a}+\frac{2^2}{b}+\frac{3^2}{c}\ge\frac{(1+2+3)^2}{a+b+c}=36.\]
+Equality iff $\frac1a=\frac2b=\frac3c$, i.e.\ $(a,b,c)=\left(\frac16,\frac13,\frac12\right)$, where the value is
+$6+12+18=36$. The minimum is $36$. (Treating the three terms symmetrically, for instance by AM--GM, would aim at
+$a=b=c$, which is not the equality point.)
+\end{solution}
+\end{example}
+
+\begin{example}{Bounding a sum of square roots}{c1-cs-roots}
+Let $a,b,c\ge0$ with $a+b+c=1$. Prove $\sqrt{4a+1}+\sqrt{4b+1}+\sqrt{4c+1}\le\sqrt{21}$.
+\tcblower
+\begin{solution}
+Cauchy--Schwarz with $(1,1,1)$ and $(\sqrt{4a+1},\sqrt{4b+1},\sqrt{4c+1})$:
+\[\Big(\cyc1\cdot\sqrt{4a+1}\Big)^2\le(1+1+1)\cyc(4a+1)=3\,(4+3)=21.\]
+Equality iff $4a+1=4b+1=4c+1$, i.e.\ $a=b=c=\frac13$.
+\end{solution}
+\end{example}
+
+\begin{example}{IMO 2005, Problem 3}{c1-imo2005}
+Let $x,y,z>0$ with $xyz\ge1$. Prove that
+\[\frac{x^5-x^2}{x^5+y^2+z^2}+\frac{y^5-y^2}{y^5+z^2+x^2}+\frac{z^5-z^2}{z^5+x^2+y^2}\ge0.\]
+\tcblower
+\begin{solution}
+Put $S=x^2+y^2+z^2$. Each term equals $1-\frac{S}{x^5+y^2+z^2}$, so it suffices to prove
+$\cyc\frac{S}{x^5+y^2+z^2}\le3$. Cauchy--Schwarz with the vectors $\left(x^{5/2},y,z\right)$ and $\left(x^{-1/2},y,z\right)$ gives
+\[(x^5+y^2+z^2)\left(\tfrac1x+y^2+z^2\right)\ge(x^2+y^2+z^2)^2=S^2.\]
+Since $xyz\ge1$ we have $\frac1x\le yz$, hence
+\[\frac{S}{x^5+y^2+z^2}\le\frac{\frac1x+y^2+z^2}{S}\le\frac{yz+y^2+z^2}{S}.\]
+Adding the three cyclic versions,
+$\cyc\frac{S}{x^5+y^2+z^2}\le\frac{2S+(xy+yz+zx)}{S}\le\frac{3S}{S}=3$, by $xy+yz+zx\le S$.
+Equality needs $xy+yz+zx=S$, so $x=y=z$, and $\frac1x=yz$, so $xyz=1$: equality iff $x=y=z=1$.
+\end{solution}
+\end{example}
+
 \subsection*{Exercises}
 \exer{e1-09}\level{$\star$} If $a,b,c>0$ and $a+b+c=1$, prove $\frac1a+\frac1b+\frac1c\ge9$.
 \exer{e1-10}\level{$\star$} For $a,b,c\ge0$ prove $\sqrt a+\sqrt b+\sqrt c\le\sqrt{3(a+b+c)}$.
@@ -193,9 +494,21 @@ equality condition $x_i/y_i=$ const holds at the intended equality case.
 \exer{e1-12}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^2}{b}+\frac{b^2}{c}+\frac{c^2}{a}\ge a+b+c$.
 \exer{e1-13}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^3}{b+c}+\frac{b^3}{c+a}+\frac{c^3}{a+b}\ge\frac{a^2+b^2+c^2}{2}$.
 \exer{e1-14}\level{$\star\star$} Find the maximum of $3x+4y+12z$ subject to $x^2+y^2+z^2=1$, and where it is attained.
+\exer{e1-44}\level{$\star$} Find the minimum of $x^2+y^2+z^2$ subject to $x+2y+3z=14$, and where it is attained.
+\exer{e1-45}\level{$\star$} For $a,b>0$ with $a+b=1$, prove $\left(a+\frac1a\right)^2+\left(b+\frac1b\right)^2\ge\frac{25}{2}$.
+\exer{e1-46}\level{$\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^2}{a+b}+\frac{b^2}{b+c}+\frac{c^2}{c+a}\ge\frac{a+b+c}{2}$.
+\exer{e1-47}\level{$\star\star$} For $a,b,c>0$ prove $(a+b+c)(a^3+b^3+c^3)\ge(a^2+b^2+c^2)^2$.
+\exer{e1-48}\level{$\star\star$} For $a,b,c,d>0$ prove $\displaystyle\frac a{b+c}+\frac b{c+d}+\frac c{d+a}+\frac d{a+b}\ge2$.
+\exer{e1-49}\level{$\star\star\star$} (APMO 2004) For $a,b,c>0$ prove $(a^2+2)(b^2+2)(c^2+2)\ge9(ab+bc+ca)$.
+\emph{(Hint: two of $a^2-1,b^2-1,c^2-1$ have the same sign.)}
 
 %=====================================================
-\section{Chebyshev's Inequality}
+\section{Chebyshev's Inequality}\label{sec:c1-cheb}
+
+Suppose a shop stocks $n$ products with prices $a_i$ and sells quantities $b_i$. If it sells larger quantities of its
+dearer products, the average revenue per product, $\frac1n\sum a_ib_i$, exceeds (average price)$\times$(average
+quantity); if it sells more of its cheaper products, it falls short. Chebyshev's inequality makes this precise: the average
+of products of two \emph{similarly ordered} lists is at least the product of their averages.\index{Chebyshev's inequality}
 
 \begin{theorem}{Chebyshev's sum inequality}{cheb}
 If $a_1\ge a_2\ge\cdots\ge a_n$ and $b_1\ge b_2\ge\cdots\ge b_n$ (\emph{similarly ordered}), then
@@ -206,39 +519,115 @@ Equality iff one of the sequences is constant.
 \textit{Proof.} $n\sum a_ib_i-\sum a_i\sum b_j=\frac12\sum_{i,j}(a_i-a_j)(b_i-b_j)$, and each term is $\ge0$
 when the sequences are similarly ordered. \qed
 
+\begin{insight}
+The proof is again a sum of non-negative terms: for similarly ordered lists, $a_i-a_j$ and $b_i-b_j$ always have the
+same sign, so every product $(a_i-a_j)(b_i-b_j)$ is $\ge0$. In the language of statistics, the left side minus the
+right side is the covariance of the two lists, and similarly ordered lists have non-negative covariance.
+\end{insight}
+
+\begin{history}
+Pafnuty Lvovich Chebyshev (1821--1894) stated the inequality for integrals of two functions that are both increasing.
+The discrete form above, together with rearrangement and much else in this chapter, is treated systematically in
+Hardy, Littlewood and P\'olya's \emph{Inequalities} (1934), the book that made the subject a discipline of its own.
+\end{history}
+
 \begin{strategy}
 Chebyshev ``un-couples'' a sum of products into a product of sums. It is ideal when one factor is easy
 to sum (e.g.\ $\sum a_i$ is given) and the ordering is forced by symmetry: for a symmetric inequality
-you may assume $a\ge b\ge c$, and then, e.g., $a^2\ge b^2\ge c^2$ and $\frac1{b+c}\ge\frac1{c+a}\ge\frac1{a+b}$.
+we may assume $a\ge b\ge c$, and then, e.g., $a^2\ge b^2\ge c^2$ and $\frac1{b+c}\ge\frac1{c+a}\ge\frac1{a+b}$.
 \end{strategy}
 
 \begin{example}{Nesbitt again}{nesbitt-cheb}
+Prove Nesbitt's inequality (Example~\ref{ex:nesbitt}) with Chebyshev.
+\tcblower
+\begin{solution}
 Assume WLOG $a\ge b\ge c>0$. Then $(a,b,c)$ and $\left(\frac1{b+c},\frac1{c+a},\frac1{a+b}\right)$ are
 similarly ordered, so with $s=a+b+c$,
 \[\cyc\frac a{b+c}\ge\frac13\,s\cdot\cyc\frac1{b+c}\ge\frac13\,s\cdot\frac{9}{2s}=\frac32,\]
-using $\HM\le\AM$ on $b+c,\ c+a,\ a+b$ (whose sum is $2s$).
+using $\HM\le\AM$ on $b+c,\ c+a,\ a+b$ (whose sum is $2s$). Equality iff $a=b=c$.
+\end{solution}
+\end{example}
+
+\begin{example}{Higher powers win}{c1-cheb-power}
+Let $a,b,c>0$ with $a+b+c=3$. Prove $a^5+b^5+c^5\ge a^4+b^4+c^4$.
+\tcblower
+\begin{solution}
+The lists $(a,b,c)$ and $(a^4,b^4,c^4)$ are similarly ordered, so by Chebyshev
+\[3(a^5+b^5+c^5)=3\cyc a\cdot a^4\ge(a+b+c)(a^4+b^4+c^4)=3(a^4+b^4+c^4).\]
+Equality iff one list is constant, i.e.\ $a=b=c=1$.
+\end{solution}
+\end{example}
+
+\begin{example}{Sides and angles}{c1-cheb-tri}
+In a triangle with sides $a,b,c$ opposite angles $A,B,C$ (in radians), prove
+$\dfrac{aA+bB+cC}{a+b+c}\ge\dfrac\pi3$.
+\tcblower
+\begin{solution}
+In a triangle the larger side is opposite the larger angle, so $(a,b,c)$ and $(A,B,C)$ are similarly ordered.
+Chebyshev gives $3(aA+bB+cC)\ge(a+b+c)(A+B+C)=\pi(a+b+c)$. Equality iff $a=b=c$ or $A=B=C$, i.e.\ for the equilateral triangle.
+\end{solution}
 \end{example}
 
 \subsection*{Exercises}
 \exer{e1-15}\level{$\star$} For positive $a_1,\dots,a_n$ and $k\ge1$, prove $n\sum a_i^{k+1}\ge\left(\sum a_i\right)\left(\sum a_i^k\right)$.
 \exer{e1-16}\level{$\star\star$} For $a,b,c>0$ prove $a^ab^bc^c\ge(abc)^{(a+b+c)/3}$.
 \exer{e1-17}\level{$\star\star$} For $a,b,c>0$ with $a+b+c=3$, prove $\displaystyle\cyc\frac{a^2}{b+c}\ge\frac32$.
+\exer{e1-50}\level{$\star$} For $a,b,c>0$ prove $(a+b+c)(a^2+b^2+c^2)\le3(a^3+b^3+c^3)$.
+\exer{e1-51}\level{$\star$} Use the reversed (oppositely ordered) Chebyshev inequality to prove
+$\left(\sum a_i\right)\left(\sum\frac1{a_i}\right)\ge n^2$ for positive $a_1,\dots,a_n$.
+\exer{e1-52}\level{$\star\star$} For $x,y,z>0$ and real $n\ge1$, prove
+$\displaystyle\frac{x^n}{y+z}+\frac{y^n}{z+x}+\frac{z^n}{x+y}\ge\frac32\left(\frac{x+y+z}{3}\right)^{n-1}$.
+\exer{e1-53}\level{$\star\star$} Let $a_1,\dots,a_n>0$ with $\sum a_i=1$. Prove $\displaystyle\sum_{i=1}^n\frac{a_i}{2-a_i}\ge\frac{n}{2n-1}$.
 
 %=====================================================
-\section{The Rearrangement Inequality}
+\section{The Rearrangement Inequality}\label{sec:c1-rearr}
+
+Suppose we may take $3$, $2$ and $1$ banknotes from three piles worth $\pounds50$, $\pounds20$ and $\pounds10$ each, one
+count per pile. Common sense says: take the most notes from the most valuable pile. The rearrangement inequality is
+that common sense made rigorous: \emph{big with big} maximises a sum of products; \emph{big with small} minimises it.\index{rearrangement inequality}
 
 \begin{theorem}{Rearrangement}{rearr}
 Let $a_1\le\cdots\le a_n$ and $b_1\le\cdots\le b_n$, and let $\sigma$ be any permutation. Then
 \[ a_1b_n+a_2b_{n-1}+\cdots+a_nb_1\ \le\ a_1b_{\sigma(1)}+\cdots+a_nb_{\sigma(n)}\ \le\ a_1b_1+\cdots+a_nb_n. \]
-``Same order'' gives the maximum, ``opposite order'' the minimum.
+``Same order'' gives the maximum, ``opposite order'' the minimum. If the $a_i$ are distinct and the $b_i$ are
+distinct, the maximum is attained only by the same order and the minimum only by the opposite order.
 \end{theorem}
 \textit{Proof.} If $i<j$ but $b_{\sigma(i)}>b_{\sigma(j)}$, swapping them changes the sum by
 $(a_j-a_i)(b_{\sigma(i)}-b_{\sigma(j)})\ge0$. Finitely many swaps reach the sorted order. \qed
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}
+\fill[NavyBlue!25] (0,0) rectangle (1,1); \fill[NavyBlue!40] (1,0) rectangle (3,2); \fill[NavyBlue!60] (3,0) rectangle (6,3);
+\draw (0,0) rectangle (1,1); \draw (1,0) rectangle (3,2); \draw (3,0) rectangle (6,3);
+\node at (0.5,0.5) {\scriptsize 1}; \node at (2,1) {\small 4}; \node at (4.5,1.5) {\small 9};
+\node[below] at (3,-0.1) {\small same order: $1+4+9=14$};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\fill[BrickRed!50] (0,0) rectangle (1,3); \fill[BrickRed!35] (1,0) rectangle (3,2); \fill[BrickRed!20] (3,0) rectangle (6,1);
+\draw (0,0) rectangle (1,3); \draw (1,0) rectangle (3,2); \draw (3,0) rectangle (6,1);
+\node at (0.5,1.5) {\small 3}; \node at (2,1) {\small 4}; \node at (4.5,0.5) {\small 3};
+\node[below] at (3,-0.1) {\small opposite order: $3+4+3=10$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{insight}
+Draw each product $a_ib_{\sigma(i)}$ as a rectangle of width $a_i$ and height $b_{\sigma(i)}$, placed side by side
+(above, with widths $1,2,3$ and heights $1,2,3$). The total width and the multiset of heights are fixed; the total area
+is largest when the tallest heights stand on the widest bases. The swap in the proof is exactly ``move the taller height
+onto the wider base'', and each such move gains the area $(a_j-a_i)(b_{\sigma(i)}-b_{\sigma(j)})$.
+\end{insight}
 
 Chebyshev is the average of the $n$ cyclic rearrangement inequalities. Rearrangement also proves
 AM--GM: with $G=\sqrt[n]{a_1\cdots a_n}$, set $x_k=\frac{a_1\cdots a_k}{G^k}$ (so $x_n=1$); the sequences
 $x_1,\dots,x_n$ and $\frac1{x_1},\dots,\frac1{x_n}$ are oppositely ordered, hence
 $\frac{x_1}{x_n}+\frac{x_2}{x_1}+\cdots+\frac{x_n}{x_{n-1}}\ge n$, which is $\frac{a_1+\cdots+a_n}{G}\ge n$.
+
+\begin{history}
+Hardy, Littlewood and P\'olya devote a whole chapter of \emph{Inequalities} (1934) to rearrangements, and the
+inequality is often named after them in the older literature.
+\end{history}
 
 \begin{example}{IMO 1978, Problem 5}{imo78}
 Let $a_1,\dots,a_n$ be distinct positive integers. Prove $\displaystyle\sum_{k=1}^n\frac{a_k}{k^2}\ge\sum_{k=1}^n\frac1k$.
@@ -246,30 +635,114 @@ Let $a_1,\dots,a_n$ be distinct positive integers. Prove $\displaystyle\sum_{k=1
 \begin{solution}
 Let $b_1<b_2<\cdots<b_n$ be the $a_k$ sorted. Since the $1/k^2$ are decreasing, rearrangement gives
 $\sum\frac{a_k}{k^2}\ge\sum\frac{b_k}{k^2}$. Distinct positive integers satisfy $b_k\ge k$, so
-$\sum\frac{b_k}{k^2}\ge\sum\frac{k}{k^2}=\sum\frac1k$.
+$\sum\frac{b_k}{k^2}\ge\sum\frac{k}{k^2}=\sum\frac1k$. Equality iff $a_k=k$ for every $k$.
+\end{solution}
+\end{example}
+
+\begin{example}{The basic SOS inequality by rearrangement}{c1-rearr-sos}
+Prove $a^2+b^2+c^2\ge ab+bc+ca$ for real $a,b,c$ using rearrangement.
+\tcblower
+\begin{solution}
+The list $(a,b,c)$ is similarly ordered with itself, and $(b,c,a)$ is a permutation of it. Hence
+$a\cdot a+b\cdot b+c\cdot c\ge a\cdot b+b\cdot c+c\cdot a$. Equality iff the permuted pairing is also a same-order
+pairing, which happens iff $a=b=c$.
+\end{solution}
+\end{example}
+
+\begin{example}{Nesbitt a third time}{c1-rearr-nesbitt}
+Prove Nesbitt's inequality $\cyc\frac a{b+c}\ge\frac32$ ($a,b,c>0$) by rearrangement alone.
+\tcblower
+\begin{solution}
+The lists $(a,b,c)$ and $\left(\frac1{b+c},\frac1{c+a},\frac1{a+b}\right)$ are similarly ordered (a larger $a$ means a
+smaller $b+c$). So the same-order sum dominates the two cyclic shifts:
+\[\cyc\frac{a}{b+c}\ge\cyc\frac{b}{b+c},\qquad\cyc\frac{a}{b+c}\ge\cyc\frac{c}{b+c}.\]
+Adding, $2\cyc\frac{a}{b+c}\ge\cyc\frac{b+c}{b+c}=3$. Equality iff $a=b=c$.
+\end{solution}
+\end{example}
+
+\begin{example}{Exponents by logarithms}{c1-rearr-exp}
+For $a,b>0$ prove $a^ab^b\ge a^bb^a$.
+\tcblower
+\begin{solution}
+Taking logarithms, the claim is $a\ln a+b\ln b\ge b\ln a+a\ln b$. The lists $(a,b)$ and $(\ln a,\ln b)$ are similarly
+ordered because $\ln$ is increasing, so this is rearrangement. (Directly: the difference is $(a-b)(\ln a-\ln b)\ge0$.)
+Equality iff $a=b$.
 \end{solution}
 \end{example}
 
 \subsection*{Exercises}
 \exer{e1-18}\level{$\star$} Use rearrangement to prove $a^3+b^3+c^3\ge a^2b+b^2c+c^2a$ for $a,b,c>0$.
 \exer{e1-19}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^2+b^2}{2c}+\frac{b^2+c^2}{2a}+\frac{c^2+a^2}{2b}\ge a+b+c$.
+\exer{e1-54}\level{$\star$} For $a,b,c>0$ prove $a^4+b^4+c^4\ge a^3b+b^3c+c^3a$.
+\exer{e1-55}\level{$\star$} Let $(a_1,\dots,a_n)$ be a permutation of $(1,2,\dots,n)$. Prove $\displaystyle\sum_{k=1}^n\frac{a_k}{k}\ge n$, and find when equality holds.
+\exer{e1-56}\level{$\star\star$} Let $(a_1,\dots,a_n)$ be a permutation of $(1,2,\dots,n)$. Find the largest and smallest possible values of
+$\sum_{k=1}^n k\,a_k$.
+\exer{e1-57}\level{$\star\star$} For $a,b,c>0$ prove $a^ab^bc^c\ge a^bb^cc^a$.
+\exer{e1-58}\level{$\star\star\star$} For $a,b,c>0$ prove $a^{2a}b^{2b}c^{2c}\ge a^{b+c}b^{c+a}c^{a+b}$.
 
 %=====================================================
-\section{H\"older's and Minkowski's Inequalities}
+\section{H\"older's and Minkowski's Inequalities}\label{sec:c1-holder}
+
+Cauchy--Schwarz pairs a sum of squares with a sum of squares. Often the natural exponents are different, for example
+cubes against square roots, or there are three sums rather than two. H\"older's inequality is the extension that
+handles any pair of \emph{conjugate exponents} $p,q$ with $\frac1p+\frac1q=1$, and any number of factors. Its engine is
+a two-term inequality for products.\index{H\"older's inequality}
+
+\begin{theorem}{Young's inequality}{c1-young}\index{Young's inequality}
+Let $p,q>1$ with $\frac1p+\frac1q=1$. For $x,y\ge0$,
+\[xy\le\frac{x^p}{p}+\frac{y^q}{q},\]
+with equality iff $x^p=y^q$.
+\end{theorem}
+\textit{Proof.} For $x,y>0$ apply weighted AM--GM (Theorem~\ref{thm:wamgm}) to $x^p$ and $y^q$ with weights $\frac1p,\frac1q$:
+$\frac1px^p+\frac1qy^q\ge(x^p)^{1/p}(y^q)^{1/q}=xy$, with equality iff $x^p=y^q$. If $x=0$ or $y=0$ the claim is clear. \qed
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\fill[NavyBlue!20] (0,0) -- plot[domain=0:1.2,samples=30] (\x,{\x*\x}) -- (1.2,0) -- cycle;
+\fill[BrickRed!20] (0,0) -- plot[domain=0:1.4142,samples=30] (\x,{\x*\x}) -- (0,2) -- cycle;
+\draw[->] (0,0)--(1.9,0) node[right] {$t$};
+\draw[->] (0,0)--(0,2.6) node[above] {$s$};
+\draw[thick] plot[domain=0:1.6,samples=40] (\x,{\x*\x}) node[right] {\small $s=t^{p-1}$};
+\draw[dashed] (1.2,0)--(1.2,2)--(0,2);
+\node[below] at (1.2,0) {$x$}; \node[left] at (0,2) {$y$};
+\node at (0.85,0.25) {\small $\frac{x^p}{p}$};
+\node at (0.42,1.3) {\small $\frac{y^q}{q}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{insight}
+Young's inequality is an area comparison. Under the curve $s=t^{p-1}$ from $t=0$ to $t=x$ lies the area
+$\int_0^xt^{p-1}\,dt=\frac{x^p}{p}$ (blue); to the left of the same curve, from $s=0$ to $s=y$, lies
+$\int_0^ys^{1/(p-1)}\,ds=\frac{y^q}{q}$ (red), since $\frac1{p-1}+1=q$. The two regions do not overlap, and together they cover the
+whole rectangle $[0,x]\times[0,y]$ of area $xy$, with some area to spare unless the corner $(x,y)$ lies on the curve.
+They fit exactly when $y=x^{p-1}$, that is $x^p=y^q$.
+\end{insight}
 
 \begin{theorem}{H\"older}{holder}
 Let $p,q>1$ with $\frac1p+\frac1q=1$ and $a_i,b_i\ge0$. Then
 \[\sum_{i=1}^n a_ib_i\ \le\ \Big(\sum a_i^p\Big)^{1/p}\Big(\sum b_i^q\Big)^{1/q}.\]
 Equality iff $(a_i^p)$ and $(b_i^q)$ are proportional. $p=q=2$ is Cauchy--Schwarz.
 \end{theorem}
-\textit{Proof.} By homogeneity assume $\sum a_i^p=\sum b_i^q=1$. Weighted AM--GM (Young's inequality)
+\textit{Proof.} By homogeneity assume $\sum a_i^p=\sum b_i^q=1$. Young's inequality
 gives $a_ib_i\le\frac{a_i^p}{p}+\frac{b_i^q}{q}$. Summing, $\sum a_ib_i\le\frac1p+\frac1q=1$. \qed
+
+\begin{insight}
+After normalising both sums to $1$, H\"older is nothing but Young's inequality applied term by term and added up.
+Normalisation is the key move: an inequality that is homogeneous in the $a_i$ and in the $b_i$ separately may be proved
+under whatever scaling is most convenient.\index{normalisation}
+\end{insight}
 
 The form used most in olympiads is the \textbf{multi-sequence H\"older}: for positive reals,
 \[
 \Big(\sum_i a_i\Big)\Big(\sum_i b_i\Big)\Big(\sum_i c_i\Big)\ \ge\ \Big(\sum_i\sqrt[3]{a_ib_ic_i}\Big)^3,
 \]
-and in general, with $k$ sequences, the $k$-th root and $k$-th power.
+and in general, with $k$ sequences, the $k$-th root and $k$-th power. Equality iff the three sequences are proportional.
+
+\begin{history}
+Otto H\"older published the inequality in 1889; Leonard James Rogers had obtained an equivalent form in 1888, and some
+authors call it the Rogers--H\"older inequality. Minkowski's inequality comes from Hermann Minkowski's work on the
+geometry of numbers, where the ``length'' $\left(\sum|x_i|^p\right)^{1/p}$ and its triangle inequality are basic tools.
+\end{history}
 
 \begin{example}{IMO 2001, Problem 2}{imo01}
 For $a,b,c>0$ prove $\displaystyle\cyc\frac{a}{\sqrt{a^2+8bc}}\ge1$.
@@ -283,11 +756,24 @@ so we need $3\sym a^2b\ge18abc$, i.e.\ the six-term AM--GM $\sym a^2b\ge6abc$. E
 \end{solution}
 \end{example}
 
-\begin{theorem}{Minkowski}{mink}
+\begin{example}{H\"older with a reciprocal}{c1-holder-recip}
+Let $a,b,c>0$ with $a+b+c=1$. Prove $\dfrac1{a^2}+\dfrac1{b^2}+\dfrac1{c^2}\ge27$.
+\tcblower
+\begin{solution}
+Choose three sequences whose termwise product is constant: $(a,b,c)$, $(a,b,c)$ and $\left(\frac1{a^2},\frac1{b^2},\frac1{c^2}\right)$.
+H\"older gives
+\[(a+b+c)(a+b+c)\Big(\cyc\frac1{a^2}\Big)\ge\Big(\cyc\sqrt[3]{a\cdot a\cdot\tfrac1{a^2}}\Big)^3=3^3=27.\]
+Since $a+b+c=1$, the claim follows. Equality iff the sequences are proportional, i.e.\ $a=b=c=\frac13$.
+\end{solution}
+\end{example}
+
+\begin{theorem}{Minkowski}{mink}\index{Minkowski's inequality}
 For $p\ge1$ and $a_i,b_i\ge0$:
 $\displaystyle\Big(\sum(a_i+b_i)^p\Big)^{1/p}\le\Big(\sum a_i^p\Big)^{1/p}+\Big(\sum b_i^p\Big)^{1/p}.$
 For $p=2$ this is the triangle inequality in $\R^n$:
 \[\sqrt{a_1^2+b_1^2}+\sqrt{a_2^2+b_2^2}+\cdots+\sqrt{a_n^2+b_n^2}\ \ge\ \sqrt{(a_1+\cdots+a_n)^2+(b_1+\cdots+b_n)^2}.\]
+For $p>1$, equality iff the vectors $(a_i)$ and $(b_i)$ are proportional; in the $p=2$ display, iff the plane vectors
+$(a_i,b_i)$ all point in the same direction.
 \end{theorem}
 \textit{Proof} (general $p>1$). Write $\sum(a_i+b_i)^p=\sum a_i(a_i+b_i)^{p-1}+\sum b_i(a_i+b_i)^{p-1}$ and apply H\"older
 to each sum with exponents $p$ and $q=\frac p{p-1}$; then divide by $\big(\sum(a_i+b_i)^p\big)^{1/q}$. \qed
@@ -295,16 +781,54 @@ to each sum with exponents $p$ and $q=\frac p{p-1}$; then divide by $\big(\sum(a
 \begin{strategy}[Geometric reading of Minkowski]
 A sum $\sum\sqrt{x_i^2+y_i^2}$ is the length of a broken line made of vectors $(x_i,y_i)$; it is at
 least the straight-line distance between the endpoints. Order the vectors cleverly to make the
-endpoints as close as you like.
+endpoints as close as possible.
 \end{strategy}
+
+\begin{example}{A shortest path}{c1-mink-path}
+Find the minimum of $f(x)=\sqrt{x^2+1}+\sqrt{(3-x)^2+4}$ over real $x$.
+\tcblower
+\begin{solution}
+The two terms are the lengths of the vectors $(x,1)$ and $(3-x,2)$, whose sum is the fixed vector $(3,3)$. Placed
+head to tail they form a broken line from $(0,0)$ through $(x,1)$ to $(3,3)$, so by Minkowski
+\[f(x)\ge\sqrt{(x+3-x)^2+(1+2)^2}=\sqrt{18}=3\sqrt2.\]
+Equality iff $(x,1)$ and $(3-x,2)$ point the same way: $2x=3-x$, i.e.\ $x=1$, where $f(1)=\sqrt2+2\sqrt2=3\sqrt2$.
+The minimum is $3\sqrt2$ at $x=1$.
+\end{solution}
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[->,gray] (-0.3,0)--(3.6,0); \draw[->,gray] (0,-0.3)--(0,3.5);
+\coordinate (O) at (0,0); \coordinate (X) at (2.2,1); \coordinate (Q) at (3,3); \coordinate (M) at (1,1);
+\draw[thick,BrickRed] (O)--(X) node[midway,below right] {\small $\sqrt{x^2+1}$};
+\draw[thick,BrickRed] (X)--(Q) node[midway,right] {\small $\sqrt{(3-x)^2+4}$};
+\draw[thick,NavyBlue] (O)--(Q) node[pos=0.62,above left] {\small $3\sqrt2$};
+\draw[dashed,gray] (0,1)--(3.4,1) node[right] {\small $y=1$};
+\foreach \p/\l/\d in {O/{(0,0)}/below left,X/{(x,1)}/below,Q/{(3,3)}/above right,M/{(1,1)}/above left}
+  \fill (\p) circle (1.3pt) node[\d] {\scriptsize $\l$};
+\end{tikzpicture}
+\end{center}
+The broken red path through a general point $(x,1)$ on the line $y=1$ is never shorter than the straight blue segment,
+which crosses $y=1$ at $(1,1)$.
 
 \subsection*{Exercises}
 \exer{e1-20}\level{$\star$} For $a,b,c>0$ prove $(1+a)(1+b)(1+c)\ge\left(1+\sqrt[3]{abc}\right)^3$.
 \exer{e1-21}\level{$\star\star$} For $a,b,c>0$ with $a+b+c=1$, prove $\sqrt{a^2+\frac1{a^2}}+\sqrt{b^2+\frac1{b^2}}+\sqrt{c^2+\frac1{c^2}}\ge\sqrt{82}$.
 \exer{e1-22}\level{$\star\star$} For $a,b,c>0$ with $a+b+c=3$, prove $\displaystyle\cyc\frac{a}{\sqrt{b+c}}\ge\frac{3}{\sqrt2}$. \emph{(Hint: H\"older, as in Example~\ref{ex:imo01}.)}
+\exer{e1-59}\level{$\star$} Prove the two-vector Minkowski inequality $\sqrt{a^2+b^2}+\sqrt{c^2+d^2}\ge\sqrt{(a+c)^2+(b+d)^2}$
+for real $a,b,c,d$ directly, by squaring.
+\exer{e1-60}\level{$\star$} Find the minimum of $\sqrt{x^2+4}+\sqrt{(5-x)^2+1}$ over real $x$, and where it is attained.
+\exer{e1-61}\level{$\star$} Show that $xy\le\frac{x^3}{3}+\frac{2y^{3/2}}{3}$ for $x,y\ge0$. When does equality hold?
+\exer{e1-62}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^3}{b}+\frac{b^3}{c}+\frac{c^3}{a}\ge\frac{(a+b+c)^2}{3}$.
+\exer{e1-63}\level{$\star\star$} For $a,b,c>0$ with $a+b+c=3$, prove $\sqrt{a^2+1}+\sqrt{b^2+1}+\sqrt{c^2+1}\ge3\sqrt2$.
+\exer{e1-64}\level{$\star\star\star$} (USAMO 2004) For $a,b,c>0$ prove $(a^5-a^2+3)(b^5-b^2+3)(c^5-c^2+3)\ge(a+b+c)^3$.
 
 %=====================================================
 \section{Convex and Concave Functions; Jensen's Inequality}\label{sec:jensen}
+
+AM--GM compares the average of numbers with the geometric mean; Jensen's inequality compares the value of a
+function at an average with the average of its values. Which way the inequality goes depends only on the
+\emph{shape} of the function, and that shape is easy to test with the second derivative.\index{convex function}
 
 \begin{theorem}{Convexity}{convex}
 $f:I\to\R$ is \textbf{convex} on an interval $I$ if for all $x,y\in I$ and $t\in[0,1]$,
@@ -324,16 +848,51 @@ If $f$ is twice differentiable, $f$ is convex on $I$ iff $f''\ge0$ on $I$.
 \end{tikzpicture}
 \end{center}
 
-\begin{theorem}{Jensen}{jensen}
+A differentiable convex function has a second, equally useful description: \emph{it lies above each of its tangent
+lines}, $f(x)\ge f(x_0)+f'(x_0)(x-x_0)$. (For $f''\ge0$ this is Taylor's theorem with the remainder
+$\frac12f''(\xi)(x-x_0)^2\ge0$.) Chord above, tangent below: the two pictures together are the whole theory.\index{tangent line}
+
+\begin{theorem}{Jensen}{jensen}\index{Jensen's inequality}
 If $f$ is convex on $I$, $x_1,\dots,x_n\in I$ and $w_i\ge0$ with $\sum w_i=1$, then
 \[ f\Big(\sum w_ix_i\Big)\ \le\ \sum w_if(x_i). \]
 For concave $f$ the inequality reverses. If $f$ is strictly convex, equality holds iff all $x_i$ (with $w_i>0$) are equal.
 \end{theorem}
 \textit{Proof.} Induction on $n$. With $W=1-w_n$,
-$f\big(\sum w_ix_i\big)=f\big(W\sum_{i<n}\frac{w_i}{W}x_i+w_nx_n\big)\le Wf\big(\sum_{i<n}\frac{w_i}{W}x_i\big)+w_nf(x_n)$,
+\[f\Big(\sum w_ix_i\Big)=f\Big(W\sum_{i<n}\tfrac{w_i}{W}x_i+w_nx_n\Big)\le Wf\Big(\sum_{i<n}\tfrac{w_i}{W}x_i\Big)+w_nf(x_n),\]
 and the induction hypothesis finishes it. \qed
 
-\textbf{A table of useful convex/concave functions.}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=6cm,axis lines=middle,xmin=0,xmax=3.5,ymin=0,ymax=5,xtick={0.6,1.4,3},
+  xticklabels={$x_1$,$\bar x$,$x_2$},ytick=\empty,clip=false]
+\addplot[NavyBlue,thick,domain=0.1:3.3,samples=60]{0.4*x^2+0.5} node[right] {\small $f$};
+\addplot[BrickRed,thick] coordinates {(0.6,0.644) (3,4.1)};
+\addplot[ForestGreen!70!black,thick,domain=0.2:3.2]{1.284+1.12*(x-1.4)};
+\addplot[only marks,mark=*,BrickRed] coordinates {(0.6,0.644) (3,4.1) (1.4,1.796)};
+\addplot[only marks,mark=*,NavyBlue] coordinates {(1.4,1.284)};
+\addplot[dashed,gray] coordinates {(1.4,0) (1.4,1.796)};
+\node[BrickRed,anchor=east] at (axis cs:1.35,2.05) {\small $\tfrac23f(x_1)+\tfrac13f(x_2)$};
+\node[NavyBlue,anchor=west] at (axis cs:1.47,1.05) {\small $f(\bar x)$};
+\node[ForestGreen!70!black,anchor=west] at (axis cs:3.2,3.3) {\small tangent at $\bar x$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{insight}
+Put weights $w_1,w_2$ at the points $(x_1,f(x_1))$ and $(x_2,f(x_2))$ of the graph. Their centre of mass lies on the
+chord, directly above $\bar x=w_1x_1+w_2x_2$, at height $w_1f(x_1)+w_2f(x_2)$; the graph at $\bar x$ is lower
+(above, $w_1=\frac23$, $w_2=\frac13$). With more points the centre of mass lies inside the convex region above the graph,
+so again above $f(\bar x)$. The tangent line gives a one-line proof: if $\ell(x)=f(\bar x)+f'(\bar x)(x-\bar x)$ then
+$\sum w_if(x_i)\ge\sum w_i\ell(x_i)=\ell(\bar x)=f(\bar x)$, because $\ell$ is linear.
+\end{insight}
+
+\begin{history}
+Johan Ludwig William Valdemar Jensen, a Danish mathematician who worked as an engineer for the Copenhagen telephone
+company, published the inequality in \emph{Acta Mathematica} in 1906, in a paper on convex functions and inequalities
+between mean values. He observed that many classical inequalities between means are special cases.
+\end{history}
+
+\textbf{A table of useful convex/concave functions.}\index{convex function!table}
 \begin{center}
 \begin{tabular}{lll}
 \toprule
@@ -350,6 +909,8 @@ $1/(1+e^x)$ & $x\ge 0$ & convex \\
 \bottomrule
 \end{tabular}
 \end{center}
+Each line is a second-derivative check; for instance $(x\ln x)''=\frac1x>0$, $(\tan x)''=2\tan x\sec^2x\ge0$ on
+$[0,\frac\pi2)$, and $\left(\frac1{1+e^x}\right)''=\frac{e^x(e^x-1)}{(1+e^x)^3}\ge0$ for $x\ge0$.
 
 Weighted AM--GM is Jensen for the concave $\ln$:
 $\ln\big(\sum w_ia_i\big)\ge\sum w_i\ln a_i$.
@@ -359,14 +920,92 @@ In any triangle, $\sin A+\sin B+\sin C\le\frac{3\sqrt3}{2}$.
 \tcblower
 \begin{solution}
 $\sin$ is concave on $[0,\pi]$, so $\frac{\sin A+\sin B+\sin C}{3}\le\sin\frac{A+B+C}{3}=\sin\frac\pi3=\frac{\sqrt3}{2}$.
+Since $\sin$ is strictly concave there, equality holds iff $A=B=C$: the equilateral triangle.
 \end{solution}
 \end{example}
 
 \begin{warning}[Jensen needs convexity on the whole range]
-$f(x)=\frac{1}{1+x^2}$ is \emph{not} convex on $(0,\infty)$ ($f''<0$ for $x<1/\sqrt3$). You cannot
-apply Jensen directly to $\sum\frac1{1+a^2}$ under $a+b+c=3$. Remedies: the tangent line trick
+$f(x)=\frac{1}{1+x^2}$ is \emph{not} convex on $(0,\infty)$ ($f''<0$ for $x<1/\sqrt3$). Jensen cannot be
+applied directly to $\sum\frac1{1+a^2}$ under $a+b+c=3$. Remedies: the tangent line trick
 (Section~\ref{sec:calculus}), or SMV/``$n-1$ equal variables'' arguments.
 \end{warning}
+
+\begin{example}{A convex reciprocal}{c1-jensen-recip}
+Let $a,b,c>0$ with $a+b+c=1$. Prove $\dfrac1{1+a}+\dfrac1{1+b}+\dfrac1{1+c}\ge\dfrac94$.
+\tcblower
+\begin{solution}
+$f(x)=\frac1{1+x}$ has $f''(x)=\frac{2}{(1+x)^3}>0$ on $x>0$, so it is convex. By Jensen with equal weights,
+$\cyc f(a)\ge3f\!\left(\frac{a+b+c}{3}\right)=3\cdot\frac{1}{4/3}=\frac94$. Equality iff $a=b=c=\frac13$.
+\end{solution}
+\end{example}
+
+\begin{example}{Half-angles}{c1-jensen-half}
+In any triangle, prove $\sin\frac A2+\sin\frac B2+\sin\frac C2\le\frac32$.
+\tcblower
+\begin{solution}
+The half-angles lie in $(0,\frac\pi2)$, where $\sin$ is concave. Jensen gives
+$\cyc\sin\frac A2\le3\sin\frac{A+B+C}{6}=3\sin\frac\pi6=\frac32$. Equality iff $A=B=C$, the equilateral triangle.
+\end{solution}
+\end{example}
+
+\begin{example}{A convex function on $(0,1)$}{c1-jensen-root}
+Let $x_1,\dots,x_n>0$ ($n\ge2$) with $\sum x_i=1$. Prove $\displaystyle\sum_{i=1}^n\frac{x_i}{\sqrt{1-x_i}}\ge\sqrt{\frac{n}{n-1}}$.
+\tcblower
+\begin{solution}
+Let $f(x)=x(1-x)^{-1/2}$ on $(0,1)$. Then $f'(x)=(1-x)^{-1/2}+\frac x2(1-x)^{-3/2}$ and
+$f''(x)=(1-x)^{-3/2}+\frac34x(1-x)^{-5/2}>0$, so $f$ is convex. Jensen with equal weights:
+\[\sum f(x_i)\ge n f\!\left(\tfrac1n\right)=n\cdot\frac{1/n}{\sqrt{1-1/n}}=\sqrt{\frac{n}{n-1}}.\]
+Equality iff all $x_i=\frac1n$.
+\end{solution}
+\end{example}
+
+\subsection{The power-mean inequality}\label{sec:c1-powermean}
+The mean chain $\QM\ge\AM\ge\GM\ge\HM$ is four samples from a continuous family. For positive $a_1,\dots,a_n$ and weights
+$w_i>0$ with $\sum w_i=1$, define
+\[M_p=\Big(\sum w_ia_i^p\Big)^{1/p}\ (p\ne0),\qquad M_0=\prod a_i^{w_i}.\]
+($M_0$ is the limit of $M_p$ as $p\to0$.) With equal weights $w_i=\frac1n$, $M_2,M_1,M_0,M_{-1}$ are the QM, AM, GM and HM.
+
+\begin{theorem}{Power-mean inequality}{c1-powermean}\index{power-mean inequality}
+If $p>q$ then $M_p\ge M_q$, with equality iff $a_1=\cdots=a_n$.
+\end{theorem}
+\textit{Proof.} \emph{Case $0<q<p$.} The function $\varphi(t)=t^{p/q}$ is convex on $t>0$ since $p/q>1$. Jensen with
+$t_i=a_i^q$ gives $\left(\sum w_ia_i^q\right)^{p/q}\le\sum w_ia_i^p$; take $p$-th roots.
+\emph{Case $q<p<0$.} Apply the previous case to $\frac1{a_i}$ and the exponents $-q>-p>0$, and use
+$M_r(a)=1/M_{-r}(1/a)$.
+\emph{Case $q\le0\le p$, $p\ne q$.} It suffices to show $M_p\ge M_0$ for $p>0$ and $M_0\ge M_q$ for $q<0$. Weighted AM--GM on the
+numbers $a_i^p$ gives $\sum w_ia_i^p\ge\prod a_i^{pw_i}=M_0^p$, so $M_p\ge M_0$; the same on $a_i^q$ gives
+$\sum w_ia_i^q\ge M_0^q$, and raising to the negative power $\frac1q$ reverses it: $M_q\le M_0$.
+Equality in every case forces all $a_i$ equal (strict convexity, or the equality case of AM--GM). \qed
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5.2cm,axis lines=left,xmin=-4.2,xmax=4.2,ymin=1,ymax=4.1,
+  xlabel={$p$},ylabel={$M_p(1,4)$},xtick={-4,-2,-1,0,1,2,4},ytick={1,2,3,4},grid=major,grid style={gray!20}]
+\addplot[NavyBlue,thick,domain=-4:4,samples=80]{((1+4^x)/2)^(1/x)};
+\addplot[only marks,mark=*,BrickRed] coordinates {(-1,1.6) (0,2) (1,2.5) (2,2.9155)};
+\node[BrickRed,anchor=north west] at (axis cs:-1,1.6) {\scriptsize HM};
+\node[BrickRed,anchor=north west] at (axis cs:0,2) {\scriptsize GM};
+\node[BrickRed,anchor=north west] at (axis cs:1,2.5) {\scriptsize AM};
+\node[BrickRed,anchor=north west] at (axis cs:2,2.9155) {\scriptsize QM};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The graph shows $M_p$ for the two numbers $1$ and $4$ with equal weights: it increases from $\min=1$ (as $p\to-\infty$)
+to $\max=4$ (as $p\to\infty$), passing through $\HM=1.6$, $\GM=2$, $\AM=2.5$ and $\QM=\sqrt{8.5}$.
+
+\begin{strategy}[Using power means]
+Under a constraint on one power sum, the power-mean inequality bounds every other power sum at once. If
+$a_1+\cdots+a_n=n$ then $M_1=1$, so $\sum a_i^p\ge n$ for $p\ge1$ or $p<0$, $\sum a_i^p\le n$ for $0<p<1$, and $\prod a_i\le1$.
+\end{strategy}
+
+\begin{example}{One constraint, four bounds}{c1-pm-use}
+Let $a,b,c>0$ with $a+b+c=3$. Prove $\sqrt a+\sqrt b+\sqrt c\le3\le a^2+b^2+c^2$ and $\frac1a+\frac1b+\frac1c\ge3$.
+\tcblower
+\begin{solution}
+Here $M_1=1$. From $M_{1/2}\le M_1$: $\left(\frac{\sum\sqrt a}{3}\right)^2\le1$, so $\sum\sqrt a\le3$. From $M_2\ge M_1$:
+$\frac{\sum a^2}{3}\ge1$. From $M_{-1}\le M_1$: $\frac{3}{\sum 1/a}\le1$. Equality in each iff $a=b=c=1$.
+\end{solution}
+\end{example}
 
 \subsection*{Exercises}
 \exer{e1-23}\level{$\star$} If $x_1,\dots,x_n>0$ and $\sum x_i=1$, prove $\sum\sqrt{x_i}\le\sqrt n$ and $\sum x_i\ln x_i\ge-\ln n$.
@@ -374,15 +1013,27 @@ apply Jensen directly to $\sum\frac1{1+a^2}$ under $a+b+c=3$. Remedies: the tang
 \exer{e1-25}\level{$\star$} Deduce Young's inequality $xy\le\frac{x^p}{p}+\frac{y^q}{q}$ ($x,y\ge0$, $\frac1p+\frac1q=1$) from weighted AM--GM.
 \exer{e1-26}\level{$\star\star$} In an acute triangle, prove $\tan A+\tan B+\tan C\ge3\sqrt3$.
 \exer{e1-27}\level{$\star\star$} For $a,b,c>0$ with $a+b+c=3$, prove $a^ab^bc^c\ge1$.
+\exer{e1-65}\level{$\star$} For $a,b,c>0$ with $a+b+c=3$, prove $a^4+b^4+c^4\ge3$.
+\exer{e1-66}\level{$\star$} Show by an explicit example that $f(x)=\frac1{1+x^2}$ violates the midpoint convexity inequality
+$f\!\left(\frac{x+y}2\right)\le\frac{f(x)+f(y)}2$ for some $x,y>0$.
+\exer{e1-67}\level{$\star\star$} In any triangle, prove $\sin A\sin B\sin C\le\frac{3\sqrt3}{8}$.
+\exer{e1-68}\level{$\star\star$} Let $x_1,\dots,x_n\in(0,1)$ with $\sum x_i=1$ ($n\ge2$). Prove $\displaystyle\sum\frac{x_i}{1-x_i}\ge\frac{n}{n-1}$.
+\exer{e1-69}\level{$\star\star$} Let $a,b,c>0$ with $a^2+b^2+c^2=3$. Prove $a+b+c\le3$, $abc\le1$ and $\frac1a+\frac1b+\frac1c\ge3$.
+\exer{e1-70}\level{$\star\star\star$} Let $a,b,c>0$ with $a+b+c=1$. Prove $\frac13\le a^ab^bc^c\le a^2+b^2+c^2$.
 
 %=====================================================
-\section{Inequalities for Symmetric Functions}
+\section{Inequalities for Symmetric Functions}\label{sec:c1-symm}
+
+A cubic $t^3-pt^2+qt-r$ with three positive roots $a,b,c$ has $p=a+b+c$, $q=ab+bc+ca$, $r=abc$. The coefficients cannot
+be arbitrary: for instance $p^2\ge3q$ always. The inequalities of this section are exactly the constraints that the
+coefficients of a polynomial with only positive (or only real) roots must satisfy, and they say that the averaged
+coefficients behave like powers of a single number.\index{elementary symmetric polynomial}
 
 For $x_1,\dots,x_n>0$ let $e_k$ be the $k$-th elementary symmetric polynomial
 ($e_1=\sum x_i$, $e_2=\sum_{i<j}x_ix_j$, \dots, $e_n=\prod x_i$) and
 \[ S_k=\frac{e_k}{\binom nk}\qquad\text{(the $k$-th symmetric mean)}. \]
 
-\begin{theorem}{Newton and Maclaurin}{newton}
+\begin{theorem}{Newton and Maclaurin}{newton}\index{Newton's inequalities}\index{Maclaurin's inequality}
 For positive reals $x_1,\dots,x_n$:
 \begin{enumerate}
 \item (Newton) $S_k^2\ \ge\ S_{k-1}S_{k+1}$ for $1\le k\le n-1$ (with $S_0=1$).
@@ -391,7 +1042,19 @@ For positive reals $x_1,\dots,x_n$:
 Equality iff all $x_i$ are equal. Maclaurin's chain interpolates AM ($S_1$) and GM ($\sqrt[n]{S_n}$).
 \end{theorem}
 
-\textbf{Proof for $n=3$} (the case you will use most). With $p=a+b+c$, $q=ab+bc+ca$, $r=abc$:
+\begin{insight}
+If all $x_i$ equal $x$, then $S_k=x^k$ for every $k$, so $\sqrt[k]{S_k}=x$ and $S_k^2=S_{k-1}S_{k+1}$ exactly: the
+sequence $S_0,S_1,\dots,S_n$ is geometric. Spreading the $x_i$ out (keeping $S_1$ fixed) lowers the higher symmetric
+means faster than the lower ones, just as spreading out lowers the product in AM--GM. Newton's inequalities say the
+sequence $(S_k)$ is \emph{log-concave}; Maclaurin's chain is the consequence that its ``$k$-th root averages'' decrease.
+\end{insight}
+
+\begin{history}
+Isaac Newton stated the inequalities $S_k^2\ge S_{k-1}S_{k+1}$ in his \emph{Arithmetica Universalis}. Colin Maclaurin
+published a proof, together with the chain that bears his name, in 1729.
+\end{history}
+
+\textbf{Proof for $n=3$} (the case used most often). With $p=a+b+c$, $q=ab+bc+ca$, $r=abc$:\index{pqr method}
 \begin{itemize}
 \item $S_1^2\ge S_2$: $\ p^2\ge3q$, proved in Example~\ref{ex:sos-basic}.
 \item $S_2^2\ge S_1S_3$: $\ q^2\ge3pr$, the same inequality for $ab,bc,ca$.
@@ -401,7 +1064,8 @@ Maclaurin follows from Newton: multiply $S_1^2\ge S_0S_2$, $S_2^4\ge S_1^2S_3^2$
 
 \textbf{General proof idea.} If $P(t)=\prod(t-x_i)$ has $n$ real roots, then by Rolle's theorem
 so do all its derivatives, and so does the reversed polynomial. Repeated differentiation reduces any
-Newton inequality to the quadratic case, where it is ``discriminant $\ge0$''.
+Newton inequality to the quadratic case, where it is ``discriminant $\ge0$''. In particular Newton's inequalities
+hold for all real $x_i$, not only positive ones; Maclaurin's chain needs positivity.
 
 \begin{strategy}[pqr thinking]
 Any symmetric polynomial in $a,b,c$ is a polynomial in $p,q,r$. Useful identities:
@@ -416,12 +1080,150 @@ For $a,b,c>0$, prove $(a+b)(b+c)(c+a)\ge\frac89(a+b+c)(ab+bc+ca)$.
 \tcblower
 \begin{solution}
 In $pqr$ form: $pq-r\ge\frac89pq\iff pq\ge9r$, which is AM--GM on each factor:
-$p\ge3\sqrt[3]r$, $q\ge3\sqrt[3]{r^2}$.
+$p\ge3\sqrt[3]r$, $q\ge3\sqrt[3]{r^2}$. Equality iff $a=b=c$.
+\end{solution}
+\end{example}
+
+\begin{example}{Three AM--GMs in $pqr$ clothing}{c1-pqr8}
+Prove $(a+b)(b+c)(c+a)\ge8abc$ for $a,b,c>0$ (\exref{e1-01}) using $p,q,r$.
+\tcblower
+\begin{solution}
+$(a+b)(b+c)(c+a)=pq-r\ge9r-r=8r$, by $pq\ge9r$. Equality iff $a=b=c$.
+\end{solution}
+\end{example}
+
+\begin{example}{Maclaurin with a fixed $q$}{c1-maclaurin}
+Let $x,y,z>0$ with $xy+yz+zx=3$. Prove $x+y+z\ge3$ and $xyz\le1$.
+\tcblower
+\begin{solution}
+Here $S_2=\frac{3}{3}=1$. Maclaurin's chain $S_1\ge\sqrt{S_2}\ge\sqrt[3]{S_3}$ gives $\frac{x+y+z}{3}\ge1\ge\sqrt[3]{xyz}$.
+Equality iff $x=y=z=1$.
+\end{solution}
+\end{example}
+
+\begin{example}{Coefficients of a cubic}{c1-cubic}
+The cubic $t^3-6t^2+bt-c$ has three positive roots. Prove $b\le12$ and $c\le8$, and find when equality holds.
+\tcblower
+\begin{solution}
+The roots have $p=6$, $q=b$, $r=c$. From $p^2\ge3q$: $b\le12$. From $p^3\ge27r$ (AM--GM): $c\le8$. Equality in either
+iff the three roots are equal, i.e.\ all equal to $2$: the cubic is $(t-2)^3=t^3-6t^2+12t-8$.
 \end{solution}
 \end{example}
 
 \subsection*{Exercises}
 \exer{e1-28}\level{$\star$} If $x,y,z>0$ and $x+y+z=3$, prove $xy+yz+zx\le3$ and $xyz\le1$.
 \exer{e1-29}\level{$\star\star$} The cubic $t^3-pt^2+qt-r$ has three positive roots. Prove $p^2\ge3q$, $q^2\ge3pr$ and $pq\ge9r$.
-\exer{e1-30}\level{$\star\star$} For $a,b,c>0$ prove $a^3+b^3+c^3+6abc\ge\frac{(a+b+c)^3}{4}$. \emph{(Hint: write in $pqr$; you will need the next chapter's Schur inequality.)}
+\exer{e1-30}\level{$\star\star$} For $a,b,c>0$ prove $a^3+b^3+c^3+6abc\ge\frac{(a+b+c)^3}{4}$. \emph{(Hint: write in $pqr$; Schur's inequality from the next chapter is needed.)}
+\exer{e1-71}\level{$\star$} Show that $\sym a^2b=pq-3r$, and deduce $\sym a^2b\ge6abc$ for $a,b,c>0$.
+\exer{e1-72}\level{$\star$} Show that $a^4+b^4+c^4=p^4-4p^2q+2q^2+4pr$.
+\exer{e1-73}\level{$\star\star$} The cubic $t^3+ut^2+vt+w$ has three real roots (not necessarily positive). Prove $u^2\ge3v$.
+\exer{e1-74}\level{$\star\star$} Prove that for no real $\alpha,\beta$ does $t^4-4t^3+7t^2-\alpha t+\beta$ have four real roots (counted with multiplicity).
+\exer{e1-75}\level{$\star\star\star$} Let $a,b,c>0$ with $ab+bc+ca=3$. Prove $(a+b)(b+c)(c+a)\ge8$.
 
+%=====================================================
+\section{Summary}\label{sec:c1-summary}
+\begin{itemize}
+\item \textbf{Squares.} $x^2\ge0$; $a^2+b^2+c^2\ge ab+bc+ca$ (equality $a=b=c$);
+$a^3+b^3+c^3-3abc=\frac12(a+b+c)\sum(a-b)^2$.
+\item \textbf{Triangle inequality.} $|\sum a_i|\le\sum|a_i|$; equality iff all non-zero $a_i$ have one sign.
+\item \textbf{AM--GM.} $\frac{a_1+\cdots+a_n}{n}\ge\sqrt[n]{a_1\cdots a_n}$ for $a_i\ge0$; weighted form
+$\sum w_ia_i\ge\prod a_i^{w_i}$. Equality iff all equal.
+\item \textbf{Mean chain and power means.} $M_p\ge M_q$ for $p>q$; in particular $\QM\ge\AM\ge\GM\ge\HM$. Equality iff all equal.
+\item \textbf{Bernoulli.} $(1+x)^r\ge1+rx$ for $x>-1$ and $r\ge1$ or $r\le0$; reversed for $0\le r\le1$. Equality iff $x=0$ (for $r\ne0,1$).
+\item \textbf{Cauchy--Schwarz.} $(\sum a_ib_i)^2\le\sum a_i^2\sum b_i^2$, equality iff proportional; Engel form
+$\sum\frac{x_i^2}{y_i}\ge\frac{(\sum x_i)^2}{\sum y_i}$, equality iff $\frac{x_i}{y_i}$ constant.
+\item \textbf{Chebyshev.} Similarly ordered: $n\sum a_ib_i\ge\sum a_i\sum b_i$ (reversed if oppositely ordered). Equality iff one list is constant.
+\item \textbf{Rearrangement.} Same order maximises $\sum a_ib_{\sigma(i)}$, opposite order minimises it.
+\item \textbf{Young, H\"older.} $xy\le\frac{x^p}p+\frac{y^q}q$; $\sum a_ib_i\le\|a\|_p\|b\|_q$; three sequences:
+$\sum a\sum b\sum c\ge(\sum\sqrt[3]{abc})^3$. Equality iff the sequences (suitably powered) are proportional.
+\item \textbf{Minkowski.} $\|a+b\|_p\le\|a\|_p+\|b\|_p$ ($p\ge1$); for $p=2$, broken line $\ge$ straight segment. Equality iff the vectors point the same way.
+\item \textbf{Jensen.} $f$ convex: $f(\sum w_ix_i)\le\sum w_if(x_i)$; reversed for concave. Equality (strict convexity) iff all $x_i$ equal.
+\item \textbf{Newton, Maclaurin.} $S_k^2\ge S_{k-1}S_{k+1}$; $S_1\ge\sqrt{S_2}\ge\cdots\ge\sqrt[n]{S_n}$; for three variables
+$p^2\ge3q$, $q^2\ge3pr$, $pq\ge9r$, $p^3\ge27r$. Equality iff all equal.
+\end{itemize}
+
+%=====================================================
+\section{Problem Types}\label{sec:c1-types}
+\begin{center}
+\small
+\begin{tabular}{p{5.4cm}p{5.2cm}p{4.2cm}}
+\toprule
+Shape of the statement & First technique to try & Model\\
+\midrule
+Polynomial, vanishes doubly at $x=y$ & Factor out $(x-y)^2$; sum of squares & Example~\ref{ex:c1-x4y4}\\
+Sum of absolute values & Pair terms, triangle inequality & Example~\ref{ex:c1-median}\\
+Product to maximise, sum fixed & AM--GM, weighted so terms agree at equality & Example~\ref{ex:c1-box}\\
+$f(x)$ = powers of $x$ plus reciprocals & Split terms to match the equality point & Example~\ref{ex:amgm-split}\\
+Product of $(1+a_k)^k$ or similar & AM--GM with $k$ terms per factor & Example~\ref{ex:c1-imo2012}\\
+Power of $1+x$ to compare with linear & Bernoulli & Example~\ref{ex:c1-bern-ex}\\
+Sum of fractions, numerators squares (or made so) & Engel form of Cauchy--Schwarz & Examples~\ref{ex:nesbitt}, \ref{ex:c1-cs-weights}\\
+Sum of square roots bounded above & Cauchy--Schwarz with $(1,\dots,1)$ & Example~\ref{ex:c1-cs-roots}\\
+Linear form under a quadratic constraint & Cauchy--Schwarz; equality at proportional vectors & \exref{e1-14}\\
+Sum of products, lists ordered the same way & Chebyshev or rearrangement & Examples~\ref{ex:c1-cheb-power}, \ref{ex:c1-rearr-nesbitt}\\
+Exponents such as $a^ab^b$ & Take logarithms, then rearrangement & Example~\ref{ex:c1-rearr-exp}\\
+Square roots in denominators; mixed powers & Three-sequence H\"older & Examples~\ref{ex:imo01}, \ref{ex:c1-holder-recip}\\
+Sum of $\sqrt{x_i^2+y_i^2}$ & Minkowski (broken line) & Example~\ref{ex:c1-mink-path}\\
+$\sum f(x_i)$ with $\sum x_i$ fixed, $f$ convex & Jensen (check $f''$ on the whole range) & Examples~\ref{ex:sines}, \ref{ex:c1-jensen-recip}\\
+One power sum fixed, another bounded & Power-mean inequality & Example~\ref{ex:c1-pm-use}\\
+Symmetric in three variables & Rewrite in $p,q,r$; Newton/Maclaurin & Examples~\ref{ex:pq9r}, \ref{ex:c1-maclaurin}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{review}
+\begin{enumerate}
+\item Why must the terms in an AM--GM application be equal at the intended equality point?\\
+\textit{Answer.} AM--GM is an equality only when all its terms are equal; if they differ at the true extremum, the bound
+obtained is strictly smaller than the true minimum and is never attained.
+\item What is the geometric meaning of Cauchy--Schwarz, and of its equality case?\\
+\textit{Answer.} $|\mathbf a\cdot\mathbf b|=|\mathbf a||\mathbf b||\cos\theta|\le|\mathbf a||\mathbf b|$; equality iff $\cos\theta=\pm1$, i.e.\ the vectors are parallel (proportional).
+\item In the Engel form, how is the equality case recognised?\\
+\textit{Answer.} Equality iff $x_i/y_i$ is the same for all $i$; check this at the expected equality point before committing.
+\item What is the difference between Chebyshev and rearrangement?\\
+\textit{Answer.} Rearrangement compares two pairings of the same two lists; Chebyshev compares a pairing with the product of
+the sums, and is the average of the $n$ cyclic rearrangement inequalities.
+\item Why is $\GM\ge\HM$ a consequence of $\AM\ge\GM$?\\
+\textit{Answer.} Apply AM--GM to the reciprocals $1/a_i$ and invert both sides, which reverses the inequality.
+\item Which inequality follows from Jensen applied to $\ln$, and which from Jensen applied to $t^{p/q}$?\\
+\textit{Answer.} Weighted AM--GM (since $\ln$ is concave); the power-mean inequality $M_p\ge M_q$ (since $t^{p/q}$ is convex for $p>q>0$).
+\item Why can Jensen not be applied to $\frac1{1+x^2}$ on $(0,\infty)$?\\
+\textit{Answer.} The function is concave on $(0,\frac1{\sqrt3})$ and convex beyond, so neither direction of Jensen holds for all choices of points.
+\item What do $p^2\ge3q$ and $q^2\ge3pr$ say about a cubic with positive roots?\\
+\textit{Answer.} They are Newton's inequalities $S_1^2\ge S_2$ and $S_2^2\ge S_1S_3$ for the roots; they constrain the
+coefficients, with equality only for a triple root.
+\end{enumerate}
+\end{review}
+
+\begin{revision}[Chapter 1]
+\small
+\textbf{Core results} (equality cases in brackets)
+\begin{itemize}
+\item SOS: $\sum a^2\ge\sum ab$; $(a+b+c)^2\ge3(ab+bc+ca)$; $3\sum a^2\ge(\sum a)^2$ \quad[$a=b=c$].
+\item $|\sum a_i|\le\sum|a_i|$ \quad[same signs].
+\item $\QM\ge\AM\ge\GM\ge\HM$; $M_p\uparrow$ in $p$; weighted AM--GM $\sum w_ia_i\ge\prod a_i^{w_i}$ \quad[all equal].
+\item Bernoulli $(1+x)^r\ge1+rx$ ($r\ge1$ or $r\le0$) \quad[$x=0$].
+\item Cauchy--Schwarz $(\sum a_ib_i)^2\le\sum a_i^2\sum b_i^2$ \quad[proportional]; Engel
+$\sum\frac{x_i^2}{y_i}\ge\frac{(\sum x_i)^2}{\sum y_i}$ \quad[$x_i/y_i$ const].
+\item Chebyshev $n\sum a_ib_i\ge\sum a_i\sum b_i$ (similarly ordered) \quad[one list constant].
+\item Rearrangement: same order $\ge$ any order $\ge$ opposite order.
+\item Young $xy\le\frac{x^p}p+\frac{y^q}q$; H\"older $\prod_{j}\big(\sum_i a_{ij}\big)\ge\big(\sum_i\sqrt[k]{\prod_ja_{ij}}\big)^k$ \quad[proportional].
+\item Minkowski $\sum\sqrt{x_i^2+y_i^2}\ge\sqrt{(\sum x_i)^2+(\sum y_i)^2}$ \quad[parallel vectors].
+\item Jensen $f(\sum w_ix_i)\le\sum w_if(x_i)$, $f$ convex; convex $\Leftrightarrow f''\ge0$; convex $\Rightarrow$ above tangents.
+\item $pqr$: $\sum a^2=p^2-2q$, $\sum a^3=p^3-3pq+3r$, $\prod(a+b)=pq-r$; $p^2\ge3q$, $q^2\ge3pr$, $pq\ge9r$, $p^3\ge27r$.
+\end{itemize}
+\textbf{Method}
+\begin{enumerate}
+\item Find the equality case first (symmetry, testing, calculus).
+\item Homogenise or normalise using the constraint.
+\item Pick the tool whose equality case matches: AM--GM (terms equal), Cauchy--Schwarz (proportional),
+Chebyshev/rearrangement (orderings), Jensen (equal arguments, convexity on the whole range).
+\item Check the final step is sharp at the same point.
+\end{enumerate}
+\textbf{Pitfalls}
+\begin{itemize}
+\item Chaining two bounds whose equality cases differ (e.g.\ $x+\frac1x\ge2$ in \exref{e1-08}).
+\item Jensen for a function that changes convexity on the range of the variables.
+\item Applying AM--GM to possibly negative numbers; Chebyshev without checking the orderings.
+\item Forgetting that Maclaurin's chain needs positive variables.
+\end{itemize}
+\end{revision}

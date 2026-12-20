@@ -2,6 +2,20 @@
 \section*{Solutions to Chapter 3 Exercises}
 \addcontentsline{toc}{section}{Solutions to Chapter 3 exercises}
 
+\sol{e3-15} $\frac1{r_a}=\frac{s-a}{\Delta}$, so $\sum\frac1{r_a}=\frac{3s-2s}{\Delta}=\frac s\Delta=\frac1r$. Next $r_ar_b=\frac{\Delta^2}{xy}=\frac{s\,xyz}{xy}=sz$, so
+$\sum r_ar_b=s(x+y+z)=s^2$.
+
+\sol{e3-16} $\tan\frac A2\tan\frac B2=\frac{r^2}{xy}$, so the sum is $r^2\,\frac{x+y+z}{xyz}=\frac{r^2s}{r^2s}=1$.
+
+\sol{e3-17} $\sum\sin^2A=3-\sum\cos^2A=3-(1-2\prod\cos A)=2+2\prod\cos A$ by Theorem~\ref{thm:trigid}. At most one angle is $\ge90^\circ$, so
+$\prod\cos A$ is positive, zero or negative according as the triangle is acute, right or obtuse.
+
+\sol{e3-18} $h_a=b\sin C=2R\sin B\sin C$. In the right triangle $AFI$ (with $F$ the point of contact on $AB$), $\sin\frac A2=\frac{r}{AI}$, so
+$AI=\frac{r}{\sin(A/2)}$ and $AI\cdot BI\cdot CI=\frac{r^3}{\prod\sin(A/2)}=\frac{r^3}{r/(4R)}=4Rr^2$. Finally $4Rr^2\ge8r^3\iff R\ge2r$; equality iff equilateral.
+
+\sol{e3-19} For any three numbers, $a^3+b^3+c^3=e_1^3-3e_1e_2+3e_3$ with $e_1=\sum a=2s$, $e_2=\sum ab=s^2+r^2+4Rr$, $e_3=abc=4Rrs$. So
+$\sum a^3=8s^3-6s(s^2+r^2+4Rr)+12Rrs=2s^3-6sr^2-12Rrs=2s(s^2-3r^2-6Rr)$.
+
 \sol{e3-01} $\prod\sin\frac A2=\frac{r}{4R}$, so $\le\frac18\iff\frac r{4R}\le\frac18\iff R\ge2r$.
 
 \sol{e3-02} $\sin$ is concave on $[0,\frac\pi2]$ and $\frac A2+\frac B2+\frac C2=\frac\pi2$; Jensen gives $\sum\sin\frac A2\le3\sin\frac\pi6=\frac32$.
@@ -22,6 +36,54 @@ Since $h_a=\frac{2\Delta}{a}$, $\sum\frac1a=\frac{h_a+h_b+h_c}{2\Delta}=\frac{h_
 $w_a=\frac{2\sqrt{bc}}{b+c}\sqrt{s(s-a)}\le\sqrt{s(s-a)}$ by AM--GM. By Cauchy--Schwarz,
 $\sum\sqrt{s(s-a)}\le\sqrt{3\sum s(s-a)}=\sqrt{3s^2}=\sqrt3\,s$. Hence $\sum\frac1a\le\frac{\sqrt3\,s}{2rs}=\frac{\sqrt3}{2r}$, with equality for the equilateral triangle.
 
+\sol{e3-20} Multiply $\Delta=\frac12ab\sin C=\frac12bc\sin A=\frac12ca\sin B$: $\Delta^3=\frac18(abc)^2\sin A\sin B\sin C$. By AM--GM and Example~\ref{ex:sines},
+$\prod\sin A\le\big(\frac{\sum\sin A}{3}\big)^3\le\big(\frac{\sqrt3}{2}\big)^3$, so $\Delta^3\le\frac{3\sqrt3}{64}(abc)^2$, i.e.\ $\Delta\le\frac{\sqrt3}4(abc)^{2/3}$. By AM--GM,
+$a^2+b^2+c^2\ge3(abc)^{2/3}\ge3\cdot\frac{4}{\sqrt3}\Delta=4\sqrt3\Delta$, which is Weitzenb\"ock. Equality iff the triangle is equilateral.
+
+\sol{e3-21} Let the right angle be at $C$, so $c$ is the hypotenuse and $R=\frac c2$. The incircle and the legs form a square at $C$ of side $r$, so
+$r=s-c=\frac{a+b-c}{2}$. By QM--AM, $a+b\le\sqrt{2(a^2+b^2)}=\sqrt2\,c$, so $r\le\frac{(\sqrt2-1)c}{2}$ and $\frac Rr\ge\frac1{\sqrt2-1}=1+\sqrt2$. Equality iff $a=b$: the
+isosceles right triangle.
+
+\sol{e3-22} By AM--HM, $\sum\frac1a\ge\frac9{2s}$, and $2s\le3\sqrt3R$ (Theorem~\ref{thm:sbounds}), so $\sum\frac1a\ge\frac{9}{3\sqrt3R}=\frac{\sqrt3}R$. Equality iff equilateral.
+
+\sol{e3-23} Adding $4m_a^2=2b^2+2c^2-a^2$ and its cyclic versions gives $4\sum m_a^2=3\sum a^2$. Since $GA=\frac23m_a$,
+$\sum GA^2=\frac49\cdot\frac34\sum a^2=\frac13\sum a^2$ (also the case $P=G$ of Leibniz).
+
+\sol{e3-24} By Example~\ref{ex:c3-chain}, $m_a\ge\sqrt{s(s-a)}\ge w_a$ and cyclically. Multiplying, $\prod m_a\ge\sqrt{s^3xyz}=\sqrt{s^2\Delta^2}=s\Delta=rs^2\ge\prod w_a$.
+Equality on either side iff $a=b=c$.
+
+\sol{e3-25} In triangle $GBC$, $GB+GC>BC$, i.e.\ $\frac23(m_b+m_c)>a$. Adding the three such inequalities, $\frac43\sum m_a>a+b+c=2s$, so $\sum m_a>\frac32s$.
+The upper bound $\sum m_a<2s$ is Exercise~\exref{e3-05}. Neither bound is attained; both are approached by degenerate triangles.
+
+\sol{e3-26} $w_a^2\le s(s-a)$, so $\sum w_a^2\le s(3s-2s)=s^2$. And $h_a\le w_a$, so $\sum h_a\le\sum w_a\le\sqrt3\,s$ by Example~\ref{ex:c3-chain}. Equality in both iff the triangle is
+equilateral.
+
+\sol{e3-27} The bisector from $A$ meets $BC$ at $A'=\frac{bB+cC}{b+c}$, and $AI:IA'=(b+c):a$ (Example~\ref{ex:c3-imo91}), so $I=\frac{aA+bB+cC}{2s}$. Apply
+Lagrange's lemma with $\lambda=(\frac a{2s},\frac b{2s},\frac c{2s})$, $X=I$:
+\[ \sum\frac a{2s}PA^2=PI^2+\frac{bc\cdot a^2+ca\cdot b^2+ab\cdot c^2}{4s^2}=PI^2+\frac{abc}{2s}. \]
+Multiplying by $2s$: $a\,PA^2+b\,PB^2+c\,PC^2=2s\,PI^2+abc\ge abc$, with equality iff $P=I$.
+
+\sol{e3-28} $(x+y+z)^2\ge3(xy+yz+zx)$ reads $s^2\ge3(r^2+4Rr)=3r(4R+r)$. Gerretsen's bound is larger: $(16Rr-5r^2)-(12Rr+3r^2)=4r(R-2r)\ge0$, so
+Gerretsen implies this bound and not conversely.
+
+\sol{e3-29} $s^2\ge16Rr-5r^2$, and $16Rr-5r^2-\frac{27}2Rr=\frac52r(R-2r)\ge0$. Equality iff equilateral.
+
+\sol{e3-30} $\sum\frac1{a^2}\ge\sum\frac1{ab}$ (the inequality $X^2+Y^2+Z^2\ge XY+YZ+ZX$), and $\sum\frac1{ab}=\frac1{2Rr}$ (Exercise~\exref{e3-07}). Finally
+$\frac1{2Rr}\ge\frac1{R^2}\iff R\ge2r$. Equality iff equilateral.
+
+\sol{e3-31} $\sin A=\frac a{2R}$, so $\sum\sin^2A=\frac{\sum a^2}{4R^2}\le\frac{8R^2+4r^2}{4R^2}=2+\frac{r^2}{R^2}$ by Example~\ref{ex:c3-sumsq}, and $\frac{r^2}{R^2}\le\frac14$ by Euler.
+Equality iff equilateral.
+
+\sol{e3-32} In Ravi variables, $b^2+c^2-a^2=(z+x)^2+(x+y)^2-(y+z)^2=2x(x+y+z)-2yz=2(sx-yz)$. Expand, with $q=xy+yz+zx$ and $e=xyz$:
+\[ (sx-yz)(sy-zx)(sz-xy)=s^3e-s^2\textstyle\sum x^2y^2+s\,e\sum x^2-e^2=4s^3e-s^2q^2-2seq-e^2, \]
+using $\sum x^2y^2=q^2-2se$ and $\sum x^2=s^2-2q$. Substituting $e=r^2s$ and $q=r^2+4Rr$, this equals $s^2\big(4r^2s^2-(q+r^2)^2\big)=4r^2s^2\big(s^2-(2R+r)^2\big)$,
+since $q+r^2=2r(2R+r)$. Hence
+\[ \prod\cos A=\frac{\prod(b^2+c^2-a^2)}{8a^2b^2c^2}=\frac{8\cdot4r^2s^2\big(s^2-(2R+r)^2\big)}{8\cdot16R^2r^2s^2}=\frac{s^2-(2R+r)^2}{4R^2}. \]
+The triangle is acute iff $\prod\cos A>0$ (Exercise~\exref{e3-17}), i.e.\ iff $s>2R+r$. Finally $\prod\cos A\le\frac18\iff s^2\le(2R+r)^2+\frac{R^2}2$, and by Gerretsen
+$s^2\le4R^2+4Rr+3r^2=(2R+r)^2+2r^2\le(2R+r)^2+\frac{R^2}{2}$ because $4r^2\le R^2$. Equality iff equilateral.
+
+\sol{e3-33} With $t_a=\tan\frac A2$ etc., $(t_a+t_b+t_c)^2\ge3(t_at_b+t_bt_c+t_ct_a)=3$ by Exercise~\exref{e3-16}. Equality iff $t_a=t_b=t_c$: equilateral.
+
 \sol{e3-08} $1-3t+3t^2-\frac14=3\left(t-\frac12\right)^2\ge0$.
 
 \sol{e3-09} Corner ratio $t(1-t)$, $[DEF]$ ratio $1-3t(1-t)$; $t(1-t)\le1-3t(1-t)\iff4t(1-t)\le1$.
@@ -29,6 +91,22 @@ $\sum\sqrt{s(s-a)}\le\sqrt{3\sum s(s-a)}=\sqrt{3s^2}=\sqrt3\,s$. Hence $\sum\fra
 \sol{e3-10} $a\cos A=2R\sin A\cos A=R\sin2A$, and $\sin2A+\sin2B+\sin2C=4\sin A\sin B\sin C$ (when $A+B+C=\pi$). So
 $\sum a\cos A=4R\sin A\sin B\sin C=4R\cdot\frac{abc}{8R^3}=\frac{abc}{2R^2}=\frac{4R\Delta}{2R^2}=\frac{2\Delta}{R}$.
 The orthic triangle has sides $a\cos A$, $b\cos B$, $c\cos C$ (acute case), so its perimeter is $\frac{2\Delta}R=\frac{2rs}{R}\le s$ by Euler.
+
+\sol{e3-34} $\frac{[DEF]}{\Delta}=1-\frac32+(uv+vw+wu)\le-\frac12+\frac{(u+v+w)^2}{3}=-\frac12+\frac34=\frac14$. Equality iff $u=v=w=\frac12$ (the medial triangle).
+
+\sol{e3-35} Expanding, $uvw+(1-u)(1-v)(1-w)=1-(u+v+w)+(uv+vw+wu)$, which is $\frac{[DEF]}\Delta$. By AM--GM,
+$\frac{[DEF]}{\Delta}\ge2\sqrt{uvw(1-u)(1-v)(1-w)}$, and $uvw(1-u)(1-v)(1-w)=w(1-v)\cdot u(1-w)\cdot v(1-u)=\frac{[AFE][BDF][CED]}{\Delta^3}$. Squaring and
+multiplying by $\Delta^3$ gives $[DEF]^2\Delta\ge4[AFE][BDF][CED]$, with equality iff $uvw=(1-u)(1-v)(1-w)$ (for example $u=v=w$).
+
+\sol{e3-36} The orthic triangle is the pedal triangle of $H$. By Theorem~\ref{thm:dist} and Exercise~\exref{e3-17},
+$R^2-OH^2=\sum a^2-8R^2=4R^2\big(\sum\sin^2A-2\big)=8R^2\prod\cos A$. The pedal formula gives area $\frac{8R^2|\prod\cos A|}{4R^2}\Delta=2|\prod\cos A|\,\Delta$.
+In an acute triangle $0<\prod\cos A\le\frac18$ (Example~\ref{ex:cosprod}), so the area is at most $\frac\Delta4$, with equality iff equilateral. (For obtuse triangles the
+bound fails: as one angle tends to $180^\circ$, $|\prod\cos A|\to1$.)
+
+\sol{e3-37} The sides of the pedal triangle are $PA\sin A=\frac{a\cdot PA}{2R}$, etc., which gives the formula. Since $PA+p_a\ge h_a$ (the path from $A$
+through $P$ to $BC$ is at least the distance from $A$ to $BC$), $\sum a\cdot PA\ge\sum ah_a-\sum ap_a=6\Delta-2\Delta=4\Delta$, so the perimeter is at least $\frac{2\Delta}R$. Equality needs
+$P$ on all three altitudes, $P=H$, possible inside only for an acute triangle; then the pedal triangle is the orthic triangle. This agrees with Fagnano: a pedal triangle is
+one particular inscribed triangle, so its perimeter cannot beat the orthic one.
 
 \sol{e3-11} At $P=I$, $p_a=p_b=p_c=r$.
 
@@ -40,3 +118,57 @@ $abc\,R_aR_bR_c\ge8\sqrt{a^2b^2c^2p_a^2p_b^2p_c^2}=8abc\,p_ap_bp_c$.
 
 \sol{e3-14} $[PBC]+[PCA]+[PAB]=\Delta$ gives $\frac{ap_a}{2}+\frac{bp_b}2+\frac{cp_c}2=\Delta$; divide by $\Delta=\frac{ah_a}{2}$ etc.
 Then by AM--GM $\frac13=\frac13\sum\frac{p_a}{h_a}\ge\sqrt[3]{\frac{p_ap_bp_c}{h_ah_bh_c}}$.
+
+\sol{e3-38} $PA+PB>c$, $PB+PC>a$, $PC+PA>b$ add to $\sum PA>s$. For the upper bound, extend $BP$ to meet $AC$ at $Q$; then
+$PB+PC<PB+PQ+QC=BQ+QC<(BA+AQ)+QC=c+b$. Adding the three such inequalities, $2\sum PA<2(a+b+c)$, so $\sum PA<2s$.
+
+\sol{e3-39} By Example~\ref{ex:c3-fermat4}, $(\sum PA)^2\ge4\sqrt3\,\Delta$, and $\Delta\ge3\sqrt3\,r^2$ (Theorem~\ref{thm:sbounds}). So $(\sum PA)^2\ge36r^2$. Equality iff the
+triangle is equilateral and $P$ is its centre.
+
+\sol{e3-40} $ap_a+bp_b+cp_c=2\Delta$, so by AM--GM $abc\,p_ap_bp_c\le\big(\frac{2\Delta}{3}\big)^3$. Equality iff $ap_a=bp_b=cp_c$, i.e.\ $[PBC]=[PCA]=[PAB]$, which
+characterises the centroid.
+
+\sol{e3-41} $[PBC]+[PCA]+[PAB]=\frac12(p_a+p_b+p_c)=\frac{\sqrt3}4$, so $\sum p_a=\frac{\sqrt3}2$. By Erd\H{o}s--Mordell, $\sum PA\ge2\cdot\frac{\sqrt3}{2}=\sqrt3$, with equality
+at the centre.
+
+\sol{e3-42} Four consecutive vertices $A,B,C,D$ of the regular pentagon are concyclic with $AB=BC=CD=1$ and $AC=BD=AD=d$. Ptolemy's theorem gives
+$AB\cdot CD+BC\cdot AD=AC\cdot BD$, i.e.\ $1+d=d^2$, whose positive root is $\frac{1+\sqrt5}2$.
+
+\sol{e3-43} Ptolemy for $A,B,P,C$: $AB\cdot PC+BP\cdot CA\ge AP\cdot BC$, i.e.\ $c\cdot PC+b\cdot PB\ge a\cdot PA$. Equality iff $A,B,P,C$ are concyclic in this order: $P$ on the
+arc $BC$ of the circumcircle not containing $A$.
+
+\sol{e3-44} Ptolemy for $A,B,C,P$: $AB\cdot CP+BC\cdot PA\ge AC\cdot BP$. With side $1$ and diagonal $\sqrt2$ this is $PA+PC\ge\sqrt2\,PB$. Equality iff $P$ is on the arc
+$CDA$ of the circumcircle (the arc $AC$ not containing $B$).
+
+\sol{e3-45} Put $p=AC$, $q=CE$, $t=EA$. Ptolemy for $A,B,C,E$ gives $AB\cdot CE+BC\cdot EA\ge AC\cdot BE$; with $AB=BC$ this is $BC\,(q+t)\ge p\cdot BE$, so
+$\frac{BC}{BE}\ge\frac{p}{q+t}$. Similarly, Ptolemy for $C,D,E,A$ gives $\frac{DE}{DA}\ge\frac{q}{t+p}$, and for $E,F,A,C$ gives $\frac{FA}{FC}\ge\frac{t}{p+q}$. Adding and using
+Nesbitt's inequality, the sum is at least $\frac{p}{q+t}+\frac{q}{t+p}+\frac{t}{p+q}\ge\frac32$. Equality needs $p=q=t$ and the three quadrilaterals cyclic: the regular hexagon.
+
+\sol{e3-46} $\Delta=\frac12bc\sin A\le\frac12bc$, with equality iff $A=90^\circ$: the right triangle with legs $b,c$.
+
+\sol{e3-47} The circle is the incircle, so $\Delta=rs$ and $s\ge3\sqrt3\,r$ (Theorem~\ref{thm:sbounds}). Hence $\Delta\ge3\sqrt3r^2$ and $2s\ge6\sqrt3r$, with equality iff the
+triangle is equilateral.
+
+\sol{e3-48} For a convex quadrilateral, Theorem~\ref{thm:c3-bretschneider} and AM--GM give $K^2\le\prod(\sigma-p)\le\big(\frac{4\sigma-2\sigma}{4}\big)^4=\big(\frac\sigma2\big)^4$, so
+$K\le\frac{\sigma^2}{4}=\frac{L^2}{16}$. Equality needs a cyclic quadrilateral with equal sides, i.e.\ a square. A non-convex quadrilateral has a triangle as convex hull, with larger
+area and smaller perimeter, and a triangle of perimeter $L$ has area at most $\frac{L^2}{12\sqrt3}<\frac{L^2}{16}$.
+
+\sol{e3-49} Let $h$ be the altitude from $A$ and $y$ the height of the rectangle. Its top side is cut from the triangle by a line parallel to $BC$ at distance $h-y$ from
+$A$, so by similar triangles it has length $a\frac{h-y}{h}$. The area is $\frac ah\,y(h-y)\le\frac ah\cdot\frac{h^2}4=\frac{ah}4=\frac\Delta2$, with equality iff $y=\frac h2$.
+
+\sol{e3-50} The side is $\frac Ln$ and the inradius (apothem) is $\rho=\frac{L/n}{2\tan(\pi/n)}$, so $A=\frac12L\rho=\frac{L^2}{4n\tan(\pi/n)}$. Since $\tan x>x$ for
+$0<x<\frac\pi2$, $n\tan\frac\pi n>\pi$, so $A<\frac{L^2}{4\pi}$.
+
+\sol{e3-51} Divide the square into nine unit squares. Two of the ten points lie in the same unit square, and so are at most its diagonal $\sqrt2$ apart.
+
+\sol{e3-52} $PA+PC\ge AC$ and $PB+PD\ge BD$. Equality iff $P$ is on both diagonals, i.e.\ $P$ is their intersection.
+
+\sol{e3-53} Let the pentagon be $V_0V_1V_2V_3V_4$ (indices mod $5$). \emph{Upper bound}: $V_iV_{i+2}<V_iV_{i+1}+V_{i+1}V_{i+2}$; adding over $i$ counts every side twice, so
+the sum of diagonals is less than twice the perimeter. \emph{Lower bound}: the diagonals $V_iV_{i+2}$ and $V_{i+1}V_{i-1}$ cross at a point $X_i$, and
+$V_iV_{i+1}<V_iX_i+X_iV_{i+1}$. Adding over $i$, the perimeter is less than the sum of the ten segments $V_iX_i$, $X_iV_{i+1}$. Each diagonal, say $V_0V_2$, carries two of
+them, $V_0X_0$ and $X_1V_2$, starting from opposite ends; by convexity they do not overlap (along $V_0V_2$ the diagonal $V_1V_4$ is crossed before $V_1V_3$). So the ten segments
+have total length less than the sum of the diagonals.
+
+\sol{e3-54} \emph{Area.} Draw the horizontal line through the vertex whose height is between the other two; it cuts the triangle into two triangles with a common
+horizontal base of length at most $1$ and heights adding up to at most $1$, so the area is at most $\frac12\cdot1\cdot1$. Equality, e.g., for two adjacent corners and any point of the
+opposite side. \emph{Perimeter.} By Lemma~\ref{lem:c3-nested} the perimeter is at most that of the square, $4$.

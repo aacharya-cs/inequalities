@@ -27,6 +27,12 @@ Euler (triangle) & $R\ge2r$ & equilateral\\
 Weitzenb\"ock & $a^2+b^2+c^2\ge4\sqrt3\Delta$ & equilateral\\
 Erd\H{o}s--Mordell & $PA+PB+PC\ge2(p_a+p_b+p_c)$ & equilateral, centre\\
 Gerretsen & $16Rr-5r^2\le s^2\le4R^2+4Rr+3r^2$ & equilateral\\
+Bernoulli & $(1+x)^\alpha\ge1+\alpha x$, $x>-1$, $\alpha\ge1$ or $\alpha\le0$ (reversed for $0<\alpha<1$) & $x=0$\\
+Young & $xy\le\frac{x^p}{p}+\frac{y^q}{q}$, $\frac1p+\frac1q=1$ & $x^p=y^q$\\
+Triangle inequality & $|a+b|\le|a|+|b|$ & same sign\\
+Ptolemy & $AB\cdot CD+BC\cdot DA\ge AC\cdot BD$ & cyclic quadrilateral\\
+Leibniz & $PA^2+PB^2+PC^2=3PG^2+\frac{a^2+b^2+c^2}{3}$ & (identity)\\
+Hermite--Hadamard & $f$ convex: $f\big(\frac{a+b}2\big)\le\frac1{b-a}\int_a^bf\le\frac{f(a)+f(b)}2$ & $f$ linear\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -50,18 +56,29 @@ the Stolarsky basis decomposition) was verified symbolically with a computer alg
 $\frac{16}{5}$, $\frac45$, $\frac{\sqrt2}{2}$) were checked by numerical optimisation. Counterexamples (\exref{e2-25}, the triangle condition in
 Stolarsky's example) were evaluated exactly.
 
-\section*{A suggested six-week plan}
+\section*{Scale of the checking}
+Each chapter has its own script in \texttt{verify/} (\texttt{ch1\_checks.py}, \texttt{ch2a\_checks.py}, \texttt{ch2b\_checks.py},
+\texttt{ch3\_checks.py}, \texttt{ch4\_checks.py}), alongside the original \texttt{numeric.py} and \texttt{check\_ids.py}.
+Together they run more than 1300 checks, one or more for every inequality, identity, extremum, equality case and
+counterexample in the examples, exercises and problems; the book is built only when all of them pass. Statements about
+integers and sequences were checked by exact computation over a range, and triangle and point inequalities by sampling
+random triangles (through the Ravi substitution) and random interior points.
+
+\section*{A suggested eight-week plan}
 \begin{center}\small
-\begin{tabular}{lp{11cm}}
+\begin{tabular}{lp{12cm}}
 \toprule
 Week & Work\\
 \midrule
-1 & \S1.1--1.3: AM--GM and Cauchy--Schwarz. All examples; exercises \exref{e1-01}--\exref{e1-14}.\\
-2 & \S1.4--1.8: Chebyshev, rearrangement, H\"older, Jensen, symmetric means. Exercises \exref{e1-15}--\exref{e1-30}.\\
-3 & \S2.2--2.7: induction, grouping, tangent line trick, trig and Ravi substitutions.\\
-4 & \S2.8--2.12: Schur, Karamata, Muirhead, homogenisation, normalisation.\\
-5 & \S2.13--2.14 and Chapter 3: Stolarsky, SOS, $uvw$; triangle identities and inequalities.\\
-6 & Chapter 4 problems P1--P23 under timed conditions (30 minutes each for $\star\star\star$).\\
+1 & Chapter 1, Introduction to Cauchy--Schwarz: squares, AM--GM and the mean chain, Cauchy--Schwarz and the Engel form.\\
+2 & Chapter 1, Chebyshev to the end: rearrangement, H\"older and Minkowski, convexity and Jensen, Newton--Maclaurin; the revision sheet.\\
+3 & Chapter 2, Induction to Quadratic Polynomials: induction, grouping, the tangent line trick, trigonometric substitutions.\\
+4 & Chapter 2, Ravi to Majorisation: Ravi, Schur, Karamata.\\
+5 & Chapter 2, Muirhead to the end: homogenisation, normalisation, Stolarsky, SOS, $uvw$, mixing variables, isolated fudging; the revision sheet.\\
+6 & Chapter 3, Identities to the $R,r,s$ method.\\
+7 & Chapter 3, Inscribed triangles to the end: Erd\H{o}s--Mordell, Ptolemy, the isoperimetric theme.\\
+8 & Chapter 4: the applications, then the Warm-up, Olympiad and Hard problems under timed conditions (30 minutes each
+for $\star\star\star$), reading the hint before the solution.\\
 \bottomrule
 \end{tabular}
 \end{center}

@@ -1,9 +1,17 @@
 %=====================================================
-\section{Muirhead's Theorem}
+\section{Muirhead's Theorem}\label{sec:c2b-muirhead}
+\index{Muirhead's theorem}
+
+AM--GM compares a sum of monomials with a single monomial: $a^3+b^3+c^3\ge3abc$. Many symmetric inequalities
+compare two \emph{sums} of monomials of the same degree, for instance $a^3+b^3+c^3$ with $a^2b+a^2c+b^2a+b^2c+c^2a+c^2b$.
+Muirhead's theorem settles every such comparison at a glance, by looking only at the exponents. Its message is
+simple: \emph{a symmetric sum whose exponents are more spread out is larger}. ``More spread out'' is made precise by
+majorisation (Theorem~\ref{thm:karamata}).
 
 For a vector of exponents $\alpha=(\alpha_1,\alpha_2,\alpha_3)$ write
-$[\alpha]=\frac1{3!}\sym a^{\alpha_1}b^{\alpha_2}c^{\alpha_3}$ (the average over all permutations).
-E.g.\ $[2,1,0]=\frac16\sym a^2b$, $[1,1,1]=abc$, $[3,0,0]=\frac13(a^3+b^3+c^3)$.
+$[\alpha]=\frac1{3!}\sym a^{\alpha_1}b^{\alpha_2}c^{\alpha_3}$ (the average over all six permutations of the variables).
+For example $[2,1,0]=\frac16\sym a^2b$, $[1,1,1]=abc$, $[3,0,0]=\frac13(a^3+b^3+c^3)$. The same definition works in
+$n$ variables with $n!$ permutations.
 
 \begin{theorem}{Muirhead}{muirhead}
 If $\alpha\succ\beta$ (as non-negative exponent vectors with equal sums), then $[\alpha]\ge[\beta]$ for all
@@ -14,11 +22,83 @@ that transfer exponent from a larger entry to a smaller one without reversing th
 say $(\alpha_1,\alpha_2)\to(\alpha_1-\delta,\alpha_2+\delta)$, changes $[\cdot]$ by a sum of terms of the form
 $(ab)^{\alpha_2}c^{\alpha_3}(a^{u}-b^{u})(a^{v}-b^{v})\cdot\tfrac{1}{6}\ge0$, with $u,v$ of the same sign. \qed
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (3,5.196);
+  \fill[NavyBlue!8] (A)--(B)--(C)--cycle;
+  \draw[NavyBlue!70!black,thick] (A)--(B)--(C)--cycle;
+  \fill[ForestGreen!18] (2,0)--(4,0)--(5,1.732)--(4,3.464)--(2,3.464)--(1,1.732)--cycle;
+  \draw[ForestGreen!60!black,thick] (2,0)--(4,0)--(5,1.732)--(4,3.464)--(2,3.464)--(1,1.732)--cycle;
+  \foreach \p in {(0,0),(6,0),(3,5.196)} \fill[NavyBlue!80!black] \p circle (2.2pt);
+  \foreach \p in {(2,0),(4,0),(5,1.732),(4,3.464),(2,3.464),(1,1.732)} \fill[ForestGreen!60!black] \p circle (2pt);
+  \fill[BrickRed] (3,1.732) circle (2.4pt);
+  \node[below left] at (0,0) {\small$(3,0,0)$};
+  \node[below right] at (6,0) {\small$(0,3,0)$};
+  \node[above] at (3,5.196) {\small$(0,0,3)$};
+  \node[below] at (2,0) {\small$(2,1,0)$};
+  \node[below] at (4,0) {\small$(1,2,0)$};
+  \node[left] at (1,1.732) {\small$(2,0,1)$};
+  \node[right] at (5,1.732) {\small$(0,2,1)$};
+  \node[left] at (2,3.464) {\small$(1,0,2)$};
+  \node[right] at (4,3.464) {\small$(0,1,2)$};
+  \node[below] at (3,1.65) {\small$(1,1,1)$};
+\end{tikzpicture}
+\caption{Exponent vectors of degree $3$ drawn in the plane $\alpha_1+\alpha_2+\alpha_3=3$. The permutations of
+$(3,0,0)$ span the whole triangle; those of $(2,1,0)$ span the shaded hexagon inside it; $(1,1,1)$ is the centre.
+Nested hulls mirror the chain $(3,0,0)\succ(2,1,0)\succ(1,1,1)$, and hence $[3,0,0]\ge[2,1,0]\ge[1,1,1]$.}
+\label{fig:c2b-simplex}
+\end{figure}
+
+\begin{insight}
+Why should majorisation of the exponents be the right condition? Look at Figure~\ref{fig:c2b-simplex}. The point
+$(2,1,0)$ lies on the segment from $(3,0,0)$ to $(0,3,0)$: indeed $(2,1,0)=\frac23(3,0,0)+\frac13(0,3,0)$. Weighted
+AM--GM turns this convex combination of \emph{exponents} into an inequality between \emph{monomials}:
+\[ a^2b=(a^3)^{2/3}(b^3)^{1/3}\le\tfrac23a^3+\tfrac13b^3. \]
+Averaging over all six permutations of $(a,b,c)$ gives $[2,1,0]\le[3,0,0]$. In general, $\alpha\succ\beta$ holds
+exactly when $\beta$ lies in the convex hull of the permutations of $\alpha$ (a theorem of R.~Rado); writing $\beta$ as
+such a convex combination and applying weighted AM--GM, then symmetrising, proves Muirhead. Majorisation is the
+algebraic test; ``inside the hull'' is the picture; weighted AM--GM is the engine.
+\end{insight}
+
+\begin{history}
+R.~F.~Muirhead published the theorem in 1902, in a paper on symmetric algebraic functions of $n$ letters. Majorisation
+became a standard tool through the book \emph{Inequalities} (1934) by G.~H.~Hardy, J.~E.~Littlewood and G.~P\'olya,
+which also treats Muirhead's theorem and Karamata's inequality.
+\end{history}
+
+\begin{strategy}[Using Muirhead]
+(1) Check that the inequality is \emph{symmetric} and \emph{homogeneous}. (2) Expand both sides and write each as a
+combination of brackets $[\alpha]$. (3) Pair brackets of the larger side with brackets of the smaller side so that each
+pair is ordered by majorisation, with equal total weights. Equality is then at $a=b=c$.
+\end{strategy}
+
 \begin{example}{Reading an inequality as Muirhead}{muir1}
 For $a,b,c>0$: $a^5+b^5+c^5\ \ge\ a^3bc+b^3ca+c^3ab$.
 \tcblower
 \begin{solution}
-LHS $=3[5,0,0]$, RHS $=3[3,1,1]$, and $(5,0,0)\succ(3,1,1)$ since $5\ge3$, $5\ge4$, $5=5$.
+LHS $=3[5,0,0]$, RHS $=3[3,1,1]$, and $(5,0,0)\succ(3,1,1)$ since $5\ge3$, $5\ge4$, $5=5$. Equality at $a=b=c$.
+\end{solution}
+\end{example}
+
+\begin{example}{The degree-three chain}{c2b-muir-chain}
+For $a,b,c>0$ prove $\displaystyle a^3+b^3+c^3\ \ge\ \tfrac12\sym a^2b\ \ge\ 3abc$.
+\tcblower
+\begin{solution}
+In bracket notation the three quantities are $3[3,0,0]$, $3[2,1,0]$ and $3[1,1,1]$. Since $(3,0,0)\succ(2,1,0)$
+($3\ge2$, $3\ge3$) and $(2,1,0)\succ(1,1,1)$ ($2\ge1$, $3\ge2$), Muirhead gives both inequalities. The outer
+inequality $a^3+b^3+c^3\ge3abc$ is AM--GM; the middle term shows that AM--GM can be refined by an intermediate
+symmetric sum. Equality at $a=b=c$.
+\end{solution}
+\end{example}
+
+\begin{example}{Expand, bracket, compare}{c2b-muir-expand}
+For $a,b,c>0$ prove $9(a+b)(b+c)(c+a)\ \ge\ 8(a+b+c)(ab+bc+ca)$.
+\tcblower
+\begin{solution}
+Expanding, $(a+b)(b+c)(c+a)=\sym a^2b+2abc$ and $(a+b+c)(ab+bc+ca)=\sym a^2b+3abc$. Hence
+\[ 9(a+b)(b+c)(c+a)-8(a+b+c)(ab+bc+ca)=\sym a^2b-6abc=6\big([2,1,0]-[1,1,1]\big)\ \ge\ 0 \]
+by Muirhead, since $(2,1,0)\succ(1,1,1)$. Equality at $a=b=c$.
 \end{solution}
 \end{example}
 
@@ -30,16 +110,50 @@ the LHS is cyclic, not symmetric. In fact it is false (Exercise~\exref{e2-25}).
 
 \textbf{Muirhead + homogenisation.} With $abc=1$, any term can be multiplied by a power of $abc$ to equalise degrees,
 allowing \emph{fractional} exponents. E.g.\ $a+b+c$ becomes $(a+b+c)(abc)^{1/3}=3[\frac43,\frac13,\frac13]$.
+Muirhead holds for real non-negative exponents, so this is legitimate.
+
+\begin{example}{Fractional exponents}{c2b-muir-frac}
+For $a,b,c>0$ with $abc=1$, prove $a^2+b^2+c^2\ge a+b+c$.
+\tcblower
+\begin{solution}
+The two sides have degrees $2$ and $1$; multiply the right side by $(abc)^{1/3}=1$. Then $a\cdot(abc)^{1/3}$ has exponent
+vector $(\frac43,\frac13,\frac13)$, and the claim reads $3[2,0,0]\ge3[\frac43,\frac13,\frac13]$. Since $2\ge\frac43$,
+$2\ge\frac53$ and the totals are both $2$, $(2,0,0)\succ(\frac43,\frac13,\frac13)$, and Muirhead applies.
+Equality at $a=b=c=1$.
+\end{solution}
+\end{example}
 
 \subsection*{Exercises}
 \exer{e2-23}\level{$\star$} For $a,b,c>0$ prove $\sym a^4b\ge\sym a^3b^2$.
 \exer{e2-24}\level{$\star\star$} For $a,b,c>0$ with $abc=1$, prove $a^3+b^3+c^3\ge ab+bc+ca$.
-\exer{e2-25}\level{$\star$} Compute $D=a^3b+b^3c+c^3a-(a^2b^2+b^2c^2+c^2a^2)$ at $(1,2,3)$, at $(3,2,1)$ and at $(2,\frac15,1)$. What do you conclude?
+\exer{e2-25}\level{$\star$} Compute $D=a^3b+b^3c+c^3a-(a^2b^2+b^2c^2+c^2a^2)$ at $(1,2,3)$, at $(3,2,1)$ and at $(2,\frac15,1)$. What can be concluded?
+\exer{e2-b01}\level{$\star$} For $a,b,c>0$ prove $a^4+b^4+c^4\ge a^2bc+b^2ca+c^2ab$.
+\exer{e2-b02}\level{$\star$} Show that $(4,1,1)$ and $(3,3,0)$ are not comparable under majorisation. Evaluate
+$[4,1,1]-[3,3,0]$ at $(1,1,0)$ and at $(2,1,1)$, and conclude that neither inequality between the two brackets holds in general.
+\exer{e2-b03}\level{$\star$} For $a,b,c>0$ prove $(a+b+c)(a^2+b^2+c^2)\le3(a^3+b^3+c^3)$.
+\exer{e2-b04}\level{$\star\star$} For $a,b,c>0$ with $abc=1$ prove $a^5+b^5+c^5\ge a^2+b^2+c^2$.
+\exer{e2-b05}\level{$\star\star$} (USAMO 1997) For $a,b,c>0$ prove
+$\displaystyle\frac1{a^3+b^3+abc}+\frac1{b^3+c^3+abc}+\frac1{c^3+a^3+abc}\le\frac1{abc}$.
 
 %=====================================================
-\section{Homogenisation}
-A constraint like $a+b+c=1$ or $abc=1$ lets you insert factors that make every term the same degree.
-The homogeneous inequality is then usually a Schur/Muirhead/AM--GM statement.
+\section{Homogenisation}\label{sec:c2b-homog}
+\index{homogenisation}
+
+\textbf{Why homogenise?} Muirhead, Schur and the symmetric forms of AM--GM all compare expressions of the \emph{same
+degree}. A constraint such as $a+b+c=1$ or $abc=1$ hides this: the inequality is homogeneous ``in disguise'', and the
+constraint carries the missing scale. Homogenising makes the hidden degrees visible again.
+
+\textbf{How.} If the constraint is $g(a,b,c)=1$ with $g$ homogeneous of degree $d$, replace every term $T$ of degree $k$
+by $T\cdot g^{(m-k)/d}$, where $m$ is the largest degree present. Since $g=1$, nothing changes on the constraint
+surface, but now every term has degree $m$. With $a+b+c=1$, constants become $(a+b+c)^m$; with $abc=1$, a term of degree
+$k$ is multiplied by $(abc)^{(m-k)/3}$.
+
+\begin{insight}
+A homogeneous inequality of degree $d$ is unchanged by the scaling $(a,b,c)\mapsto(\lambda a,\lambda b,\lambda c)$:
+both sides are multiplied by $\lambda^d$. A constraint of the form $g=1$ selects one representative of each scaling
+class. Homogenising therefore loses nothing and gains a great deal: the inequality becomes a statement about
+\emph{shapes} of triples, and the standard symmetric tools apply.
+\end{insight}
 
 \begin{example}{IMO 1984, Problem 1}{imo84}
 $a,b,c\ge0$ with $a+b+c=1$. Prove $0\le ab+bc+ca-2abc\le\frac7{27}$.
@@ -47,7 +161,7 @@ $a,b,c\ge0$ with $a+b+c=1$. Prove $0\le ab+bc+ca-2abc\le\frac7{27}$.
 \begin{solution}
 Homogenise: $ab+bc+ca-2abc=pq-2r$ with $p=1$, and $\frac7{27}=\frac7{27}p^3$. So we need $27pq-54r\le7p^3$.
 By Schur, $9r\ge4pq-p^3$, so $27pq-54r\le27pq-6(4pq-p^3)=3pq+6p^3\le p^3+6p^3=7p^3$, using $q\le\frac{p^2}{3}$.
-For the left inequality, $pq\ge9r\ge2r$. Equality on the right at $a=b=c=\frac13$.
+For the left inequality, $pq\ge9r\ge2r$. Equality on the right at $a=b=c=\frac13$; on the left at $(1,0,0)$ and its permutations.
 \end{solution}
 \end{example}
 
@@ -57,33 +171,144 @@ $a,b,c>0$, $abc=1$. Prove $\displaystyle\cyc\frac{1}{a+b+1}\le1$.
 \begin{solution}
 Put $a=x^3,b=y^3,c=z^3$ with $xyz=1$. Since $x^3+y^3\ge xy(x+y)$ (it is $(x+y)(x-y)^2\ge0$),
 \[a+b+1\ge xy(x+y)+xyz=xy(x+y+z),\qquad\text{so}\qquad\frac1{a+b+1}\le\frac{1}{xy(x+y+z)}=\frac{z}{x+y+z}.\]
-Summing cyclically gives $\le1$.
+Summing cyclically gives $\le1$. Equality at $a=b=c=1$.
+\end{solution}
+\end{example}
+
+\subsection*{The substitution $a=\frac xy$, $b=\frac yz$, $c=\frac zx$}
+\index{substitution!$a=x/y$, $b=y/z$, $c=z/x$}
+The constraint $abc=1$ can also be removed altogether. Every positive triple with $abc=1$ can be written as
+\[ a=\frac xy,\qquad b=\frac yz,\qquad c=\frac zx\qquad(x,y,z>0) \]
+(take $x=1$, $y=\frac1a$, $z=\frac1{ab}$). The new inequality in $x,y,z$ is automatically homogeneous of degree $0$, and
+it has no constraint at all. Variants such as $a=\frac{x^2}{yz}$, $b=\frac{y^2}{zx}$, $c=\frac{z^2}{xy}$ also satisfy
+$abc=1$ and are useful when the problem is symmetric rather than cyclic.
+
+\begin{example}{IMO 2000, Problem 2}{c2b-imo2000}
+Let $a,b,c>0$ with $abc=1$. Prove $\displaystyle\Big(a-1+\frac1b\Big)\Big(b-1+\frac1c\Big)\Big(c-1+\frac1a\Big)\le1$.
+\tcblower
+\begin{solution}
+Write $a=\frac xy$, $b=\frac yz$, $c=\frac zx$. Then $a-1+\frac1b=\frac xy-1+\frac zy=\frac{x-y+z}{y}$, and similarly
+for the other factors, so the claim becomes
+\[ (x-y+z)(y-z+x)(z-x+y)\ \le\ xyz. \]
+At most one factor on the left is negative: if, say, $x-y+z<0$ and $y-z+x<0$, adding gives $2x<0$. If exactly one is
+negative, the left side is negative and we are done. If none is negative, this is the classical inequality
+$xyz\ge(x+y-z)(y+z-x)(z+x-y)$, which is Schur's inequality with $t=1$ (Theorem~\ref{thm:schur}) after expanding.
+Equality holds when $x=y=z$, that is, at $a=b=c=1$.
+\end{solution}
+\end{example}
+
+\begin{example}{A disguised Nesbitt}{c2b-xyz-nesbitt}
+Let $a,b,c>0$ with $abc=1$. Prove $\displaystyle\cyc\frac1{a(b+1)}\ge\frac32$.
+\tcblower
+\begin{solution}
+With $a=\frac xy$, $b=\frac yz$: $a(b+1)=\frac xy\cdot\frac{y+z}{z}=\frac{x(y+z)}{yz}$, so the $a$-term is
+$\frac{yz}{x(y+z)}$. Now put $u=\frac1x$, $v=\frac1y$, $w=\frac1z$: since $\frac{yz}{y+z}=\frac1{v+w}$,
+\[ \frac{yz}{x(y+z)}=\frac{u}{v+w}, \qquad\text{and the claim is}\qquad \frac u{v+w}+\frac v{w+u}+\frac w{u+v}\ge\frac32, \]
+which is Nesbitt's inequality\index{Nesbitt's inequality}. Equality at $u=v=w$, that is, at $a=b=c=1$.
 \end{solution}
 \end{example}
 
 \subsection*{Exercises}
 \exer{e2-26}\level{$\star\star$} $a,b,c>0$ with $a+b+c=1$. Prove $\displaystyle a^2+b^2+c^2+9abc\ \ge\ 2(ab+bc+ca)$.
 \exer{e2-27}\level{$\star\star$} $a,b,c>0$ with $abc=1$. Prove $\displaystyle\cyc\frac{ab}{a^5+b^5+ab}\le1$ (IMO shortlist 1996).
+\exer{e2-b06}\level{$\star$} $a,b,c>0$ with $a+b+c=1$. Prove $\big(\frac1a-1\big)\big(\frac1b-1\big)\big(\frac1c-1\big)\ge8$.
+\exer{e2-b07}\level{$\star$} $a,b,c>0$ with $abc=1$. Prove the identity $\displaystyle\frac1{1+a+ab}+\frac1{1+b+bc}+\frac1{1+c+ca}=1$.
+\exer{e2-b08}\level{$\star\star$} (IMO 1995) $a,b,c>0$ with $abc=1$. Prove $\displaystyle\cyc\frac1{a^3(b+c)}\ge\frac32$.
+\exer{e2-b09}\level{$\star\star$} $a,b,c\ge0$ with $a+b+c=1$. Prove $7(ab+bc+ca)\le2+9abc$.
 
 %=====================================================
-\section{Normalisation}
-If $f$ is homogeneous, $f(a,b,c)\ge0$ for all positive triples iff it holds on any convenient ``slice'':
-$a+b+c=3$, or $abc=1$, or $a^2+b^2+c^2=3$, or $\max=1$. Choose the slice that makes the expression
-simplest; with $a+b+c=3$, terms like $b+c$ become $3-a$, turning a cyclic sum into $\sum f(a)$.
-Examples~\ref{ex:usamo03} (USAMO 2003) and Exercise~\exref{e2-09} (Japan 1997) are typical.
+\section{Normalisation}\label{sec:c2b-normal}
+\index{normalisation}
+
+Normalisation is homogenisation run backwards. If $f$ is homogeneous, $f(a,b,c)\ge0$ for all positive triples iff it holds
+on any convenient ``slice'': $a+b+c=3$, or $abc=1$, or $a^2+b^2+c^2=3$, or $\max=1$, or one variable equal to $1$.
+Choose the slice that makes the expression simplest; with $a+b+c=3$, terms like $b+c$ become $3-a$, turning a cyclic
+sum into $\sum f(a)$. Examples~\ref{ex:usamo03} (USAMO 2003) and Exercise~\exref{e2-09} (Japan 1997) are typical.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[->] (0,0)--(4.3,0) node[right] {$a$};
+  \draw[->] (0,0)--(0,3.6) node[above] {$b$};
+  \foreach \ang in {12,30,45,60,75} \draw[gray!70] (0,0)--(\ang:4.4);
+  \draw[NavyBlue!80!black,very thick] (2.6,0)--(0,2.6) node[left] {\small$a+b=2.6$};
+  \draw[BrickRed,very thick,domain=0.36:3.8,samples=60] plot (\x,{1.3/\x});
+  \node[BrickRed] at (3.6,0.7) {\small$ab=1.3$};
+  \fill (45:1.84) circle (1.8pt);
+  \fill (45:1.61) circle (1.8pt);
+  \node[gray!60!black] at (60:4.0) [right] {\small ray $\{\lambda(a,b)\}$};
+\end{tikzpicture}
+\caption{For a homogeneous $f$, the sign of $f$ is constant along each ray from the origin. Any slice that meets every
+ray exactly once (the line $a+b=\text{const}$, the hyperbola $ab=\text{const}$, \dots) therefore sees every sign that $f$ takes.}
+\label{fig:c2b-rays}
+\end{figure}
+
+\begin{insight}
+If $f(\lambda a,\lambda b,\lambda c)=\lambda^df(a,b,c)$ for $\lambda>0$, then $f$ has the same sign at every point of the
+ray through $(a,b,c)$. A slice such as $a+b+c=3$ meets each ray once (Figure~\ref{fig:c2b-rays}), so checking $f\ge0$ on
+the slice is the same as checking it everywhere. Normalisation is free: it costs no generality, and it can remove a
+variable, turn a cyclic sum into a sum of one-variable functions, or make a tangent line available.
+\end{insight}
+
+\begin{strategy}[Choosing the slice]
+\begin{tabular}{@{}p{4.3cm}p{10.6cm}@{}}
+$a+b+c=3$ & denominators $b+c$, $2a+b+c$; tangent line trick at $a=1$\\
+$abc=1$ & AM--GM, products, the substitution $a=\frac xy$ \\
+$a^2+b^2+c^2=3$ & terms involving $\sqrt{a^2+b^2+c^2}$ or power means\\
+one variable $=1$ & two-variable homogeneous inequalities become one-variable polynomials
+\end{tabular}
+\end{strategy}
 
 \begin{example}{Normalise, then tangent line}{japan}
 Prove Japan 1997: $\displaystyle\cyc\frac{(b+c-a)^2}{a^2+(b+c)^2}\ge\frac35$. (This is Exercise~\exref{e2-09}; here is the plan.)
 \tcblower
 Set $a+b+c=3$. The $a$-term becomes $f(a)=\frac{(3-2a)^2}{2a^2-6a+9}$. Find the tangent line at $a=1$, then factor
-$f(a)-T(a)$; you should obtain $\frac{18(a-1)^2(2a+1)}{25(2a^2-6a+9)}$. The full write-up is in the solutions.
+$f(a)-T(a)$; the result is $\frac{18(a-1)^2(2a+1)}{25(2a^2-6a+9)}$. The full write-up is in the solutions. Equality at $a=b=c$.
 \end{example}
+
+\begin{example}{Nesbitt by normalisation}{c2b-norm-nesbitt}
+For $a,b,c>0$ prove $\displaystyle\frac a{b+c}+\frac b{c+a}+\frac c{a+b}\ge\frac32$.
+\tcblower
+\begin{solution}
+The left side is homogeneous of degree $0$, so set $a+b+c=3$. The sum becomes $\sum f(a)$ with $f(a)=\frac a{3-a}$ on
+$(0,3)$. The tangent line at $a=1$ is $T(a)=\frac12+\frac34(a-1)=\frac{3a-1}4$, and
+\[ f(a)-T(a)=\frac{4a-(3a-1)(3-a)}{4(3-a)}=\frac{3(a-1)^2}{4(3-a)}\ \ge\ 0. \]
+Summing, $\sum f(a)\ge\sum\frac{3a-1}{4}=\frac{9-3}{4}=\frac32$. Equality at $a=b=c$.
+\end{solution}
+\end{example}
+
+\begin{example}{Two variables: set one of them to $1$}{c2b-norm-two}
+For real $a,b$ prove $(a+b)^4\le8(a^4+b^4)$.
+\tcblower
+\begin{solution}
+If $b=0$ the claim is $a^4\le8a^4$. Otherwise divide by $b^4$ and put $t=\frac ab$: we need
+$8(t^4+1)-(t+1)^4\ge0$. Expanding,
+\[ 8t^4+8-(t^4+4t^3+6t^2+4t+1)=7t^4-4t^3-6t^2-4t+7=(t-1)^2(7t^2+10t+7), \]
+and $7t^2+10t+7$ has discriminant $100-196<0$, so it is positive. Equality at $t=1$, that is, at $a=b$.
+\end{solution}
+\end{example}
+
+\begin{warning}
+Normalisation needs homogeneity. $a^2+b^2+c^2\ge a+b+c$ holds when $abc=1$ (Example~\ref{ex:c2b-muir-frac}), but
+it is \emph{not} homogeneous, and it fails for general positive triples (Exercise~\exref{e2-b13}).
+\end{warning}
 
 \subsection*{Exercises}
 \exer{e2-28}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^3+b^3+c^3}{3}\ge\left(\frac{a^2+b^2+c^2}{3}\right)^{3/2}$ by normalising $a^2+b^2+c^2=3$.
+\exer{e2-b10}\level{$\star$} For $a,b\ge0$ prove $(a+b)^3\le4(a^3+b^3)$ by normalising $a+b=2$.
+\exer{e2-b11}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\cyc\frac{a(b+c)}{a^2+(b+c)^2}\le\frac65$.
+\exer{e2-b12}\level{$\star$} For $a,b>0$ prove $\dfrac{a^3}b+\dfrac{b^3}a\ge a^2+b^2$ by setting $b=1$.
+\exer{e2-b13}\level{$\star$} Find positive $a,b,c$ with $a^2+b^2+c^2<a+b+c$, and explain why this does not contradict
+Example~\ref{ex:c2b-muir-frac}.
+\exer{e2-b14}\level{$\star\star\star$} For $a,b,c>0$ prove $(a+b+c)^5\ge81\,abc\,(a^2+b^2+c^2)$.
 
 %=====================================================
-\section{Stolarsky's Theorem}
+\section{Stolarsky's Theorem}\label{sec:c2b-stolarsky}
+\index{Stolarsky's theorem}
+
+Many triangle inequalities are symmetric polynomials of degree $3$ in the sides. A remarkable fact makes all of them
+routine: such an inequality holds for every triangle as soon as it holds for \emph{three} particular triangles.
+The reason is a dimension count, explained after the proof.
 
 \begin{theorem}{Stolarsky, 1971: cubic triangle inequalities}{stolarsky}
 Let $F(a,b,c)$ be a symmetric homogeneous polynomial of degree $3$. Then $F(a,b,c)\ge0$ for
@@ -99,10 +324,32 @@ whose values at $(1,0,0),(1,1,0),(1,1,1)$ are $(1,0,0)$, $(0,2,0)$, $(0,0,1)$. H
 \[ G=G(1,0,0)\,S+\tfrac12G(1,1,0)\,T+G(1,1,1)\,U, \]
 a non-negative combination of non-negative functions (Schur, AM--GM, product). \qed
 
+The same argument, applied directly to $F$ instead of $G$, gives a version without any triangle condition.
+
+\begin{theorem}{Three-point test for non-negative variables}{c2b-cubic3}
+Let $F$ be a symmetric homogeneous cubic. Then $F(a,b,c)\ge0$ for all $a,b,c\ge0$ if and only if
+\[ F(1,1,1)\ge0,\qquad F(1,1,0)\ge0,\qquad F(1,0,0)\ge0. \]
+Indeed $F=F(1,0,0)\,S+\frac12F(1,1,0)\,T+F(1,1,1)\,U$ with $S,T,U$ as above. Equality cases come from those of
+Schur ($a=b=c$, or two equal and the third $0$), of $T$ ($a=b=c$, or two of them $0$) and of $U$ (some variable $0$).
+\end{theorem}
+
+\begin{insight}
+Why can three numbers decide infinitely many cases? A symmetric cubic is $x\,\sum a^3+y\sym a^2b+z\,abc$: only three
+coefficients, so $F$ is pinned down by three values. The miracle is the choice of basis: $S$, $T$, $U$ are each
+non-negative, and each vanishes at two of the three test points. The test values are then exactly the coordinates of
+$F$ in this basis, and non-negative coordinates in a basis of non-negative functions give a non-negative function.
+For degree $4$ there are four coefficients and three points no longer suffice (Exercise~\exref{e2-b17}).
+\end{insight}
+
+\begin{history}
+K.~B.~Stolarsky published this criterion in 1971 in the \emph{American Mathematical Monthly}, in a note on cubic
+triangle inequalities.
+\end{history}
+
 \begin{strategy}[Three-point test]
-For a symmetric cubic triangle inequality you need only check the equilateral triangle $(1,1,1)$ and the two
+For a symmetric cubic triangle inequality, check only the equilateral triangle $(1,1,1)$ and the two
 degenerate ``triangles'' $(1,1,0)$ and $(2,1,1)$. For symmetric cubics in non-negative reals (no triangle condition)
-the analogous test points are $(1,1,1)$, $(1,1,0)$, $(1,0,0)$.
+the test points are $(1,1,1)$, $(1,1,0)$, $(1,0,0)$. A non-cubic inequality must first be brought to this form.
 \end{strategy}
 
 \begin{example}{}{stol-ex}
@@ -111,34 +358,167 @@ For triangle sides prove $2(a+b+c)(a^2+b^2+c^2)\ge3(a^3+b^3+c^3+3abc)$.
 \begin{solution}
 $F=2(a+b+c)(a^2+b^2+c^2)-3(a^3+b^3+c^3+3abc)$. Then $F(1,1,1)=18-18=0$, $F(1,1,0)=8-6=2$, $F(2,1,1)=48-48=0$.
 All $\ge0$, so the inequality holds for all triangles. Note $F(3,1,1)=110-114<0$: the triangle condition is essential.
+Equality for the equilateral triangle (and in the degenerate limit $(2,1,1)$).
+\end{solution}
+\end{example}
+
+\begin{example}{A best constant}{c2b-stol-k4}
+Find the largest $k$ such that $(a+b+c)^3\ge k(a^3+b^3+c^3)$ for the sides of every triangle.
+\tcblower
+\begin{solution}
+Let $F_k=(a+b+c)^3-k(a^3+b^3+c^3)$. The three test values are
+\[ F_k(1,1,1)=27-3k,\qquad F_k(1,1,0)=8-2k,\qquad F_k(2,1,1)=64-10k, \]
+which are all $\ge0$ exactly when $k\le4$. So $k=4$ is the answer. For $k=4$ the proof of Stolarsky's theorem gives
+$G=\frac12\cdot24\,T+8\cdot15\,U=12T+120U>0$ for $x,y,z>0$, so for every genuine triangle the inequality is strict:
+$(a+b+c)^3>4(a^3+b^3+c^3)$. Equality is approached only by the degenerate triangle $(1,1,0)$.
+\end{solution}
+\end{example}
+
+\begin{example}{Schur in disguise}{c2b-stol-schur}
+For $a,b,c\ge0$ prove $4(a^3+b^3+c^3)+15abc\ge(a+b+c)^3$.
+\tcblower
+\begin{solution}
+With $F=4\sum a^3+15abc-(a+b+c)^3$: $F(1,1,1)=12+15-27=0$, $F(1,1,0)=8-8=0$, $F(1,0,0)=4-1=3$. By
+Theorem~\ref{thm:c2b-cubic3}, $F=3S\ge0$; it is three times Schur's inequality. Equality at $a=b=c$ and at
+$(t,t,0)$ and its permutations, exactly the equality cases of Schur.
 \end{solution}
 \end{example}
 
 \subsection*{Exercises}
 \exer{e2-29}\level{$\star\star$} (IMO 1964) For triangle sides prove $a^2(b+c-a)+b^2(c+a-b)+c^2(a+b-c)\le3abc$, using Stolarsky.
 \exer{e2-30}\level{$\star$} Use the three-point test to decide whether $a^3+b^3+c^3+5abc\ge \sym a^2b$ holds for (a) all non-negative reals, (b) all triangles.
+\exer{e2-b15}\level{$\star$} For triangle sides prove $\sym a^2b\ge a^3+b^3+c^3+2abc$ by the three-point test, and identify the
+difference as a product of three linear factors.
+\exer{e2-b16}\level{$\star\star$} Find the largest $m$ such that $\sym a^2b\ge m(a^3+b^3+c^3)$ for the sides of every triangle.
+\exer{e2-b17}\level{$\star\star\star$} Let $F=4\sum a^4-5\sym a^3b+2\sum a^2b^2+4abc(a+b+c)$. Show that
+$F(1,1,1)=F(1,1,0)=0$ and $F(1,0,0)>0$, yet $F(4,4,1)<0$. (Three test points do not suffice in degree $4$.)
+\exer{e2-b18}\level{$\star$} Prove $(a+b)(b+c)(c+a)\ge8abc$ for $a,b,c\ge0$ by Theorem~\ref{thm:c2b-cubic3}.
 
 %=====================================================
-\section{Methods for Symmetric Inequalities}
+\section{Methods for Symmetric Inequalities}\label{sec:c2b-symmetric}
 
-\subsection*{The SOS (sum of squares) method}
-Write $f(a,b,c)=S_a(b-c)^2+S_b(c-a)^2+S_c(a-b)^2$. Then $f\ge0$ if either
+Symmetric inequalities with equality at $a=b=c$ are the most common type in olympiads. Each method below exploits
+symmetry differently: SOS measures the distance from $a=b=c$ through the squares $(a-b)^2$; $pqr$ and $uvw$ rewrite the
+problem in the symmetric functions $p,q,r$; mixing variables moves the variables towards each other step by step.
+
+\subsection*{The SOS (sum of squares) method}\index{SOS method}
+\textbf{Idea.} A symmetric expression that vanishes at $a=b=c$ is ``made of'' the differences $a-b$, $b-c$, $c-a$.
+The SOS method writes it as
+\[ f(a,b,c)=S_a(b-c)^2+S_b(c-a)^2+S_c(a-b)^2 \]
+and then shows that the coefficients, although not necessarily all positive, are positive \emph{enough}.
+Then $f\ge0$ if any of the following holds:
 \begin{enumerate}
 \item $S_a,S_b,S_c\ge0$; or
-\item $a\ge b\ge c$, $\ S_b\ge0$, $\ S_a+S_b\ge0$, $\ S_c+S_b\ge0$.
+\item $a\ge b\ge c$, $\ S_b\ge0$, $\ S_a+S_b\ge0$, $\ S_c+S_b\ge0$; or
+\item $a\ge b\ge c$, $\ S_a\ge0$, $\ S_c\ge0$, $\ S_a+2S_b\ge0$, $\ S_c+2S_b\ge0$; or
+\item $a\ge b\ge c>0$, $\ S_b\ge0$, $\ S_c\ge0$, $\ a^2S_b+b^2S_a\ge0$.
 \end{enumerate}
 \textit{Proof of (2).} Since $a-c=(a-b)+(b-c)$ with both parts $\ge0$, $(a-c)^2\ge(a-b)^2+(b-c)^2$. With $S_b\ge0$,
 $f\ge(S_a+S_b)(b-c)^2+(S_b+S_c)(a-b)^2\ge0$. \qed
+
+\textit{Proof of (4).} For $a\ge b\ge c>0$, $\frac{a-c}{b-c}\ge\frac ab$ (cross-multiply: it is $c(a-b)\ge0$), so with
+$S_b\ge0$,
+\[ S_a(b-c)^2+S_b(a-c)^2\ \ge\ (b-c)^2\,\frac{b^2S_a+a^2S_b}{b^2}\ \ge\ 0, \]
+and $S_c(a-b)^2\ge0$. \qed
+
+Criterion (3) is Exercise~\exref{e2-b19}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[->] (-0.5,0)--(8.5,0);
+  \foreach \x/\l in {1/c,3.2/b,7.2/a} {\fill (\x,0) circle (2pt); \node[below=3pt] at (\x,0) {$\l$};}
+  \draw[|-|,thick,ForestGreen!60!black] (1,0.3)--(3.2,0.3) node[midway,above] {$b-c$};
+  \draw[|-|,thick,ForestGreen!60!black] (3.2,0.3)--(7.2,0.3) node[midway,above] {$a-b$};
+  \draw[|-|,thick,BrickRed] (1,-0.7)--(7.2,-0.7) node[midway,below] {$a-c=(a-b)+(b-c)$};
+  \node[align=left,anchor=west] at (0,1.6) {\small long gap dominates: $(a-c)^2\ge(a-b)^2+(b-c)^2$,\quad
+     $(a-c)^2\le2\big((a-b)^2+(b-c)^2\big)$,\quad $\dfrac{a-c}{b-c}\ge\dfrac ab$};
+\end{tikzpicture}
+\caption{The SOS criteria all rest on comparing the long gap $a-c$ with the two short gaps when $a\ge b\ge c$. A
+negative coefficient $S_b$ attached to the long gap can be absorbed by the other two terms.}
+\label{fig:c2b-sos}
+\end{figure}
+
+\begin{insight}
+Why is $S_b$ special when $a\ge b\ge c$? The square $(c-a)^2$ belongs to the \emph{longest} gap
+(Figure~\ref{fig:c2b-sos}), so it dominates the other two squares. If $S_b\ge0$, its term is generous enough to pay
+for negative $S_a$ or $S_c$, as long as the sums $S_a+S_b$, $S_c+S_b$ stay non-negative (criterion 2). If $S_b<0$, the
+upper bound $(a-c)^2\le2\big((a-b)^2+(b-c)^2\big)$ shows how much damage it can do (criterion 3). So the method asks
+for positivity only ``on average'', weighted by how long each gap is.
+\end{insight}
 
 \textbf{Basic SOS identities} (all verified symbolically):
 \begin{align*}
 a^2+b^2+c^2-ab-bc-ca&=\tfrac12\cyc(a-b)^2,\\
 a^3+b^3+c^3-3abc&=\tfrac12(a+b+c)\cyc(a-b)^2,\\
 (a+b)(b+c)(c+a)-8abc&=\cyc c(a-b)^2,\\
-\cyc\frac a{b+c}-\frac32&=\cyc\frac{(a-b)^2}{2(a+c)(b+c)}.
+\cyc\frac a{b+c}-\frac32&=\cyc\frac{(a-b)^2}{2(a+c)(b+c)},\\
+\cyc x_a(a-b)(a-c)&=\tfrac12\cyc(x_b+x_c-x_a)(b-c)^2.
 \end{align*}
+The last identity, valid for any weights $x_a,x_b,x_c$, follows from $(a-b)(a-c)=\frac12\big[(a-b)^2+(a-c)^2-(b-c)^2\big]$.
+It converts every ``Schur-like'' sum into SOS form.
 
-\subsection*{The $pqr$ / $uvw$ method}
+\begin{example}{Schur by SOS}{c2b-sos-schur}
+For $a,b,c\ge0$ prove $a(a-b)(a-c)+b(b-a)(b-c)+c(c-a)(c-b)\ge0$.
+\tcblower
+\begin{solution}
+By the last identity with $x_a=a$: $S_a=\frac{b+c-a}2$, $S_b=\frac{c+a-b}2$, $S_c=\frac{a+b-c}2$. Let $a\ge b\ge c$.
+Then $S_b\ge0$, $S_a+S_b=c\ge0$ and $S_c+S_b=a\ge0$, so criterion (2) applies. (Criterion (1) fails: $S_a<0$ is
+possible.) Equality at $a=b=c$, and at $(t,t,0)$ and its permutations.
+\end{solution}
+\end{example}
+
+\begin{example}{A weighted Schur sum}{c2b-sos-weighted}
+For $a,b,c>0$ prove $\displaystyle\cyc\frac{a^2+bc}{b+c}\ge a+b+c$.
+\tcblower
+\begin{solution}
+Since $\frac{a^2+bc}{b+c}-a=\frac{a^2+bc-ab-ac}{b+c}=\frac{(a-b)(a-c)}{b+c}$, the claim is $\cyc x_a(a-b)(a-c)\ge0$ with
+$x_a=\frac1{b+c}$, so $S_a=\frac12(x_b+x_c-x_a)$. If $a\ge b\ge c$ then $b+c\le c+a\le a+b$, so $x_a\ge x_b\ge x_c>0$.
+Hence $S_b=\frac12(x_a+x_c-x_b)\ge0$, $S_a+S_b=x_c\ge0$, $S_c+S_b=x_a\ge0$: criterion (2). Equality at $a=b=c$.
+\end{solution}
+\end{example}
+
+\begin{example}{Two SOS forms combined}{c2b-sos-mixed}
+For $a,b,c\ge0$, no two of them zero, prove $\displaystyle\frac{a^2+b^2+c^2}{ab+bc+ca}+\frac{8abc}{(a+b)(b+c)(c+a)}\ge2$.
+\tcblower
+\begin{solution}
+Write $q=ab+bc+ca$ and $P=(a+b)(b+c)(c+a)$. From the identities above,
+\[ \frac{a^2+b^2+c^2}{q}-1=\cyc\frac{(a-b)^2}{2q},\qquad 1-\frac{8abc}{P}=\cyc\frac{c(a-b)^2}{P}. \]
+Subtracting, the left side minus $2$ equals $\sum S_c(a-b)^2$ with $S_c=\frac{P-2cq}{2qP}=\frac{N_c}{2qP}$, where
+\[ N_c=c(a^2+b^2)+ab(a+b)-c^2(a+b), \]
+and $N_a,N_b$ are obtained by cycling. Let $a\ge b\ge c$. A direct expansion gives
+\[ N_b=(a-b)(ab+bc+ca)+c^2(a+b)\ge0, \]
+\[ N_a+N_b=2c^2(a+b)\ge0,\qquad N_b+N_c=2a^2(b+c)\ge0, \]
+so criterion (2) holds. ($N_a$ itself can be negative, for instance at $(3,1,1)$.) For equality, criterion (2) leaves
+$\frac{2c^2(a+b)(b-c)^2+2a^2(b+c)(a-b)^2}{2qP}=0$, forcing $a=b$ and then $c=0$ or $c=b$. Equality at $a=b=c$ and at
+$(t,t,0)$ and its permutations.
+\end{solution}
+\end{example}
+
+\subsection*{The $pqr$ / $uvw$ method}\index{pqr method}\index{uvw method}
+\textbf{Idea.} Every symmetric polynomial in $a,b,c$ is a polynomial in
+\[ p=a+b+c,\qquad q=ab+bc+ca,\qquad r=abc. \]
+Rewriting in $p,q,r$ collapses the symmetry: three variables tied by permutations become three independent-looking
+numbers, and with a normalisation ($p$ fixed, say) only $q$ and $r$ remain. The dictionary:
+\begin{align*}
+a^2+b^2+c^2&=p^2-2q, & a^3+b^3+c^3&=p^3-3pq+3r,\\
+a^2b^2+b^2c^2+c^2a^2&=q^2-2pr, & \textstyle\sym a^2b&=pq-3r,\\
+(a+b)(b+c)(c+a)&=pq-r, & a^4+b^4+c^4&=p^4-4p^2q+2q^2+4pr.
+\end{align*}
+For $a,b,c\ge0$ the basic constraints are
+\[ p^2\ge3q,\qquad q^2\ge3pr,\qquad pq\ge9r,\qquad p^3\ge27r,\qquad r\ge\frac{p(4q-p^2)}9\ \ \text{(Schur)}. \]
+
+\begin{example}{A case split on $q$}{c2b-pqr-split}
+$a,b,c\ge0$ with $a+b+c=1$. Prove $a^3+b^3+c^3+6abc\ge\frac14$.
+\tcblower
+\begin{solution}
+With $p=1$: $a^3+b^3+c^3+6abc=1-3q+9r$. If $q\le\frac14$, then $1-3q+9r\ge1-\frac34=\frac14$ because $r\ge0$. If
+$q>\frac14$, Schur gives $9r\ge4q-1$, so $1-3q+9r\ge q>\frac14$. Equality needs $q=\frac14$ and $r=0$: some variable
+is $0$, say $c$, and then $a+b=1$, $ab=\frac14$. Equality at $(\frac12,\frac12,0)$ and its permutations (not at
+$a=b=c$, where the left side is $\frac13$).
+\end{solution}
+\end{example}
+
 \begin{theorem}{$uvw$ principle}{uvw}
 Fix $p=a+b+c$ and $q=ab+bc+ca$. The set of values $r=abc$ taken by non-negative reals $a,b,c$ with these $p,q$ is a closed
 interval, and its endpoints are attained when \emph{two of the variables are equal} or \emph{one variable is $0$}.
@@ -147,6 +527,40 @@ whenever $a=b$ and whenever $c=0$.
 \end{theorem}
 \textit{Reason.} $a,b,c$ are the roots of $t^3-pt^2+qt-r$. Varying $r$ shifts the graph vertically; three non-negative roots
 persist until a double root appears (two variables equal) or a root reaches $0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6.2cm,xmin=0,xmax=3.6,ymin=4.6,ymax=7.1,axis lines=left,
+  xlabel={$t$},ylabel={$y$},xtick={1,2,3},ytick={6},
+  every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+  every axis y label/.style={at={(current axis.north west)},anchor=south}]
+  \addplot[NavyBlue!80!black,very thick,domain=0.3:3.6,samples=120] {x^3-6*x^2+11*x};
+  \addplot[black,thick,domain=0:3.6] {6};
+  \addplot[BrickRed,dashed,thick,domain=0:3.6] {6.3849};
+  \addplot[ForestGreen!60!black,dashed,thick,domain=0:3.6] {5.6151};
+  \addplot[only marks,mark=*,mark size=1.8pt] coordinates {(1,6) (2,6) (3,6)};
+  \addplot[only marks,mark=*,mark size=2pt,BrickRed] coordinates {(1.4226,6.3849) (3.1547,6.3849)};
+  \addplot[only marks,mark=*,mark size=2pt,ForestGreen!60!black] coordinates {(2.5774,5.6151) (0.8453,5.6151)};
+  \node[BrickRed,anchor=south west,font=\small] at (axis cs:1.6,6.39) {$r_{\max}$: $a=b\le c$};
+  \node[ForestGreen!60!black,anchor=north west,font=\small] at (axis cs:0.95,5.6) {$r_{\min}$: $a\le b=c$};
+  \node[anchor=south west,font=\small] at (axis cs:0.03,6.0) {$r=6$};
+\end{axis}
+\end{tikzpicture}
+\caption{The roots of $t^3-pt^2+qt-r$ are where the curve $y=t^3-pt^2+qt$ meets the horizontal line $y=r$ (here $p=6$,
+$q=11$; for $r=6$ the roots are $1,2,3$). Three positive roots survive exactly while the line stays between the local minimum and the local maximum;
+at either extreme two roots merge. If the local minimum were below $0$, the lower end would instead be $r=0$, a root at $t=0$.}
+\label{fig:c2b-uvw}
+\end{figure}
+
+\begin{insight}
+Figure~\ref{fig:c2b-uvw} is the whole proof of the $uvw$ principle. Fixing $p$ and $q$ fixes the curve
+$y=t^3-pt^2+qt$; the triples $(a,b,c)$ with those $p,q$ are the triples of intersection points with a horizontal
+line $y=r$. Sliding the line up or down, the three intersections persist until the line touches the curve at a turning
+point (two roots coincide) or the lowest root reaches $t=0$. So the extreme values of $r$ occur only at those
+configurations. An expression linear (or monotone, or concave) in $r$ takes its minimum at an end of the interval,
+which is why checking ``two equal'' and ``one zero'' is enough.
+\end{insight}
 
 \begin{example}{$uvw$ in action}{uvw-ex}
 $a,b,c\ge0$, $a+b+c=3$. Prove $a^2+b^2+c^2+abc\ge4$.
@@ -158,12 +572,285 @@ If $a=b=t$, $c=3-2t$ with $0\le t\le\frac32$: LHS$-4=-2t^3+9t^2-12t+5=(t-1)^2(5-
 \end{solution}
 \end{example}
 
-\subsection*{Mixing variables (SMV)}
-Show that replacing two variables by their mean does not increase the expression (e.g.\ $f(a,b,c)\ge f(\frac{a+b}2,\frac{a+b}2,c)$
-under suitable ordering), then prove the one-variable inequality $f(t,t,c)\ge0$. It is the analytic cousin of $uvw$.
+\begin{example}{Fixing $q$ instead of $p$}{c2b-uvw-q3}
+$a,b,c\ge0$ with $ab+bc+ca=3$. Prove $a+b+c\ge abc+2$.
+\tcblower
+\begin{solution}
+The claim $p-r-2\ge0$ is linear in $r$ with $p,q$ fixed, and it is hardest when $r$ is largest. By the $uvw$ principle
+the maximum of $r$ is attained with two variables equal (the other endpoint type, a zero variable, gives $r=0$, where the
+claim is $p\ge2$, true since $p^2\ge3q=9$). So let $a=b=t$; then $t^2+2tc=3$ forces $c=\frac{3-t^2}{2t}$ with
+$0<t\le\sqrt3$, and
+\[ p-r-2=\frac{3t^2+3}{2t}-\frac{t(3-t^2)}2-2=\frac{t^4-4t+3}{2t}=\frac{(t-1)^2(t^2+2t+3)}{2t}\ge0. \]
+Equality at $a=b=c=1$.
+\end{solution}
+\end{example}
+
+\subsection*{Mixing variables (SMV)}\index{mixing variables}
+\textbf{Idea.} If the expression gets smaller (or at least no larger) when two variables are replaced by their mean,
+then the minimum occurs with those two variables equal, and the problem reduces to one variable. Show
+$f(a,b,c)\ge f(\frac{a+b}2,\frac{a+b}2,c)$ under a suitable ordering, then prove $f(t,t,c)\ge0$. It is the analytic
+cousin of $uvw$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[->] (-0.3,0)--(9.3,0);
+  \fill (1,0) circle (2pt) node[below=3pt] {$c$};
+  \fill (3,0) circle (2pt) node[below=3pt] {$a$};
+  \fill (8,0) circle (2pt) node[below=3pt] {$b$};
+  \fill[BrickRed] (5.5,0) circle (2.3pt) node[below=3pt,BrickRed] {$\frac{a+b}2$};
+  \draw[->,thick,BrickRed] (3,0.25) to[bend left=25] (5.35,0.25);
+  \draw[->,thick,BrickRed] (8,0.25) to[bend right=25] (5.65,0.25);
+  \node[font=\small,align=center] at (5.5,1.15) {sum $a+b$ kept; product rises by $\frac{(a-b)^2}{4}$};
+\end{tikzpicture}
+\caption{One mixing step: two variables move together to their mean. Their sum is unchanged, their product grows by
+$\frac14(a-b)^2$, and the third variable is untouched. If $f$ does not increase under this move, the minimum has $a=b$.}
+\label{fig:c2b-mixing}
+\end{figure}
+
+\begin{example}{IMO 1984 again, by mixing}{c2b-smv-imo84}
+$a,b,c\ge0$, $a+b+c=1$. Prove $ab+bc+ca-2abc\le\frac7{27}$ (compare Example~\ref{ex:imo84}).
+\tcblower
+\begin{solution}
+Write $f=c(a+b)+ab(1-2c)$. Let $c$ be the smallest variable, so $c\le\frac13$ and $1-2c>0$. Replacing $a,b$ by
+$t=\frac{a+b}2$ keeps $c$ and $a+b$ fixed and increases $ab$ to $t^2$ (Figure~\ref{fig:c2b-mixing}); hence
+$f(a,b,c)\le f(t,t,c)$. With $c=1-2t$ and $\frac13\le t\le\frac12$,
+\[ f(t,t,1-2t)=4t^3-5t^2+2t,\qquad \frac7{27}-(4t^3-5t^2+2t)=\Big(t-\frac13\Big)^2\Big(\frac73-4t\Big)\ge0, \]
+since $4t\le2<\frac73$. Equality at $t=\frac13$, i.e.\ $a=b=c=\frac13$.
+\end{solution}
+\end{example}
+
+\subsection*{The $n-1$ equal variable principle}\index{equal variable principle}
+The $uvw$ principle says: for three variables with $p,q$ fixed, the extremes of $r$ occur when two variables are equal or one
+is zero. For $n$ variables the same phenomenon is common: in many symmetric inequalities with a fixed sum, the extreme
+configurations have $n-1$ of the variables equal (or some at the boundary). This suggests a working routine:
+\begin{enumerate}
+\item test $a_1=\dots=a_{n-1}=x$, $a_n=y$ (and configurations with zeros) to find the equality cases and the best constant;
+\item prove the inequality by a method that respects those equality cases (SOS, tangent line, mixing, $uvw$ when $n=3$).
+\end{enumerate}
+\begin{remark}
+For three variables the principle is a theorem: it is exactly Theorem~\ref{thm:uvw}. For $n$ variables, precise
+sufficient conditions are given by V.~Cirtoaje's Equal Variable theorem, which concerns sums $\sum f(a_i)$ with
+$\sum a_i$ and $\sum a_i^k$ fixed. In this book the principle is used only as a guide to equality cases; every proof
+is completed by one of the methods above.
+\end{remark}
+
+\begin{example}{Testing $n-1$ equal variables first}{c2b-ev-test}
+Let $x_1,\dots,x_n\ge0$ with $x_1+\dots+x_n=n$. Prove $\sum x_i^3\ge\sum x_i^2$.
+\tcblower
+\begin{solution}
+\textit{Exploration.} With $n-1$ variables equal to $x$ and one equal to $y=n-(n-1)x$, the difference
+$\sum x_i^3-\sum x_i^2$ vanishes only at $x=y=1$ (for $n=2$ it equals $4(x-1)^2$), so
+equality should be at $x_i=1$ and the tangent line trick is a natural proof.
+\textit{Proof.} For $f(x)=x^3-x^2$ we have $f(1)=0$, $f'(1)=1$, and $f(x)-(x-1)=x^3-x^2-x+1=(x-1)^2(x+1)\ge0$ for $x\ge0$.
+Summing, $\sum f(x_i)\ge\sum(x_i-1)=0$. Equality at $x_1=\dots=x_n=1$.
+\end{solution}
+\end{example}
 
 \subsection*{Exercises}
-\exer{e2-31}\level{$\star$} Prove the four SOS identities above.
+\exer{e2-31}\level{$\star$} Prove the first four SOS identities above (the fifth was derived in the text).
 \exer{e2-32}\level{$\star\star$} For $a,b,c\ge0$ with $a+b+c=3$, prove $ab+bc+ca\le 3$ and $a^2b+b^2c+c^2a+abc\le4$.
 \exer{e2-33}\level{$\star\star$} Use the $uvw$ principle to prove $(a+b+c)^3\ge 27abc$ and identify all equality cases.
+\exer{e2-b19}\level{$\star\star$} Prove SOS criterion (3): if $a\ge b\ge c$, $S_a\ge0$, $S_c\ge0$, $S_a+2S_b\ge0$ and $S_c+2S_b\ge0$,
+then $S_a(b-c)^2+S_b(c-a)^2+S_c(a-b)^2\ge0$.
+\exer{e2-b20}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{(a-b)(a-c)}{a}+\frac{(b-c)(b-a)}{b}+\frac{(c-a)(c-b)}{c}\ge0$.
+\exer{e2-b21}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\cyc\frac{a^2-bc}{b+c}\ge0$.
+\exer{e2-b22}\level{$\star$} Prove the dictionary identities for $\sum a^3$, $\sum a^2b^2$ and $\sum a^4$ in terms of $p,q,r$.
+\exer{e2-b23}\level{$\star\star$} $a,b,c\ge0$ with $a+b+c=3$. Prove $ab+bc+ca-abc\le\frac94$ and find all equality cases.
+\exer{e2-b24}\level{$\star\star\star$} $a,b,c\ge0$ with $ab+bc+ca=3$. Prove $a^3+b^3+c^3+7abc\ge10$.
+\exer{e2-b25}\level{$\star\star$} Reprove Example~\ref{ex:uvw-ex} by mixing variables: with $c=\min(a,b,c)$, show that
+$f(a,b,c)-f(t,t,c)=\frac14(a-b)^2(2-c)$ where $f=a^2+b^2+c^2+abc$, $t=\frac{a+b}2$, and finish.
 
+%=====================================================
+\section{Isolated Fudging and Abel Summation}\label{sec:c2b-local}
+
+Two further tools complete the chapter. Both work \emph{term by term}: the first replaces each fraction by a simpler one
+with a common denominator; the second rewrites a sum of products through partial sums.
+
+\subsection*{Isolated fudging}\index{isolated fudging}
+\textbf{Idea.} To prove $\sum_{\text{cyc}}f(a,b,c)\ge1$ with $f$ homogeneous of degree $0$, look for an exponent $r$ with
+\[ f(a,b,c)\ \ge\ \frac{a^r}{a^r+b^r+c^r}\qquad\text{for all }a,b,c>0. \]
+The right sides add up to exactly $1$, so summing finishes the proof. The bound is ``isolated'': each term is handled
+on its own, with no interaction between terms.
+
+\begin{strategy}[Finding the exponent]
+Equality in the original problem is at $a=b=c$, so the two sides must agree there to first order. Both are homogeneous
+of degree $0$ and symmetric in $b,c$, so their gradients at $(1,1,1)$ have the form $(g,-\frac g2,-\frac g2)$; it is
+enough to match the derivatives in $a$ at $(1,1,1)$. The derivative of $\frac{a^r}{a^r+b^r+c^r}$ there is $\frac{2r}9$.
+\end{strategy}
+
+\begin{example}{IMO 2001, Problem 2}{c2b-imo2001}
+For $a,b,c>0$ prove $\displaystyle\frac a{\sqrt{a^2+8bc}}+\frac b{\sqrt{b^2+8ca}}+\frac c{\sqrt{c^2+8ab}}\ge1$.
+\tcblower
+\begin{solution}
+\textit{Finding $r$.} With $b=c=1$, $\frac{d}{da}\frac{a}{\sqrt{a^2+8}}=\frac{8}{(a^2+8)^{3/2}}$, which is $\frac8{27}$ at
+$a=1$. Matching $\frac{2r}9=\frac8{27}$ gives $r=\frac43$.
+
+\textit{Proving the term bound.} Write $S=a^{4/3}+b^{4/3}+c^{4/3}$. We need $S\ge a^{1/3}\sqrt{a^2+8bc}$, i.e.\
+$S^2-a^{8/3}\ge8a^{2/3}bc$. Now $S^2-a^{8/3}=(S-a^{4/3})(S+a^{4/3})$ and by AM--GM
+\[ S-a^{4/3}=b^{4/3}+c^{4/3}\ge2b^{2/3}c^{2/3},\qquad S+a^{4/3}=a^{4/3}+a^{4/3}+b^{4/3}+c^{4/3}\ge4a^{2/3}b^{1/3}c^{1/3}. \]
+Multiplying, $S^2-a^{8/3}\ge8a^{2/3}bc$. Hence $\frac a{\sqrt{a^2+8bc}}\ge\frac{a^{4/3}}{S}$; summing gives the result.
+Equality at $a=b=c$.
+\end{solution}
+\end{example}
+
+\begin{warning}
+Fudging is a gamble: the exponent is forced by the tangency condition, and the resulting term bound may still be false
+far from $a=b=c$. Always test it at extreme points (one variable tiny, one huge) before trying to prove it.
+\end{warning}
+
+\subsection*{Abel summation}\index{Abel summation}
+\textbf{Idea.} When one factor of $\sum a_ib_i$ is monotone and only the \emph{partial sums} of the other are controlled,
+move the differences onto the monotone factor. This is the discrete analogue of integration by parts, and it already
+appeared in the proof of Karamata's inequality (Theorem~\ref{thm:karamata}).
+
+\begin{lemma}{Abel summation}{c2b-abel}
+Let $B_k=b_1+\dots+b_k$. Then
+\[ \sum_{i=1}^na_ib_i=\sum_{k=1}^{n-1}(a_k-a_{k+1})B_k+a_nB_n. \]
+Consequently, if $a_1\ge a_2\ge\dots\ge a_n\ge0$ and $m\le B_k\le M$ for all $k$, then $a_1m\le\sum a_ib_i\le a_1M$
+(Abel's inequality). Equality in the lemma is an identity; in the consequence, it holds e.g.\ when all $B_k$ equal $m$ (or $M$).
+\end{lemma}
+\textit{Proof.} Substitute $b_i=B_i-B_{i-1}$ ($B_0=0$) and regroup. For the consequence, the coefficients $a_k-a_{k+1}$ and
+$a_n$ are non-negative and add up to $a_1$. \qed
+
+\begin{example}{Partial sums control squares}{c2b-abel-squares}
+Let $x_1\ge x_2\ge\dots\ge x_n\ge0$ and let $y_1,\dots,y_n$ be reals with
+$y_1+\dots+y_k\ge x_1+\dots+x_k$ for every $k$. Prove $\sum x_i^2\le\sum y_i^2$.
+\tcblower
+\begin{solution}
+Let $D_k=(y_1+\dots+y_k)-(x_1+\dots+x_k)\ge0$. Abel summation with $b_i=y_i-x_i$ gives
+\[ \sum x_i(y_i-x_i)=\sum_{k=1}^{n-1}(x_k-x_{k+1})D_k+x_nD_n\ \ge\ 0, \]
+so $\sum x_i^2\le\sum x_iy_i\le\sum\frac{x_i^2+y_i^2}2$, which rearranges to $\sum x_i^2\le\sum y_i^2$.
+Equality forces $x_i=y_i$ for every $i$ (from the last step), and conversely $y=x$ gives equality.
+\end{solution}
+\end{example}
+
+\subsection*{Exercises}
+\exer{e2-b26}\level{$\star$} For $a,b,c>0$ prove $\displaystyle\cyc\frac{a^2}{a^2+2bc}\ge1$ by isolated fudging: find $r$, then prove the term bound.
+\exer{e2-b27}\level{$\star\star$} Prove Nesbitt's inequality by isolated fudging: show that
+$\frac a{b+c}\ge\frac32\cdot\frac{a^{3/2}}{a^{3/2}+b^{3/2}+c^{3/2}}$.
+\exer{e2-b28}\level{$\star$} Show that the naive choice $r=1$ fails in Example~\ref{ex:c2b-imo2001}: find $a,b,c>0$ with
+$\frac a{\sqrt{a^2+8bc}}<\frac a{a+b+c}$.
+\exer{e2-b29}\level{$\star$} Use Abel's inequality to show $0\le1-\frac12+\frac13-\dots\pm\frac1n\le1$ for every $n\ge1$.
+\exer{e2-b30}\level{$\star\star$} (Chebyshev via Abel) If $a_1\ge\dots\ge a_n$ and $b_1\ge\dots\ge b_n$, prove
+$n\sum a_ib_i\ge\big(\sum a_i\big)\big(\sum b_i\big)$.
+
+%=====================================================
+\section{Summary}\label{sec:c2-summary}
+
+This chapter is about \emph{preparing} an inequality so that a standard tool applies. The moves, in the order of the chapter:
+\begin{itemize}
+\item \textbf{Induction} (Example~\ref{ex:bernoulli}): often succeeds only after the statement is \emph{strengthened}
+(Example~\ref{ex:strengthen}).
+\item \textbf{Known inequalities}: AM--GM, Cauchy--Schwarz, H\"older applied after grouping terms well
+(Examples~\ref{ex:group}, \ref{ex:apmo04}).
+\item \textbf{Calculus and the tangent line trick}: for $\sum f(a_i)$ under a linear constraint, compare $f$ with its tangent
+at the equality point (Examples~\ref{ex:tlt1}, \ref{ex:usamo03}).
+\item \textbf{Trigonometric substitutions}: constraints like $xy+yz+zx=1$ or $x+y+z=xyz$ become angle conditions
+(Theorem~\ref{thm:trigsub}, Example~\ref{ex:korea98}).
+\item \textbf{Quadratics}: a quadratic with a non-negative leading coefficient is non-negative iff its discriminant
+is $\le0$ (Theorem~\ref{thm:disc}).
+\item \textbf{Ravi substitution}: triangle sides $a=y+z$, $b=z+x$, $c=x+y$ remove the triangle condition (Theorem~\ref{thm:ravi}).
+\item \textbf{Schur}: the inequality with equality at both $(1,1,1)$ and $(1,1,0)$ (Theorem~\ref{thm:schur}).
+\item \textbf{Majorisation and Karamata}: convex functions prefer spread-out arguments (Theorem~\ref{thm:karamata}).
+\item \textbf{Muirhead}: symmetric sums with more spread-out exponents are larger (Theorem~\ref{thm:muirhead}).
+\item \textbf{Homogenisation and normalisation}: two directions of one idea; a constraint carries the scale of a
+homogeneous inequality (Sections~\ref{sec:c2b-homog}, \ref{sec:c2b-normal}); for $abc=1$, put $a=\frac xy$, $b=\frac yz$, $c=\frac zx$.
+\item \textbf{Stolarsky / three-point test}: symmetric cubics are decided by three values (Theorems~\ref{thm:stolarsky},
+\ref{thm:c2b-cubic3}).
+\item \textbf{SOS}: write $f=\sum S_a(b-c)^2$ and check one of the four criteria.
+\item \textbf{$pqr$/$uvw$}: rewrite in $p,q,r$; if linear in $r$, check two-equal and one-zero cases (Theorem~\ref{thm:uvw}).
+\item \textbf{Mixing variables} and the \textbf{$n-1$ equal variable principle}: move variables together; extremes
+tend to have equal variables.
+\item \textbf{Isolated fudging}: a term bound $f\ge\frac{a^r}{\sum a^r}$ with $r$ fixed by tangency (Example~\ref{ex:c2b-imo2001}).
+\item \textbf{Abel summation}: move differences onto the monotone factor (Lemma~\ref{lem:c2b-abel}).
+\end{itemize}
+
+%=====================================================
+\section{Problem Types}\label{sec:c2-types}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{6.4cm}p{4.6cm}p{4.2cm}@{}}
+\toprule
+Shape of the statement & First technique & Reference\\
+\midrule
+depends on an integer $n$ & induction, strengthened & Ex.~\ref{ex:bernoulli}, \ref{ex:strengthen}\\
+$\sum f(a_i)\ge\dots$ with $\sum a_i$ fixed & tangent line trick, Jensen & Ex.~\ref{ex:tlt1}, \ref{ex:usamo03}\\
+$xy+yz+zx=1$, $x+y+z=xyz$ & trigonometric substitution & Thm.~\ref{thm:trigsub}, Ex.~\ref{ex:korea98}\\
+a quadratic in one variable & discriminant & Thm.~\ref{thm:disc}\\
+triangle sides $a,b,c$ & Ravi substitution & Thm.~\ref{thm:ravi}, Ex.~\ref{ex:padoa}\\
+symmetric cubic, triangle sides & Stolarsky (three points) & Thm.~\ref{thm:stolarsky}, Ex.~\ref{ex:c2b-stol-k4}\\
+equality at $(1,1,1)$ and $(1,1,0)$ & Schur & Thm.~\ref{thm:schur}, Ex.~\ref{ex:c2b-stol-schur}\\
+convex $f$, sorted arguments & Karamata & Thm.~\ref{thm:karamata}\\
+symmetric sums of monomials & Muirhead & Thm.~\ref{thm:muirhead}, Ex.~\ref{ex:c2b-muir-expand}\\
+non-homogeneous with $a+b+c=1$ & homogenise, then Schur & Ex.~\ref{ex:imo84}\\
+$abc=1$ & $a=\frac xy,\ b=\frac yz,\ c=\frac zx$ or $(abc)^{k}$ & Ex.~\ref{ex:c2b-imo2000}, \ref{ex:abc1}\\
+homogeneous, fractions in $b+c$ & normalise $a+b+c=3$ & Ex.~\ref{ex:c2b-norm-nesbitt}, \ref{ex:japan}\\
+symmetric, equality at $a=b=c$ & SOS & Ex.~\ref{ex:c2b-sos-weighted}, \ref{ex:c2b-sos-mixed}\\
+symmetric polynomial, linear in $abc$ & $pqr$ / $uvw$ & Thm.~\ref{thm:uvw}, Ex.~\ref{ex:c2b-uvw-q3}\\
+symmetric, a ``mixing'' step is monotone & mixing variables & Ex.~\ref{ex:c2b-smv-imo84}\\
+$\sum$ of fractions $\ge1$, each with a root & isolated fudging & Ex.~\ref{ex:c2b-imo2001}\\
+$\sum a_ib_i$, $a_i$ monotone, partial sums known & Abel summation & Lem.~\ref{lem:c2b-abel}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{review}
+\begin{enumerate}[leftmargin=*]
+\item Why can Muirhead not prove $a^3b+b^3c+c^3a\ge a^2b^2+b^2c^2+c^2a^2$?
+\item What does the convex-hull picture of Figure~\ref{fig:c2b-simplex} have to do with weighted AM--GM?
+\item What is lost by normalising a homogeneous inequality to $a+b+c=3$?
+\item Why does Schur's inequality escape Muirhead and AM--GM?
+\item Why do three test points suffice for symmetric cubics but not for symmetric quartics?
+\item In SOS criterion (2), why must the ``special'' coefficient be $S_b$ when $a\ge b\ge c$?
+\item In the $uvw$ principle, which geometric event corresponds to ``two variables equal''?
+\item What is the tangency condition that fixes the exponent in isolated fudging?
+\item Which earlier proof in this chapter already used Abel summation?
+\end{enumerate}
+\medskip\textbf{Answers.}
+(1) The sums are cyclic, not symmetric; the inequality is in fact false (\exref{e2-25}).
+(2) A point in the hull of the permutations of $\alpha$ is a convex combination of them; weighted AM--GM turns that
+combination into a monomial inequality, and symmetrising gives Muirhead.
+(3) Nothing: each ray from the origin meets the slice exactly once, and the sign is constant on rays.
+(4) It has equality at $(1,1,0)$ as well as $(1,1,1)$; Muirhead and AM--GM give equality only at $a=b=c$.
+(5) Symmetric cubics form a 3-dimensional space with a non-negative basis matched to the three points; quartics need
+four coefficients (\exref{e2-b17}).
+(6) $(c-a)^2$ is the square of the longest gap and dominates $(a-b)^2+(b-c)^2$.
+(7) The horizontal line $y=r$ touching the cubic $y=t^3-pt^2+qt$ at a turning point: a double root.
+(8) The term bound and the original term must have the same derivative in $a$ at $(1,1,1)$.
+(9) Karamata's inequality (Theorem~\ref{thm:karamata}).
+\end{review}
+
+\clearpage
+\begin{revision}[Chapter 2]
+\small
+\textbf{Notation.} $p=a+b+c$, $q=ab+bc+ca$, $r=abc$; $[\alpha]=\frac1{3!}\sym a^{\alpha_1}b^{\alpha_2}c^{\alpha_3}$;
+$\alpha\succ\beta$: sorted partial sums of $\alpha$ dominate those of $\beta$, equal totals.
+
+\textbf{Key results.}
+\begin{itemize}[nosep]
+\item Bernoulli: $(1+x)^n\ge1+nx$ for $x\ge-1$. Strengthen the hypothesis when induction stalls.
+\item Tangent line: $f(a)\ge f(1)+f'(1)(a-1)$ on the relevant range $\Rightarrow\sum f(a_i)\ge nf(1)$ when $\sum a_i=n$.
+\item Ravi: triangle sides $a=y+z$, $b=z+x$, $c=x+y$ with $x,y,z>0$.
+\item Schur ($t=1$): $\sum a(a-b)(a-c)\ge0\iff p^3-4pq+9r\ge0$; equality $(1,1,1)$, $(1,1,0)$.
+\item Karamata: $\mathbf x\succ\mathbf y$, $f$ convex $\Rightarrow\sum f(x_i)\ge\sum f(y_i)$.
+\item Muirhead: $\alpha\succ\beta\Rightarrow[\alpha]\ge[\beta]$ (symmetric sums only).
+\item Three-point test: symmetric cubic $F\ge0$ on triangles iff $F\ge0$ at $(1,1,1),(1,1,0),(2,1,1)$;
+on $a,b,c\ge0$ iff at $(1,1,1),(1,1,0),(1,0,0)$.
+\item SOS: $f=\sum S_a(b-c)^2$; for $a\ge b\ge c$: $S_b\ge0$, $S_a+S_b\ge0$, $S_c+S_b\ge0$ suffice.
+\item Weighted Schur: $\sum x_a(a-b)(a-c)=\frac12\sum(x_b+x_c-x_a)(b-c)^2$.
+\item $uvw$: with $p,q$ fixed, $r$ is extreme only at two-equal or one-zero triples.
+\item $pqr$: $\sum a^2=p^2-2q$, $\sum a^3=p^3-3pq+3r$, $\prod(a+b)=pq-r$; $p^2\ge3q$, $q^2\ge3pr$.
+\item Abel: $\sum a_ib_i=\sum(a_k-a_{k+1})B_k+a_nB_n$.
+\end{itemize}
+
+\textbf{Moves.} Non-homogeneous with a constraint: homogenise. Homogeneous: normalise. $abc=1$: $a=\frac xy$, $b=\frac yz$,
+$c=\frac zx$. Triangle: Ravi. Sum of fractions $\ge1$: try $\frac{a^r}{\sum a^r}$ with $r$ from tangency.
+
+\textbf{Equality first.} Before choosing a method, find all equality cases: $(1,1,1)$ only suggests AM--GM, Muirhead,
+SOS, tangent line; $(1,1,0)$ as well suggests Schur, $uvw$; boundary cases like $(\frac12,\frac12,0)$ suggest $pqr$ case splits.
+
+\textbf{Pitfalls.} Muirhead on cyclic sums; normalising a non-homogeneous inequality; trusting a fudged term bound
+without testing extremes; forgetting the triangle condition in Stolarsky ($F(3,1,1)<0$ in Example~\ref{ex:stol-ex}).
+\end{revision}

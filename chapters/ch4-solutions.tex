@@ -1,6 +1,146 @@
 %=====================================================
-\section{Solutions to the Problems}
+\section{Hints}\label{sec:c4-hints}
+One short hint per problem, in problem order. Each names the first idea; the full solutions follow in
+Section~\ref{sec:c4-solutions}.
 
+\subsection*{Warm-up}
+\phint{p01} Expand: the product is $1+\frac2{ab}$; bound $ab$.
+\phint{p02} Group the six fractions into three reciprocal pairs.
+\phint{p03} Since $a<b+c$, compare $\frac a{b+c}$ with $\frac{2a}{a+b+c}$.
+\phint{p04} $1+a_i\ge2\sqrt{a_i}$.
+\phint{p05} Cauchy--Schwarz with the vector $(1,1,1)$.
+\phint{p06} Engel form with numerators $a^2,b^2,c^2$.
+\phint{p07} Engel form, then $ab+bc+ca\le a^2+b^2+c^2$.
+\phint{p08} Write $xy+yz=y(x+z)$ and use $2uv\le u^2+v^2$ with a well-chosen scaling.
+\phint{p24} Write $x^4-x+\frac12$ as a sum of two squares.
+\phint{p25} Expand both sides; only the cross terms differ. Rearrangement.
+\phint{p26} Engel form, using $\sum(a_k+b_k)=2\sum a_k$.
+\phint{p27} $a^3+b^3\ge ab(a+b)$.
+\phint{p28} Put $p=ab\le1$ and reduce to a cubic in $p$.
+\phint{p29} Cauchy--Schwarz with weights $1,\frac12,\frac13$.
+\phint{p30} On $[0,1]$, $X^2\le X$.
+\phint{p31} Compare $\sqrt k$ with $\int\sqrt x\,dx$ over $[k-1,k]$ and $[k,k+1]$.
+\phint{p32} Enlarge or shrink denominators; then use continuity for the intermediate values.
+\phint{p33} $\sin$ is concave on $[0,\frac\pi2]$: compare with the chord.
+
+\subsection*{Olympiad}
+\phint{p09} AM--GM on $a^2,\sqrt a,\sqrt a$.
+\phint{p10} AM--GM on $\frac ab,\frac ab,\frac bc$.
+\phint{p11} In terms of $p=a+b+c$ and $q=ab+bc+ca$, the left side is $pq-1$.
+\phint{p12} Factor $k^4+k^2+1=(k^2-k+1)(k^2+k+1)$ and telescope.
+\phint{p13} Equivalent to $\left(1+\frac1n\right)^n<n$; the left side is less than $3$.
+\phint{p14} Differentiate; then $\sec^2x>\sec x$ and AM--GM.
+\phint{p15} The sum with $a^3$ replaced by $b^3$ differs from the original by $\sum(a-b)=0$.
+\phint{p16} $(1-b)(1-c)\ge0$ gives $b+c\le1+bc$.
+\phint{p17} Cauchy--Schwarz on $\sqrt{\frac{x-1}x}\cdot\sqrt x$.
+\phint{p18} $\cos A+\cos B+\cos C=1+\frac rR$.
+\phint{p34} Cauchy--Schwarz: $(a^2+b+c)(1+b+c)\ge(a+b+c)^2$.
+\phint{p35} $\frac a{1+b^2}=a-\frac{ab^2}{1+b^2}\ge a-\frac{ab}2$.
+\phint{p36} Tangent line in the variable $a^2$: $\frac1{2-a}\ge\frac{1+a^2}2$.
+\phint{p37} $\frac1{k\sqrt k}<2\left(\frac1{\sqrt{k-1}}-\frac1{\sqrt k}\right)$ for $k\ge2$.
+\phint{p38} One term of $e^n=\sum\frac{n^k}{k!}$; for the other side compare $\ln k$ with $\int\ln x\,dx$.
+\phint{p39} The roots are negative; write $P(x)=\prod(x+r_i)$ with $\prod r_i=1$.
+\phint{p40} $\frac x{\sqrt{1-x}}=\frac1{\sqrt{1-x}}-\sqrt{1-x}$ is convex.
+\phint{p41} Since $\int f=0$, $\int xf=\int(x-\frac12)f$.
+\phint{p42} Count pairs of elements lying in a common subset.
+\phint{p43} The sum is convex in each $x_i$ separately, so push every $x_i$ to $0$ or $1$.
+\phint{p44} $a^2+2b^2+3\ge2(ab+b+1)$, and $\sum\frac1{ab+b+1}=1$ when $abc=1$.
+\phint{p45} Put $x=\tan A$, $y=\tan B$, $z=\tan C$.
+\phint{p46} Expand the product and use \pref{p10} twice.
+\phint{p47} $\frac{x^2}y\ge4x-4y$.
+\phint{p48} Study $d_n=(a_0+\cdots+a_n)-na_n$.
+\phint{p49} $a^5-a^2+3\ge a^3+2$; then H\"older.
+\phint{p50} The left side decreases on each interval between consecutive poles; sum the roots with Vieta.
+\phint{p51} $x_i^2+x_j^2\le\sum_kx_k^2$, then AM--GM on $2q$ and $s^2-2q$.
+
+\subsection*{Hard}
+\phint{p19} Write $a=\frac xy$, $b=\frac yz$, $c=\frac zx$.
+\phint{p20} Substitute $a=\frac x{x-1}$ and find the linear relation among $a,b,c$.
+\phint{p21} Compare each term with $\frac{x^5-x^2}{x^3(x^2+y^2+z^2)}$.
+\phint{p22} AM--GM with $k-1$ copies of $\frac1{k-1}$ and one copy of $a_k$.
+\phint{p23} If $x,y<1$, use Bernoulli's inequality with exponent in $(0,1)$.
+\phint{p52} The difference $2(a^2+b^2+c^2)^2-6(a^3b+b^3c+c^3a)$ is a sum of three squares of quadratics.
+\phint{p53} Write $a_1\cdots a_k=\frac{(1a_1)(2a_2)\cdots(ka_k)}{k!}$ and use AM--GM, then $k!>\left(\frac{k+1}e\right)^k$.
+\phint{p54} Two unit circles meet in at most two points; count pairs of unit segments at a common point.
+\phint{p55} Count pairs of $1$s in the same row; two columns share at most one such row.
+\phint{p56} Among $a-1,b-1,c-1$ two have the same sign.
+\phint{p57} Translate so that $\sum x_i=0$, then Cauchy--Schwarz with the weights $2i-n-1$.
+\phint{p58} If $t_1\ge t_2+t_3$, show $(t_1+t_2+t_3)\left(\frac1{t_1}+\frac1{t_2}+\frac1{t_3}\right)\ge10$.
+\phint{p59} Weighted AM--GM: $a^ab^bc^cd^d\le a^2+b^2+c^2+d^2$.
+\phint{p60} Show $a_{n+2}>a_n+2$, hence $a_{n+2}\ge a_n+3$.
+
+%=====================================================
+\section{Solutions to the Chapter 4 exercises}\label{sec:c4-exsols}
+
+\sol{e4-01} The diagonal of an inscribed rectangle is a diameter, so its sides satisfy $x^2+y^2=4R^2$. Then
+$xy\le\frac{x^2+y^2}2=2R^2$, with equality iff $x=y=\sqrt2R$: the square.
+
+\sol{e4-02} Split $x$ into two halves and $y$ into three thirds; the five pieces sum to $10$. By AM--GM,
+\[\frac{x^2y^3}{4\cdot27}=\left(\frac x2\right)^2\left(\frac y3\right)^3\le\left(\frac{10}5\right)^5=32,\]
+so $x^2y^3\le3456$. Equality iff $\frac x2=\frac y3$, i.e.\ $x=4$, $y=6$ (and $16\cdot216=3456$).
+
+\sol{e4-03} The perimeter is $P=2r+2h+\pi r$ and the area is $A=2rh+\frac{\pi r^2}2$. Eliminating $h$,
+\[A=r\bigl(P-(2+\pi)r\bigr)+\frac{\pi r^2}2=Pr-\frac{4+\pi}2r^2=\frac{P^2}{2(4+\pi)}-\frac{4+\pi}2\left(r-\frac P{4+\pi}\right)^2.\]
+So $A\le\frac{P^2}{2(4+\pi)}$, with equality iff $r=\frac P{4+\pi}$; then $h=\frac{P-(2+\pi)r}2=\frac P{4+\pi}=r$.
+
+\sol{e4-04} By Heron and AM--GM on $s-a,s-b,s-c$ (whose sum is $s$),
+$\Delta^2=s(s-a)(s-b)(s-c)\le s\left(\frac s3\right)^3=\frac{s^4}{27}$, so $\Delta\le\frac{s^2}{3\sqrt3}$. Equality iff
+$s-a=s-b=s-c$, i.e.\ the triangle is equilateral.
+
+\sol{e4-05} If the three roots were real, then $e_1=1$ and $e_2=1$ (Vieta), and $(n-1)e_1^2\ge2ne_2$ with $n=3$ reads
+$e_1^2\ge3e_2$, i.e.\ $1\ge3$. This is false, so for every $c$ at least one root is non-real.
+
+\sol{e4-06} With roots $x_1,\dots,x_4$: $e_1=-a$, $e_2=b$. The inequality $(n-1)e_1^2\ge2ne_2$ for $n=4$ is
+$3a^2\ge8b$. Equality iff all four roots are equal, i.e.\ the polynomial is $(x-r)^4$.
+
+\sol{e4-07} If $M=0$ the only root is $0<1$. Let $M>0$ and suppose $|z|\ge1+M$, so $|z|>1$. From the equation,
+\[|z|^n=\Bigl|\sum_{i=0}^{n-1}a_iz^i\Bigr|\le M\sum_{i=0}^{n-1}|z|^i=M\,\frac{|z|^n-1}{|z|-1}<\frac{M|z|^n}{|z|-1}\le|z|^n,\]
+since $|z|-1\ge M$. This contradiction shows $|z|<1+M$. The bound is strict.
+
+\sol{e4-08} For $k\ge2$, $\frac1{k^2}<\frac1{k(k-1)}=\frac1{k-1}-\frac1k$. Summing over $2\le k\le n$ gives less than
+$1-\frac1n$; adding the term $1$ gives $\sum_{k=1}^n\frac1{k^2}<2-\frac1n$. Strict for every $n\ge2$.
+
+\sol{e4-09} By induction $0<x_n\le\frac12$, since $x\mapsto x-x^2$ maps $(0,\frac12]$ into $(0,\frac14]$. Then
+\[\frac1{x_{n+1}}=\frac1{x_n(1-x_n)}=\frac1{x_n}+\frac1{1-x_n}>\frac1{x_n}+1.\]
+Hence $\frac1{x_n}\ge\frac1{x_1}+(n-1)=n+1$, with strict inequality as soon as one step has been taken. So
+$x_n\le\frac1{n+1}$, with equality only at $n=1$.
+
+\sol{e4-10} The divisors of $n$ are $\frac nd$ for $d\mid n$, so $\sigma(n)=n\sum_{d\mid n}\frac1d\le n\sum_{j=1}^n\frac1j=nH_n\le n(1+\ln n)$,
+by Example~\ref{ex:harmonic}. For $n\ge2$ the last step is strict; for $n=1$ both sides equal $1$.
+
+\sol{e4-11} $\varphi$ is multiplicative, so it suffices to treat prime powers. For an odd prime $p$ and $a\ge1$,
+$\varphi(p^a)=p^{a-1}(p-1)>p^{a-1}\sqrt p\ge p^{a/2}$, because $p-1>\sqrt p$ for $p\ge3$. For $p=2$,
+$\varphi(2^a)=2^{a-1}\ge2^{(a-1)/2}=\sqrt{2^a/2}$, with equality iff $a=1$. Multiplying, $\varphi(n)\ge\sqrt{n/2}$ (and even
+$\varphi(n)\ge\sqrt n$ for odd $n$). Equality forces $n=2$: indeed $\varphi(2)=1=\sqrt{2/2}$.
+
+\sol{e4-12} For an edge $uv$, at least $d(u)+d(v)-n$ vertices are adjacent to both $u$ and $v$ (the two neighbourhoods
+lie in a set of $n$ vertices). Each common neighbour gives a triangle on $uv$, and each triangle has three edges, so
+\[3T\ \ge\ \sum_{uv\in E}\bigl(d(u)+d(v)-n\bigr)=\sum_vd(v)^2-ne\ \ge\ \frac{4e^2}n-ne,\]
+by the identity and the Cauchy--Schwarz step of Example~\ref{ex:c4-mantel}. Hence $T\ge\frac{e(4e-n^2)}{3n}$. Equality needs
+all degrees equal and every edge in exactly $d(u)+d(v)-n$ triangles; the complete graph $K_n$ is an example ($e=\binom n2$,
+$T=\binom n3$, and indeed $\frac{e(4e-n^2)}{3n}=\binom n3$).
+
+\sol{e4-13} On $[0,\frac\pi2]$ both $x$ and $\sin x$ increase, so Chebyshev's integral inequality gives
+\[\frac\pi2\int_0^{\pi/2}x\sin x\,dx\ge\int_0^{\pi/2}x\,dx\int_0^{\pi/2}\sin x\,dx=\frac{\pi^2}8\cdot1,\]
+i.e.\ $\int_0^{\pi/2}x\sin x\,dx\ge\frac\pi4\approx0.785$. The exact value is $\bigl[\sin x-x\cos x\bigr]_0^{\pi/2}=1$; the inequality is
+strict since neither function is constant.
+
+\sol{e4-14} Let $g(x)=6x-2$; then $\int_0^1g=1$, $\int_0^1xg=1$ and $\int_0^1g^2=4$. Expanding a square,
+\[0\le\int_0^1(f-g)^2=\int_0^1f^2-2\int_0^1(6xf-2f)+\int_0^1g^2=\int_0^1f^2-2(6-2)+4=\int_0^1f^2-4.\]
+So $\int_0^1f^2\ge4$, with equality iff $f=g$, i.e.\ $f(x)=6x-2$. (The function $g$ was found by minimising over linear
+functions; the identity above then proves optimality over all continuous functions.)
+
+\sol{e4-15} Take $a=1$, $b=x>1$ in Example~\ref{ex:c4-logmean}: $\sqrt x<\frac{x-1}{\ln x}<\frac{x+1}2$. Since $\ln x>0$,
+the right inequality gives $\ln x>\frac{2(x-1)}{x+1}$ and the left gives $\ln x<\frac{x-1}{\sqrt x}$. Both strict.
+
+\sol{e4-16} Let $X$ be uniform on $\{1,\dots,6\}$. Then $\mathbb E\ln X=\frac{\ln720}6$ and $\ln\mathbb EX=\ln3.5$. Since
+$\ln$ is strictly concave and $X$ is not constant, $\frac{\ln720}6<\ln3.5$, i.e.\ the geometric mean
+$720^{1/6}\approx2.994$ is less than $3.5$.
+
+%=====================================================
+\section{Solutions to the Problems}\label{sec:c4-solutions}
+
+\subsection*{Warm-up}
 \psol{p01}$\left(1+\frac1a\right)\left(1+\frac1b\right)=1+\frac{a+b}{ab}+\frac1{ab}=1+\frac2{ab}\ge1+8=9$, as $ab\le\frac{(a+b)^2}{4}=\frac14$.
 \psol{p02}Pair terms: $\left(\frac ab+\frac ba\right)+\left(\frac bc+\frac cb\right)+\left(\frac ca+\frac ac\right)\ge2+2+2$.
 \psol{p03}$a<b+c$ gives $\frac a{b+c}<\frac{2a}{a+b+c}$ (cross-multiply: $a+b+c<2(b+c)$). Sum: $<2$. The bound is sharp: try $(1,1,\varepsilon)$.
@@ -10,6 +150,40 @@
 \psol{p07}Engel: $\sum\frac1{1+ab}\ge\frac9{3+ab+bc+ca}\ge\frac9{3+3}$, since $ab+bc+ca\le a^2+b^2+c^2=3$.
 \psol{p08}$xy+yz=y(x+z)\le|y|\sqrt2\sqrt{x^2+z^2}\le\frac{\sqrt2}{2}\left(y^2+x^2+z^2\right)=\frac{\sqrt2}{2}$, using $2uv\le u^2+v^2$.
 Attained at $y=\frac1{\sqrt2}$, $x=z=\frac12$. Maximum $\frac{\sqrt2}{2}$.
+\psol{p24} $x^4-x+\frac12=\left(x^2-\frac12\right)^2+\left(x-\frac12\right)^2$ (expand). Both squares vanish only if
+$x^2=\frac12$ and $x=\frac12$ at once, which is impossible; so the expression is strictly positive and there is no
+equality case. (Its minimum, at $x=4^{-1/3}$, is about $0.028$.)
+\psol{p25} Expanding, $\sum(x_i-y_i)^2$ and $\sum(x_i-z_i)^2$ share the terms $\sum x_i^2$ and $\sum y_i^2=\sum z_i^2$, so the
+claim is $\sum x_iy_i\ge\sum x_iz_i$. This is the rearrangement inequality: the similarly ordered pairing maximises the
+sum of products. Equality holds, for instance, when $z=y$, and in general exactly when the pairing $\sum x_iz_i$ is also
+maximal.
+\psol{p26} By the Engel form, $\sum\frac{a_k^2}{a_k+b_k}\ge\frac{(\sum a_k)^2}{\sum a_k+\sum b_k}=\frac{(\sum a_k)^2}{2\sum a_k}=\frac12\sum a_k$.
+Equality iff $\frac{a_k}{a_k+b_k}$ is the same for every $k$, which with $\sum a_k=\sum b_k$ means $a_k=b_k$ for all $k$.
+\psol{p27} $a^3+b^3-ab(a+b)=(a+b)(a-b)^2\ge0$, so $a^3+b^3+abc\ge ab(a+b+c)$ and
+$\frac1{a^3+b^3+abc}\le\frac{c}{abc(a+b+c)}$. Summing the three cyclic versions gives at most
+$\frac{a+b+c}{abc(a+b+c)}=\frac1{abc}$. Equality iff $a=b=c$.
+\psol{p28} Let $p=ab$; then $0\le p\le\left(\frac{a+b}2\right)^2=1$ and $a^2+b^2=4-2p$. The claim is $p^2(4-2p)\le2$, i.e.\
+$1-2p^2+p^3\ge0$. But $1-2p^2+p^3=(1-p)(1+p-p^2)$, and $1+p-p^2\ge1$ on $[0,1]$. Equality iff $p=1$, i.e.\ $a=b=1$.
+\psol{p29} By Cauchy--Schwarz,
+$1=(x+y+z)^2=\left(1\cdot x+\tfrac1{\sqrt2}\cdot\sqrt2y+\tfrac1{\sqrt3}\cdot\sqrt3z\right)^2\le\left(1+\tfrac12+\tfrac13\right)(x^2+2y^2+3z^2)$,
+so $x^2+2y^2+3z^2\ge\frac6{11}$. Equality iff $x:\sqrt2y:\sqrt3z=1:\frac1{\sqrt2}:\frac1{\sqrt3}$, i.e.\ $x=2y=3z$, giving
+$(x,y,z)=\left(\frac6{11},\frac3{11},\frac2{11}\right)$. The minimum is $\frac6{11}$.
+\psol{p30} Let $m=\mathbb EX\in[0,1]$. Since $0\le X\le1$, $X^2\le X$, so
+$\operatorname{Var}X=\mathbb EX^2-m^2\le m-m^2=m(1-m)\le\frac14$. Equality needs $X^2=X$ (so $X$ takes only the values $0$
+and $1$) and $m=\frac12$: $X$ equals $0$ and $1$ with probability $\frac12$ each.
+\psol{p31} As $\sqrt x$ is increasing, $\int_{k-1}^k\sqrt x\,dx<\sqrt k<\int_k^{k+1}\sqrt x\,dx$. Summing over $1\le k\le n$,
+\[\tfrac23n^{3/2}<\sum_{k=1}^n\sqrt k<\tfrac23\left((n+1)^{3/2}-1\right)<\tfrac23(n+1)^{3/2}.\]
+All inequalities are strict; there is no equality case.
+\psol{p32} Replacing each denominator by the larger $a+b+c+d$ gives $S>1$. Dropping one term from each denominator,
+\[S<\frac a{a+b}+\frac b{a+b}+\frac c{c+d}+\frac d{c+d}=2.\]
+So $1<S<2$. Conversely, with $a=b=t$, $c=d=1$, $S=\frac{2t}{2t+1}+\frac2{t+2}\to1$ as $t\to0$; with $a=c=1$, $b=d=t$,
+$S=\frac2{1+2t}+\frac{2t}{2+t}\to2$. Since $S$ is continuous on the connected set of positive quadruples, it takes every
+value in between. The set of values is the open interval $(1,2)$; neither end is attained.
+\psol{p33} On $[0,\frac\pi2]$, $\sin$ is strictly concave ($\sin''=-\sin<0$ inside), so its graph lies strictly above the chord
+joining $(0,0)$ and $(\frac\pi2,1)$, which is $y=\frac{2x}\pi$. Equality holds only at the endpoints $x=0,\frac\pi2$, which are
+excluded.
+
+\subsection*{Olympiad}
 \psol{p09}By AM--GM, $a^2+\sqrt a+\sqrt a\ge3a$. Summing, $\sum a^2+2\sum\sqrt a\ge3(a+b+c)=(a+b+c)^2=\sum a^2+2\sum ab$. Cancel.
 \psol{p10}AM--GM: $\frac ab+\frac ab+\frac bc\ge3\sqrt[3]{\frac{a^2}{bc}}=\frac{3a}{\sqrt[3]{abc}}$. Summing the three cyclic versions gives $3\sum\frac ab\ge\frac{3(a+b+c)}{\sqrt[3]{abc}}$.
 \psol{p11}With $p=a+b+c\ge3$, $q=ab+bc+ca\ge3$: LHS $=pq-1$. Need $pq\ge2p+3$; and $pq\ge3p=2p+p\ge2p+3$.
@@ -21,6 +195,75 @@ $\iff3(a^2-ab+b^2)\ge a^2+ab+b^2\iff2(a-b)^2\ge0$. Hence the sum is $\ge\frac12\
 \psol{p16}$(1-b)(1-c)\ge0$ gives $b+c\le1+bc$, so $a+b+c\le2+bc\le2+2bc$; thus $\frac a{bc+1}\le\frac{2a}{a+b+c}$ (if $a+b+c>0$). Sum: $\le2$. Equality at $(1,1,0)$.
 \psol{p17}Cauchy--Schwarz: $\sum\sqrt{x-1}=\sum\sqrt{\frac{x-1}{x}}\sqrt x\le\sqrt{\sum\frac{x-1}x}\sqrt{\sum x}=\sqrt{3-2}\sqrt{x+y+z}$.
 \psol{p18}$\sum\cos A=1+\frac rR$; $\frac rR>0$ and $\frac rR\le\frac12$ by Euler.
+\psol{p34} Cauchy--Schwarz gives $(a^2+b+c)(1+b+c)\ge(a+b+c)^2=9$, so $\frac1{a^2+b+c}\le\frac{1+b+c}9$. Summing,
+the left side is at most $\frac{3+2(a+b+c)}9=1$. Equality needs $(a,\sqrt b,\sqrt c)$ proportional to $(1,\sqrt b,\sqrt c)$, i.e.\ $a=1$, and similarly $b=c=1$.
+\psol{p35} Since $1+b^2\ge2b$, $\frac a{1+b^2}=a-\frac{ab^2}{1+b^2}\ge a-\frac{ab^2}{2b}=a-\frac{ab}2$. Summing,
+the left side is at least $3-\frac{ab+bc+ca}2\ge3-\frac32$, because $ab+bc+ca\le\frac{(a+b+c)^2}3=3$. Equality iff $a=b=c=1$.
+\psol{p36} Each variable satisfies $0<a<\sqrt3<2$. The identity $2-(1+a^2)(2-a)=a(a-1)^2\ge0$ gives
+$\frac1{2-a}\ge\frac{1+a^2}2$. Summing, the left side is at least $\frac{3+(a^2+b^2+c^2)}2=3$. Equality iff
+$a=b=c=1$.
+\psol{p37} For $k\ge2$,
+$\frac1{\sqrt{k-1}}-\frac1{\sqrt k}=\frac{1}{\sqrt k\sqrt{k-1}\,(\sqrt k+\sqrt{k-1})}>\frac1{2k\sqrt k}$. Hence
+$\sum_{k=1}^n\frac1{k\sqrt k}<1+2\left(1-\frac1{\sqrt n}\right)<3$. Strict; the infinite sum is about $2.612$.
+\psol{p38} \emph{Lower.} $e^n=\sum_{k\ge0}\frac{n^k}{k!}>\frac{n^n}{n!}$, so $n!>\left(\frac ne\right)^n$.
+\emph{Upper.} As $\ln$ increases, $\ln k\le\int_k^{k+1}\ln x\,dx$ for $1\le k\le n-1$, so
+$\ln n!\le\int_1^n\ln x\,dx+\ln n=n\ln n-n+1+\ln n$, i.e.\ $n!\le en\left(\frac ne\right)^n$. For $n\ge2$ the step with
+$k=1$ is strict; equality holds only at $n=1$ ($1=e\cdot1\cdot e^{-1}$).
+\psol{p39} For $x\ge0$, $P(x)\ge1>0$, so every real root is negative: $P(x)=\prod_{i=1}^n(x+r_i)$ with $r_i>0$ and
+$\prod r_i=P(0)=1$. By AM--GM, $2+r_i=1+1+r_i\ge3\sqrt[3]{r_i}$, so $P(2)\ge3^n\sqrt[3]{\prod r_i}=3^n$. Equality iff
+every $r_i=1$, i.e.\ $P(x)=(x+1)^n$.
+\psol{p40} Write $f(x)=\frac x{\sqrt{1-x}}=\frac1{\sqrt{1-x}}-\sqrt{1-x}$; both $u\mapsto u^{-1/2}$ and $u\mapsto-\sqrt u$ are convex,
+so $f$ is convex on $(0,1)$. By Jensen, $\sum f(x_i)\ge nf\left(\frac1n\right)=\frac{1}{\sqrt{1-1/n}}=\sqrt{\frac n{n-1}}$.
+Equality iff all $x_i=\frac1n$ ($f$ is strictly convex).
+\psol{p41} Since $\int_0^1f=0$, $\int_0^1xf=\int_0^1\left(x-\frac12\right)f$. By Cauchy--Schwarz,
+\[\left(\int_0^1\left(x-\tfrac12\right)f\right)^2\le\int_0^1\left(x-\tfrac12\right)^2dx\int_0^1f^2=\frac1{12}\int_0^1f^2.\]
+Equality iff
+$f(x)=\lambda\left(x-\frac12\right)$, which indeed has integral $0$.
+\psol{p42} Count pairs $\bigl(\{u,v\},A\bigr)$ where $A$ is a subset of the family containing both $u\ne v$. Each subset
+contributes $\binom k2$ pairs, and a pair $\{u,v\}$ lies in at most one subset (two subsets containing it would share two
+elements). So $m\binom k2\le\binom n2$, i.e.\ $m\le\frac{n(n-1)}{k(k-1)}$. Equality iff every pair of elements lies in exactly one
+subset (a Steiner system), e.g.\ the seven lines of the Fano plane: $n=7$, $k=3$, $m=7$.
+\psol{p43} With the other variables fixed, the sum is $\sum_{j\ne i}|x_i-x_j|+\text{const}$, a convex function of $x_i$, so
+on $[0,1]$ it is maximal at an endpoint. Moving the variables to $0$ or $1$ one at a time never decreases the sum, so the
+maximum is attained with all $x_i\in\{0,1\}$. If $k$ of them equal $1$, the sum is $k(n-k)=\frac{n^2}4-\left(k-\frac n2\right)^2$,
+an integer at most $\frac{n^2}{4}$, hence at most $\lfloor\frac{n^2}4\rfloor$. Equality, for example, with $\lfloor\frac n2\rfloor$ zeros
+and the rest ones.
+\psol{p44} By $a^2+b^2\ge2ab$ and $b^2+1\ge2b$, $a^2+2b^2+3\ge2(ab+b+1)$. So the sum is at most $\frac12\sum\frac1{ab+b+1}$.
+With $abc=1$, multiply the second fraction by $\frac{ab}{ab}$ and the third by $\frac bb$:
+\[\frac1{ab+b+1}+\frac{ab}{b+1+ab}+\frac b{1+ab+b}=1.\]
+Hence the sum is at most $\frac12$. Equality needs $a=b$ and $b=1$ (and cyclically): $a=b=c=1$.
+\psol{p45} Put $A=\arctan x$, $B=\arctan y$, $C=\arctan z$ in $(0,\frac\pi2)$. From $z(xy-1)=x+y>0$ we get $xy>1$ and
+$\tan(A+B)=\frac{x+y}{1-xy}=-z$, so $A+B=\pi-C$: $A,B,C$ are the angles of an acute triangle. Now
+$\frac1{\sqrt{1+\tan^2A}}=\cos A$, and $\cos A+\cos B+\cos C\le\frac32$ by \pref{p18}. Equality iff the triangle is equilateral,
+i.e.\ $x=y=z=\sqrt3$.
+\psol{p46} Expanding, $\left(1+\frac ab\right)\left(1+\frac bc\right)\left(1+\frac ca\right)=2+\left(\frac ab+\frac bc+\frac ca\right)+\left(\frac ba+\frac cb+\frac ac\right)$.
+By \pref{p10} each bracket is at least $\frac{a+b+c}{\sqrt[3]{abc}}$ (the second is \pref{p10} applied to $(a,c,b)$). Adding gives the
+claim. Equality iff $a=b=c$.
+\psol{p47} (a) For $x,y>0$, $\frac{x^2}y-4x+4y=\frac{(x-2y)^2}y\ge0$. Hence
+$\sum_{k=1}^n\frac{x_{k-1}^2}{x_k}\ge4\sum_{k=1}^n(x_{k-1}-x_k)=4-4x_n$. If $x_n\to0$, choose $n$ with $x_n\le\frac1{4000}$. Otherwise the
+decreasing sequence has a limit $L>0$ and $x_k\ge L$ for all $k$; then each term $\frac{x_{k-1}^2}{x_k}\ge x_{k-1}\ge L$ and the sums
+are unbounded. Either way some partial sum is at least $3.999$.
+(b) $x_k=2^{-k}$: the sum is $\sum_{k=1}^n2^{2-k}=4(1-2^{-n})<4$. This is the equality case $x_{k-1}=2x_k$ of the termwise bound.
+\psol{p48} Let $S_n=a_0+\cdots+a_n$ and $d_n=S_n-na_n$. The left inequality $a_n<\frac{S_n}n$ is $d_n>0$. The right one,
+$S_n\le na_{n+1}$, is $S_{n+1}-a_{n+1}\le na_{n+1}$, i.e.\ $d_{n+1}\le0$. Now $d_1=a_0>0$ and
+$d_{n+1}-d_n=n(a_n-a_{n+1})\le-n<0$, so $(d_n)$ is a strictly decreasing sequence of integers starting positive. It is
+eventually $\le0$, and there is exactly one $n$ with $d_n>0\ge d_{n+1}$. (The right inequality may hold with equality;
+for example $a_k=k+1$ gives $n=1$, $\frac{1+2}1=3=a_2$.)
+\psol{p49} $a^5-a^2+3-(a^3+2)=(a^2-1)(a^3-1)\ge0$, as both factors have the sign of $a-1$. So the left side is at least
+$(a^3+1+1)(1+b^3+1)(1+1+c^3)$, which by H\"older is at least $(a+b+c)^3$. Equality iff $a=b=c=1$.
+\psol{p50} Let $f(x)=\sum_{k=1}^{70}\frac k{x-k}$. For $x<1$ every term is negative, so $f<\frac54$. On each interval $(k,k+1)$,
+$1\le k\le69$, $f$ is continuous and strictly decreasing from $+\infty$ to $-\infty$; on $(70,\infty)$ it decreases from $+\infty$ to
+$0$. Hence $f(x)\ge\frac54$ exactly on $\bigcup_{k=1}^{70}(k,r_k]$, where $r_k$ is the unique solution of $f=\frac54$ in $(k,k+1)$
+(or in $(70,\infty)$ for $k=70$). The $r_k$ are the $70$ roots of
+$\prod_j(x-j)-\frac45\sum_kk\prod_{j\ne k}(x-j)=0$, whose $x^{69}$ coefficient is $-\sum j-\frac45\sum k=-\frac95\cdot2485$. By
+Vieta, $\sum r_k=4473$, and the total length is $\sum(r_k-k)=4473-2485=1988$.
+\psol{p51} Let $s=\sum x_i$ and $q=\sum_{i<j}x_ix_j$, so $\sum x_k^2=s^2-2q$. Since $x_i^2+x_j^2\le\sum_kx_k^2$,
+\[\sum_{i<j}x_ix_j(x_i^2+x_j^2)\le q(s^2-2q)=\tfrac12\cdot2q\,(s^2-2q)\le\tfrac12\left(\tfrac{s^2}2\right)^2=\tfrac{s^4}8 .\]
+So $C=\frac18$ works, and $x=(1,1,0,\dots,0)$ gives $2=\frac{2^4}8$, so no smaller $C$ does. Equality needs at most two
+non-zero $x_i$ (else $x_i^2+x_j^2<\sum x_k^2$ for some pair with $x_ix_j>0$) and $2q=s^2-2q$; with two non-zero values $u,v$
+this means $4uv=(u+v)^2$, so $u=v$. Equality holds iff two of the $x_i$ are equal and the rest are $0$ (or all are $0$).
+
+\subsection*{Hard}
 \psol{p19}Write $a=\frac xy$, $b=\frac yz$, $c=\frac zx$ ($x,y,z>0$). Then $a-1+\frac1b=\frac{x-y+z}{y}$, and the product is
 $\frac{(x-y+z)(y-z+x)(z-x+y)}{xyz}$. At most one factor of the numerator is negative (any two sum to a positive number). If one is negative, the product is
 $<0<1$. If none, $(x+y-z)(y+z-x)(z+x-y)\le xyz$ by Padoa (Example~\ref{ex:padoa}, with Ravi read backwards, or Schur).
@@ -33,3 +276,62 @@ So the sum is at least $\displaystyle\frac{1}{x^2+y^2+z^2}\sum\left(x^2-\frac1x\
 Multiplying over $k=2,\dots,n$ telescopes to $n^n\prod a_k=n^n$. Equality would need $a_k=\frac1{k-1}$ for all $k$, whose product is $\frac1{(n-1)!}\ne1$; so strict.
 \psol{p23}If $x\ge1$ or $y\ge1$ the claim is clear (that term is $\ge1$). Let $0<x,y<1$. Bernoulli with exponent $y\in(0,1)$, i.e.\ $(1+t)^y\le1+yt$ for $t>-1$, gives
 $\left(\frac1x\right)^y=\left(1+\frac{1-x}{x}\right)^y\le1+\frac{y(1-x)}{x}=\frac{x+y-xy}{x}$. So $x^y\ge\frac{x}{x+y-xy}>\frac{x}{x+y}$; similarly $y^x>\frac{y}{x+y}$. Add.
+\psol{p52} Expanding (the computation is mechanical and machine-checked) gives the sum-of-squares identity
+\[2(a^2+b^2+c^2)^2-6(a^3b+b^3c+c^3a)=\cyc\left(a^2-2ab+bc-c^2+ca\right)^2,\]
+the sum running over the cyclic shifts $a\to b\to c\to a$. The right side is $\ge0$ for all real $a,b,c$. Equality holds
+when all three squares vanish: for $a=b=c$, and also (less obviously) for $(a,b,c)$ proportional to
+$\left(\sin^2\frac{4\pi}7,\sin^2\frac{2\pi}7,\sin^2\frac\pi7\right)$ and its cyclic shifts.
+\psol{p53} Write $G_k=\sqrt[k]{a_1\cdots a_k}=\frac{\sqrt[k]{(1a_1)(2a_2)\cdots(ka_k)}}{\sqrt[k]{k!}}\le\frac{1a_1+2a_2+\cdots+ka_k}{k\sqrt[k]{k!}}$
+by AM--GM. Since $\left(1+\frac1j\right)^j<e$, multiplying over $j=1,\dots,k$ gives $\frac{(k+1)^k}{k!}<e^k$, i.e.\
+$\sqrt[k]{k!}>\frac{k+1}e$. Hence $G_k<e\sum_{j\le k}\frac{ja_j}{k(k+1)}$ and, exchanging the order of summation,
+\[\sum_{k=1}^nG_k<e\sum_{j=1}^nja_j\sum_{k=j}^n\left(\frac1k-\frac1{k+1}\right)<e\sum_{j=1}^nja_j\cdot\frac1j=e\sum_{j=1}^na_j.\]
+The inequality is always strict; the constant $e$ is nevertheless the best possible as $n\to\infty$.
+\psol{p54} Join two of the points by an edge when their distance is $1$, and let $d(v)$ be the degree of $v$. Two distinct
+points $u,w$ have at most two common neighbours, since the unit circles about $u$ and $w$ meet in at most two points.
+Counting pairs of edges with a common endpoint (as in Example~\ref{ex:c4-c4free}),
+$\sum_v\binom{d(v)}2\le2\binom n2$. By Jensen, with $t=\frac{2e}n$, $n\binom t2\le2\binom n2$, so $t(t-1)\le2(n-1)$, whence
+$t\le\frac{1+\sqrt{8n-7}}2$ and $e=\frac{nt}2\le\frac n4\left(1+\sqrt{8n-7}\right)$. The bound is not sharp (for $n=3$ it allows
+$3.8$ unit pairs, while the true maximum is $3$); its value is in the order of growth $n^{3/2}$.
+\psol{p55} Let row $i$ contain $r_i$ ones and $N=\sum r_i$. A pair of columns in which row $i$ has two ones can occur in
+at most one row (two rows would give a rectangle). So $\sum_i\binom{r_i}2\le\binom n2$. By Jensen with the mean
+$t=\frac Nn$, $n\binom t2\le\binom n2$, i.e.\ $t(t-1)\le n-1$, so $t\le\frac{1+\sqrt{4n-3}}2$ and
+$N\le\frac n2\left(1+\sqrt{4n-3}\right)$. Equality needs equal row sums and every pair of columns covered exactly once: the
+incidence table of the Fano plane ($n=7$, three ones per row, $21=\frac72(1+5)$ ones) attains it.
+\psol{p56} \emph{Lower bound.} If $a,b,c>1$ then $a^2+b^2+c^2+abc>4$; so one of them, say $a$, is at most $1$, and
+$ab+bc+ca-abc=a(b+c)+bc(1-a)\ge0$. Equality iff two of the variables are $0$, i.e.\ $(2,0,0)$ and permutations.
+
+\emph{Upper bound.} Two of $a-1,b-1,c-1$ have the same sign; by symmetry $(b-1)(c-1)\ge0$, i.e.\ $b+c-bc\le1$. From the
+constraint and $b^2+c^2\ge2bc$: $4\ge a^2+2bc+abc$, so $bc(2+a)\le4-a^2$ and $bc\le2-a$. Then
+\[ab+bc+ca-abc=bc+a(b+c-bc)\le(2-a)+a=2.\]
+Equality needs $b=c$ and $(b-1)(c-1)=0$ or $a=0$: this gives $(1,1,1)$ and $(\sqrt2,\sqrt2,0)$ with its permutations.
+\psol{p57} Both sides are unchanged by adding a constant to every $x_i$, so assume $\sum x_i=0$. Then
+$\sum_{i,j}(x_i-x_j)^2=2n\sum x_i^2-2\left(\sum x_i\right)^2=2n\sum x_i^2$. Since the $x_i$ are sorted, $x_i$ appears with sign $+$
+in $i-1$ of the differences $x_j-x_i$ ($i>j$) and with sign $-$ in $n-i$ of them, so
+\[\sum_{i,j}|x_i-x_j|=2\sum_{i=1}^n(2i-n-1)x_i\le2\sqrt{\sum_i(2i-n-1)^2}\sqrt{\sum_ix_i^2}\]
+by Cauchy--Schwarz, and $\sum_{i=1}^n(2i-n-1)^2=\frac{n(n^2-1)}3$. Squaring,
+$\left(\sum|x_i-x_j|\right)^2\le\frac{4n(n^2-1)}3\sum x_i^2=\frac{2(n^2-1)}3\sum_{i,j}(x_i-x_j)^2$. Equality iff
+$x_i=\lambda(2i-n-1)$ after the translation, i.e.\ iff the original $x_i$ form an arithmetic progression.
+\psol{p58} Suppose not: after relabelling, $t_1\ge t_2+t_3$. Put $s=t_2+t_3$ and $u=\frac{t_1}s\ge1$. Since
+$\frac1{t_2}+\frac1{t_3}\ge\frac4s$,
+\[(t_1+t_2+t_3)\left(\tfrac1{t_1}+\tfrac1{t_2}+\tfrac1{t_3}\right)\ge(t_1+s)\left(\tfrac1{t_1}+\tfrac4s\right)=5+4u+\tfrac1u\ge10,\]
+because $4u+\frac1u-5=\frac{(4u-1)(u-1)}u\ge0$. Now split the full sums as $(A+B)(A'+B')$ with $A,A'$ the parts over
+indices $1,2,3$ and $B,B'$ the rest; by Cauchy--Schwarz $(A+B)(A'+B')\ge\left(\sqrt{AA'}+\sqrt{BB'}\right)^2$, and
+$BB'\ge(n-3)^2$. Hence the product is at least $(\sqrt{10}+n-3)^2$, and with $m=n-3\ge0$,
+$(\sqrt{10}+m)^2-\bigl((m+3)^2+1\bigr)=2m(\sqrt{10}-3)\ge0$, so it is at least $n^2+1$. This contradicts the hypothesis. The constant is sharp for $n=3$: $(2,1,1)$ gives exactly $10=n^2+1$ and a
+degenerate triangle.
+\psol{p59} Weighted AM--GM with weights $a,b,c,d$ (summing to $1$) applied to the numbers $a,b,c,d$ gives
+$a^ab^bc^cd^d\le a\cdot a+b\cdot b+c\cdot c+d\cdot d$. It remains to show $(a+2b+3c+4d)(a^2+b^2+c^2+d^2)<(a+b+c+d)^3=1$.
+Expand $(a+b+c+d)^3=\sum_xx^2\bigl(x+3(\text{sum of the other three})\bigr)+6(abc+abd+acd+bcd)$ and compare term by term:
+\begin{align*}
+a^2(a+3b+3c+3d)&\ge a^2(a+2b+3c+4d)&&\iff b\ge d,\\
+b^2(3a+b+3c+3d)&\ge b^2(a+2b+3c+4d)&&\iff 2a\ge b+d,\\
+c^2(3a+3b+c+3d)&\ge c^2(a+2b+3c+4d)&&\iff 2a+b\ge2c+d,\\
+d^2(3a+3b+3c+d)&\ge d^2(a+2b+3c+4d)&&\iff 2a+b\ge3d,
+\end{align*}
+all true since $a\ge b\ge c\ge d$. The remaining term $6(abc+\cdots)$ is positive, so the inequality is strict: there is no
+equality case.
+\psol{p60} Let $S=\sum_{i\le n}x_i$, $T=\sum_{i\le n}\frac1{x_i}$ (so $a_n^2=ST$), and $x=x_{n+1}$, $y=x_{n+2}$. Put
+$w=\sqrt{(x+y)\left(\frac1x+\frac1y\right)}$; since $x\ne y$, $w>2$. Expanding and using AM--GM on the middle terms,
+\[a_{n+2}^2=ST+S\left(\tfrac1x+\tfrac1y\right)+T(x+y)+w^2\ge a_n^2+2\sqrt{ST}\,w+w^2=(a_n+w)^2>(a_n+2)^2.\]
+So $a_{n+2}>a_n+2$, and as both are integers, $a_{n+2}\ge a_n+3$. With $a_1=1$ and $2023=1+2\cdot1011$,
+$a_{2023}\ge1+3\cdot1011=3034$. (The argument only uses the step $a_{n+2}\ge a_n+3$; no equality case is claimed.)

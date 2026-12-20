@@ -41,7 +41,7 @@ grep -c undefined build/main.log   # expect 0 after a full build
   `outcomes` (chapter opening), `review` (Review questions with answers), `revision` (one-page sheet per chapter).
 - Chapter opening: `\chapter{..}`, `\chapterlead{..}`, `outcomes` box. Chapter closing (before solutions):
   `\section{Summary}`, `\section{Problem Types}` (shape of statement -> first technique -> reference), a `review` box,
-  and a one-page `revision` box.
+  and a one-page `revision` box (`\begin{revision}[Chapter 3]`: the title is an optional argument).
 - Competition problems: cite as (IMO 2001), (USAMO 2003), etc. only when the attribution is certain; restate the problem,
   write an original solution. Index key terms with `\index{...}` (named inequalities, techniques).
 

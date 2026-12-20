@@ -9,19 +9,90 @@ So $\sum a^3=3[3,0,0]\ge3[\frac43,\frac43,\frac13]=\sum ab\,(abc)^{1/3}=\sum ab$
 $a^2b^2+b^2c^2+c^2a^2=0.16+0.04+4=4.2$, so $D<0$. The inequality is \emph{false}, even though $(3,1,0)\succ(2,2,0)$ and it ``looks''
 like Muirhead. Cyclic sums are not symmetric sums, and two positive test values prove nothing.
 
+\sol{e2-b01} The sides are $3[4,0,0]$ and $3[2,1,1]$, and $(4,0,0)\succ(2,1,1)$ since $4\ge2$, $4\ge3$, $4=4$. Muirhead.
+Equality at $a=b=c$.
+
+\sol{e2-b02} Sorted, the partial sums are $4,5,6$ for $(4,1,1)$ and $3,6,6$ for $(3,3,0)$. Since $4>3$ but $5<6$, neither
+vector majorises the other. Now $[4,1,1]=\frac13abc(a^3+b^3+c^3)$ and $[3,3,0]=\frac13(a^3b^3+b^3c^3+c^3a^3)$. At $(1,1,0)$ the
+difference is $0-\frac13<0$; at $(2,1,1)$ it is $\frac{20}3-\frac{17}3=1>0$. So the difference takes both signs and no
+inequality between the two brackets holds for all positive triples.
+
+\sol{e2-b03} Expanding, $(a+b+c)(a^2+b^2+c^2)=\sum a^3+\sym a^2b$, so
+$3\sum a^3-(a+b+c)(a^2+b^2+c^2)=2\sum a^3-\sym a^2b=6\big([3,0,0]-[2,1,0]\big)\ge0$ by Muirhead. Equality at $a=b=c$.
+
+\sol{e2-b04} Multiply the right side by $abc=1$: $a^2\cdot abc=a^3bc$ has exponents $(3,1,1)$. The claim is
+$3[5,0,0]\ge3[3,1,1]$, true because $(5,0,0)\succ(3,1,1)$. Equality at $a=b=c=1$.
+
+\sol{e2-b05} Since $a^3+b^3-ab(a+b)=(a+b)(a-b)^2\ge0$ (the two-variable Muirhead $(3,0)\succ(2,1)$),
+$a^3+b^3+abc\ge ab(a+b)+abc=ab(a+b+c)$, so
+\[ \frac1{a^3+b^3+abc}\le\frac1{ab(a+b+c)}=\frac{c}{abc(a+b+c)}. \]
+Summing cyclically, the left side is at most $\frac{a+b+c}{abc(a+b+c)}=\frac1{abc}$. Equality at $a=b=c$.
+
 \sol{e2-26} Homogenise with $a+b+c=1$: the claim is $p(p^2-2q)+9r\ge2pq$, i.e.\ $p^3-4pq+9r\ge0$. Schur.
 
 \sol{e2-27} $a^5+b^5\ge a^2b^2(a+b)$ (since $a^5+b^5-a^3b^2-a^2b^3=(a^2-b^2)(a^3-b^3)\ge0$). So, using $abc=1$,
 \[\frac{ab}{a^5+b^5+ab}\le\frac{ab}{a^2b^2(a+b)+ab}=\frac{1}{ab(a+b)+1}=\frac{1}{ab(a+b)+abc}=\frac{1}{ab(a+b+c)}=\frac{c}{a+b+c}.\]
 Sum cyclically: $\le1$.
 
+\sol{e2-b06} With $a+b+c=1$, $\frac1a-1=\frac{b+c}a$. The product is $\frac{(a+b)(b+c)(c+a)}{abc}$, and
+$(a+b)(b+c)(c+a)-8abc=\sum c(a-b)^2\ge0$. Equality at $a=b=c=\frac13$.
+
+\sol{e2-b07} Put $a=\frac xy$, $b=\frac yz$, $c=\frac zx$. Then $1+a+ab=1+\frac xy+\frac xz=\frac{xy+yz+zx}{yz}$, and
+cyclically $1+b+bc=\frac{xy+yz+zx}{zx}$, $1+c+ca=\frac{xy+yz+zx}{xy}$. The sum of the reciprocals is
+$\frac{yz+zx+xy}{xy+yz+zx}=1$.
+
+\sol{e2-b08} Let $x=\frac1a$, $y=\frac1b$, $z=\frac1c$, so $xyz=1$. Then
+\[ \frac1{a^3(b+c)}=\frac{x^3}{\frac1y+\frac1z}=\frac{x^3yz}{y+z}=\frac{x^2}{y+z}. \]
+By the Engel form of Cauchy--Schwarz, $\sum\frac{x^2}{y+z}\ge\frac{(x+y+z)^2}{2(x+y+z)}=\frac{x+y+z}2\ge\frac{3\sqrt[3]{xyz}}2=\frac32$.
+Equality at $x=y=z$, i.e.\ $a=b=c=1$.
+
+\sol{e2-b09} Homogenise with $p=a+b+c=1$: the claim is $7pq\le2p^3+9r$. Expanding, $2p^3=2\sum a^3+6\sym a^2b+12abc$ and
+$7pq=7\sym a^2b+21abc$, so $2p^3+9r-7pq=2\sum a^3-\sym a^2b=6\big([3,0,0]-[2,1,0]\big)\ge0$ (Muirhead; by continuity also when
+some variable is $0$). Equality at $a=b=c=\frac13$.
+
 \sol{e2-28} With $a^2+b^2+c^2=3$ we need $a^3+b^3+c^3\ge3$. By Cauchy--Schwarz, $(a^2+b^2+c^2)^2\le(a+b+c)(a^3+b^3+c^3)$, and $a+b+c\le3$
 (QM--AM), so $9\le3(a^3+b^3+c^3)$.
+
+\sol{e2-b10} If $a+b=0$ both sides vanish. Otherwise the inequality is homogeneous, so take $a+b=2$ and write $a=1+t$,
+$b=1-t$ with $|t|\le1$. Then $a^3+b^3=2+6t^2\ge2$, so $4(a^3+b^3)\ge8=(a+b)^3$. Equality at $t=0$, i.e.\ $a=b$.
+
+\sol{e2-b11} The sum is homogeneous of degree $0$; set $a+b+c=3$. The $a$-term is $f(a)=\frac{3a-a^2}{2a^2-6a+9}$ on $(0,3)$,
+with $f(1)=\frac25$ and $f'(1)=\frac9{25}$. With the tangent line $T(a)=\frac{9a+1}{25}$,
+\[ T(a)-f(a)=\frac{(9a+1)(2a^2-6a+9)-25(3a-a^2)}{25(2a^2-6a+9)}=\frac{9(a-1)^2(2a+1)}{25(2a^2-6a+9)}\ge0, \]
+because $2a^2-6a+9=2(a-\frac32)^2+\frac92>0$. Summing, $\sum f(a)\le\sum T(a)=\frac{27+3}{25}=\frac65$. Equality at $a=b=c$.
+
+\sol{e2-b12} Both sides are homogeneous of degree $2$; put $a=tb$ and divide by $b^2$:
+$t^3+\frac1t-t^2-1=\frac{t^4-t^3-t+1}{t}=\frac{(t-1)^2(t^2+t+1)}t\ge0$. Equality at $t=1$, i.e.\ $a=b$.
+
+\sol{e2-b13} At $a=b=c=\frac12$: $a^2+b^2+c^2=\frac34<\frac32=a+b+c$. There is no contradiction: the two sides have degrees $2$ and
+$1$, so the inequality is not homogeneous and its truth depends on the scale. The constraint $abc=1$ in
+Example~\ref{ex:c2b-muir-frac} fixes that scale; here $abc=\frac18$.
+
+\sol{e2-b14} Normalise $p=a+b+c=3$; the claim becomes $243\ge81r(9-2q)$, i.e.\ $r(9-2q)\le3$. We have $q\le\frac{p^2}3=3$, so
+$9-2q>0$, and $q^2\ge3pr=9r$. Hence $r(9-2q)\le\frac{q^2(9-2q)}9$. The function $g(q)=q^2(9-2q)$ has $g'(q)=6q(3-q)\ge0$ on
+$[0,3]$, so $g(q)\le g(3)=27$ and $r(9-2q)\le3$. Equality needs $q=3$, i.e.\ $a=b=c$.
 
 \sol{e2-29} $F=3abc-\sum a^2(b+c-a)$: $F(1,1,1)=0$, $F(1,1,0)=0$, $F(2,1,1)=6-4=2$. All $\ge0$.
 
 \sol{e2-30} $F=\sum a^3+5abc-\sym a^2b$. Non-negative reals: test $(1,1,1)$: $3+5-6=2$; $(1,1,0)$: $2-2=0$; $(1,0,0)$: $1$. All $\ge0$, so true for all
 $a,b,c\ge0$ (it is Schur plus $2abc$), hence also for triangles.
+
+\sol{e2-b15} $F=\sym a^2b-\sum a^3-2abc$: $F(1,1,1)=6-3-2=1$, $F(1,1,0)=2-2=0$, $F(2,1,1)=14-10-4=0$. All $\ge0$, so
+Stolarsky's theorem gives $F\ge0$ on triangles. Expanding shows $F=(a+b-c)(b+c-a)(c+a-b)$, a product of three positive
+factors for a genuine triangle; equality only for degenerate triangles.
+
+\sol{e2-b16} $F_m=\sym a^2b-m\sum a^3$ has $F_m(1,1,1)=6-3m$, $F_m(1,1,0)=2-2m$, $F_m(2,1,1)=14-10m$. All are $\ge0$ exactly when
+$m\le1$, and $F_m(1,1,0)\ge0$ is necessary because $(1,1,\varepsilon)$ is a triangle. So the largest value is $m=1$:
+$\sym a^2b\ge a^3+b^3+c^3$ for every triangle (also immediate from \exref{e2-b15}). Equality is approached only by the
+degenerate triangle $(1,1,0)$.
+
+\sol{e2-b17} With $m_4=\sum a^4$, $m_{31}=\sym a^3b$, $m_{22}=\sum a^2b^2$, $m_{211}=abc(a+b+c)$: at $(1,1,1)$ these are $3,6,3,3$, so
+$F=12-30+6+12=0$; at $(1,1,0)$ they are $2,2,1,0$, so $F=8-10+2=0$; at $(1,0,0)$, $F=4$. Along $(1,1,t)$ one finds
+$F(1,1,t)=2t(t-1)^2(2t-1)$, negative for $0<t<\frac12$. By homogeneity $F(4,4,1)=4^4F(1,1,\frac14)=256\cdot(-\frac9{64})=-36<0$.
+Symmetric quartics form a $4$-dimensional space, so three values cannot control them.
+
+\sol{e2-b18} $F=(a+b)(b+c)(c+a)-8abc$ has $F(1,1,1)=0$, $F(1,1,0)=2$, $F(1,0,0)=0$. By Theorem~\ref{thm:c2b-cubic3},
+$F=\frac12\cdot2\,T=T=\sym a^2b-6abc\ge0$. Equality at $a=b=c$ (and when two variables are $0$).
 
 \sol{e2-31} The first two: expand $\frac12\sum(a-b)^2$, and use $a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$. The third: $(a+b)(b+c)(c+a)=\sym a^2b+2abc$ and $\sym a^2b-6abc=\sum c(a^2+b^2)-6abc=\sum c(a-b)^2$. Nesbitt's identity: combine
 $\frac{a}{b+c}-\frac12=\frac{(a-b)+(a-c)}{2(b+c)}$ and pair the $(a-b)$ terms from the $a$- and $b$-fractions:
@@ -32,3 +103,56 @@ $\frac{a-b}{2(b+c)}-\frac{a-b}{2(a+c)}=\frac{(a-b)^2}{2(a+c)(b+c)}$.
 and $b(a+c)^2=4\cdot b\cdot\frac{a+c}{2}\cdot\frac{a+c}{2}\le4\left(\frac{a+b+c}{3}\right)^3=4$. Equality at $(1,1,1)$ and at $(2,1,0)$ (and its rotations).
 
 \sol{e2-33} With $p$ (and $q$) fixed, $p^3-27r$ is linear in $r$, so by $uvw$ it suffices to check $c=0$ (RHS $=0$) and $a=b=1$, $c=t$: $(2+t)^3-27t=(t-1)^2(t+8)\ge0$. Equality only at $a=b=c$.
+
+\sol{e2-b19} If $S_b\ge0$, all three coefficients are non-negative and we are done. If $S_b<0$, use
+$(a-c)^2=\big((a-b)+(b-c)\big)^2\le2(a-b)^2+2(b-c)^2$: multiplying by $S_b<0$ reverses it, so
+\[ f\ \ge\ (S_a+2S_b)(b-c)^2+(S_c+2S_b)(a-b)^2\ \ge\ 0. \]
+
+\sol{e2-b20} This is $\sum x_a(a-b)(a-c)$ with $x_a=\frac1a$, so $S_a=\frac12(x_b+x_c-x_a)$. Let $a\ge b\ge c$; then
+$x_a\le x_b\le x_c$. Hence $S_b=\frac12(x_a+x_c-x_b)\ge0$, $S_a+S_b=x_c\ge0$ and $S_c+S_b=x_a\ge0$: criterion (2). (It is Schur's
+inequality with exponent $t=-1$.) Equality at $a=b=c$.
+
+\sol{e2-b21} From $\frac{a^2+bc}{b+c}-a=\frac{(a-b)(a-c)}{b+c}$ we get $\frac{a^2-bc}{b+c}=\frac{(a-b)(a-c)}{b+c}+a-\frac{2bc}{b+c}$. Since
+$\sum a=\sum\frac{b+c}2$ and $\frac{b+c}2-\frac{2bc}{b+c}=\frac{(b-c)^2}{2(b+c)}$,
+\[ \cyc\frac{a^2-bc}{b+c}=\cyc\frac{(a-b)(a-c)}{b+c}+\cyc\frac{(b-c)^2}{2(b+c)}\ \ge\ 0, \]
+the first sum being non-negative by Example~\ref{ex:c2b-sos-weighted}. Equality at $a=b=c$.
+
+\sol{e2-b22} $p^3=\sum a^3+3\sym a^2b+6abc$ and $pq=\sym a^2b+3abc$, so $p^3-3pq+3r=\sum a^3$. Next
+$q^2=\sum a^2b^2+2abc(a+b+c)$, so $\sum a^2b^2=q^2-2pr$. Finally
+$\sum a^4=\big(\sum a^2\big)^2-2\sum a^2b^2=(p^2-2q)^2-2(q^2-2pr)=p^4-4p^2q+2q^2+4pr$.
+
+\sol{e2-b23} With $p=3$ the expression $q-r$ is linear in $r$, so by the $uvw$ principle it suffices to check $c=0$ and $a=b$.
+If $c=0$: $ab\le\frac{(a+b)^2}4=\frac94$. If $a=b=t$, $c=3-2t$ ($0\le t\le\frac32$):
+$q-r=t^2+2t(3-2t)-t^2(3-2t)=2t^3-6t^2+6t=2(t-1)^3+2\le2\cdot\frac18+2=\frac94$. Equality at $(\frac32,\frac32,0)$ and its
+permutations (not at $a=b=c$, where the value is $2$).
+
+\sol{e2-b24} Since $q=3$, $\sum a^3+7abc=p^3-9p+10r$. With $p,q$ fixed this increases with $r$, so the worst case is the
+smallest $r$: by the $uvw$ principle, a zero variable or two equal variables.
+If $c=0$: $ab=3$, $p=a+b\ge2\sqrt3$, and $p(p^2-9)$ is increasing for $p\ge\sqrt3$, so $p^3-9p\ge2\sqrt3\cdot3=6\sqrt3>10$.
+If $a=b=t$: $c=\frac{3-t^2}{2t}$ with $0<t\le\sqrt3$, and a direct computation gives
+\[ 2t^3+c^3+7t^2c-10=-\frac{(t-1)^2(t+3)\,h(t)}{8t^3},\qquad h(t)=13t^3-13t^2-15t-9. \]
+Now $h'(t)=39t^2-26t-15$ has exactly one positive root, so on $[0,\sqrt3]$ the function $h$ first decreases and then increases;
+its maximum is at an endpoint. As $h(0)=-9$ and $h(\sqrt3)=24\sqrt3-48<0$, $h<0$ throughout, and the expression is $\ge0$.
+Equality at $a=b=c=1$.
+
+\sol{e2-b25} With $t=\frac{a+b}2$: $a^2+b^2-2t^2=\frac{(a-b)^2}2$ and $abc-t^2c=-\frac{c(a-b)^2}4$, so
+$f(a,b,c)-f(t,t,c)=\frac{(a-b)^2}4(2-c)\ge0$ because $c=\min\le1$. Then $c=3-2t$ and $f(t,t,3-2t)-4=(t-1)^2(5-2t)\ge0$ for
+$t\le\frac32$. Equality at $a=b=c=1$.
+
+\sol{e2-b26} With $b=c=1$, $\frac{d}{da}\frac{a^2}{a^2+2}=\frac{4a}{(a^2+2)^2}=\frac49$ at $a=1$; matching $\frac{2r}9$ gives $r=2$. The term
+bound $\frac{a^2}{a^2+2bc}\ge\frac{a^2}{a^2+b^2+c^2}$ is $2bc\le b^2+c^2$. Summing gives $\ge1$. Equality at $a=b=c$.
+
+\sol{e2-b27} Write $S=a^{3/2}+b^{3/2}+c^{3/2}$. The bound is equivalent to $2S\ge3a^{1/2}(b+c)$. By AM--GM,
+$a^{3/2}+b^{3/2}+b^{3/2}\ge3\big(a^{3/2}b^3\big)^{1/3}=3a^{1/2}b$, and likewise $a^{3/2}+2c^{3/2}\ge3a^{1/2}c$. Adding,
+$2a^{3/2}+2b^{3/2}+2c^{3/2}\ge3a^{1/2}(b+c)$. Summing the term bounds gives $\sum\frac a{b+c}\ge\frac32$. Equality at $a=b=c$.
+
+\sol{e2-b28} Take $(a,b,c)=(1,10,10)$: $\frac1{\sqrt{801}}<\frac1{21}$ because $801>441$. The bound with $r=1$ is false when $a$
+is small compared with $b,c$; the tangency condition is what selects $r=\frac43$.
+
+\sol{e2-b29} Take $a_k=\frac1k$ (decreasing, positive) and $b_k=(-1)^{k+1}$, so the partial sums $B_k$ are $1,0,1,0,\dots$ and
+$0\le B_k\le1$. Abel's inequality gives $0\cdot a_1\le\sum a_kb_k\le1\cdot a_1=1$.
+
+\sol{e2-b30} Let $\bar b=\frac1n\sum b_i$ and $c_i=b_i-\bar b$, with partial sums $C_k$. As the $b_i$ decrease, the first $k$
+of them average at least $\bar b$, so $C_k\ge0$; also $C_n=0$. By Abel summation,
+$\sum a_ic_i=\sum_{k=1}^{n-1}(a_k-a_{k+1})C_k+a_nC_n\ge0$, i.e.\ $\sum a_ib_i\ge\bar b\sum a_i$; multiply by $n$. Equality when, for
+instance, all $a_i$ are equal or all $b_i$ are equal.
