@@ -1,0 +1,42 @@
+%=====================================================
+\section*{Solutions to Chapter 3 Exercises}
+\addcontentsline{toc}{section}{Solutions to Chapter 3 exercises}
+
+\sol{e3-01} $\prod\sin\frac A2=\frac{r}{4R}$, so $\le\frac18\iff\frac r{4R}\le\frac18\iff R\ge2r$.
+
+\sol{e3-02} $\sin$ is concave on $[0,\frac\pi2]$ and $\frac A2+\frac B2+\frac C2=\frac\pi2$; Jensen gives $\sum\sin\frac A2\le3\sin\frac\pi6=\frac32$.
+
+\sol{e3-03} $r_a=\frac{\Delta}{s-a}$, so $\sum r_a=\Delta\sum\frac1{s-a}\ge\Delta\cdot\frac{9}{(s-a)+(s-b)+(s-c)}=\frac{9\Delta}{s}=9r$.
+
+\sol{e3-04} Weitzenb\"ock and $\Delta=rs\ge3\sqrt3r^2$: $a^2+b^2+c^2\ge4\sqrt3\cdot3\sqrt3\,r^2=36r^2$.
+
+\sol{e3-05} Complete the parallelogram $ABDC$ with diagonal $AD=2m_a$; triangle $ABD$ has sides $c,b,2m_a$, so $2m_a<b+c$.
+Summing the three: $m_a+m_b+m_c<\frac{2(a+b+c)}{2}=a+b+c$.
+
+\sol{e3-06} Hadwiger--Finsler rearranges to $2(ab+bc+ca)-(a^2+b^2+c^2)\ge4\sqrt3\Delta$. Since $a^2+b^2+c^2\ge ab+bc+ca$, the left side is at most $ab+bc+ca$,
+so $ab+bc+ca\ge4\sqrt3\Delta$. For the upper bound, $ab+bc+ca=s^2+r^2+4Rr\le(4R^2+4Rr+3r^2)+r^2+4Rr=4(R+r)^2$ by Gerretsen.
+
+\sol{e3-07} $\frac1{ab}+\frac1{bc}+\frac1{ca}=\frac{a+b+c}{abc}=\frac{2s}{4Rrs}=\frac1{2Rr}\le\frac1{4r^2}$ by Euler.
+For the second claim we need an \emph{upper} bound on $\sum\frac1a$, and $(\sum\frac1a)^2\ge3\sum\frac1{ab}$ points the wrong way, so take another route.
+Since $h_a=\frac{2\Delta}{a}$, $\sum\frac1a=\frac{h_a+h_b+h_c}{2\Delta}=\frac{h_a+h_b+h_c}{2rs}$. The altitude is at most the angle bisector from $A$, and
+$w_a=\frac{2\sqrt{bc}}{b+c}\sqrt{s(s-a)}\le\sqrt{s(s-a)}$ by AM--GM. By Cauchy--Schwarz,
+$\sum\sqrt{s(s-a)}\le\sqrt{3\sum s(s-a)}=\sqrt{3s^2}=\sqrt3\,s$. Hence $\sum\frac1a\le\frac{\sqrt3\,s}{2rs}=\frac{\sqrt3}{2r}$, with equality for the equilateral triangle.
+
+\sol{e3-08} $1-3t+3t^2-\frac14=3\left(t-\frac12\right)^2\ge0$.
+
+\sol{e3-09} Corner ratio $t(1-t)$, $[DEF]$ ratio $1-3t(1-t)$; $t(1-t)\le1-3t(1-t)\iff4t(1-t)\le1$.
+
+\sol{e3-10} $a\cos A=2R\sin A\cos A=R\sin2A$, and $\sin2A+\sin2B+\sin2C=4\sin A\sin B\sin C$ (when $A+B+C=\pi$). So
+$\sum a\cos A=4R\sin A\sin B\sin C=4R\cdot\frac{abc}{8R^3}=\frac{abc}{2R^2}=\frac{4R\Delta}{2R^2}=\frac{2\Delta}{R}$.
+The orthic triangle has sides $a\cos A$, $b\cos B$, $c\cos C$ (acute case), so its perimeter is $\frac{2\Delta}R=\frac{2rs}{R}\le s$ by Euler.
+
+\sol{e3-11} At $P=I$, $p_a=p_b=p_c=r$.
+
+\sol{e3-12} $PA+p_a\ge h_a$ (the path $A\to P\to$ foot is at least the distance from $A$ to $BC$). Multiply by $a$ and add:
+$\sum a\,PA+\sum a\,p_a\ge\sum a h_a=6\Delta$, and $\sum ap_a=2\Delta$.
+
+\sol{e3-13} From the lemma and AM--GM, $aR_a\ge cp_b+bp_c\ge2\sqrt{bc\,p_bp_c}$. Multiplying the three cyclic versions:
+$abc\,R_aR_bR_c\ge8\sqrt{a^2b^2c^2p_a^2p_b^2p_c^2}=8abc\,p_ap_bp_c$.
+
+\sol{e3-14} $[PBC]+[PCA]+[PAB]=\Delta$ gives $\frac{ap_a}{2}+\frac{bp_b}2+\frac{cp_c}2=\Delta$; divide by $\Delta=\frac{ah_a}{2}$ etc.
+Then by AM--GM $\frac13=\frac13\sum\frac{p_a}{h_a}\ge\sqrt[3]{\frac{p_ap_bp_c}{h_ah_bh_c}}$.

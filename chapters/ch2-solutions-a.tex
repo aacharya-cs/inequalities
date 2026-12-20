@@ -1,0 +1,63 @@
+%=====================================================
+\section*{Solutions to Chapter 2 Exercises}
+\addcontentsline{toc}{section}{Solutions to Chapter 2 exercises}
+
+\sol{e2-01} $\frac1{\sqrt k}=\frac{2}{\sqrt k+\sqrt k}>\frac{2}{\sqrt{k+1}+\sqrt k}=2(\sqrt{k+1}-\sqrt k)$. Sum and telescope.
+
+\sol{e2-02} Let $P_n$ be the product. $P_1=\frac12=\frac1{\sqrt4}$. If $P_n\le\frac1{\sqrt{3n+1}}$ then $P_{n+1}\le\frac{2n+1}{(2n+2)\sqrt{3n+1}}$, and we need this
+$\le\frac1{\sqrt{3n+4}}$, i.e.\ $(2n+1)^2(3n+4)\le(2n+2)^2(3n+1)$. Expanding: $12n^3+28n^2+19n+4\le12n^3+28n^2+20n+4$, i.e.\ $0\le n$. \emph{(The weaker
+bound $\frac1{\sqrt{3n}}$ cannot be proved by induction directly; this is the strengthening trick.)}
+
+\sol{e2-03} With $u=a_n\le A\le a_{n+1}=v$, replacing $u,v$ by $A$ and $u+v-A$ keeps the sum, and $A(u+v-A)-uv=(A-u)(v-A)\ge0$
+increases the product. The new list contains $A$; the other $n$ numbers have mean $A$, so by hypothesis their product is $\le A^n$.
+Hence $\prod a_i\le A^{n}\cdot A=A^{n+1}$.
+
+\sol{e2-04} $\frac{a^2+b^2}{a+b}\ge\frac{a+b}{2}$ is $2(a^2+b^2)\ge(a+b)^2$. Sum the three.
+
+\sol{e2-05} $(a+b)(b+c)(c+a)=pq-r=pq-1$ with $p=a+b+c$, $q=ab+bc+ca$. By AM--GM $q\ge3\sqrt[3]{(abc)^2}=3$ and $p\ge3$.
+We need $pq-1\ge4p-4$, i.e.\ $pq-4p+3\ge0$. Since $q\ge3$: $pq-4p+3\ge3p-4p+3=3-p$, which is useless when $p>3$. Instead use
+$q^2\ge3pr=3p$, so $q\ge\sqrt{3p}$; then $pq-4p+3\ge p\sqrt{3p}-4p+3$. With $p=3s^2$ ($s\ge1$): $9s^3-12s^2+3=3(s-1)(3s^2-s-1)\ge0$, since
+$3s^2-s-1\ge1>0$ for $s\ge1$.
+
+\sol{e2-06} $a^3+b^3+c^3\ge\frac{(a+b+c)^3}{9}$ is power mean ($M_3\ge M_1$). With $t=\frac{p^3}{abc}\ge27$, LHS $\ge\frac t9+\frac{54}{t}$.
+The function $g(t)=\frac t9+\frac{54}t$ is increasing for $t\ge\sqrt{486}\approx22$, so on $t\ge27$, $g(t)\ge g(27)=3+2=5$.
+
+\sol{e2-07} $g(x)=e^x-1-x$ has $g'(x)=e^x-1$, negative for $x<0$, positive for $x>0$; minimum $g(0)=0$. Then for $x>0$, put $x-1$: $e^{x-1}\ge x$; take logs.
+
+\sol{e2-08} Tangent line at $x=\frac13$: $f(x)=\frac{x}{1+x^2}\le\frac{36x+3}{50}$, because
+$\frac{36x+3}{50}-f(x)=\frac{(3x-1)^2(4x+3)}{50(1+x^2)}\ge0$. Summing: $\le\frac{36+9}{50}=\frac9{10}$.
+
+\sol{e2-09} Normalise $a+b+c=3$; the $a$-term is $f(a)=\frac{(3-2a)^2}{2a^2-6a+9}$, $f(1)=\frac15$, $f'(1)=-\frac{18}{25}$. Then
+$f(a)-\left(\frac15-\frac{18}{25}(a-1)\right)=\frac{18(a-1)^2(2a+1)}{25(2a^2-6a+9)}\ge0$ (the denominator is $2(a-\frac32)^2+\frac92>0$). Summing gives $\ge\frac35$.
+
+\sol{e2-10} $x=\tan\frac A2$: $\frac{x}{1+x^2}=\sin\frac A2\cos\frac A2=\frac12\sin A$. So the sum is $\frac12\sum\sin A\le\frac12\cdot\frac{3\sqrt3}{2}$ (Example~\ref{ex:sines}).
+
+\sol{e2-11} $x=\cos A$ etc.\ for an acute triangle; Lemma~\ref{lem:cos32}.
+
+\sol{e2-12} $x=\tan\theta$, $\theta\in(-\frac\pi2,\frac\pi2)$: $\frac{2x}{1+x^2}=\sin2\theta\in[-1,1]$ and $\frac{1-x^2}{1+x^2}=\cos2\theta\in(-1,1]$ ($-1$ is not attained since $2\theta\ne\pm\pi$).
+
+\sol{e2-13} As a quadratic in $x$: $x^2+(y-3)x+(y^2-3y+3)$; discriminant $(y-3)^2-4(y^2-3y+3)=-3(y-1)^2\le0$. Equality at $x=y=1$.
+
+\sol{e2-14} Cauchy--Schwarz: $(a+b+c+d)^2\le4(a^2+b^2+c^2+d^2)$, i.e.\ $(8-e)^2\le4(16-e^2)$, i.e.\ $5e^2-16e\le0$, so $e\le\frac{16}{5}$, attained at $a=b=c=d=\frac65$.
+
+\sol{e2-15} Quadratic in $x$: $x^2-(y+z)x+(y^2+z^2-yz)$; discriminant $(y+z)^2-4(y^2-yz+z^2)=-3(y-z)^2\le0$.
+
+\sol{e2-16} Ravi: $\frac{y+z}{2x}+\frac{z+x}{2y}+\frac{x+y}{2z}=\frac12\left[\left(\frac yx+\frac xy\right)+\left(\frac zx+\frac xz\right)+\left(\frac zy+\frac yz\right)\right]\ge\frac12\cdot6=3$.
+
+\sol{e2-17} With $a=y+z$, $b=z+x$, $c=x+y$ one computes (symbolically verified)
+\[a^2b(a-b)+b^2c(b-c)+c^2a(c-a)=2\big(xy^3+yz^3+zx^3-xyz(x+y+z)\big).\]
+Dividing by $xyz$, we need $\frac{y^2}{z}+\frac{z^2}{x}+\frac{x^2}{y}\ge x+y+z$, which is Engel (\exref{e1-12}). Equality iff $x=y=z$, i.e.\ equilateral.
+
+\sol{e2-18} It is $p^3-4pq+9r\ge0$, Schur with $t=1$.
+
+\sol{e2-19} Homogenise with $p=a+b+c=1$: $5(p^2-2q)p\le6(p^3-3pq+3r)+p^3$, i.e.\ $0\le2p^3-8pq+18r=2(p^3-4pq+9r)$: Schur.
+
+\sol{e2-20} By AM--GM, $2abc+1=abc+abc+1\ge3(abc)^{2/3}$. So it suffices that $a^2+b^2+c^2+3(abc)^{2/3}\ge2(ab+bc+ca)$.
+Put $a=x^3,b=y^3,c=z^3$; the claim is $x^6+y^6+z^6+3x^2y^2z^2\ge2(x^3y^3+y^3z^3+z^3x^3)$.
+Schur ($t=1$) for $u=x^2,v=y^2,w=z^2$ gives $u^3+v^3+w^3+3uvw\ge\sym u^2v=\sum_{\text{pairs}}uv(u+v)$, and $uv(u+v)=x^2y^2(x^2+y^2)\ge2x^3y^3$ by AM--GM. Done.
+
+\sol{e2-21} The three vectors are sorted; partial sums $1\ge\frac12\ge\frac13$, $1\ge1\ge\frac23$, totals $1$. Karamata gives both inequalities.
+
+\sol{e2-22} Acute means $\frac\pi2>A$, so $A\le\frac\pi2$, $A+B\le\pi$, and the totals are $\pi$: $(\frac\pi2,\frac\pi2,0)\succ(A,B,C)$.
+$\sin$ is \emph{concave} on $[0,\pi]$, so Karamata reverses: $\sin A+\sin B+\sin C\ge\sin\frac\pi2+\sin\frac\pi2+\sin0=2$, and equality would need $(A,B,C)=(\frac\pi2,\frac\pi2,0)$, impossible; so $>2$.
+

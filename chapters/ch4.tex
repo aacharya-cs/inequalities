@@ -1,0 +1,86 @@
+\chapter{Applications and Mixed Problems}
+
+\section{Applications Involving Inequalities}
+
+\subsection*{Optimisation without calculus}
+\begin{example}{The open box}{box}
+Squares of side $x$ are cut from the corners of a square sheet of side $a$ and the flaps folded up. Find the maximum volume.
+\tcblower
+\begin{solution}
+$V=x(a-2x)^2$ with $0<x<\frac a2$. To use AM--GM we need factors with constant sum: $4x+(a-2x)+(a-2x)=2a$. So
+\[4V=4x(a-2x)(a-2x)\le\left(\frac{2a}{3}\right)^3,\qquad V\le\frac{2a^3}{27},\]
+with equality at $4x=a-2x$, i.e.\ $x=\frac a6$.
+\end{solution}
+\end{example}
+
+\begin{example}{The economical can}{can}
+A closed cylinder has fixed volume $V$. Minimise its surface area.
+\tcblower
+\begin{solution}
+$S=2\pi\rho^2+2\pi\rho h$ with $\pi\rho^2h=V$, so $S=2\pi\rho^2+\frac{2V}{\rho}=2\pi\rho^2+\frac V\rho+\frac V\rho\ge3\sqrt[3]{2\pi V^2}$,
+with equality at $2\pi\rho^2=\frac V\rho$, i.e.\ $h=2\rho$: the height equals the diameter.
+\end{solution}
+\end{example}
+
+\subsection*{Polynomials}
+\begin{example}{IMO 1973, Problem 6}{imo73}
+Find the minimum of $a^2+b^2$ over real $a,b$ for which $x^4+ax^3+bx^2+ax+1=0$ has a real root.
+\tcblower
+\begin{solution}
+A real root $x\ne0$; divide by $x^2$ and let $t=x+\frac1x$, so $|t|\ge2$ and $t^2+at+b-2=0$. Then by Cauchy--Schwarz
+\[(t^2-2)^2=(at+b)^2\le(a^2+b^2)(t^2+1),\qquad a^2+b^2\ge\frac{(u-2)^2}{u+1},\ u=t^2\ge4.\]
+$g(u)=\frac{(u-2)^2}{u+1}$ has $g'(u)=\frac{(u-2)(u+4)}{(u+1)^2}>0$ for $u>2$, so $g(u)\ge g(4)=\frac45$.
+Attained at $t=2$ (root $x=1$) with $(a,b)\propto(t,1)$: $a=-\frac45$, $b=-\frac25$. Minimum $\frac45$.
+\end{solution}
+\end{example}
+
+\subsection*{Sequences and estimates}
+\begin{example}{Estimating a recursion}{recursion}
+$a_1=1$, $a_{n+1}=a_n+\frac1{a_n}$. Prove $44<a_{1000}<45$.
+\tcblower
+\begin{solution}
+Squaring, $a_{n+1}^2=a_n^2+2+\frac1{a_n^2}$, so $a_n^2=2n-1+\sum_{k=1}^{n-1}\frac1{a_k^2}$. In particular $a_n^2\ge2n-1$, giving
+$a_{1000}^2>1999>44^2$. For the upper bound, $\frac1{a_k^2}\le\frac1{2k-1}$ and, comparing with an integral,
+$\sum_{k=2}^{m}\frac1{2k-1}\le\frac12\ln(2m-1)$. Hence
+\[a_{1000}^2\le1999+1+\tfrac12\ln1997<1999+1+4<2025=45^2.\]
+(Numerically $a_{1000}\approx44.757$.)
+\end{solution}
+\end{example}
+
+\begin{example}{Harmonic numbers}{harmonic}
+Prove $\ln(n+1)<H_n=1+\frac12+\cdots+\frac1n\le1+\ln n$.
+\tcblower
+\begin{solution}
+From $\ln(1+x)<x$ for $x>0$: $\ln\frac{k+1}{k}<\frac1k$; sum $k=1..n$ for the left bound. From $\ln(1-x)<-x$, i.e.\ $\frac1k<\ln\frac{k}{k-1}$ for $k\ge2$;
+sum $k=2..n$ and add $1$ for the right bound.
+\end{solution}
+\end{example}
+
+%=====================================================
+\section{Problems on Inequalities}
+Problems are roughly in increasing order of difficulty. Solutions follow in the next section.
+
+\prob{p01}\level{$\star$} $a,b>0$, $a+b=1$. Prove $\left(1+\frac1a\right)\left(1+\frac1b\right)\ge9$.
+\prob{p02}\level{$\star$} $a,b,c>0$. Prove $\frac{a+b}{c}+\frac{b+c}{a}+\frac{c+a}{b}\ge6$.
+\prob{p03}\level{$\star$} For triangle sides prove $\frac a{b+c}+\frac b{c+a}+\frac c{a+b}<2$.
+\prob{p04}\level{$\star$} $a_1,\dots,a_n>0$ with $a_1a_2\cdots a_n=1$. Prove $(1+a_1)(1+a_2)\cdots(1+a_n)\ge2^n$.
+\prob{p05}\level{$\star$} $a,b,c>0$, $a+b+c=1$. Prove $\sqrt{a+b}+\sqrt{b+c}+\sqrt{c+a}\le\sqrt6$.
+\prob{p06}\level{$\star\star$} $a,b,c>0$. Prove $\frac{a^2}{a^2+2bc}+\frac{b^2}{b^2+2ca}+\frac{c^2}{c^2+2ab}\ge1$.
+\prob{p07}\level{$\star\star$} $a,b,c>0$, $a^2+b^2+c^2=3$. Prove $\frac1{1+ab}+\frac1{1+bc}+\frac1{1+ca}\ge\frac32$.
+\prob{p08}\level{$\star\star$} Find the maximum of $xy+yz$ subject to $x^2+y^2+z^2=1$.
+\prob{p09}\level{$\star\star$} (Russia 2002) $a,b,c>0$, $a+b+c=3$. Prove $\sqrt a+\sqrt b+\sqrt c\ge ab+bc+ca$.
+\prob{p10}\level{$\star\star$} $a,b,c>0$. Prove $\frac ab+\frac bc+\frac ca\ge\frac{a+b+c}{\sqrt[3]{abc}}$.
+\prob{p11}\level{$\star\star$} $a,b,c>0$, $abc=1$. Prove $(a+b)(b+c)(c+a)\ge2(1+a+b+c)$.
+\prob{p12}\level{$\star\star$} Prove $\displaystyle\sum_{k=1}^n\frac{k}{k^4+k^2+1}<\frac12$.
+\prob{p13}\level{$\star\star$} Prove $n^{n+1}>(n+1)^n$ for every integer $n\ge3$. Is it true for $n=2$?
+\prob{p14}\level{$\star\star$} Prove $\sin x+\tan x>2x$ for $0<x<\frac\pi2$.
+\prob{p15}\level{$\star\star$} $a,b,c>0$. Prove $\displaystyle\cyc\frac{a^3}{a^2+ab+b^2}\ge\frac{a+b+c}{3}$.
+\prob{p16}\level{$\star\star$} $a,b,c\in[0,1]$. Prove $\frac a{bc+1}+\frac b{ca+1}+\frac c{ab+1}\le2$.
+\prob{p17}\level{$\star\star$} (Iran 1998) $x,y,z>1$ with $\frac1x+\frac1y+\frac1z=2$. Prove $\sqrt{x+y+z}\ge\sqrt{x-1}+\sqrt{y-1}+\sqrt{z-1}$.
+\prob{p18}\level{$\star\star$} In any triangle prove $1<\cos A+\cos B+\cos C\le\frac32$.
+\prob{p19}\level{$\star\star\star$} (IMO 2000) $a,b,c>0$, $abc=1$. Prove $\left(a-1+\frac1b\right)\left(b-1+\frac1c\right)\left(c-1+\frac1a\right)\le1$.
+\prob{p20}\level{$\star\star\star$} (IMO 2008) Real $x,y,z\ne1$ with $xyz=1$. Prove $\frac{x^2}{(x-1)^2}+\frac{y^2}{(y-1)^2}+\frac{z^2}{(z-1)^2}\ge1$.
+\prob{p21}\level{$\star\star\star$} (IMO 2005) $x,y,z>0$ with $xyz\ge1$. Prove $\displaystyle\cyc\frac{x^5-x^2}{x^5+y^2+z^2}\ge0$.
+\prob{p22}\level{$\star\star\star$} (IMO 2012) $n\ge3$ and $a_2,\dots,a_n>0$ with $a_2a_3\cdots a_n=1$. Prove $(1+a_2)^2(1+a_3)^3\cdots(1+a_n)^n>n^n$.
+\prob{p23}\level{$\star\star\star$} (France 1996) Prove $x^y+y^x>1$ for all $x,y>0$.
+

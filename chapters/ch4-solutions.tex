@@ -1,0 +1,35 @@
+%=====================================================
+\section{Solutions to the Problems}
+
+\psol{p01}$\left(1+\frac1a\right)\left(1+\frac1b\right)=1+\frac{a+b}{ab}+\frac1{ab}=1+\frac2{ab}\ge1+8=9$, as $ab\le\frac{(a+b)^2}{4}=\frac14$.
+\psol{p02}Pair terms: $\left(\frac ab+\frac ba\right)+\left(\frac bc+\frac cb\right)+\left(\frac ca+\frac ac\right)\ge2+2+2$.
+\psol{p03}$a<b+c$ gives $\frac a{b+c}<\frac{2a}{a+b+c}$ (cross-multiply: $a+b+c<2(b+c)$). Sum: $<2$. The bound is sharp: try $(1,1,\varepsilon)$.
+\psol{p04}$1+a_i\ge2\sqrt{a_i}$; multiply: $\ge2^n\sqrt{\prod a_i}=2^n$.
+\psol{p05}Cauchy--Schwarz: $\left(\sum\sqrt{a+b}\right)^2\le3\sum(a+b)=6$.
+\psol{p06}Engel with numerators $a$: $\sum\frac{a^2}{a^2+2bc}\ge\frac{(a+b+c)^2}{a^2+b^2+c^2+2(ab+bc+ca)}=1$.
+\psol{p07}Engel: $\sum\frac1{1+ab}\ge\frac9{3+ab+bc+ca}\ge\frac9{3+3}$, since $ab+bc+ca\le a^2+b^2+c^2=3$.
+\psol{p08}$xy+yz=y(x+z)\le|y|\sqrt2\sqrt{x^2+z^2}\le\frac{\sqrt2}{2}\left(y^2+x^2+z^2\right)=\frac{\sqrt2}{2}$, using $2uv\le u^2+v^2$.
+Attained at $y=\frac1{\sqrt2}$, $x=z=\frac12$. Maximum $\frac{\sqrt2}{2}$.
+\psol{p09}By AM--GM, $a^2+\sqrt a+\sqrt a\ge3a$. Summing, $\sum a^2+2\sum\sqrt a\ge3(a+b+c)=(a+b+c)^2=\sum a^2+2\sum ab$. Cancel.
+\psol{p10}AM--GM: $\frac ab+\frac ab+\frac bc\ge3\sqrt[3]{\frac{a^2}{bc}}=\frac{3a}{\sqrt[3]{abc}}$. Summing the three cyclic versions gives $3\sum\frac ab\ge\frac{3(a+b+c)}{\sqrt[3]{abc}}$.
+\psol{p11}With $p=a+b+c\ge3$, $q=ab+bc+ca\ge3$: LHS $=pq-1$. Need $pq\ge2p+3$; and $pq\ge3p=2p+p\ge2p+3$.
+\psol{p12}$\frac{k}{k^4+k^2+1}=\frac12\left(\frac1{k^2-k+1}-\frac1{k^2+k+1}\right)$, and $k^2+k+1=(k+1)^2-(k+1)+1$, so the sum telescopes to $\frac12\left(1-\frac1{n^2+n+1}\right)<\frac12$.
+\psol{p13}Equivalent to $\left(1+\frac1n\right)^n<n$. By the binomial theorem $\left(1+\frac1n\right)^n\le\sum_{k=0}^n\frac1{k!}<1+1+\frac12+\frac14+\cdots=3\le n$. For $n=2$: $8<9$, false.
+\psol{p14}$f(x)=\sin x+\tan x-2x$, $f(0)=0$, $f'(x)=\cos x+\sec^2x-2>\cos x+\sec x-2\ge0$ (since $\sec x>1$ gives $\sec^2x>\sec x$, then AM--GM). So $f$ increases.
+\psol{p15}$\sum\frac{a^3-b^3}{a^2+ab+b^2}=\sum(a-b)=0$, so the sum equals $\frac12\sum\frac{a^3+b^3}{a^2+ab+b^2}$. And $\frac{a^3+b^3}{a^2+ab+b^2}\ge\frac{a+b}{3}$
+$\iff3(a^2-ab+b^2)\ge a^2+ab+b^2\iff2(a-b)^2\ge0$. Hence the sum is $\ge\frac12\cdot\frac{2(a+b+c)}{3}$.
+\psol{p16}$(1-b)(1-c)\ge0$ gives $b+c\le1+bc$, so $a+b+c\le2+bc\le2+2bc$; thus $\frac a{bc+1}\le\frac{2a}{a+b+c}$ (if $a+b+c>0$). Sum: $\le2$. Equality at $(1,1,0)$.
+\psol{p17}Cauchy--Schwarz: $\sum\sqrt{x-1}=\sum\sqrt{\frac{x-1}{x}}\sqrt x\le\sqrt{\sum\frac{x-1}x}\sqrt{\sum x}=\sqrt{3-2}\sqrt{x+y+z}$.
+\psol{p18}$\sum\cos A=1+\frac rR$; $\frac rR>0$ and $\frac rR\le\frac12$ by Euler.
+\psol{p19}Write $a=\frac xy$, $b=\frac yz$, $c=\frac zx$ ($x,y,z>0$). Then $a-1+\frac1b=\frac{x-y+z}{y}$, and the product is
+$\frac{(x-y+z)(y-z+x)(z-x+y)}{xyz}$. At most one factor of the numerator is negative (any two sum to a positive number). If one is negative, the product is
+$<0<1$. If none, $(x+y-z)(y+z-x)(z+x-y)\le xyz$ by Padoa (Example~\ref{ex:padoa}, with Ravi read backwards, or Schur).
+\psol{p20}Put $a=\frac{x}{x-1}$, $b=\frac y{y-1}$, $c=\frac z{z-1}$, so $x=\frac a{a-1}$ etc. Then $xyz=1$ means $abc=(a-1)(b-1)(c-1)$, i.e.\ $ab+bc+ca=a+b+c-1$. Hence
+\[a^2+b^2+c^2=(a+b+c)^2-2(a+b+c)+2=(a+b+c-1)^2+1\ge1.\]
+\psol{p21}The key estimate (symbolically verified):
+\[\frac{x^5-x^2}{x^5+y^2+z^2}-\frac{x^5-x^2}{x^3(x^2+y^2+z^2)}=\frac{(x-1)^2(x^2+x+1)^2(y^2+z^2)}{x(x^2+y^2+z^2)(x^5+y^2+z^2)}\ge0.\]
+So the sum is at least $\displaystyle\frac{1}{x^2+y^2+z^2}\sum\left(x^2-\frac1x\right)$. Since $xyz\ge1$, $\frac1x\le yz$, so $\sum\frac1x\le xy+yz+zx\le x^2+y^2+z^2$.
+\psol{p22}AM--GM with $k-1$ copies of $\frac1{k-1}$ and one $a_k$: $1+a_k\ge k\left(\frac{a_k}{(k-1)^{k-1}}\right)^{1/k}$, so $(1+a_k)^k\ge\frac{k^k}{(k-1)^{k-1}}a_k$.
+Multiplying over $k=2,\dots,n$ telescopes to $n^n\prod a_k=n^n$. Equality would need $a_k=\frac1{k-1}$ for all $k$, whose product is $\frac1{(n-1)!}\ne1$; so strict.
+\psol{p23}If $x\ge1$ or $y\ge1$ the claim is clear (that term is $\ge1$). Let $0<x,y<1$. Bernoulli with exponent $y\in(0,1)$, i.e.\ $(1+t)^y\le1+yt$ for $t>-1$, gives
+$\left(\frac1x\right)^y=\left(1+\frac{1-x}{x}\right)^y\le1+\frac{y(1-x)}{x}=\frac{x+y-xy}{x}$. So $x^y\ge\frac{x}{x+y-xy}>\frac{x}{x+y}$; similarly $y^x>\frac{y}{x+y}$. Add.

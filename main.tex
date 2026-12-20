@@ -1,137 +1,29 @@
 \documentclass[11pt,openany]{book}
-\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{enumitem}
-\usepackage[dvipsnames]{xcolor}
-\usepackage[most]{tcolorbox}
-\usepackage{tikz}
-\usetikzlibrary{calc,angles,quotes}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.17}
-\usepackage{fancyhdr}
-\usepackage{titlesec}
-\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
-\usepackage{booktabs}
-
-\setlist{itemsep=2pt,topsep=4pt}
-\setlength{\parskip}{4pt}
-\setlength{\parindent}{0pt}
-
-% ---------- headers ----------
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\nouppercase{\leftmark}}
-\fancyhead[R]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-
-\titleformat{\chapter}[display]{\normalfont\bfseries\color{NavyBlue}}{\Large Chapter \thechapter}{6pt}{\huge}
-\titlespacing*{\chapter}{0pt}{-20pt}{18pt}
-\titleformat{\section}{\normalfont\Large\bfseries\color{NavyBlue!85!black}}{\thesection}{0.7em}{}
-\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
-
-% ---------- boxes ----------
-\newtcbtheorem[number within=chapter]{theorem}{Theorem}{
-  enhanced,breakable,colback=NavyBlue!5,colframe=NavyBlue!75!black,
-  fonttitle=\bfseries,separator sign={.},description delimiters={(}{)}}{thm}
-\newtcbtheorem[use counter from=theorem]{lemma}{Lemma}{
-  enhanced,breakable,colback=NavyBlue!3,colframe=NavyBlue!55,
-  fonttitle=\bfseries,separator sign={.},description delimiters={(}{)}}{lem}
-\newtcbtheorem[number within=chapter]{example}{Example}{
-  enhanced,breakable,colback=white,colframe=ForestGreen!70!black,
-  fonttitle=\bfseries,separator sign={.},description delimiters={(}{)}}{ex}
-\newtcolorbox{strategy}[1][Strategy]{enhanced,breakable,colback=Goldenrod!12,
-  colframe=Goldenrod!80!black,fonttitle=\bfseries,title={#1}}
-\newtcolorbox{warning}[1][Pitfall]{enhanced,breakable,colback=BrickRed!6,
-  colframe=BrickRed!75!black,fonttitle=\bfseries,title={#1}}
-
-\newtheorem*{remark}{Remark}
-\newenvironment{solution}{\par\noindent\textbf{\textit{Solution.}}\ }{\hfill$\blacksquare$\par\medskip}
-
-% Exercises: numbered per chapter
-\newcounter{exer}[chapter]
-\renewcommand{\theexer}{\thechapter.\arabic{exer}}
-\newcommand{\exer}[1][]{\par\medskip\refstepcounter{exer}\noindent\textbf{\color{BrickRed!80!black}E\theexer}\ifx&#1&\else\ \textit{(#1)}\fi\quad}
-\newcommand{\sol}[1]{\par\medskip\noindent\textbf{\color{BrickRed!80!black}E#1.}\quad}
-\newcommand{\level}[1]{\textsuperscript{\textcolor{gray}{#1}}}
-
-% ---------- math macros ----------
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\cyc}{\sum_{\mathrm{cyc}}}
-\newcommand{\sym}{\sum_{\mathrm{sym}}}
-\newcommand{\abs}[1]{\left|#1\right|}
-\DeclareMathOperator{\AM}{AM}
-\DeclareMathOperator{\GM}{GM}
-\DeclareMathOperator{\HM}{HM}
-\DeclareMathOperator{\QM}{QM}
+\input{preamble}
 
 \begin{document}
 \frontmatter
-\begin{titlepage}
-\centering
-\vspace*{3cm}
-{\Huge\bfseries\color{NavyBlue} Mastering Inequalities\par}
-\vspace{0.6cm}
-{\Large A Structured Study Companion\par}
-\vspace{0.4cm}
-{\large Classical inequalities $\cdot$ Proof techniques $\cdot$ Geometric inequalities\par}
-\vspace{2cm}
-\begin{tikzpicture}[scale=1.4]
-  \draw[thick,NavyBlue] (0,0) circle (1.2);
-  \draw[thick,BrickRed] (-1.2,0) -- (1.2,0);
-  \draw[thick,ForestGreen] (0.35,0) -- (0.35,{sqrt(1.44-0.35^2)});
-  \draw[thick,Goldenrod!80!black] (0,0) -- (0.35,{sqrt(1.44-0.35^2)});
-  \node[below] at (-0.4,0) {\small $a$};
-  \node[below] at (0.78,0) {\small $b$};
-  \node[right,ForestGreen!70!black] at (0.35,0.6) {\small $\sqrt{ab}$};
-  \node[left,Goldenrod!70!black] at (0.1,0.75) {\small $\tfrac{a+b}{2}$};
-\end{tikzpicture}
-\vfill
-{\small Organised around the topics of a standard olympiad text on inequalities.\\
-Every inequality, identity and numerical answer in this book was machine-checked.\par}
-\end{titlepage}
-
-\chapter*{How to use this book}
-\addcontentsline{toc}{chapter}{How to use this book}
-Inequalities are learned the way a language is: by a small core of ``grammar'' (the classical
-inequalities of Part~I) and a large vocabulary of ``idioms'' (the techniques of Part~II). The book
-is designed around that.
-
-\begin{itemize}
-\item \textbf{Theory boxes} (blue) state a result precisely, with the equality case. \emph{Always
-learn the equality case}: it is the single most useful piece of information when attacking a new problem.
-\item \textbf{Examples} (green) are fully worked. Cover the solution, attempt it for ten minutes, then read.
-\item \textbf{Strategy boxes} (gold) distil the reusable idea. \textbf{Pitfall boxes} (red) record the
-common errors.
-\item \textbf{Exercises} are graded \level{$\star$} (routine), \level{$\star\star$} (olympiad-standard),
-\level{$\star\star\star$} (hard). Full solutions are at the end of each chapter.
-\end{itemize}
-
-\textbf{A first-question checklist for any inequality.}
-\begin{enumerate}
-\item Where is equality? Test $a=b=c$, then boundary cases ($c\to0$, $a\to\infty$, $a=b$, $c=0$).
-\item Is it homogeneous? If not, is there a constraint that lets you homogenise or normalise?
-\item Is it symmetric, cyclic, or neither? Can you assume an ordering $a\ge b\ge c$?
-\item What is the ``shape'': sums of fractions (Cauchy--Schwarz/Engel), products (AM--GM),
-a single function summed (Jensen/tangent line), polynomial symmetric (Schur/Muirhead/SOS)?
-\item Is it \emph{tight} (equality inside the domain, possibly at a non-symmetric point)? Tight
-inequalities forbid lossy steps.
-\end{enumerate}
-
+\input{frontmatter/titlepage}
+\input{frontmatter/copyright}
+\input{frontmatter/howto}
 \tableofcontents
 
 \mainmatter
 \part{Some Basic Inequalities}
-\input{ch1}
+\input{chapters/ch1}
+\input{chapters/ch1-solutions}
 \part{Techniques for Proving Inequalities}
-\input{ch2}
+\input{chapters/ch2a}
+\input{chapters/ch2b}
+\input{chapters/ch2-solutions-a}
+\input{chapters/ch2-solutions-b}
 \part{Geometric Inequalities}
-\input{ch3}
+\input{chapters/ch3}
+\input{chapters/ch3-solutions}
 \part{Applications and Mixed Problems}
-\input{ch4}
+\input{chapters/ch4}
+\input{chapters/ch4-solutions}
 \backmatter
-\input{appendix}
+\input{back/appendix}
+\printindex
 \end{document}

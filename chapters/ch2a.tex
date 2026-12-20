@@ -1,0 +1,316 @@
+\chapter{Techniques for Proving Inequalities}
+
+%=====================================================
+\section{Introduction}
+Chapter~1 gave the tools. This chapter is about \emph{choosing} and \emph{preparing}: changing
+variables, removing constraints, reducing to one variable, or reducing to a known polynomial
+inequality. Most hard olympiad inequalities are solved by one or two of the following moves,
+followed by a standard inequality.
+
+\begin{center}
+\begin{tabular}{p{7.2cm}p{7.2cm}}
+\toprule
+If the problem looks like\dots & try first\dots\\
+\midrule
+statement depends on $n$ & induction, often with a \emph{stronger} hypothesis\\
+$\sum f(a_i)$ with a linear constraint & tangent line trick, Jensen, Karamata\\
+constraint $xy+yz+zx=1$, $x+y+z=xyz$, $\sum x^2+2xyz=1$ & trigonometric substitution\\
+triangle sides $a,b,c$ & Ravi substitution; Stolarsky for cubics\\
+symmetric polynomial, equality at $a=b=c$ & Muirhead, Schur, SOS, $pqr$/$uvw$\\
+non-homogeneous with a constraint & homogenise\\
+homogeneous & normalise ($a+b+c=3$ or $abc=1$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================
+\section{Use of Induction}
+
+\begin{example}{Bernoulli's inequality}{bernoulli}
+For $x\ge-1$ and integer $n\ge1$: $(1+x)^n\ge1+nx$.
+\tcblower
+\begin{solution}
+True for $n=1$. If $(1+x)^n\ge1+nx$, multiply by $1+x\ge0$:
+$(1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x$.
+\end{solution}
+\end{example}
+
+\begin{example}{Strengthen to make induction work}{strengthen}
+Prove $\displaystyle\sum_{k=1}^n\frac1{k^2}<2$ for all $n$.
+\tcblower
+\begin{solution}
+Direct induction fails: knowing the sum is $<2$ says nothing about adding $\frac{1}{(n+1)^2}$.
+Prove the \emph{stronger} claim $\sum_{k=1}^n\frac1{k^2}\le2-\frac1n$. For $n=1$: $1\le1$.
+Step: $2-\frac1n+\frac1{(n+1)^2}\le2-\frac1{n+1}\iff\frac1{(n+1)^2}\le\frac1n-\frac1{n+1}=\frac1{n(n+1)}$, true.
+\end{solution}
+\end{example}
+
+\begin{strategy}[Find the right strengthening]
+If the bound is a constant $C$, look for $C-g(n)$ with $g(n)\to0$ such that the step reduces to an
+easy inequality: $g(n)-g(n+1)\ge(\text{new term})$. Telescoping comparisons (``$\frac1{k^2}<\frac1{k-1}-\frac1k$'')
+are the non-inductive version of the same idea.
+\end{strategy}
+
+\subsection*{Exercises}
+\exer{e2-01}\level{$\star$} Prove $\displaystyle\sum_{k=1}^n\frac1{\sqrt k}>2\left(\sqrt{n+1}-1\right)$.
+\exer{e2-02}\level{$\star\star$} Prove $\displaystyle\frac12\cdot\frac34\cdots\frac{2n-1}{2n}\le\frac1{\sqrt{3n+1}}$ for all $n\ge1$.
+\exer{e2-03}\level{$\star\star$} Prove AM--GM by induction on $n$ directly: assume it for $n$ numbers, and for $n+1$
+numbers with mean $A$, pick $a_{n}\le A\le a_{n+1}$ and replace them by $A$ and $a_n+a_{n+1}-A$.
+
+%=====================================================
+\section{Application of Known Inequalities}
+The art is in \emph{grouping}: deciding which terms to pair, and with which classical inequality.
+
+\begin{example}{Grouping for AM--GM}{group}
+For $a,b,c>0$ prove $a^4+b^4+c^4\ge abc(a+b+c)$.
+\tcblower
+\begin{solution}
+Twice using $x^2+y^2+z^2\ge xy+yz+zx$:
+$a^4+b^4+c^4\ge a^2b^2+b^2c^2+c^2a^2=(ab)^2+(bc)^2+(ca)^2\ge ab\cdot bc+bc\cdot ca+ca\cdot ab=abc(a+b+c).$
+\end{solution}
+\end{example}
+
+\begin{example}{APMO 2004}{apmo04}
+For $a,b,c>0$ prove $(a^2+2)(b^2+2)(c^2+2)\ge3(a+b+c)^2$.
+\tcblower
+\begin{solution}
+Among $a^2-1,\ b^2-1,\ c^2-1$ two have the same sign; say $(a^2-1)(b^2-1)\ge0$. Then
+\[(a^2+2)(b^2+2)-3(a^2+b^2+1)=a^2b^2-a^2-b^2+1=(a^2-1)(b^2-1)\ge0.\]
+So, by Cauchy--Schwarz with $(a,b,1)$ and $(1,1,c)$,
+\[(a^2+2)(b^2+2)(c^2+2)\ge3(a^2+b^2+1)(1+1+c^2)\ge3(a+b+c)^2.\]
+Equality at $a=b=c=1$.
+\end{solution}
+\end{example}
+
+\begin{strategy}[The pigeonhole sign trick]
+``Two of the three numbers $x-1,\ y-1,\ z-1$ have the same sign'' is a surprisingly common opening.
+It gives you a free inequality $(x-1)(y-1)\ge0$ that is sharp at the equality point.
+\end{strategy}
+
+\subsection*{Exercises}
+\exer{e2-04}\level{$\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^2+b^2}{a+b}+\frac{b^2+c^2}{b+c}+\frac{c^2+a^2}{c+a}\ge a+b+c$.
+\exer{e2-05}\level{$\star\star$} For $a,b,c>0$ with $abc=1$, prove $(a+b)(b+c)(c+a)\ge4(a+b+c-1)$.
+\exer{e2-06}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^3+b^3+c^3}{abc}+\frac{54abc}{(a+b+c)^3}\ge 5$.
+\emph{(Hint: put $t=\frac{(a+b+c)^3}{abc}\ge27$ and use $a^3+b^3+c^3\ge\frac{(a+b+c)^3}{9}$.)}
+
+%=====================================================
+\section{Use of Calculus in Inequalities}\label{sec:calculus}
+
+\textbf{Monotonicity.} To prove $f(x)\ge g(x)$ on $[a,\infty)$ it suffices that $f(a)\ge g(a)$ and $f'\ge g'$.
+This gives the basic analytic inequalities:
+\[ e^x\ge1+x,\qquad \ln(1+x)\le x,\qquad \sin x\le x\ (x\ge0),\qquad \frac{2}{\pi}x\le\sin x\ \ (0\le x\le\tfrac\pi2). \]
+
+\textbf{The tangent line trick.} Suppose we want $\sum_{i=1}^n f(x_i)\ge n f(m)$ under $\sum x_i=nm$, with
+equality at $x_i=m$, but $f$ is not convex. Find the tangent line $T(x)=f(m)+f'(m)(x-m)$ and \emph{check
+directly} that $f(x)\ge T(x)$ on the relevant domain. Then
+\[ \sum f(x_i)\ \ge\ \sum T(x_i)=nf(m)+f'(m)\Big(\sum x_i-nm\Big)=nf(m). \]
+The check $f(x)-T(x)\ge0$ always has a factor $(x-m)^2$; factor it out and inspect what is left.
+
+\begin{example}{A non-convex sum}{tlt1}
+$a,b,c>0$ with $a+b+c=3$. Prove $\displaystyle\cyc\frac1{1+a^2}\ge\frac32$.
+\tcblower
+\begin{solution}
+$f(x)=\frac1{1+x^2}$, $f(1)=\frac12$, $f'(1)=-\frac12$, so $T(x)=\frac{2-x}{2}$. Then
+\[f(x)-T(x)=\frac{x(x-1)^2}{2(1+x^2)}\ \ge0\quad(x>0).\]
+Summing, $\sum f(a)\ge\sum\frac{2-a}{2}=\frac{6-3}{2}=\frac32$.
+\end{solution}
+\end{example}
+
+\begin{example}{USAMO 2003, Problem 5}{usamo03}
+For $a,b,c>0$ prove $\displaystyle\cyc\frac{(2a+b+c)^2}{2a^2+(b+c)^2}\le8$.
+\tcblower
+\begin{solution}
+The expression is homogeneous of degree 0, so \emph{normalise} $a+b+c=3$. Then the $a$-term is
+\[f(a)=\frac{(a+3)^2}{2a^2+(3-a)^2}=\frac{(a+3)^2}{3(a^2-2a+3)}.\]
+$f(1)=\frac83$ and $f'(1)=\frac43$, so try $f(a)\le\frac{4a+4}{3}$. Indeed
+\[\frac{4a+4}{3}-f(a)=\frac{(a-1)^2(4a+3)}{3(a^2-2a+3)}\ \ge0.\]
+Summing: $\sum f(a)\le\frac{4\cdot3+12}{3}=8$.
+\end{solution}
+\end{example}
+
+\begin{warning}
+The tangent line trick fails if $f(x)<T(x)$ somewhere in the domain. Always factor $f-T$.
+If it fails only on a small region (e.g.\ $x>2$), handle that case separately: often one large
+variable makes the inequality trivially true.
+\end{warning}
+
+\subsection*{Exercises}
+\exer{e2-07}\level{$\star$} Prove $e^x\ge1+x$ for all real $x$, and deduce $\ln x\le x-1$ for $x>0$.
+\exer{e2-08}\level{$\star\star$} If $a,b,c>0$ and $a+b+c=1$, prove $\displaystyle\cyc\frac{a}{1+a^2}\le\frac9{10}$.
+\exer{e2-09}\level{$\star\star$} (Japan 1997) For $a,b,c>0$ prove $\displaystyle\cyc\frac{(b+c-a)^2}{a^2+(b+c)^2}\ge\frac35$.
+
+%=====================================================
+\section{Trigonometric Substitutions}
+
+\begin{theorem}{Standard substitutions}{trigsub}
+Let $A,B,C$ be the angles of a triangle.
+\begin{enumerate}
+\item If $x,y,z>0$ and $x+y+z=xyz$, then $x=\tan A$, $y=\tan B$, $z=\tan C$ for an \emph{acute} triangle.
+\item If $x,y,z>0$ and $xy+yz+zx=1$, then $x=\tan\frac A2$, $y=\tan\frac B2$, $z=\tan\frac C2$.
+\item If $x,y,z>0$ and $x^2+y^2+z^2+2xyz=1$, then $x=\cos A$, $y=\cos B$, $z=\cos C$ for an acute triangle.
+\item If $|x|\le1$, put $x=\cos\theta$ or $\sin\theta$; if $x\in\R$, put $x=\tan\theta$.
+\end{enumerate}
+\end{theorem}
+\textit{Why (1).} Put $x=\tan\alpha$, etc., with $\alpha,\beta,\gamma\in(0,\frac\pi2)$. The identity
+$\tan(\alpha+\beta+\gamma)=\frac{\sum\tan-\prod\tan}{1-\sum\tan\alpha\tan\beta}$ shows the numerator is $0$,
+so $\alpha+\beta+\gamma\equiv0\pmod\pi$; as $0<\alpha+\beta+\gamma<\frac{3\pi}{2}$, it equals $\pi$.
+(2) follows from (1) applied to $\frac1x,\frac1y,\frac1z$.
+
+\begin{lemma}{}{cos32}
+In any triangle, $\cos A+\cos B+\cos C\le\frac32$.
+\end{lemma}
+\textit{Proof.} $\cos A+\cos B=2\cos\frac{A+B}{2}\cos\frac{A-B}{2}\le2\sin\frac C2$ and $\cos C=1-2\sin^2\frac C2$, so
+the sum is at most $1+2s-2s^2=\frac32-2\left(s-\frac12\right)^2\le\frac32$ with $s=\sin\frac C2$. \qed
+
+\begin{example}{Korea 1998}{korea98}
+For $x,y,z>0$ with $x+y+z=xyz$, prove $\displaystyle\cyc\frac1{\sqrt{1+x^2}}\le\frac32$.
+\tcblower
+\begin{solution}
+Put $x=\tan A$ etc. Then $\frac1{\sqrt{1+\tan^2A}}=\cos A$ (acute), and the claim is Lemma~\ref{lem:cos32}.
+\end{solution}
+\end{example}
+
+\subsection*{Exercises}
+\exer{e2-10}\level{$\star\star$} If $x,y,z>0$ and $xy+yz+zx=1$, prove $\displaystyle\cyc\frac{x}{1+x^2}\le\frac{3\sqrt3}{4}$.
+\exer{e2-11}\level{$\star\star$} If $x,y,z>0$ and $x^2+y^2+z^2+2xyz=1$, prove $x+y+z\le\frac32$.
+\exer{e2-12}\level{$\star$} For real $x$, find the range of $\displaystyle\frac{2x}{1+x^2}$ and of $\displaystyle\frac{1-x^2}{1+x^2}$.
+
+%=====================================================
+\section{Properties of Quadratic Polynomials}
+
+\begin{theorem}{Discriminant criterion}{disc}
+For $a>0$, $ax^2+bx+c\ge0$ for all real $x$ iff $b^2-4ac\le0$.
+Conversely, if real numbers $u,v$ exist with $u+v=s$, $uv=p$, then $s^2\ge4p$.
+\end{theorem}
+
+\begin{example}{Range of a variable}{range}
+Real $a,b,c$ satisfy $a+b+c=5$ and $ab+bc+ca=8$. Find the range of $c$.
+\tcblower
+\begin{solution}
+$a+b=5-c$ and $ab=8-c(a+b)=8-5c+c^2$. Real $a,b$ require $(a+b)^2\ge4ab$:
+\[(5-c)^2\ge4(c^2-5c+8)\iff3c^2-10c+7\le0\iff(3c-7)(c-1)\le0\iff1\le c\le\tfrac73.\]
+Both ends are attained: $c=1$ with $a=b=2$; $c=\frac73$ with $a=b=\frac43$.
+\end{solution}
+\end{example}
+
+\begin{strategy}[Treat one variable as the unknown]
+A polynomial inequality of degree 2 in one of its variables is a quadratic in that variable; its
+discriminant is a polynomial in the others, often a negative square.
+\end{strategy}
+
+\subsection*{Exercises}
+\exer{e2-13}\level{$\star$} Prove $x^2+xy+y^2\ge3(x+y-1)$ for all real $x,y$.
+\exer{e2-14}\level{$\star$} (USAMO 1978) Real $a,b,c,d,e$ satisfy $a+b+c+d+e=8$ and $a^2+b^2+c^2+d^2+e^2=16$. Find the maximum of $e$.
+\exer{e2-15}\level{$\star\star$} Prove that for all real $x,y,z$: $x^2+y^2+z^2\ge xy+yz+zx$ by viewing it as a quadratic in $x$.
+
+%=====================================================
+\section{A Useful Transformation: the Ravi Substitution}
+
+\begin{theorem}{Ravi substitution}{ravi}
+Positive $a,b,c$ are the sides of a (non-degenerate) triangle iff there are positive $x,y,z$ with
+\[ a=y+z,\qquad b=z+x,\qquad c=x+y. \]
+Explicitly $x=\frac{b+c-a}{2}=s-a$, etc. Geometrically, $x,y,z$ are the tangent lengths from the vertices to the incircle.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,3.6);
+\draw[thick] (A)--(B)--(C)--cycle;
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+% incircle: compute approx incenter
+\pgfmathsetmacro{\a}{sqrt((6-2)^2+3.6^2)}
+\pgfmathsetmacro{\b}{sqrt(2^2+3.6^2)}
+\pgfmathsetmacro{\c}{6}
+\pgfmathsetmacro{\p}{\a+\b+\c}
+\pgfmathsetmacro{\ix}{(\a*0+\b*6+\c*2)/\p}
+\pgfmathsetmacro{\iy}{(\a*0+\b*0+\c*3.6)/\p}
+\pgfmathsetmacro{\r}{\iy}
+\draw[NavyBlue] (\ix,\iy) circle (\r);
+\fill (\ix,0) circle (1.5pt);
+\node[below] at ({\ix/2},0) {\small $x$};
+\node[below] at ({(\ix+6)/2},0) {\small $y$};
+\end{tikzpicture}
+\end{center}
+
+\begin{example}{Padoa's inequality}{padoa}
+For triangle sides, $abc\ge(a+b-c)(b+c-a)(c+a-b)$.
+\tcblower
+\begin{solution}
+With Ravi, $a+b-c=2z$ etc., so the claim is $(y+z)(z+x)(x+y)\ge8xyz$ (Exercise~\exref{e1-01}).
+\end{solution}
+\end{example}
+
+\subsection*{Exercises}
+\exer{e2-16}\level{$\star$} For triangle sides prove $\displaystyle\frac{a}{b+c-a}+\frac{b}{c+a-b}+\frac{c}{a+b-c}\ge3$.
+\exer{e2-17}\level{$\star\star\star$} (IMO 1983) For triangle sides prove $a^2b(a-b)+b^2c(b-c)+c^2a(c-a)\ge0$.
+
+%=====================================================
+\section{Schur's Inequality}
+
+\begin{theorem}{Schur}{schur}
+For $a,b,c\ge0$ and $t>0$,
+\[ a^t(a-b)(a-c)+b^t(b-a)(b-c)+c^t(c-a)(c-b)\ \ge\ 0, \]
+with equality iff $a=b=c$ or two of them are equal and the third is $0$.
+\end{theorem}
+\textit{Proof.} The expression is symmetric, so assume $a\ge b\ge c$. Group:
+\[ (a-b)\big[a^t(a-c)-b^t(b-c)\big]+c^t(c-a)(c-b). \]
+The bracket is $\ge0$ since $a^t\ge b^t$ and $a-c\ge b-c\ge0$; the last term is $\ge0$ since both factors are $\le0$. \qed
+
+\textbf{The forms you will use.} With $p=a+b+c$, $q=ab+bc+ca$, $r=abc$:
+\begin{align*}
+t=1:&\quad a^3+b^3+c^3+3abc\ \ge\ \sym a^2b
+\iff p^3-4pq+9r\ge0 \iff r\ge\frac{p(4q-p^2)}{9};\\
+t=2:&\quad p^4-5p^2q+4q^2+6pr\ge0;\\
+&\quad\text{in fact}\quad 2\cyc a^2(a-b)(a-c)=\cyc(a-b)^2(a+b-c)^2,
+\end{align*}
+so the degree-4 Schur holds for \emph{all real} $a,b,c$.
+
+\begin{strategy}[Why Schur matters]
+Schur is the main inequality that \textbf{Muirhead and AM--GM cannot prove}, because it has two
+equality cases: $(1,1,1)$ and $(1,1,0)$. If testing reveals equality at $(1,1,0)$ as well as at
+$(1,1,1)$, think Schur immediately.
+\end{strategy}
+
+\begin{example}{A typical Schur application}{schur-ex}
+$a,b,c\ge0$, $a+b+c=3$. Prove $4(ab+bc+ca)\le9+3abc$.
+\tcblower
+\begin{solution}
+Schur ($t=1$) with $p=3$: $27-12q+9r\ge0$, i.e.\ $4q\le9+3r$. Equality at $(1,1,1)$ and at $(\frac32,\frac32,0)$.
+\end{solution}
+\end{example}
+
+\subsection*{Exercises}
+\exer{e2-18}\level{$\star$} For $a,b,c\ge0$ prove $(a+b+c)^3+9abc\ge4(a+b+c)(ab+bc+ca)$.
+\exer{e2-19}\level{$\star\star$} (China 2005) If $a,b,c>0$ and $a+b+c=1$, prove $5(a^2+b^2+c^2)\le6(a^3+b^3+c^3)+1$.
+\exer{e2-20}\level{$\star\star\star$} (APMO 2004 lemma) For $a,b,c>0$ prove $a^2+b^2+c^2+2abc+1\ge2(ab+bc+ca)$.
+
+%=====================================================
+\section{The Majorisation Technique}
+
+\begin{theorem}{Majorisation and Karamata}{karamata}
+For $\mathbf x=(x_1\ge\cdots\ge x_n)$ and $\mathbf y=(y_1\ge\cdots\ge y_n)$ we say $\mathbf x$ \textbf{majorises} $\mathbf y$, written $\mathbf x\succ\mathbf y$, if
+\[ x_1+\cdots+x_k\ \ge\ y_1+\cdots+y_k\quad(1\le k<n),\qquad x_1+\cdots+x_n=y_1+\cdots+y_n. \]
+\textbf{Karamata's inequality:} if $\mathbf x\succ\mathbf y$ and $f$ is convex, then $\sum f(x_i)\ge\sum f(y_i)$.
+\end{theorem}
+\textit{Idea of proof.} Let $c_i=\frac{f(x_i)-f(y_i)}{x_i-y_i}$ (slopes of chords; take any subgradient if $x_i=y_i$).
+Convexity makes $c_1\ge c_2\ge\cdots\ge c_n$. With partial sums $X_k,Y_k$, Abel summation gives
+$\sum(f(x_i)-f(y_i))=\sum c_i(x_i-y_i)=\sum_{k=1}^{n-1}(c_k-c_{k+1})(X_k-Y_k)+c_n(X_n-Y_n)\ge0$. \qed
+
+Every vector majorises its ``average'' $(m,m,\dots,m)$, so Karamata contains Jensen.
+
+\begin{example}{Pairwise sums are less spread out}{karamata-pair}
+Let $x,y,z$ be real and $f$ convex. Prove $f(2x)+f(2y)+f(2z)\ge f(x+y)+f(y+z)+f(z+x)$.
+\tcblower
+\begin{solution}
+Assume $x\ge y\ge z$. Then $(2x,2y,2z)$ and $(x+y,\ x+z,\ y+z)$ are both sorted, and
+$2x\ge x+y$, $\ 2x+2y\ge(x+y)+(x+z)\iff y\ge z$, and the totals agree. So $(2x,2y,2z)\succ(x+y,x+z,y+z)$; apply Karamata.
+
+Specialisations: $f(t)=\frac1t$ on $t>0$ gives $\frac1a+\frac1b+\frac1c\ge\frac2{a+b}+\frac2{b+c}+\frac2{c+a}$;
+$f(t)=-\ln t$ gives $(a+b)(b+c)(c+a)\ge8abc$; $f(t)=t^n$ gives $2^{n}(a^n+b^n+c^n)\ge\sum(a+b)^n$.
+\end{solution}
+\end{example}
+
+\subsection*{Exercises}
+\exer{e2-21}\level{$\star$} Show that $(1,0,0)\succ(\frac12,\frac12,0)\succ(\frac13,\frac13,\frac13)$ and deduce, for convex $f$, $f(1)+2f(0)\ge2f(\frac12)+f(0)\ge3f(\frac13)$.
+\exer{e2-22}\level{$\star\star$} In an acute triangle with $A\ge B\ge C$, explain why $(A,B,C)\prec(\frac\pi2,\frac\pi2,0)$ and deduce $\sin A+\sin B+\sin C>2$.
+

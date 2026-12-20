@@ -1,0 +1,169 @@
+%=====================================================
+\section{Muirhead's Theorem}
+
+For a vector of exponents $\alpha=(\alpha_1,\alpha_2,\alpha_3)$ write
+$[\alpha]=\frac1{3!}\sym a^{\alpha_1}b^{\alpha_2}c^{\alpha_3}$ (the average over all permutations).
+E.g.\ $[2,1,0]=\frac16\sym a^2b$, $[1,1,1]=abc$, $[3,0,0]=\frac13(a^3+b^3+c^3)$.
+
+\begin{theorem}{Muirhead}{muirhead}
+If $\alpha\succ\beta$ (as non-negative exponent vectors with equal sums), then $[\alpha]\ge[\beta]$ for all
+positive $a,b,c$ (and in any number of variables). Equality iff $\alpha=\beta$ or all variables are equal.
+\end{theorem}
+\textit{Proof sketch.} If $\alpha\succ\beta$, $\beta$ is reachable from $\alpha$ by finitely many ``Robin Hood'' moves
+that transfer exponent from a larger entry to a smaller one without reversing their order. One move,
+say $(\alpha_1,\alpha_2)\to(\alpha_1-\delta,\alpha_2+\delta)$, changes $[\cdot]$ by a sum of terms of the form
+$(ab)^{\alpha_2}c^{\alpha_3}(a^{u}-b^{u})(a^{v}-b^{v})\cdot\tfrac{1}{6}\ge0$, with $u,v$ of the same sign. \qed
+
+\begin{example}{Reading an inequality as Muirhead}{muir1}
+For $a,b,c>0$: $a^5+b^5+c^5\ \ge\ a^3bc+b^3ca+c^3ab$.
+\tcblower
+\begin{solution}
+LHS $=3[5,0,0]$, RHS $=3[3,1,1]$, and $(5,0,0)\succ(3,1,1)$ since $5\ge3$, $5\ge4$, $5=5$.
+\end{solution}
+\end{example}
+
+\begin{warning}
+Muirhead applies to \textbf{symmetric} sums only. $a^2b+b^2c+c^2a\ge3abc$ is true (AM--GM), but
+$a^3b+b^3c+c^3a\ge a^2b^2+b^2c^2+c^2a^2$ \emph{cannot} be justified by ``$(3,1,0)\succ(2,2,0)$'':
+the LHS is cyclic, not symmetric. In fact it is false (Exercise~\exref{e2-25}).
+\end{warning}
+
+\textbf{Muirhead + homogenisation.} With $abc=1$, any term can be multiplied by a power of $abc$ to equalise degrees,
+allowing \emph{fractional} exponents. E.g.\ $a+b+c$ becomes $(a+b+c)(abc)^{1/3}=3[\frac43,\frac13,\frac13]$.
+
+\subsection*{Exercises}
+\exer{e2-23}\level{$\star$} For $a,b,c>0$ prove $\sym a^4b\ge\sym a^3b^2$.
+\exer{e2-24}\level{$\star\star$} For $a,b,c>0$ with $abc=1$, prove $a^3+b^3+c^3\ge ab+bc+ca$.
+\exer{e2-25}\level{$\star$} Compute $D=a^3b+b^3c+c^3a-(a^2b^2+b^2c^2+c^2a^2)$ at $(1,2,3)$, at $(3,2,1)$ and at $(2,\frac15,1)$. What do you conclude?
+
+%=====================================================
+\section{Homogenisation}
+A constraint like $a+b+c=1$ or $abc=1$ lets you insert factors that make every term the same degree.
+The homogeneous inequality is then usually a Schur/Muirhead/AM--GM statement.
+
+\begin{example}{IMO 1984, Problem 1}{imo84}
+$a,b,c\ge0$ with $a+b+c=1$. Prove $0\le ab+bc+ca-2abc\le\frac7{27}$.
+\tcblower
+\begin{solution}
+Homogenise: $ab+bc+ca-2abc=pq-2r$ with $p=1$, and $\frac7{27}=\frac7{27}p^3$. So we need $27pq-54r\le7p^3$.
+By Schur, $9r\ge4pq-p^3$, so $27pq-54r\le27pq-6(4pq-p^3)=3pq+6p^3\le p^3+6p^3=7p^3$, using $q\le\frac{p^2}{3}$.
+For the left inequality, $pq\ge9r\ge2r$. Equality on the right at $a=b=c=\frac13$.
+\end{solution}
+\end{example}
+
+\begin{example}{Using $abc=1$ as a homogeniser}{abc1}
+$a,b,c>0$, $abc=1$. Prove $\displaystyle\cyc\frac{1}{a+b+1}\le1$.
+\tcblower
+\begin{solution}
+Put $a=x^3,b=y^3,c=z^3$ with $xyz=1$. Since $x^3+y^3\ge xy(x+y)$ (it is $(x+y)(x-y)^2\ge0$),
+\[a+b+1\ge xy(x+y)+xyz=xy(x+y+z),\qquad\text{so}\qquad\frac1{a+b+1}\le\frac{1}{xy(x+y+z)}=\frac{z}{x+y+z}.\]
+Summing cyclically gives $\le1$.
+\end{solution}
+\end{example}
+
+\subsection*{Exercises}
+\exer{e2-26}\level{$\star\star$} $a,b,c>0$ with $a+b+c=1$. Prove $\displaystyle a^2+b^2+c^2+9abc\ \ge\ 2(ab+bc+ca)$.
+\exer{e2-27}\level{$\star\star$} $a,b,c>0$ with $abc=1$. Prove $\displaystyle\cyc\frac{ab}{a^5+b^5+ab}\le1$ (IMO shortlist 1996).
+
+%=====================================================
+\section{Normalisation}
+If $f$ is homogeneous, $f(a,b,c)\ge0$ for all positive triples iff it holds on any convenient ``slice'':
+$a+b+c=3$, or $abc=1$, or $a^2+b^2+c^2=3$, or $\max=1$. Choose the slice that makes the expression
+simplest; with $a+b+c=3$, terms like $b+c$ become $3-a$, turning a cyclic sum into $\sum f(a)$.
+Examples~\ref{ex:usamo03} (USAMO 2003) and Exercise~\exref{e2-09} (Japan 1997) are typical.
+
+\begin{example}{Normalise, then tangent line}{japan}
+Prove Japan 1997: $\displaystyle\cyc\frac{(b+c-a)^2}{a^2+(b+c)^2}\ge\frac35$. (This is Exercise~\exref{e2-09}; here is the plan.)
+\tcblower
+Set $a+b+c=3$. The $a$-term becomes $f(a)=\frac{(3-2a)^2}{2a^2-6a+9}$. Find the tangent line at $a=1$, then factor
+$f(a)-T(a)$; you should obtain $\frac{18(a-1)^2(2a+1)}{25(2a^2-6a+9)}$. The full write-up is in the solutions.
+\end{example}
+
+\subsection*{Exercises}
+\exer{e2-28}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^3+b^3+c^3}{3}\ge\left(\frac{a^2+b^2+c^2}{3}\right)^{3/2}$ by normalising $a^2+b^2+c^2=3$.
+
+%=====================================================
+\section{Stolarsky's Theorem}
+
+\begin{theorem}{Stolarsky, 1971: cubic triangle inequalities}{stolarsky}
+Let $F(a,b,c)$ be a symmetric homogeneous polynomial of degree $3$. Then $F(a,b,c)\ge0$ for
+the sides of \emph{every} triangle if and only if
+\[ F(1,1,1)\ge0,\qquad F(1,1,0)\ge0,\qquad F(2,1,1)\ge0. \]
+\end{theorem}
+\textit{Proof.} The three conditions are necessary: $(1,1,1)$ is a triangle and $(1,1,0)$, $(2,1,1)$ are limits of triangles.
+For sufficiency, put $G(x,y,z)=F(y+z,z+x,x+y)$, a symmetric cubic in $x,y,z\ge0$ (Ravi). Then
+$G(1,1,1)=8F(1,1,1)$, $G(1,1,0)=F(1,1,2)=F(2,1,1)$ and $G(1,0,0)=F(0,1,1)=F(1,1,0)$.
+Symmetric cubics form a 3-dimensional space with basis
+\[ S=\cyc x(x-y)(x-z),\qquad T=\sym x^2y-6xyz,\qquad U=xyz, \]
+whose values at $(1,0,0),(1,1,0),(1,1,1)$ are $(1,0,0)$, $(0,2,0)$, $(0,0,1)$. Hence
+\[ G=G(1,0,0)\,S+\tfrac12G(1,1,0)\,T+G(1,1,1)\,U, \]
+a non-negative combination of non-negative functions (Schur, AM--GM, product). \qed
+
+\begin{strategy}[Three-point test]
+For a symmetric cubic triangle inequality you need only check the equilateral triangle $(1,1,1)$ and the two
+degenerate ``triangles'' $(1,1,0)$ and $(2,1,1)$. For symmetric cubics in non-negative reals (no triangle condition)
+the analogous test points are $(1,1,1)$, $(1,1,0)$, $(1,0,0)$.
+\end{strategy}
+
+\begin{example}{}{stol-ex}
+For triangle sides prove $2(a+b+c)(a^2+b^2+c^2)\ge3(a^3+b^3+c^3+3abc)$.
+\tcblower
+\begin{solution}
+$F=2(a+b+c)(a^2+b^2+c^2)-3(a^3+b^3+c^3+3abc)$. Then $F(1,1,1)=18-18=0$, $F(1,1,0)=8-6=2$, $F(2,1,1)=48-48=0$.
+All $\ge0$, so the inequality holds for all triangles. Note $F(3,1,1)=110-114<0$: the triangle condition is essential.
+\end{solution}
+\end{example}
+
+\subsection*{Exercises}
+\exer{e2-29}\level{$\star\star$} (IMO 1964) For triangle sides prove $a^2(b+c-a)+b^2(c+a-b)+c^2(a+b-c)\le3abc$, using Stolarsky.
+\exer{e2-30}\level{$\star$} Use the three-point test to decide whether $a^3+b^3+c^3+5abc\ge \sym a^2b$ holds for (a) all non-negative reals, (b) all triangles.
+
+%=====================================================
+\section{Methods for Symmetric Inequalities}
+
+\subsection*{The SOS (sum of squares) method}
+Write $f(a,b,c)=S_a(b-c)^2+S_b(c-a)^2+S_c(a-b)^2$. Then $f\ge0$ if either
+\begin{enumerate}
+\item $S_a,S_b,S_c\ge0$; or
+\item $a\ge b\ge c$, $\ S_b\ge0$, $\ S_a+S_b\ge0$, $\ S_c+S_b\ge0$.
+\end{enumerate}
+\textit{Proof of (2).} Since $a-c=(a-b)+(b-c)$ with both parts $\ge0$, $(a-c)^2\ge(a-b)^2+(b-c)^2$. With $S_b\ge0$,
+$f\ge(S_a+S_b)(b-c)^2+(S_b+S_c)(a-b)^2\ge0$. \qed
+
+\textbf{Basic SOS identities} (all verified symbolically):
+\begin{align*}
+a^2+b^2+c^2-ab-bc-ca&=\tfrac12\cyc(a-b)^2,\\
+a^3+b^3+c^3-3abc&=\tfrac12(a+b+c)\cyc(a-b)^2,\\
+(a+b)(b+c)(c+a)-8abc&=\cyc c(a-b)^2,\\
+\cyc\frac a{b+c}-\frac32&=\cyc\frac{(a-b)^2}{2(a+c)(b+c)}.
+\end{align*}
+
+\subsection*{The $pqr$ / $uvw$ method}
+\begin{theorem}{$uvw$ principle}{uvw}
+Fix $p=a+b+c$ and $q=ab+bc+ca$. The set of values $r=abc$ taken by non-negative reals $a,b,c$ with these $p,q$ is a closed
+interval, and its endpoints are attained when \emph{two of the variables are equal} or \emph{one variable is $0$}.
+Consequently, if $f(p,q,r)$ is monotone, linear, or concave in $r$, then $f\ge0$ for all non-negative $a,b,c$ as soon as it holds
+whenever $a=b$ and whenever $c=0$.
+\end{theorem}
+\textit{Reason.} $a,b,c$ are the roots of $t^3-pt^2+qt-r$. Varying $r$ shifts the graph vertically; three non-negative roots
+persist until a double root appears (two variables equal) or a root reaches $0$.
+
+\begin{example}{$uvw$ in action}{uvw-ex}
+$a,b,c\ge0$, $a+b+c=3$. Prove $a^2+b^2+c^2+abc\ge4$.
+\tcblower
+\begin{solution}
+LHS $=9-2q+r$ is linear in $r$, so check the two cases.
+If $c=0$: $a^2+b^2\ge\frac{(a+b)^2}{2}=\frac92\ge4$.
+If $a=b=t$, $c=3-2t$ with $0\le t\le\frac32$: LHS$-4=-2t^3+9t^2-12t+5=(t-1)^2(5-2t)\ge0$. Equality at $a=b=c=1$.
+\end{solution}
+\end{example}
+
+\subsection*{Mixing variables (SMV)}
+Show that replacing two variables by their mean does not increase the expression (e.g.\ $f(a,b,c)\ge f(\frac{a+b}2,\frac{a+b}2,c)$
+under suitable ordering), then prove the one-variable inequality $f(t,t,c)\ge0$. It is the analytic cousin of $uvw$.
+
+\subsection*{Exercises}
+\exer{e2-31}\level{$\star$} Prove the four SOS identities above.
+\exer{e2-32}\level{$\star\star$} For $a,b,c\ge0$ with $a+b+c=3$, prove $ab+bc+ca\le 3$ and $a^2b+b^2c+c^2a+abc\le4$.
+\exer{e2-33}\level{$\star\star$} Use the $uvw$ principle to prove $(a+b+c)^3\ge 27abc$ and identify all equality cases.
+

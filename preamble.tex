@@ -1,0 +1,101 @@
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{makeidx}
+\makeindex
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\usepackage{booktabs}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% ---------- headers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\chapter}[display]{\normalfont\bfseries\color{NavyBlue}}{\Large Chapter \thechapter}{6pt}{\huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{18pt}
+\titleformat{\section}{\normalfont\Large\bfseries\color{NavyBlue!85!black}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
+
+% ---------- boxes ----------
+\newtcbtheorem[number within=chapter]{theorem}{Theorem}{
+  enhanced,breakable,colback=NavyBlue!5,colframe=NavyBlue!75!black,
+  fonttitle=\bfseries,separator sign={.},description delimiters={(}{)}}{thm}
+\newtcbtheorem[use counter from=theorem]{lemma}{Lemma}{
+  enhanced,breakable,colback=NavyBlue!3,colframe=NavyBlue!55,
+  fonttitle=\bfseries,separator sign={.},description delimiters={(}{)}}{lem}
+\newtcbtheorem[number within=chapter]{example}{Example}{
+  enhanced,breakable,colback=white,colframe=ForestGreen!70!black,
+  fonttitle=\bfseries,separator sign={.},description delimiters={(}{)}}{ex}
+\newtcolorbox{strategy}[1][Strategy]{enhanced,breakable,colback=Goldenrod!12,
+  colframe=Goldenrod!80!black,fonttitle=\bfseries,title={#1}}
+\newtcolorbox{warning}[1][Pitfall]{enhanced,breakable,colback=BrickRed!6,
+  colframe=BrickRed!75!black,fonttitle=\bfseries,title={#1}}
+
+\newtheorem*{remark}{Remark}
+\newenvironment{solution}{\par\noindent\textbf{\textit{Solution.}}\ }{\hfill$\blacksquare$\par\medskip}
+
+% ---------- exercises and problems (label-based: insert anywhere, numbers follow) ----------
+% \exer{e1-31}\level{$\star$} statement      -> prints E1.31, sets label exer:e1-31
+% \sol{e1-31} solution text                  -> prints E1.31. (linked back to the statement)
+% \exref{e1-31}                              -> "E1.31" in running text
+\newcounter{exer}[chapter]
+\renewcommand{\theexer}{\thechapter.\arabic{exer}}
+\newcommand{\exer}[1]{\par\medskip\refstepcounter{exer}\label{exer:#1}\noindent\textbf{\color{BrickRed!80!black}E\theexer}\quad}
+\newcommand{\sol}[1]{\par\medskip\noindent\hyperref[exer:#1]{\textbf{\color{BrickRed!80!black}E\ref*{exer:#1}.}}\quad}
+\newcommand{\exref}[1]{\hyperref[exer:#1]{E\ref*{exer:#1}}}
+\newcommand{\level}[1]{\textsuperscript{\textcolor{gray}{#1}}}
+% Chapter 4 problems: \prob{p24}\level{..} statement; \phint{p24} hint; \psol{p24} solution; \pref{p24} -> "P24"
+\newcounter{prob}
+\newcommand{\prob}[1]{\par\medskip\refstepcounter{prob}\label{prob:#1}\noindent\textbf{\color{NavyBlue}P\theprob.}\quad}
+\newcommand{\phint}[1]{\par\smallskip\noindent\hyperref[prob:#1]{\textbf{\color{NavyBlue}P\ref*{prob:#1}.}}\quad}
+\newcommand{\psol}[1]{\par\medskip\noindent\hyperref[prob:#1]{\textbf{\color{NavyBlue}P\ref*{prob:#1}.}}\quad}
+\newcommand{\pref}[1]{\hyperref[prob:#1]{P\ref*{prob:#1}}}
+
+% ---------- enrichment environments ----------
+% Chapter opening: \chapterlead{one paragraph saying what the chapter is for}
+\newcommand{\chapterlead}[1]{{\itshape\large #1\par}\medskip}
+% "In this chapter" learning outcomes (itemize inside)
+\newtcolorbox{outcomes}[1][In this chapter]{enhanced,breakable,colback=NavyBlue!4,colframe=NavyBlue!40,
+  boxrule=0.5pt,fonttitle=\bfseries\color{NavyBlue!80!black},coltitle=NavyBlue!80!black,colbacktitle=NavyBlue!10,title={#1}}
+% Intuition: why a result is true / what it "sees"
+\newtcolorbox{insight}[1][Why it works]{enhanced,breakable,colback=Plum!6,colframe=Plum!70!black,
+  fonttitle=\bfseries,title={#1}}
+% Historical note
+\newtcolorbox{history}[1][Historical note]{enhanced,breakable,colback=gray!6,colframe=gray!60,
+  fonttitle=\bfseries\color{black},coltitle=black,colbacktitle=gray!20,title={#1}}
+% Review questions: short conceptual checks, answers right after in \reviewanswers
+\newtcolorbox{review}[1][Review questions]{enhanced,breakable,colback=TealBlue!5,colframe=TealBlue!70!black,
+  fonttitle=\bfseries,title={#1}}
+% Revision sheet: one page at the end of each chapter (before the solutions)
+\newtcolorbox{revision}[1][]{enhanced,breakable,colback=white,colframe=NavyBlue!75!black,boxrule=0.8pt,
+  fonttitle=\bfseries,title={Revision sheet: #1}}
+
+% ---------- math macros ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cyc}{\sum_{\mathrm{cyc}}}
+\newcommand{\sym}{\sum_{\mathrm{sym}}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\DeclareMathOperator{\AM}{AM}
+\DeclareMathOperator{\GM}{GM}
+\DeclareMathOperator{\HM}{HM}
+\DeclareMathOperator{\QM}{QM}
+

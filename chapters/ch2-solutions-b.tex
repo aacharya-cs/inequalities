@@ -1,0 +1,34 @@
+% Solutions to Chapter 2, second half (Muirhead onwards); continues chapters/ch2-solutions-a.tex
+
+\sol{e2-23} $(4,1,0)\succ(3,2,0)$: $4\ge3$, $5\ge5$, $5=5$. Muirhead.
+
+\sol{e2-24} Homogenise: $ab=ab(abc)^{1/3}$ has exponents $(\frac43,\frac43,\frac13)$. $(3,0,0)\succ(\frac43,\frac43,\frac13)$ since $3\ge\frac43$ and $3\ge\frac83$.
+So $\sum a^3=3[3,0,0]\ge3[\frac43,\frac43,\frac13]=\sum ab\,(abc)^{1/3}=\sum ab$.
+
+\sol{e2-25} At $(1,2,3)$: $53-49=4$. At $(3,2,1)$: $65-49=16$. At $(2,\frac15,1)$: $a^3b+b^3c+c^3a=1.6+0.008+2=3.608$ and
+$a^2b^2+b^2c^2+c^2a^2=0.16+0.04+4=4.2$, so $D<0$. The inequality is \emph{false}, even though $(3,1,0)\succ(2,2,0)$ and it ``looks''
+like Muirhead. Cyclic sums are not symmetric sums, and two positive test values prove nothing.
+
+\sol{e2-26} Homogenise with $a+b+c=1$: the claim is $p(p^2-2q)+9r\ge2pq$, i.e.\ $p^3-4pq+9r\ge0$. Schur.
+
+\sol{e2-27} $a^5+b^5\ge a^2b^2(a+b)$ (since $a^5+b^5-a^3b^2-a^2b^3=(a^2-b^2)(a^3-b^3)\ge0$). So, using $abc=1$,
+\[\frac{ab}{a^5+b^5+ab}\le\frac{ab}{a^2b^2(a+b)+ab}=\frac{1}{ab(a+b)+1}=\frac{1}{ab(a+b)+abc}=\frac{1}{ab(a+b+c)}=\frac{c}{a+b+c}.\]
+Sum cyclically: $\le1$.
+
+\sol{e2-28} With $a^2+b^2+c^2=3$ we need $a^3+b^3+c^3\ge3$. By Cauchy--Schwarz, $(a^2+b^2+c^2)^2\le(a+b+c)(a^3+b^3+c^3)$, and $a+b+c\le3$
+(QM--AM), so $9\le3(a^3+b^3+c^3)$.
+
+\sol{e2-29} $F=3abc-\sum a^2(b+c-a)$: $F(1,1,1)=0$, $F(1,1,0)=0$, $F(2,1,1)=6-4=2$. All $\ge0$.
+
+\sol{e2-30} $F=\sum a^3+5abc-\sym a^2b$. Non-negative reals: test $(1,1,1)$: $3+5-6=2$; $(1,1,0)$: $2-2=0$; $(1,0,0)$: $1$. All $\ge0$, so true for all
+$a,b,c\ge0$ (it is Schur plus $2abc$), hence also for triangles.
+
+\sol{e2-31} The first two: expand $\frac12\sum(a-b)^2$, and use $a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$. The third: $(a+b)(b+c)(c+a)=\sym a^2b+2abc$ and $\sym a^2b-6abc=\sum c(a^2+b^2)-6abc=\sum c(a-b)^2$. Nesbitt's identity: combine
+$\frac{a}{b+c}-\frac12=\frac{(a-b)+(a-c)}{2(b+c)}$ and pair the $(a-b)$ terms from the $a$- and $b$-fractions:
+$\frac{a-b}{2(b+c)}-\frac{a-b}{2(a+c)}=\frac{(a-b)^2}{2(a+c)(b+c)}$.
+
+\sol{e2-32} $3q\le p^2=9$. For the second, the expression is cyclic: rotate so that $b$ is the median of $a,b,c$. Then
+\[b(a+c)^2-(a^2b+b^2c+c^2a+abc)=c(a-b)(b-c)\ge0,\]
+and $b(a+c)^2=4\cdot b\cdot\frac{a+c}{2}\cdot\frac{a+c}{2}\le4\left(\frac{a+b+c}{3}\right)^3=4$. Equality at $(1,1,1)$ and at $(2,1,0)$ (and its rotations).
+
+\sol{e2-33} With $p$ (and $q$) fixed, $p^3-27r$ is linear in $r$, so by $uvw$ it suffices to check $c=0$ (RHS $=0$) and $a=b=1$, $c=t$: $(2+t)^3-27t=(t-1)^2(t+8)\ge0$. Equality only at $a=b=c$.
