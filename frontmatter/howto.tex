@@ -1,27 +1,67 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{}
+Inequalities are the part of olympiad mathematics where a little theory goes a very long way. A dozen classical
+results (AM--GM, Cauchy--Schwarz, rearrangement, Jensen, H\"older, Schur, Muirhead) and a handful of techniques for
+\emph{preparing} a problem (substitution, homogenisation, normalisation, the tangent line trick, sums of squares) settle
+most of the inequalities that appear in competitions. What separates a strong solver from a weak one is rarely
+knowledge of an obscure theorem; it is the habit of locating the equality case first, recognising the shape of a
+statement, and choosing a step that loses nothing where equality holds.
+
+This book is organised around that habit. Part~I develops the classical inequalities, each with its proof, its
+equality case and an explanation of why it is true. Part~II is a toolkit of techniques, each introduced through the
+kind of problem that calls for it. Part~III translates geometry into algebra and back: triangle identities,
+Euler's and Weitzenb\"ock's inequalities, Erd\H{o}s--Mordell and the problems around them. Part~IV applies everything to
+optimisation, polynomials, sequences, number theory and combinatorics, and closes with a graded collection of mixed
+problems with hints and full solutions.
+
+Every chapter opens with what it sets out to teach and closes with a summary, a table of problem types, review
+questions and a one-page revision sheet. Every inequality, identity, extremum and counterexample in the book was
+checked by computer; Appendix~B describes how.
+
 \chapter*{How to use this book}
 \addcontentsline{toc}{chapter}{How to use this book}
+\markboth{How to use this book}{}
 Inequalities are learned the way a language is: by a small core of ``grammar'' (the classical
 inequalities of Part~I) and a large vocabulary of ``idioms'' (the techniques of Part~II). The book
 is designed around that.
 
 \begin{itemize}
-\item \textbf{Theory boxes} (blue) state a result precisely, with the equality case. \emph{Always
-learn the equality case}: it is the single most useful piece of information when attacking a new problem.
-\item \textbf{Examples} (green) are fully worked. Cover the solution, attempt it for ten minutes, then read.
+\item \textbf{Theory boxes} (blue) state a result precisely, with the equality case. The equality case should
+always be learned with the statement: it is the single most useful piece of information when attacking a new problem.
+\item \textbf{Examples} (green) are fully worked. The best use of an example is to cover the solution, attempt
+the problem for ten minutes, and only then read on.
 \item \textbf{Strategy boxes} (gold) distil the reusable idea. \textbf{Pitfall boxes} (red) record the
-common errors.
+common errors. \textbf{Why it works} boxes (purple) give the intuition behind a result, and
+\textbf{historical notes} (grey) say where it came from.
 \item \textbf{Exercises} are graded \level{$\star$} (routine), \level{$\star\star$} (olympiad-standard),
-\level{$\star\star\star$} (hard). Full solutions are at the end of each chapter.
+\level{$\star\star\star$} (hard). Full solutions are at the end of each chapter; the exercise number in a
+solution links back to the statement.
+\item \textbf{Review questions} (teal) test understanding rather than technique; short answers follow each set.
+The \textbf{revision sheet} at the end of each chapter fits the chapter on one page for quick review.
 \end{itemize}
 
 \textbf{A first-question checklist for any inequality.}
 \begin{enumerate}
 \item Where is equality? Test $a=b=c$, then boundary cases ($c\to0$, $a\to\infty$, $a=b$, $c=0$).
-\item Is it homogeneous? If not, is there a constraint that lets you homogenise or normalise?
-\item Is it symmetric, cyclic, or neither? Can you assume an ordering $a\ge b\ge c$?
+\item Is it homogeneous? If not, is there a constraint that allows it to be homogenised or normalised?
+\item Is it symmetric, cyclic, or neither? May an ordering $a\ge b\ge c$ be assumed?
 \item What is the ``shape'': sums of fractions (Cauchy--Schwarz/Engel), products (AM--GM),
 a single function summed (Jensen/tangent line), polynomial symmetric (Schur/Muirhead/SOS)?
 \item Is it \emph{tight} (equality inside the domain, possibly at a non-symmetric point)? Tight
 inequalities forbid lossy steps.
 \end{enumerate}
 
+\section*{Notation}
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+$\cyc f(a,b,c)$ & $f(a,b,c)+f(b,c,a)+f(c,a,b)$ & $\sym f(a,b,c)$ & sum over all $3!$ permutations\\
+$p,\ q,\ r$ & $a+b+c,\ ab+bc+ca,\ abc$ & $[\alpha]$ & symmetric mean of $a^{\alpha_1}b^{\alpha_2}c^{\alpha_3}$\\
+$\AM,\GM,\HM,\QM$ & the classical means & $M_p$ & power mean of order $p$\\
+$\mathbf x\succ\mathbf y$ & $\mathbf x$ majorises $\mathbf y$ & WLOG & without loss of generality\\
+$a,b,c$;\ $A,B,C$ & sides and angles of a triangle & $s,\ \Delta$ & semiperimeter, area\\
+$R,\ r$ & circumradius, inradius & $x,y,z$ & $s-a,\ s-b,\ s-c$ (Ravi)\\
+\bottomrule
+\end{tabular}
+\end{center}
