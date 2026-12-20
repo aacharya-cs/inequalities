@@ -1,0 +1,270 @@
+\chapter{Geometric Inequalities}
+
+%=====================================================
+\section{Introduction}
+Geometric inequalities in a triangle are algebraic inequalities in disguise. The method is almost always:
+\begin{enumerate}
+\item translate lengths and angles into $a,b,c$ (or $x,y,z$ via Ravi) or into $R,r,s$;
+\item use a small bank of identities (Section~\ref{sec:tri-id});
+\item finish with an algebraic inequality from Chapters 1--2.
+\end{enumerate}
+The alternative route is \emph{synthetic}: reflections, projections and areas. Erd\H{o}s--Mordell (Section~\ref{sec:point}) shows both.
+
+%=====================================================
+\section{Notation}
+Throughout, $ABC$ is a triangle with
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+$a,b,c$ & sides $BC,CA,AB$ & $A,B,C$ & angles\\
+$s=\frac{a+b+c}{2}$ & semiperimeter & $\Delta$ & area\\
+$R$ & circumradius & $r$ & inradius\\
+$r_a,r_b,r_c$ & exradii & $h_a,h_b,h_c$ & altitudes\\
+$m_a,m_b,m_c$ & medians & $x,y,z$ & $s-a,s-b,s-c$ (Ravi)\\
+$O,I$ & circumcentre, incentre & $G,H$ & centroid, orthocentre\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================
+\section{Some Identities Involving Elements of a Triangle}\label{sec:tri-id}
+
+\begin{theorem}{Area and radii}{area}
+\[
+\Delta=\tfrac12ab\sin C=rs=\frac{abc}{4R}=\sqrt{s(s-a)(s-b)(s-c)}=r_a(s-a),
+\]
+\[ a=2R\sin A,\qquad h_a=\frac{2\Delta}{a}. \]
+\end{theorem}
+\textit{Proofs.} $rs$: split $ABC$ into triangles $IBC,ICA,IAB$ of heights $r$. $\frac{abc}{4R}$: combine $\frac12bc\sin A$ with the extended sine rule $a=2R\sin A$.
+Heron: $\Delta^2=\frac14b^2c^2(1-\cos^2A)$ with $\cos A=\frac{b^2+c^2-a^2}{2bc}$, and factor $16\Delta^2=(a+b+c)(-a+b+c)(a-b+c)(a+b-c)$.
+
+\begin{theorem}{The $R,r,s$ identities}{Rrs}
+With $x=s-a$, $y=s-b$, $z=s-c$:
+\begin{align*}
+x+y+z&=s, & xy+yz+zx&=r^2+4Rr, & xyz&=r^2s,\\
+abc&=4Rrs, & ab+bc+ca&=s^2+r^2+4Rr, & \textstyle\sum a^2&=2(s^2-r^2-4Rr).
+\end{align*}
+\end{theorem}
+\textit{Proof.} Heron gives $\Delta^2=s\,xyz$ and $\Delta=rs$, so $xyz=r^2s$. Next, $abc=4R\Delta=4Rrs$, and
+$abc=(s-x)(s-y)(s-z)=s^3-s^3+s(xy+yz+zx)-xyz$, so $xy+yz+zx=\frac{4Rrs+r^2s}{s}=r^2+4Rr$.
+Then $ab+bc+ca=\sum(s-x)(s-y)=3s^2-2s^2+(xy+yz+zx)$ and $a^2+b^2+c^2=(2s)^2-2(ab+bc+ca)$. \qed
+
+\begin{theorem}{Trigonometric identities}{trigid}
+In any triangle,
+\begin{align*}
+\cos A+\cos B+\cos C&=1+\frac rR, & \sin A+\sin B+\sin C&=\frac sR,\\
+\sin\tfrac A2\sin\tfrac B2\sin\tfrac C2&=\frac{r}{4R}, & \tan\tfrac A2&=\frac{r}{s-a},\\
+\tan A+\tan B+\tan C&=\tan A\tan B\tan C, & \cos^2A+\cos^2B+\cos^2C&=1-2\cos A\cos B\cos C.
+\end{align*}
+\end{theorem}
+
+\begin{theorem}{Distances}{dist}
+\[
+OI^2=R^2-2Rr\ \text{(Euler)},\qquad OG^2=R^2-\frac{a^2+b^2+c^2}{9},\qquad m_a^2=\frac{2b^2+2c^2-a^2}{4}.
+\]
+\end{theorem}
+
+\begin{strategy}[Dictionary]
+Any symmetric inequality in $a,b,c$ can be rewritten in $s,R,r$ and vice versa. The ``fundamental inequality''
+describing exactly which $(s,R,r)$ occur is Blundon's; its weaker, easy-to-use consequences are
+\[ \textbf{Gerretsen:}\qquad 16Rr-5r^2\ \le\ s^2\ \le\ 4R^2+4Rr+3r^2. \]
+Together with Euler's $R\ge2r$, these settle a large fraction of textbook triangle inequalities.
+\end{strategy}
+
+%=====================================================
+\section{Some Geometric Inequalities}
+
+\begin{theorem}{Euler's inequality}{euler}
+$R\ge2r$, with equality iff the triangle is equilateral.
+\end{theorem}
+\textit{Proof 1.} $OI^2=R(R-2r)\ge0$. \\
+\textit{Proof 2 (algebraic).} $R\ge2r\iff\frac{abc}{4\Delta}\ge\frac{2\Delta}{s}\iff abc\,s\ge8\Delta^2=8s\,xyz\iff abc\ge(b+c-a)(c+a-b)(a+b-c)$,
+which is Padoa's inequality (Example~\ref{ex:padoa}). \qed
+
+\begin{theorem}{Weitzenb\"ock and Hadwiger--Finsler}{weitz}
+\[ a^2+b^2+c^2\ \ge\ 4\sqrt3\,\Delta+(a-b)^2+(b-c)^2+(c-a)^2\ \ge\ 4\sqrt3\,\Delta. \]
+Equality iff the triangle is equilateral.
+\end{theorem}
+\textit{Proof.} Rearranged, the first inequality reads $2(ab+bc+ca)-(a^2+b^2+c^2)\ge4\sqrt3\Delta$. In Ravi variables the left side
+equals $4(xy+yz+zx)$ and $\Delta=\sqrt{xyz(x+y+z)}$. So we need $(xy+yz+zx)^2\ge3xyz(x+y+z)$, which is $q^2\ge3pr$. \qed
+
+\begin{theorem}{Basic bounds on $s$}{sbounds}
+\[ 3\sqrt3\,r\ \le\ s\ \le\ \frac{3\sqrt3}{2}R,\qquad\text{hence}\qquad 3\sqrt3\,r^2\le\Delta\le\frac{s^2}{3\sqrt3}. \]
+\end{theorem}
+\textit{Proof.} $r^2=\frac{xyz}{s}$ and $xyz\le\left(\frac{x+y+z}{3}\right)^3=\frac{s^3}{27}$ give $s^2\ge27r^2$.
+And $s=R(\sin A+\sin B+\sin C)\le R\cdot\frac{3\sqrt3}{2}$ by Example~\ref{ex:sines}. Finally $\Delta=rs$. \qed
+
+The inequality $\Delta\le\frac{s^2}{3\sqrt3}$ is the \textbf{isoperimetric inequality for triangles}: among triangles of
+given perimeter, the equilateral one has the largest area.
+
+\begin{example}{Altitudes and the inradius}{altitudes}
+Prove $h_a+h_b+h_c\ge9r$.
+\tcblower
+\begin{solution}
+$h_a=\frac{2\Delta}{a}=\frac{2rs}{a}$. So $\sum h_a=2rs\sum\frac1a\ge2rs\cdot\frac{9}{a+b+c}=2rs\cdot\frac{9}{2s}=9r$.
+\end{solution}
+\end{example}
+
+\begin{example}{A trigonometric product}{cosprod}
+Prove $\cos A\cos B\cos C\le\frac18$.
+\tcblower
+\begin{solution}
+If the triangle is not acute, the product is $\le0$. If acute, all cosines are positive and by AM--GM and Lemma~\ref{lem:cos32},
+$\cos A\cos B\cos C\le\left(\frac{\cos A+\cos B+\cos C}{3}\right)^3\le\left(\frac12\right)^3$.
+\end{solution}
+\end{example}
+
+\begin{example}{A sharp inequality with $R$ and sides}{leibniz}
+Prove $a^2+b^2+c^2\le9R^2$.
+\tcblower
+\begin{solution}
+Place $O$ at the origin, vectors $\vec A,\vec B,\vec C$ of length $R$. Since $|\vec A-\vec B|^2=c^2$, $2\vec A\cdot\vec B=2R^2-c^2$. Then
+\[0\le|\vec A+\vec B+\vec C|^2=3R^2+\sum2\vec A\cdot\vec B=3R^2+\sum(2R^2-c^2)=9R^2-(a^2+b^2+c^2).\]
+Equality iff $\vec A+\vec B+\vec C=0$, i.e.\ $O=G$: equilateral. (This is $OG^2=R^2-\frac{a^2+b^2+c^2}{9}$, since $\vec G=\frac{\vec A+\vec B+\vec C}{3}$.)
+\end{solution}
+\end{example}
+
+\subsection*{Exercises}
+\exer\level{$\star$} Using the identities, show that $\sin\frac A2\sin\frac B2\sin\frac C2\le\frac18$ is equivalent to Euler's inequality.
+\exer\level{$\star$} Prove $\sin\frac A2+\sin\frac B2+\sin\frac C2\le\frac32$.
+\exer\level{$\star$} Prove $r_a+r_b+r_c\ge9r$.
+\exer\level{$\star$} Prove $a^2+b^2+c^2\ge36r^2$.
+\exer\level{$\star\star$} Prove $m_a<\frac{b+c}{2}$, and deduce $m_a+m_b+m_c<a+b+c$.
+\exer\level{$\star\star$} Prove $ab+bc+ca\ge4\sqrt3\,\Delta$ \emph{and} $ab+bc+ca\le4(R+r)^2$. \emph{(Hint: the $R,r,s$ identities and Gerretsen.)}
+\exer\level{$\star\star$} Prove $\dfrac1{ab}+\dfrac1{bc}+\dfrac1{ca}=\dfrac{1}{2Rr}\le\dfrac{1}{4r^2}$, and deduce $\dfrac{1}{a}+\dfrac1b+\dfrac1c\le\dfrac{\sqrt3}{2r}$.
+
+%=====================================================
+\section{Two Triangles, One Inscribed in the Other}
+
+Let $D,E,F$ lie on sides $BC,CA,AB$ respectively. Write
+\[ \frac{BD}{BC}=u,\qquad\frac{CE}{CA}=v,\qquad\frac{AF}{AB}=w,\qquad u,v,w\in(0,1). \]
+Since triangles sharing an angle have areas in the ratio of the products of the enclosing sides,
+\[ \frac{[AFE]}{\Delta}=w(1-v),\qquad\frac{[BDF]}{\Delta}=u(1-w),\qquad\frac{[CED]}{\Delta}=v(1-u), \]
+\[ \frac{[DEF]}{\Delta}=1-w(1-v)-u(1-w)-v(1-u)=1-(u+v+w)+(uv+vw+wu). \]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2.2,3.8);
+\coordinate (F) at ($(A)!0.45!(B)$); \coordinate (D) at ($(B)!0.4!(C)$); \coordinate (E) at ($(C)!0.55!(A)$);
+\fill[NavyBlue!10] (D)--(E)--(F)--cycle;
+\draw[thick] (A)--(B)--(C)--cycle; \draw[NavyBlue,thick] (D)--(E)--(F)--cycle;
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
+\node[below] at (F){$F$}; \node[right] at (D){$D$}; \node[left] at (E){$E$};
+\end{tikzpicture}
+\end{center}
+
+\begin{example}{Some corner triangle is small}{corner}
+Prove that at least one of $[AFE],[BDF],[CED]$ is at most $\frac14\Delta$.
+\tcblower
+\begin{solution}
+The product of the three ratios is $u(1-u)\cdot v(1-v)\cdot w(1-w)\le\left(\frac14\right)^3$, since $t(1-t)\le\frac14$.
+So the smallest of the three ratios is at most $\frac14$. Equality: $D,E,F$ are the midpoints.
+\end{solution}
+\end{example}
+
+\begin{theorem}{Fagnano's problem}{fagnano}
+In an acute triangle, among all inscribed triangles $DEF$, the \textbf{orthic triangle} (feet of the altitudes) has the least perimeter.
+Its perimeter is $\dfrac{2\Delta}{R}=a\cos A+b\cos B+c\cos C$.
+\end{theorem}
+\textit{Idea (Schwarz/Fejér).} Fix $D$ and reflect it in $AB$ and $AC$ to $D_1,D_2$. Then $DE+EF+FD=D_2E+EF+FD_1\ge D_1D_2$, with equality when $E,F$ lie
+on segment $D_1D_2$. Since $AD_1=AD_2=AD$ and $\angle D_1AD_2=2A$, $D_1D_2=2AD\sin A$, minimised when $AD$ is the altitude. By symmetry every vertex is
+an altitude foot.
+
+\textbf{Pedal triangles.} If $P$ has pedal triangle $D,E,F$ (feet of perpendiculars to the sides), Euler's pedal formula states
+$[DEF]=\dfrac{|R^2-OP^2|}{4R^2}\,\Delta$. Hence, for $P$ inside the circumcircle, the pedal triangle has area at most $\frac\Delta4$, with equality iff $P=O$.
+
+\subsection*{Exercises}
+\exer\level{$\star$} Show that $[DEF]=\frac14\Delta$ when $u=v=w=\frac12$, and that $[DEF]\ge\frac14\Delta$ whenever $u=v=w$.
+\exer\level{$\star\star$} With $u=v=w=t$, show that every corner triangle has area at most $[DEF]$.
+\exer\level{$\star\star$} Verify the formula $a\cos A+b\cos B+c\cos C=\frac{2\Delta}{R}$ and deduce that the orthic triangle's perimeter is at most $s$.
+
+%=====================================================
+\section{Let $P$ be a Point \dots}\label{sec:point}
+For a point $P$ inside $ABC$ let $R_a=PA$, $R_b=PB$, $R_c=PC$ and let $p_a,p_b,p_c$ be its distances to $BC,CA,AB$.
+
+\begin{lemma}{Key lemma}{em-key}
+For $P$ inside the triangle, $a\,R_a\ \ge\ c\,p_b+b\,p_c$.
+\end{lemma}
+\textit{Proof.} First, for any point $Q$ inside angle $BAC$: $B$ and $C$ lie on opposite sides of line $AQ$ and the sum of their
+distances to that line is at most $BC=a$ (it is the length of the projection of $BC$ perpendicular to $AQ$). Hence
+\[ \tfrac12\big(c\cdot d(Q,AB)+b\cdot d(Q,AC)\big)=[ABQ]+[AQC]=\tfrac12\,AQ\,\big(d(B,AQ)+d(C,AQ)\big)\le\tfrac12\,a\cdot AQ. \]
+Now apply this to $Q=P'$, the reflection of $P$ in the bisector of angle $A$. Then $AP'=AP=R_a$, $d(P',AB)=p_b$ and $d(P',AC)=p_c$. \qed
+
+\begin{theorem}{Erd\H{o}s--Mordell}{em}
+For any point $P$ inside triangle $ABC$,
+\[ PA+PB+PC\ \ge\ 2\,(p_a+p_b+p_c), \]
+with equality iff the triangle is equilateral and $P$ is its centre.
+\end{theorem}
+\textit{Proof.} By the lemma, $R_a\ge\frac ca p_b+\frac ba p_c$, and cyclically $R_b\ge\frac ab p_c+\frac cb p_a$, $R_c\ge\frac bc p_a+\frac ac p_b$. Adding,
+\[ R_a+R_b+R_c\ \ge\ p_a\left(\frac cb+\frac bc\right)+p_b\left(\frac ca+\frac ac\right)+p_c\left(\frac ba+\frac ab\right)\ \ge\ 2(p_a+p_b+p_c). \qquad\qed \]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2.4,4);
+\coordinate (P) at (2.6,1.4);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[BrickRed] (P)--(A) (P)--(B) (P)--(C);
+\coordinate (Da) at ($(B)!(P)!(C)$); \coordinate (Db) at ($(C)!(P)!(A)$); \coordinate (Dc) at ($(A)!(P)!(B)$);
+\draw[NavyBlue,dashed] (P)--(Da) (P)--(Db) (P)--(Dc);
+\fill (P) circle (1.5pt); \node[below] at (P) {\small $P$};
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
+\node[NavyBlue] at ($(P)!0.5!(Dc)+(0.25,0)$) {\scriptsize $p_c$};
+\end{tikzpicture}
+\end{center}
+
+\begin{strategy}[Weighted versions]
+The lemma is stronger than the theorem. From it one also gets, for $P$ inside:
+\[ \sum a\,PA\ \ge\ 4\Delta,\qquad PA\cdot PB\cdot PC\ \ge\ 8\,p_ap_bp_c,\qquad IA+IB+IC\ge6r. \]
+\end{strategy}
+
+\textbf{The Fermat point.} If all angles are less than $120^\circ$, $PA+PB+PC$ is minimised at the unique point $F$ seeing each side at $120^\circ$.
+(Proof idea: rotate triangle $APB$ by $60^\circ$ about $B$; the three segments become a broken line between two fixed points.)
+
+\subsection*{Exercises}
+\exer\level{$\star$} Deduce $IA+IB+IC\ge6r$ from Erd\H{o}s--Mordell.
+\exer\level{$\star\star$} For $P$ inside $ABC$, prove $a\cdot PA+b\cdot PB+c\cdot PC\ge4\Delta$. \emph{(Hint: $PA+p_a\ge h_a$.)}
+\exer\level{$\star\star$} For $P$ inside $ABC$, prove $PA\cdot PB\cdot PC\ge8p_ap_bp_c$.
+\exer\level{$\star\star$} For $P$ inside $ABC$, prove $\displaystyle\frac{p_a}{h_a}+\frac{p_b}{h_b}+\frac{p_c}{h_c}=1$, and deduce $\displaystyle h_a h_b h_c\ge 27 p_ap_bp_c$.
+
+%=====================================================
+\section*{Solutions to Chapter 3 Exercises}
+\addcontentsline{toc}{section}{Solutions to Chapter 3 exercises}
+
+\sol{3.1} $\prod\sin\frac A2=\frac{r}{4R}$, so $\le\frac18\iff\frac r{4R}\le\frac18\iff R\ge2r$.
+
+\sol{3.2} $\sin$ is concave on $[0,\frac\pi2]$ and $\frac A2+\frac B2+\frac C2=\frac\pi2$; Jensen gives $\sum\sin\frac A2\le3\sin\frac\pi6=\frac32$.
+
+\sol{3.3} $r_a=\frac{\Delta}{s-a}$, so $\sum r_a=\Delta\sum\frac1{s-a}\ge\Delta\cdot\frac{9}{(s-a)+(s-b)+(s-c)}=\frac{9\Delta}{s}=9r$.
+
+\sol{3.4} Weitzenb\"ock and $\Delta=rs\ge3\sqrt3r^2$: $a^2+b^2+c^2\ge4\sqrt3\cdot3\sqrt3\,r^2=36r^2$.
+
+\sol{3.5} Complete the parallelogram $ABDC$ with diagonal $AD=2m_a$; triangle $ABD$ has sides $c,b,2m_a$, so $2m_a<b+c$.
+Summing the three: $m_a+m_b+m_c<\frac{2(a+b+c)}{2}=a+b+c$.
+
+\sol{3.6} Hadwiger--Finsler rearranges to $2(ab+bc+ca)-(a^2+b^2+c^2)\ge4\sqrt3\Delta$. Since $a^2+b^2+c^2\ge ab+bc+ca$, the left side is at most $ab+bc+ca$,
+so $ab+bc+ca\ge4\sqrt3\Delta$. For the upper bound, $ab+bc+ca=s^2+r^2+4Rr\le(4R^2+4Rr+3r^2)+r^2+4Rr=4(R+r)^2$ by Gerretsen.
+
+\sol{3.7} $\frac1{ab}+\frac1{bc}+\frac1{ca}=\frac{a+b+c}{abc}=\frac{2s}{4Rrs}=\frac1{2Rr}\le\frac1{4r^2}$ by Euler.
+For the second claim we need an \emph{upper} bound on $\sum\frac1a$, and $(\sum\frac1a)^2\ge3\sum\frac1{ab}$ points the wrong way, so take another route.
+Since $h_a=\frac{2\Delta}{a}$, $\sum\frac1a=\frac{h_a+h_b+h_c}{2\Delta}=\frac{h_a+h_b+h_c}{2rs}$. The altitude is at most the angle bisector from $A$, and
+$w_a=\frac{2\sqrt{bc}}{b+c}\sqrt{s(s-a)}\le\sqrt{s(s-a)}$ by AM--GM. By Cauchy--Schwarz,
+$\sum\sqrt{s(s-a)}\le\sqrt{3\sum s(s-a)}=\sqrt{3s^2}=\sqrt3\,s$. Hence $\sum\frac1a\le\frac{\sqrt3\,s}{2rs}=\frac{\sqrt3}{2r}$, with equality for the equilateral triangle.
+
+\sol{3.8} $1-3t+3t^2-\frac14=3\left(t-\frac12\right)^2\ge0$.
+
+\sol{3.9} Corner ratio $t(1-t)$, $[DEF]$ ratio $1-3t(1-t)$; $t(1-t)\le1-3t(1-t)\iff4t(1-t)\le1$.
+
+\sol{3.10} $a\cos A=2R\sin A\cos A=R\sin2A$, and $\sin2A+\sin2B+\sin2C=4\sin A\sin B\sin C$ (when $A+B+C=\pi$). So
+$\sum a\cos A=4R\sin A\sin B\sin C=4R\cdot\frac{abc}{8R^3}=\frac{abc}{2R^2}=\frac{4R\Delta}{2R^2}=\frac{2\Delta}{R}$.
+The orthic triangle has sides $a\cos A$, $b\cos B$, $c\cos C$ (acute case), so its perimeter is $\frac{2\Delta}R=\frac{2rs}{R}\le s$ by Euler.
+
+\sol{3.11} At $P=I$, $p_a=p_b=p_c=r$.
+
+\sol{3.12} $PA+p_a\ge h_a$ (the path $A\to P\to$ foot is at least the distance from $A$ to $BC$). Multiply by $a$ and add:
+$\sum a\,PA+\sum a\,p_a\ge\sum a h_a=6\Delta$, and $\sum ap_a=2\Delta$.
+
+\sol{3.13} From the lemma and AM--GM, $aR_a\ge cp_b+bp_c\ge2\sqrt{bc\,p_bp_c}$. Multiplying the three cyclic versions:
+$abc\,R_aR_bR_c\ge8\sqrt{a^2b^2c^2p_a^2p_b^2p_c^2}=8abc\,p_ap_bp_c$.
+
+\sol{3.14} $[PBC]+[PCA]+[PAB]=\Delta$ gives $\frac{ap_a}{2}+\frac{bp_b}2+\frac{cp_c}2=\Delta$; divide by $\Delta=\frac{ah_a}{2}$ etc.
+Then by AM--GM $\frac13=\frac13\sum\frac{p_a}{h_a}\ge\sqrt[3]{\frac{p_ap_bp_c}{h_ah_bh_c}}$.
