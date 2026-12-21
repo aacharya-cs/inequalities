@@ -246,4 +246,20 @@ true("Rearr equality: (a,b),(b,c),(c,a) similarly ordered only if a=b=c (grid)",
      all((x1 == x2 == x3) or any((u[0] - v[0])*(u[1] - v[1]) < 0 for u, v in itertools.combinations([(x1, x2), (x2, x3), (x3, x1)], 2))
          for x1 in range(4) for x2 in range(4) for x3 in range(4)))
 
+# ---------------- Second revision pass (2026-12-21) ----------------
+for r in (0.1, 0.5, 0.9):
+    ident(f"E1.42 h'(x) = r(1-x^(r-1)), r={r}", sp.diff(1 + sp.nsimplify(r)*(x - 1) - x**sp.nsimplify(r), x) - sp.nsimplify(r)*(1 - x**(sp.nsimplify(r) - 1)))
+    true(f"E1.42 h' sign: <0 on (0,1), >0 on (1,inf), r={r}",
+         all(r*(1 - v**(r - 1)) < 0 for v in (0.01, 0.5, 0.99)) and all(r*(1 - v**(r - 1)) > 0 for v in (1.01, 2, 50)))
+for p_ in (1.5, 2, 3, 7):
+    q_ = p_/(p_ - 1)
+    chk(f"E1.25 Jensen-ln step p={p_}", lambda x, y, p_=p_, q_=q_: np.log(x**p_/p_ + y**q_/q_) - (np.log(x**p_)/p_ + np.log(y**q_)/q_), pos(2))
+    chk(f"E1.25 boundary x=0: y^q/q >= 0, p={p_}", lambda y, q_=q_: y**q_/q_, pos(2)[:, :1])
+ident("E1.29 q^2-3pr = (1/2) sum (ab-bc)^2", (a*b + b*c + c*a)**2 - 3*(a + b + c)*a*b*c
+      - sp.Rational(1, 2)*((a*b - b*c)**2 + (b*c - c*a)**2 + (c*a - a*b)**2))
+ident("E1.29 p^2-3q = (1/2) sum (a-b)^2", (a + b + c)**2 - 3*(a*b + b*c + c*a) - sp.Rational(1, 2)*((a - b)**2 + (b - c)**2 + (c - a)**2))
+chk("E1.29 pq >= 9r", lambda a, b, c: (lambda p, q, r: p*q - 9*r)(*pqr(a, b, c)), pos3())
+ident("E1.30 sharp form 4sum a^3+15abc-p^3 = 3(p^3-4pq+9r)", 4*(a**3 + b**3 + c**3) + 15*a*b*c - (a + b + c)**3 - 3*(pp**3 - 4*pp*qq + 9*rr))
+chk("Intro (ab+bc+ca)^2 >= 3abc(a+b+c) (reals)", lambda a, b, c: (a*b + b*c + c*a)**2 - 3*a*b*c*(a + b + c), reals(3))
+
 finish()

@@ -533,7 +533,8 @@ For the sides of a triangle prove $a^2(b+c-a)+b^2(c+a-b)+c^2(a+b-c)\le3abc$.
 Since $b+c-a=2(s-a)$, the left side is $2s\sum a^2-2\sum a^3$. With $\sum a^2=2(s^2-r^2-4Rr)$ and $\sum a^3=2s(s^2-3r^2-6Rr)$ (Exercise~\exref{e3-19}),
 \[ 2s\sum a^2-2\sum a^3=4s(s^2-r^2-4Rr)-4s(s^2-3r^2-6Rr)=8sr^2+8Rrs. \]
 The right side is $3abc=12Rrs$. So the inequality reads $8sr^2+8Rrs\le12Rrs$, that is $2r\le R$: it is \emph{exactly} Euler's inequality.
-(Directly in $a,b,c$ it is Schur's inequality of degree $3$, which also covers non-triangles.) Equality iff the triangle is equilateral.
+(Directly in $a,b,c$ it is Schur's inequality of degree $3$, which also covers non-triangles; Exercise~\exref{e2-29} proves it by Stolarsky's theorem.)
+Equality iff the triangle is equilateral.
 \end{solution}
 \end{example}
 
@@ -604,8 +605,11 @@ the isosceles triangle $AD_1D_2$ gives $D_1D_2=2AD\sin A$. Finally $AD\ge h_a$, 
 \[ DE+EF+FD\ \ge\ 2h_a\sin A=2\cdot\frac{2\Delta}{a}\cdot\frac{a}{2R}=\frac{2\Delta}{R}. \]
 The orthic triangle attains this bound. If $E,F$ are the feet of the altitudes from $B,C$, then $AE=c\cos A$ and $AF=b\cos A$, so triangle $AEF$ is
 similar to triangle $ABC$ with ratio $\cos A$ and $EF=a\cos A$; likewise $FD=b\cos B$, $DE=c\cos C$, and $\sum a\cos A=\frac{2\Delta}R$
-(Exercise~\exref{e3-10}). Conversely, equality in the first step forces $AD=h_a$, so $D$ is the foot of the altitude from $A$; running the same
-argument from $B$ and from $C$ shows that $E$ and $F$ are feet of altitudes too. So the orthic triangle is the only minimiser. \qed
+(Example~\ref{ex:c3-sin2} gives $\sum a\cos A=R\sum\sin2A=4R\sin A\sin B\sin C=\frac{2\Delta}R$). This is where acuteness is needed: the feet of the
+altitudes lie on the sides only when every angle is acute.
+Conversely, if an inscribed triangle has perimeter $\frac{2\Delta}R$, every inequality above is an equality; in particular $AD=h_a$, so $D$ is the
+foot of the altitude from $A$. The same argument started from $E$ (reflecting it in $BA$ and $BC$) and from $F$ shows that $E$ and $F$ are feet of
+altitudes too. So the orthic triangle is the only minimiser. \qed
 
 \begin{center}
 \begin{minipage}{\linewidth}\centering
@@ -663,7 +667,9 @@ general case (where the same argument runs with some angles replaced by their su
 
 \textit{Proof of the pedal formula (for $P$ inside the triangle).} \emph{Sides.} The angles at $E$ and $F$ are right, so $E,F$ lie on the circle
 with diameter $AP$; the chord $EF$ subtends the angle $A$ at $A$, so $EF=AP\sin A$. Likewise $FD=BP\sin B$, $DE=CP\sin C$.
-\emph{Angle.} The quadrilaterals $PDCE$ and $PDBF$ are cyclic, so $\angle EDF=\angle EDP+\angle PDF=\angle ECP+\angle PBF=\angle ACP+\angle ABP$. Let $BP$ meet the
+\emph{Angle.} The circle with diameter $PC$ passes through $D$ and $E$, so $\angle EDP=\angle ECP=\angle ACP$; likewise $\angle PDF=\angle ABP$. (If $E$ falls on
+the extension of $CA$ beyond $C$, which needs an obtuse angle at $C$, then $\angle ECP=180^\circ-\angle ACP$, but $D$ and $C$ are now on opposite sides of
+$PE$, so $\angle EDP=180^\circ-\angle ECP=\angle ACP$ again.) Since $E$ and $F$ lie on opposite sides of line $PD$, $\angle EDF=\angle ACP+\angle ABP$. Let $BP$ meet the
 circumcircle again at $Q$. Then $\angle PQC=\angle BQC=A$, and the exterior angle of triangle $PQC$ at $P$ gives $\angle BPC=A+\angle PCQ$. Since also
 $\angle BPC=A+\angle ABP+\angle ACP$ (angle sum in triangles $ABP$, $ACP$ and around $P$), $\angle PCQ=\angle EDF$. The sine rule in triangle $PCQ$
 gives $\sin\angle EDF=\frac{PQ\sin A}{PC}$. Therefore
@@ -757,9 +763,10 @@ published in 1937.
 \end{history}
 
 \begin{strategy}[Relatives of Erd\H{o}s--Mordell]
-The lemma, the area identity $ap_a+bp_b+cp_c=2\Delta$ and the bound $PA+p_a\ge h_a$ give several companions, for $P$ inside:
+The theorem, its lemma and the bound $PA+p_a\ge h_a$ (with the area identity $ap_a+bp_b+cp_c=2\Delta$) give several companions, for $P$ inside:
 \[ \sum a\,PA\ \ge\ 4\Delta,\qquad PA\cdot PB\cdot PC\ \ge\ 8\,p_ap_bp_c,\qquad IA+IB+IC\ge6r \]
-(Exercises~\exref{e3-12}, \exref{e3-13} and \exref{e3-11}). The product bound comes from the lemma and AM--GM; the first uses $PA+p_a\ge h_a$ instead.
+(Exercises~\exref{e3-12}, \exref{e3-13} and \exref{e3-11}). The first comes from $PA+p_a\ge h_a$, the second from the lemma and AM--GM, and the
+third is Erd\H{o}s--Mordell at $P=I$.
 \end{strategy}
 
 \textbf{The Fermat point.}\index{Fermat point}\index{Fermat--Torricelli problem} If all angles are less than $120^\circ$, $PA+PB+PC$ is minimised at the unique point $F$ seeing each side at $120^\circ$.
@@ -982,7 +989,7 @@ $n\tan\frac\pi n$ decreases to $\pi$ as $n\to\infty$: the polygons approach the 
 \exer{e3-46}\level{$\star$} Among triangles with two given sides $b,c$, find the one of largest area.
 \exer{e3-47}\level{$\star$} A triangle is circumscribed about a circle of radius $r$. Prove that its area is at least $3\sqrt3r^2$ and its perimeter at least $6\sqrt3r$.
 \exer{e3-48}\level{$\star\star$} Prove that a quadrilateral of perimeter $L$ has area at most $\frac{L^2}{16}$, with equality only for the square.
-\exer{e3-49}\level{$\star\star$} A rectangle is inscribed in a triangle with one side on $BC$ and the other two vertices on $AB$, $AC$. Prove that its area is at most $\frac\Delta2$.
+\exer{e3-49}\level{$\star\star$} In a triangle whose angles at $B$ and $C$ are not obtuse, a rectangle is inscribed with one side on $BC$ and the other two vertices on $AB$, $AC$. Prove that its area is at most $\frac\Delta2$.
 \exer{e3-50}\level{$\star\star$} A regular $n$-gon has perimeter $L$ and area $A$. Prove $L^2>4\pi A$.
 
 %=====================================================

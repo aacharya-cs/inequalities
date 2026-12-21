@@ -32,9 +32,9 @@ so $ab+bc+ca\ge4\sqrt3\Delta$. For the upper bound, $ab+bc+ca=s^2+r^2+4Rr\le(4R^
 
 \sol{e3-07} $\frac1{ab}+\frac1{bc}+\frac1{ca}=\frac{a+b+c}{abc}=\frac{2s}{4Rrs}=\frac1{2Rr}\le\frac1{4r^2}$ by Euler.
 For the second claim we need an \emph{upper} bound on $\sum\frac1a$, and $(\sum\frac1a)^2\ge3\sum\frac1{ab}$ points the wrong way, so take another route.
-Since $h_a=\frac{2\Delta}{a}$, $\sum\frac1a=\frac{h_a+h_b+h_c}{2\Delta}=\frac{h_a+h_b+h_c}{2rs}$. The altitude is at most the angle bisector from $A$, and
-$w_a=\frac{2\sqrt{bc}}{b+c}\sqrt{s(s-a)}\le\sqrt{s(s-a)}$ by AM--GM. By Cauchy--Schwarz,
-$\sum\sqrt{s(s-a)}\le\sqrt{3\sum s(s-a)}=\sqrt{3s^2}=\sqrt3\,s$. Hence $\sum\frac1a\le\frac{\sqrt3\,s}{2rs}=\frac{\sqrt3}{2r}$, with equality for the equilateral triangle.
+In Ravi variables, AM--GM gives $\frac1a=\frac1{y+z}\le\frac1{2\sqrt{yz}}=\frac{\sqrt x}{2\sqrt{xyz}}$, so
+$\sum\frac1a\le\frac{\sqrt x+\sqrt y+\sqrt z}{2\sqrt{xyz}}\le\frac{\sqrt{3(x+y+z)}}{2\sqrt{xyz}}=\frac{\sqrt3}{2}\sqrt{\frac{s}{xyz}}=\frac{\sqrt3}{2r}$, by QM--AM and
+$r^2=\frac{xyz}{s}$. Equality iff $x=y=z$: the equilateral triangle. (Exercise~\exref{e3-26} gives a second route, through $\sum h_a\le\sqrt3\,s$.)
 
 \sol{e3-20} Multiply $\Delta=\frac12ab\sin C=\frac12bc\sin A=\frac12ca\sin B$: $\Delta^3=\frac18(abc)^2\sin A\sin B\sin C$. By AM--GM and Example~\ref{ex:sines},
 $\prod\sin A\le\big(\frac{\sum\sin A}{3}\big)^3\le\big(\frac{\sqrt3}{2}\big)^3$, so $\Delta^3\le\frac{3\sqrt3}{64}(abc)^2$, i.e.\ $\Delta\le\frac{\sqrt3}4(abc)^{2/3}$. By AM--GM,
@@ -106,7 +106,7 @@ bound fails: as one angle tends to $180^\circ$, $|\prod\cos A|\to1$.)
 \sol{e3-37} The sides of the pedal triangle are $PA\sin A=\frac{a\cdot PA}{2R}$, etc., which gives the formula. Since $PA+p_a\ge h_a$ (the path from $A$
 through $P$ to $BC$ is at least the distance from $A$ to $BC$), $\sum a\cdot PA\ge\sum ah_a-\sum ap_a=6\Delta-2\Delta=4\Delta$, so the perimeter is at least $\frac{2\Delta}R$. Equality needs
 $P$ on all three altitudes, $P=H$, possible inside only for an acute triangle; then the pedal triangle is the orthic triangle. This agrees with Fagnano: a pedal triangle is
-one particular inscribed triangle, so its perimeter cannot beat the orthic one.
+one particular inscribed triangle when the triangle is acute (then the feet from an interior point lie on the sides), so its perimeter cannot beat the orthic one.
 
 \sol{e3-11} At $P=I$, $p_a=p_b=p_c=r$.
 
@@ -153,7 +153,8 @@ triangle is equilateral.
 $K\le\frac{\sigma^2}{4}=\frac{L^2}{16}$. Equality needs a cyclic quadrilateral with equal sides, i.e.\ a square. A non-convex quadrilateral has a triangle as convex hull, with larger
 area and smaller perimeter, and a triangle of perimeter $L$ has area at most $\frac{L^2}{12\sqrt3}<\frac{L^2}{16}$.
 
-\sol{e3-49} Let $h$ be the altitude from $A$ and $y$ the height of the rectangle. Its top side is cut from the triangle by a line parallel to $BC$ at distance $h-y$ from
+\sol{e3-49} Let $h$ be the altitude from $A$ and $y$ the height of the rectangle. Since $B$ and $C$ are not obtuse, the feet of the perpendiculars from the two
+upper vertices lie on segment $BC$, so for each $y\in(0,h)$ there is exactly one such rectangle. (If $B$ were obtuse, the lower side would leave segment $BC$.) Its top side is cut from the triangle by a line parallel to $BC$ at distance $h-y$ from
 $A$, so by similar triangles it has length $a\frac{h-y}{h}$. The area is $\frac ah\,y(h-y)\le\frac ah\cdot\frac{h^2}4=\frac{ah}4=\frac\Delta2$, with equality iff $y=\frac h2$.
 
 \sol{e3-50} The side is $\frac Ln$ and the inradius (apothem) is $\rho=\frac{L/n}{2\tan(\pi/n)}$, so $A=\frac12L\rho=\frac{L^2}{4n\tan(\pi/n)}$. Since $\tan x>x$ for

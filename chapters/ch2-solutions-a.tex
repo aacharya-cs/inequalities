@@ -56,18 +56,20 @@ The function $g(t)=\frac t9+\frac{54}t$ is increasing for $t\ge\sqrt{486}\approx
 \sol{e2-a07} $(a+b)(b+c)(c+a)=pq-r$ (expand). By AM--GM on each factor, $pq\ge3\sqrt[3]{abc}\cdot3\sqrt[3]{(abc)^2}=9r$, so
 $r\le\frac{pq}9$ and $pq-r\ge\frac89pq$. Equality iff $a=b=c$.
 
-\sol{e2-a08} By AM--GM, $\frac ab+\frac ab+\frac bc\ge3\sqrt[3]{\frac{a^2}{bc}}=3\sqrt[3]{\frac{a^3}{abc}}=\frac{3a}{\sqrt[3]{abc}}$. Adding the three
-cyclic versions gives $3\cyc\frac ab\ge\frac{3(a+b+c)}{\sqrt[3]{abc}}$. Equality iff $\frac ab=\frac bc=\frac ca$, i.e.\ $a=b=c$.
+\sol{e2-a08} Add the missing term, as in Example~\ref{ex:c2-addterm}. By AM--GM, $\frac{a^3}{b^2}+a\ge2\sqrt{\frac{a^4}{b^2}}=\frac{2a^2}{b}$, with
+equality iff $a=b$. Writing $S=\frac{a^2}{b}+\frac{b^2}{c}+\frac{c^2}{a}$ and adding the three cyclic versions,
+$\cyc\frac{a^3}{b^2}\ge2S-(a+b+c)$. Also $\frac{a^2}{b}+b\ge2a$ and its cyclic versions give $S\ge a+b+c$. Hence
+$\cyc\frac{a^3}{b^2}\ge2S-(a+b+c)\ge S$. Equality iff $a=b=c$.
 
 \sol{e2-a09} Let $t=xy\in[0,1]$ (AM--GM). Then $x^2+y^2=4-2t$ and the claim is $t^2(4-2t)\le2$, i.e.\
 $2(t^3-2t^2+1)=2(t-1)(t^2-t-1)\ge0$. On $[0,1]$, $t-1\le0$ and $t^2-t-1=t(t-1)-1<0$, so the product is $\ge0$. Equality iff $t=1$, i.e.\ $x=y=1$.
 
-\sol{e2-a10} Each term satisfies $\frac{x^2+1}{x+1}-1=\frac{x(x-1)}{x+1}$. If $x\ge1$, then $\frac{x}{x+1}\ge\frac12$ and $x-1\ge0$, so this is $\ge\frac{x-1}2$.
-If $0<x<1$, then $x-1<0$ and $\frac x{x+1}<\frac12$, so again it is $>\frac{x-1}{2}$. In both cases, with $x-1\ge\ln x$ (\exref{e2-07}),
-$\frac{x^2+1}{x+1}\ge1+\frac12\ln x$. Summing, the left side is $\ge3+\frac12\ln(abc)=3$. Equality iff $a=b=c=1$.
+\sol{e2-a10} For $x>0$, $2(x^2+1)-(x+1)^2=(x-1)^2\ge0$, so $\frac{x^2+1}{x+1}\ge\frac{x+1}2$. Summing and using AM--GM,
+$a+b+c\ge3\sqrt[3]{abc}=3$, the left side is $\ge\frac{(a+b+c)+3}{2}\ge3$. Equality iff $a=b=c=1$. (The logarithmic tangent line of
+Section~\ref{sec:calculus} gives a second proof: $\frac{x^2+1}{x+1}\ge1+\frac12\ln x$ for every $x>0$.)
 
 \sol{e2-a11} By Example~\ref{ex:apmo04} and $(a+b+c)^2\ge3(ab+bc+ca)$: $(a^2+2)(b^2+2)(c^2+2)\ge3(a+b+c)^2\ge9(ab+bc+ca)$.
-Equality iff $a=b=c=1$. (This is \exref{e1-49}, now with a two-line proof.)
+Equality iff $a=b=c=1$.
 
 \sol{e2-a12} The exponent vector $(2,1,1)$ is $\frac12(4,0,0)+\frac14(0,4,0)+\frac14(0,0,4)$, so by AM--GM
 $\frac{a^4+a^4+b^4+c^4}{4}\ge\sqrt[4]{a^8b^4c^4}=a^2bc$. Adding the three cyclic versions, $a^4+b^4+c^4\ge a^2bc+b^2ca+c^2ab=abc(a+b+c)$.
@@ -205,16 +207,21 @@ Put $a=x^3,b=y^3,c=z^3$; the claim is $x^6+y^6+z^6+3x^2y^2z^2\ge2(x^3y^3+y^3z^3+
 Schur ($t=1$) for $u=x^2,v=y^2,w=z^2$ gives $u^3+v^3+w^3+3uvw\ge\sym u^2v=\sum_{\text{pairs}}uv(u+v)$, and $uv(u+v)=x^2y^2(x^2+y^2)\ge2x^3y^3$ by AM--GM. Done.
 Equality iff $a=b=c=1$.
 
-\sol{e2-a35} Expanding, $3abc-\cyc a^2(b+c-a)=a^3+b^3+c^3+3abc-\sym a^2b$, which is Schur's expression for $t=1$, hence $\ge0$ for all
-$a,b,c\ge0$. For a genuine triangle, equality holds iff it is equilateral.
+\sol{e2-a35} Ravi: $a=y+z$, $b=z+x$, $c=x+y$ with $x,y,z>0$ and $x+y+z=1$, so $a=1-x$, $b=1-y$, $c=1-z$. With $q=xy+yz+zx$,
+\[ a^2+b^2+c^2=\cyc(1-x)^2=3-2+(1-2q)=2-2q,\qquad abc=1-(x+y+z)+q-xyz=q-xyz, \]
+so $a^2+b^2+c^2+2abc=2-2xyz$. Since $xyz>0$, the expression is $<2$; the bound is approached by degenerate triangles such as
+$(1,1,0)$. By AM--GM, $xyz\le\left(\frac{x+y+z}3\right)^3=\frac1{27}$, so it is $\ge2-\frac2{27}=\frac{52}{27}$, with equality iff $x=y=z=\frac13$,
+i.e.\ the equilateral triangle $a=b=c=\frac23$.
 
 \sol{e2-a36} Expanding, $(a+b-c)(b+c-a)(c+a-b)=-(a^3+b^3+c^3)+\sym a^2b-2abc$, so
 $abc-(a+b-c)(b+c-a)(c+a-b)=a^3+b^3+c^3+3abc-\sym a^2b=\cyc a(a-b)(a-c)$. Thus Padoa's inequality is Schur's inequality, and it
 holds for all $a,b,c\ge0$, not only for triangle sides (if one factor is negative, the others are positive, and the claim is trivial
 anyway). Equality iff $a=b=c$ or, for non-negative reals, $(a,b,c)$ is a permutation of $(t,t,0)$.
 
-\sol{e2-a37} With $p=3$: $a^2+b^2+c^2+abc=9-2q+r$, so we need $r\ge2q-5$. Schur gives $r\ge\frac{p(4q-p^2)}{9}=\frac{4q-9}{3}$, and
-$\frac{4q-9}{3}-(2q-5)=\frac{2(3-q)}{3}\ge0$ because $q\le\frac{p^2}3=3$. Equality needs $q=3$, i.e.\ $a=b=c=1$.
+\sol{e2-a37} With $p=1$: $a^2+b^2+c^2+4abc=1-2q+4r$. Schur gives $r\ge\frac{p(4q-p^2)}{9}=\frac{4q-1}{9}$, so
+\[ 1-2q+4r\ \ge\ 1-2q+\frac{4(4q-1)}{9}=\frac{5-2q}{9}\ \ge\ \frac{5-\frac23}{9}=\frac{13}{27}, \]
+because $q\le\frac{p^2}3=\frac13$. Equality needs $q=\frac13$, i.e.\ $a=b=c=\frac13$. (At Schur's other equality case
+$\left(\frac12,\frac12,0\right)$ the left side is $\frac12>\frac{13}{27}$, because there $q\le\frac13$ is not tight.)
 
 \sol{e2-a38} $(a,b,c)=(-1,0,0)$: $a(a-b)(a-c)=(-1)(-1)(-1)=-1$ and the other two terms vanish, so the sum is $-1<0$.
 

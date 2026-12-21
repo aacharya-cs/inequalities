@@ -2,7 +2,7 @@
 
 \chapterlead{Almost every olympiad inequality is proved by a short chain of a few classical results: AM--GM,
 Cauchy--Schwarz, Chebyshev, rearrangement, H\"older, Minkowski and Jensen. This chapter builds each of them from
-the single fact that squares are non-negative, explains what each one ``sees'', and trains the two habits that
+elementary facts, above all that squares are non-negative, explains what each one ``sees'', and trains the two habits that
 matter most in practice: locating the equality case first, and choosing the tool whose equality case matches it.}
 
 \begin{outcomes}
@@ -45,7 +45,7 @@ $2(a^2+b^2+c^2)-2(ab+bc+ca)=(a-b)^2+(b-c)^2+(c-a)^2\ge0.$ Equality iff $a=b=c$.
 \end{solution}
 \end{example}
 
-This inequality has four useful equivalent forms; all four are worth memorising:
+This inequality has three equivalent forms and one useful consequence, all worth memorising:
 \[
 a^2+b^2+c^2\ge ab+bc+ca,\quad (a+b+c)^2\ge 3(ab+bc+ca),\quad 3(a^2+b^2+c^2)\ge (a+b+c)^2,
 \]
@@ -1019,7 +1019,7 @@ $\frac{\sum a^2}{3}\ge1$. From $M_{-1}\le M_1$: $\frac{3}{\sum 1/a}\le1$. Equali
 \subsection*{Exercises}
 \exer{e1-23}\level{$\star$} If $x_1,\dots,x_n>0$ and $\sum x_i=1$, prove $\sum\sqrt{x_i}\le\sqrt n$ and $\sum x_i\ln x_i\ge-\ln n$.
 \exer{e1-24}\level{$\star$} If $a,b,c>0$ and $a+b+c=1$, prove $\cyc\left(a+\frac1a\right)^2\ge\frac{100}{3}$.
-\exer{e1-25}\level{$\star$} Deduce Young's inequality $xy\le\frac{x^p}{p}+\frac{y^q}{q}$ ($x,y\ge0$, $\frac1p+\frac1q=1$) from weighted AM--GM.
+\exer{e1-25}\level{$\star$} Prove Young's inequality $xy\le\frac{x^p}{p}+\frac{y^q}{q}$ ($x,y\ge0$, $p,q>1$, $\frac1p+\frac1q=1$) by applying Jensen's inequality to $\ln$, and find the equality case.
 \exer{e1-26}\level{$\star\star$} In an acute triangle, prove $\tan A+\tan B+\tan C\ge3\sqrt3$.
 \exer{e1-27}\level{$\star\star$} For $a,b,c>0$ with $a+b+c=3$, prove $a^ab^bc^c\ge1$.
 \exer{e1-65}\level{$\star$} For $a,b,c>0$ with $a+b+c=3$, prove $a^4+b^4+c^4\ge3$.
@@ -1216,7 +1216,7 @@ $\sum\frac{x_i^2}{y_i}\ge\frac{(\sum x_i)^2}{\sum y_i}$ \quad[$x_i/y_i$ const].
 \item Chebyshev $n\sum a_ib_i\ge\sum a_i\sum b_i$ (similarly ordered) \quad[one list constant].
 \item Rearrangement: same order $\ge$ any order $\ge$ opposite order.
 \item Young $xy\le\frac{x^p}p+\frac{y^q}q$; H\"older $\prod_{j}\big(\sum_i a_{ij}\big)\ge\big(\sum_i\sqrt[k]{\prod_ja_{ij}}\big)^k$ \quad[proportional].
-\item Minkowski $\sum\sqrt{x_i^2+y_i^2}\ge\sqrt{(\sum x_i)^2+(\sum y_i)^2}$ \quad[parallel vectors].
+\item Minkowski $\sum\sqrt{x_i^2+y_i^2}\ge\sqrt{(\sum x_i)^2+(\sum y_i)^2}$ \quad[vectors point the same way].
 \item Jensen $f(\sum w_ix_i)\le\sum w_if(x_i)$, $f$ convex; convex $\Leftrightarrow f''\ge0$; convex $\Rightarrow$ above tangents.
 \item $pqr$: $\sum a^2=p^2-2q$, $\sum a^3=p^3-3pq+3r$, $\prod(a+b)=pq-r$; $p^2\ge3q$, $q^2\ge3pr$, $pq\ge9r$, $p^3\ge27r$.
 \end{itemize}

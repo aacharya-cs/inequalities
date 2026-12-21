@@ -399,4 +399,42 @@ T3 = rng.uniform(0, 1, (N3, 3, 2))
 chk("triangle in unit square: area <= 1/2", lambda v: v, np.column_stack([0.5 - area2(T3[:, 0], T3[:, 1], T3[:, 2])]))
 chk("triangle in unit square: perimeter <= 4", lambda v: v, np.column_stack([4 - nrm(T3[:, 0]-T3[:, 1]) - nrm(T3[:, 1]-T3[:, 2]) - nrm(T3[:, 2]-T3[:, 0])]))
 
+# ---------------------------------------------------------------- second revision pass
+def angv(P, Q, S):  # angle at Q, vectorised
+    u, v = P - Q, S - Q
+    return np.arccos(np.clip((u*v).sum(1) / (nrm(u)*nrm(v)), -1, 1))
+# E3.7 (Ravi route): 1/(y+z) <= sqrt x/(2 sqrt(xyz)), and sum sqrt x <= sqrt(3s), giving sum 1/a <= sqrt3/(2r)
+chk("E3.7: 1/a <= sqrt x / (2 sqrt xyz)", lambda v: v, np.column_stack([(np.sqrt(x)/(2*np.sqrt(x*y*z)) - 1/a)*r]))
+chk("E3.7: sum sqrt x <= sqrt(3s)", lambda v: v, np.column_stack([(np.sqrt(3*s) - np.sqrt(x) - np.sqrt(y) - np.sqrt(z))/np.sqrt(s)]))
+chk("E3.7: sum 1/a <= sqrt3/(2r)", lambda v: v, np.column_stack([(sq3/(2*r) - 1/a - 1/b - 1/c)*r]))
+zero("1/r = sqrt(s/xyz)", 1/r - np.sqrt(s/(x*y*z)), 1/r)
+# pedal formula proof, P inside any triangle: angle EDP = angle ACP, PDF = ABP, EDF = their sum;
+# the inscribed angle ECP is the supplement of ACP exactly when E falls beyond C
+dEDP, dACP = angv(Pe, Pd, Pin), angv(VA, VC, Pin)
+zero("pedal: angle EDP = angle ACP (P inside)", dEDP - dACP, 1)
+zero("pedal: angle PDF = angle ABP (P inside)", angv(Pin, Pd, Pf) - angv(VA, VB, Pin), 1)
+zero("pedal: angle EDF = ACP + ABP (P inside)", angv(Pe, Pd, Pf) - dACP - angv(VA, VB, Pin), 1)
+tE = ((Pe - VC)*(VA - VC)).sum(1) / (b*b); beyond = tE < 0
+true("pedal: E beyond C needs C obtuse", np.all(C[beyond] > math.pi/2), f"{beyond.sum()} cases")
+zero("pedal: E beyond C => ECP = 180 - ACP", (angv(Pe, VC, Pin) - (math.pi - dACP))[beyond], 1)
+zero("pedal: E on segment side => ECP = ACP", (angv(Pe, VC, Pin) - dACP)[~beyond], 1)
+# Fagnano: sum a cos A = R sum sin 2A = 4R prod sin = 2Delta/R; the bound started from E on CA
+zero("sum a cos A = 4R prod sin A = 2Delta/R", a*np.cos(A)+b*np.cos(B)+c*np.cos(C) - 2*D/R, s)
+zero("Delta = 2R^2 prod sin A", D - 2*R*R*np.sin(A)*np.sin(B)*np.sin(C), D)
+E1 = 2*foot(Ep, VB, VA) - Ep; E2 = 2*foot(Ep, VB, VC) - Ep
+zero("E1E2 = 2 BE sin B", nrm(E1-E2) - 2*nrm(Ep-VB)*np.sin(B), s)
+zero("2 h_b sin B = 2Delta/R", 2*(2*D/b)*np.sin(B) - 2*D/R, s)
+chk("inscribed perimeter >= E1E2 (any triangle)", lambda v: v, np.column_stack([(insc - nrm(E1-E2))/s]))
+# E3.49: rectangle with base on BC; feet of the upper vertices lie on BC iff B, C not obtuse
+yy = rng.uniform(0, 1, len(a)); hA = 2*D/a
+Ptop1 = VA + (1-yy)[:, None]*(VB-VA); Ptop2 = VA + (1-yy)[:, None]*(VC-VA)   # height yy*hA above BC
+f1, f2 = foot(Ptop1, VB, VC), foot(Ptop2, VB, VC)
+t1 = ((f1-VB)*(VC-VB)).sum(1)/(a*a); t2 = ((f2-VB)*(VC-VB)).sum(1)/(a*a)
+nonobt = (B <= math.pi/2) & (C <= math.pi/2)
+true("E3.49: feet on BC when B, C not obtuse", np.all(((t1 >= -1e-12) & (t2 <= 1+1e-12))[nonobt]), "")
+true("E3.49: a foot leaves BC when B or C obtuse", np.all(((t1 < 0) | (t2 > 1))[~nonobt]), f"{(~nonobt).sum()} obtuse")
+rect = nrm(Ptop1-Ptop2) * nrm(Ptop1-f1)
+zero("E3.49: area = (a/h) y(h-y)", rect - (a/hA)*(yy*hA)*(hA - yy*hA), D)
+chk("E3.49: area <= Delta/2", lambda v: v, np.column_stack([(D/2 - rect)/D]))
+
 finish()

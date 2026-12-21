@@ -270,7 +270,10 @@ for trial in range(20000):
     n = int(rng.integers(1, 8)); aa = np.exp(rng.uniform(-4, 4, n)); bb = np.exp(rng.uniform(-4, 4, n)); bb *= aa.sum() / bb.sum()
     if (aa**2 / (aa + bb)).sum() < aa.sum() / 2 - 1e-12 * aa.sum(): ok = False
 true("p26 APMO 1991", ok, "")
-chk("p27 USAMO 1997", lambda a, b, c: 1 - a*b*c * (1/(a**3+b**3+a*b*c) + 1/(b**3+c**3+a*b*c) + 1/(c**3+a**3+a*b*c)), P3)
+# p27 (new): open box, xyh = 32, area xy + 2xh + 2yh >= 48 at x=y=4, h=2
+Bx = pos(2); Bh = 32 / Bx.prod(1)
+chk("p27 open box area >= 48", lambda x, y, h: x*y + 2*x*h + 2*y*h - 48, np.column_stack([Bx, Bh]))
+close("p27 equality (4,4,2)", 4*4 + 2*4*2 + 2*4*2, 48); close("p27 volume 4*4*2", 4*4*2, 32)
 U = rng.uniform(0, 2, N)
 chk("p28 a+b=2: a^2b^2(a^2+b^2) <= 2", lambda a: 2 - a*a*(2-a)**2*(a*a+(2-a)**2), U[:, None])
 ident("p28 factor", 1 - 2*p_**2 + p_**3 - (1 - p_)*(1 + p_ - p_**2))
@@ -308,9 +311,18 @@ true("p38 n! <= e n (n/e)^n, equality n=1", np.all(lg <= 1 + np.log(n2) + base +
 for n in (2, 3, 5, 8):
     Pp = norm_prod(pos(n))
     chk(f"p39 prod(2+r) >= 3^n, prod r = 1 (n={n})", lambda *r: np.prod([2 + c for c in r], axis=0) / 3**n - 1, Pp)
-for n in (2, 3, 4, 6):
-    W = simplex(n)
-    chk(f"p40 sum x/sqrt(1-x) >= sqrt(n/(n-1)) n={n}", lambda *xx: sum(c / np.sqrt(1 - c) for c in xx) - math.sqrt(n / (n - 1)), W)
+# p40 (new, USAMO 1998): sum tan(a_i - pi/4) >= n-1  =>  prod tan a_i >= n^(n+1); equality all tan a_i = n
+for n in (1, 2, 3, 5):
+    Y = rng.uniform(-1, 1, (N, n + 1)) * rng.uniform(0, 1, (N, 1)) ** 0.2
+    Y = Y[Y.sum(1) >= n - 1]
+    if len(Y) < 1000:  # push samples into the constraint region
+        Y = 1 - (1 - (n - 1) / (n + 1)) * simplex(n + 1) * (n + 1) * rng.uniform(0.02, 1, (N, 1))
+        Y = Y[(Y > -1).all(1) & (Y < 1).all(1) & (Y.sum(1) >= n - 1)]
+    true(f"p40 samples in region n={n}", len(Y) > 500, f"{len(Y)}")
+    chk(f"p40 USAMO 1998 n={n}", lambda *y: np.sum([np.log((1 + c) / (1 - c)) for c in y], axis=0) - (n + 1) * math.log(n), Y)
+for n in (2, 3, 5):
+    y0 = (n - 1) / (n + 1); close(f"p40 equality tan a = n (n={n})", (1 + y0) / (1 - y0), n)
+ident("p40 tan(u + pi/4) = (1+tan u)/(1-tan u)", sp.expand_trig(sp.tan(t_ + sp.pi / 4)) - (1 + sp.tan(t_)) / (1 - sp.tan(t_)))
 true("p42 bound 7*6/(3*2) = 7 (Fano)", 7 * 6 // (3 * 2) == 7, "")
 fano = [{0,1,2},{0,3,4},{0,5,6},{1,3,5},{1,4,6},{2,3,6},{2,4,5}]
 true("p42 Fano lines meet in exactly one point", all(len(A & B) == 1 for A, B in itertools.combinations(fano, 2)), "")
@@ -330,9 +342,6 @@ true("p43 sum|xi-xj| <= floor(n^2/4), attained", ok, "")
 Pa = norm_prod(P3)
 chk("p44 abc=1: sum 1/(a^2+2b^2+3) <= 1/2", lambda a,b,c: 0.5 - (1/(a*a+2*b*b+3) + 1/(b*b+2*c*c+3) + 1/(c*c+2*a*a+3)), Pa)
 ident("p44 identity sum 1/(ab+b+1) = 1", (lambda c: 1/(a_*b_+b_+1) + 1/(b_*c+c+1) + 1/(c*a_+a_+1) - 1)(1/(a_*b_)))
-Ang = triangle_angles(acute=True); Tn = np.tan(Ang)
-chk("p45 x+y+z=xyz: sum 1/sqrt(1+x^2) <= 3/2", lambda x,y,z: 1.5 - (1/np.sqrt(1+x*x) + 1/np.sqrt(1+y*y) + 1/np.sqrt(1+z*z)), Tn)
-true("p45 constraint holds on samples", np.allclose(Tn.sum(1), Tn.prod(1), rtol=1e-6), "")
 chk("p46 APMO 1998", lambda a,b,c: (1+a/b)*(1+b/c)*(1+c/a) - 2*(1 + (a+b+c)/np.cbrt(a*b*c)), P3)
 P2b = pos(2)
 chk("p47 x^2/y + 4y >= 4x", lambda x, y: x*x/y + 4*y - 4*x, P2b)
@@ -353,8 +362,19 @@ for trial in range(3000):
         if seq[n] * n < Sn <= seq[n + 1] * n: cnt += 1
     if cnt != 1: ok = False
 true("p48 IMO 2014 unique n", ok, "")
-ident("p49 a^5-a^2+3-(a^3+2)", a_**5 - a_**2 + 3 - (a_**3 + 2) - (a_**2 - 1)*(a_**3 - 1))
-chk("p49 USAMO 2004", lambda a,b,c: (a**5-a*a+3)*(b**5-b*b+3)*(c**5-c*c+3) / (a+b+c)**3 - 1, np.exp(rng.uniform(-3, 1.5, (N, 3))))
+# p49 (new): L_{2m+1} >= 4^m (equality m=0 only), L_n >= 2^(n-2); integral identity
+Ls = [1]
+for n in range(1, 400): Ls.append(math.lcm(Ls[-1], n))   # Ls[n] = lcm(1..n)
+true("p49 L_{2m+1} >= 4^m, equality only m=0", all(Ls[2*m+1] >= 4**m for m in range(0, 199)) and
+     Ls[1] == 1 and all(Ls[2*m+1] > 4**m for m in range(1, 199)), "")
+true("p49 L_n >= 2^(n-2)", all(Ls[n] * 4 >= 2**n for n in range(1, 400)), "")
+true("p49 sharper L_{2m+1} >= (2m+1)C(2m,m)", all(Ls[2*m+1] >= (2*m+1) * math.comb(2*m, m) for m in range(0, 199)), "")
+mS = sp.Symbol('m')
+for m in range(0, 9):
+    Ival = sp.integrate(x_**m * (1 - x_)**m, (x_, 0, 1))
+    ok = (Ival == sum((-1)**k * sp.binomial(m, k) / sp.Integer(m + k + 1) for k in range(m + 1))
+          and Ival == sp.factorial(m)**2 / sp.factorial(2*m + 1) and Ival <= sp.Rational(1, 4**m) and (Ls[2*m+1] * Ival).is_integer)
+    true(f"p49 integral identities m={m}", ok, str(Ival))
 def f88(x): return sum(kk / (x - kk) for kk in range(1, 71))
 roots = []
 for kk in range(1, 71):
@@ -454,7 +474,83 @@ true("p24 min ~0.028 at 4^(-1/3)", abs((4**(-1/3))**4 - 4**(-1/3) + 0.5 - 0.0275
 close("imo73: root x=-1 at a=4/5,b=-2/5", 1 - 0.8 - 0.4 - 0.8 + 1, 0, 1e-12)
 close("p01 equality a=b=1/2", (1 + 2) * (1 + 2), 9)
 close("p05 equality a=b=c=1/3", 3 * math.sqrt(2 / 3), math.sqrt(6))
-ident("p06 equality factorisation", a_*(b_**2 + 2*c_*a_) - b_*(a_**2 + 2*b_*c_) - (a_ - b_)*(2*c_*(a_ + b_) - a_*b_))
+# p06 (new): min (x^2+3)/sqrt(x^2+2) = 3 sqrt2/2 at x = 0
+chk("p06 (x^2+3)/sqrt(x^2+2) >= 3sqrt2/2", lambda x: (x*x + 3) / np.sqrt(x*x + 2) - 1.5 * math.sqrt(2), reals(1))
+close("p06 value at x=0", 3 / math.sqrt(2), 1.5 * math.sqrt(2))
+ident("p06 t + 1/t = (t^2+1)/t", t_ + 1/t_ - (t_**2 + 1)/t_)
+tt = np.linspace(math.sqrt(2), 50, 200001)
+true("p06 split: t/2 >= sqrt2/2 and t/2+1/t >= sqrt2 on t>=sqrt2", np.all(tt/2 + 1/tt >= math.sqrt(2) - 1e-12), "")
+# p10 (new, IMO 2007): max|x_i-a_i| >= d/2 for non-decreasing x, with equality for x_i = prefix max - d/2
+ok = True; okb = True
+for trial in range(4000):
+    n = int(rng.integers(1, 9)); av = rng.normal(size=n) * 3
+    dv = max(max(av[:i+1]) - min(av[i:]) for i in range(n))
+    xb = np.maximum.accumulate(av) - dv / 2
+    if abs(np.abs(xb - av).max() - dv / 2) > 1e-12 or np.any(np.diff(xb) < -1e-12): okb = False
+    for _ in range(20):
+        xv = np.sort(av + rng.normal(size=n) * rng.uniform(0, 3))
+        if np.abs(xv - av).max() < dv / 2 - 1e-12: ok = False
+    if dv < 0: ok = False
+true("p10 IMO 2007 (a) d >= 0 and max|x-a| >= d/2", ok, ""); true("p10 IMO 2007 (b) construction attains d/2", okb, "")
+# p18 (new, USAMO 1977): (sum)(sum 1/) <= 25 + 6(sqrt(p/q)-sqrt(q/p))^2, equality 2+3 split
+ok = True; okeq = True
+for trial in range(3000):
+    pp = math.exp(rng.uniform(-3, 3)); qq = pp * math.exp(rng.uniform(0, 4))
+    bound = 25 + 6 * (math.sqrt(pp/qq) - math.sqrt(qq/pp))**2
+    V = rng.uniform(pp, qq, (200, 5)); V[:50] = np.where(rng.uniform(size=(50, 5)) < 0.5, pp, qq)
+    F = V.sum(1) * (1 / V).sum(1)
+    if F.max() > bound * (1 + 1e-12): ok = False
+    v23 = np.array([pp, pp, qq, qq, qq])
+    if abs(v23.sum() * (1/v23).sum() - bound) > 1e-9 * bound: okeq = False
+true("p18 USAMO 1977 bound", ok, ""); true("p18 equality at 2+3 split", okeq, "")
+pS, qS, kS = sp.symbols('p q k', positive=True)
+ident("p18 corner formula", (kS*pS + (5-kS)*qS) * (kS/pS + (5-kS)/qS) - 25 - kS*(5-kS)*(sp.sqrt(pS/qS) - sp.sqrt(qS/pS))**2)
+true("p18 max k(5-k) = 6", max(k_ * (5 - k_) for k_ in range(6)) == 6, "")
+# p45 (new, Sperner): brute force n <= 4, LYM on random antichains
+for n in range(1, 5):
+    subs = list(range(1 << n)); best = 0
+    for fam in range(1, 1 << (1 << n)):
+        mem = [S for S in subs if fam >> S & 1]
+        if len(mem) <= best: continue
+        if all(not (A != B and A & B == A) for A in mem for B in mem): best = len(mem)
+    true(f"p45 Sperner n={n}: max antichain = C(n,n//2)", best == math.comb(n, n // 2), f"max {best}")
+ok = True
+for trial in range(300):
+    n = int(rng.integers(2, 9)); fam = []
+    for S in rng.permutation(1 << n):
+        S = int(S)
+        if all(not (S & A == S or S & A == A) for A in fam): fam.append(S)
+    if sum(1 / math.comb(n, bin(A).count('1')) for A in fam) > 1 + 1e-12: ok = False
+true("p45 LYM sum <= 1 on random antichains", ok, "")
+true("p45 middle binomial is largest", all(math.comb(n, k_) <= math.comb(n, n // 2) for n in range(1, 60) for k_ in range(n + 1)), "")
+# p19 (new, IMO 2006): M = 9 sqrt2/32
+E06 = a_*b_*(a_**2 - b_**2) + b_*c_*(b_**2 - c_**2) + c_*a_*(c_**2 - a_**2)
+ident("p19 factorisation", E06 - (a_ - b_)*(a_ - c_)*(b_ - c_)*(a_ + b_ + c_))
+ident("p19 Q + s^2 = 3T", ((a_-b_)**2 + (b_-c_)**2 + (c_-a_)**2) + (a_+b_+c_)**2 - 3*(a_**2 + b_**2 + c_**2))
+Rr = reals(3)
+chk("p19 |E| <= 9sqrt2/32 T^2", lambda a, b, c: 9*math.sqrt(2)/32 - np.abs(a*b*(a*a-b*b) + b*c*(b*b-c*c) + c*a*(c*c-a*a)) / (a*a+b*b+c*c)**2, Rr)
+r2 = 3 * sp.sqrt(2) / 2; tr = {a_: 1 - r2, b_: 1, c_: 1 + r2}
+ident("p19 equality triple", sp.Abs(E06.subs(tr)) - 9*sp.sqrt(2)/32 * ((1-r2)**2 + 1 + (1+r2)**2)**2)
+chk("p19 step (uv(u+v))^2 <= Q^3/54", lambda u, v: 1 - 54 * (u*v*(u+v))**2 / (u*u + v*v + (u+v)**2)**3, pos(2))
+# p21 (new, USAMO 2017): min 2/3 at cyclic shifts of (2,2,0,0)
+ident("p21 tangent bound", 1/(t_**3 + 4) - sp.Rational(1, 4) + t_/12 - t_*(t_ + 1)*(t_ - 2)**2 / (12*(t_**3 + 4)))
+D4 = simplex(4) * 4; D4[:N//10, 2:] = 0; D4[:N//10] *= 4 / D4[:N//10].sum(1, keepdims=True)
+f21 = lambda a, b, c, d: a/(b**3+4) + b/(c**3+4) + c/(d**3+4) + d/(a**3+4)
+chk("p21 sum >= 2/3", lambda a, b, c, d: f21(a, b, c, d) - 2/3, D4)
+for sh in range(4):
+    v = np.roll([2.0, 2.0, 0.0, 0.0], sh); close(f"p21 equality shift {sh}", f21(*v), 2/3)
+close("p21 (1,1,1,1) gives 4/5", f21(1, 1, 1, 1), 0.8)
+# p22 (new, IMO 1997): some permutation has |sum k y_k| <= (n+1)/2
+ok = True
+for trial in range(3000):
+    n = int(rng.integers(1, 8)); xv = rng.uniform(-(n+1)/2, (n+1)/2, n)
+    xv[-1] = rng.choice([-1, 1]) - xv[:-1].sum()
+    if abs(xv[-1]) > (n+1)/2: continue
+    w = np.arange(1, n + 1)
+    if min(abs(w @ np.array(pm)) for pm in itertools.permutations(xv)) > (n+1)/2 + 1e-12: ok = False
+true("p22 IMO 1997 (exhaustive over permutations)", ok, "")
+nS = sp.Symbol('n'); kS2 = sp.Symbol('k')
+ident("p22 S(y)+S(reverse) weights", kS2 + (nS + 1 - kS2) - (nS + 1))
 close("p07 equality a=b=c=1", 3 / 2, 1.5)
 close("p09 equality a=b=c=1", 3, 3)
 close("p17 equality x=y=z=3/2", math.sqrt(4.5), 3 * math.sqrt(0.5))
@@ -462,8 +558,8 @@ xe, ye, ze = -1, -2 - sp.sqrt(5), sp.sqrt(5) - 2
 ident("p20 equality example xyz=1", xe * ye * ze - 1)
 ident("p20 equality example sum = 1", sum(t**2 / (t - 1)**2 for t in (xe, ye, ze)) - 1)
 ident("p20 equality example a+b+c=1", sum(t / (t - 1) for t in (xe, ye, ze)) - 1)
-ident("p21 key estimate", (x_**5 - x_**2) / (x_**5 + y_**2 + z_**2) - (x_**5 - x_**2) / (x_**3 * (x_**2 + y_**2 + z_**2))
-      - (x_ - 1)**2 * (x_**2 + x_ + 1)**2 * (y_**2 + z_**2) / (x_ * (x_**2 + y_**2 + z_**2) * (x_**5 + y_**2 + z_**2)))
+# p46: AM-GM step a/b + a/b + b/c >= 3a/cbrt(abc)
+chk("p46 AM-GM step", lambda a, b, c: 2*a/b + b/c - 3*a/np.cbrt(a*b*c), P3)
 q1 = a_*a_ - 2*a_*b_ + b_*c_ - c_*c_ + c_*a_
 q2 = q1.subs({a_: b_, b_: c_, c_: a_}, simultaneous=True); q3 = q2.subs({a_: b_, b_: c_, c_: a_}, simultaneous=True)
 ident("p52 q1+q2+q3 = 0", q1 + q2 + q3)

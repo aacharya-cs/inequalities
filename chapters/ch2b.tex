@@ -161,11 +161,15 @@ class. Homogenising therefore loses nothing and gains a great deal: the inequali
 $a,b,c\ge0$ with $a+b+c=1$. Prove $0\le ab+bc+ca-2abc\le\frac7{27}$.
 \tcblower
 \begin{solution}
-Example~\ref{ex:c2-imo84} substituted $p=1$ into Schur's inequality. Homogenising shows why that works: every
-step becomes an inequality between cubics. Write $ab+bc+ca-2abc=pq-2r$ with $p=1$ and $\frac7{27}=\frac7{27}p^3$; so
-we need $27pq-54r\le7p^3$.
-By Schur, $9r\ge4pq-p^3$, so $27pq-54r\le27pq-6(4pq-p^3)=3pq+6p^3\le p^3+6p^3=7p^3$, using $q\le\frac{p^2}{3}$.
-For the left inequality, $pq\ge9r\ge2r$. Equality on the right at $a=b=c=\frac13$; on the left at $(1,0,0)$ and its permutations.
+Example~\ref{ex:c2-imo84} combined bounds on $q$ and $r$ with $p=1$. Here we homogenise instead and read off
+monomials. With $p=a+b+c=1$ the middle expression is $pq-2r$ and $\frac7{27}=\frac7{27}p^3$, so both inequalities become
+cubic: $pq-2r\ge0$ and $7p^3-27pq+54r\ge0$. Using $p^3=\sum a^3+3\sym a^2b+6abc$ and $pq=\sym a^2b+3abc$,
+\[ pq-2r=\textstyle\sym a^2b+abc,\qquad 7p^3-27pq+54r=7\sum a^3-6\sym a^2b+15abc. \]
+The first has only non-negative terms. The second splits as
+$5\big(\sum a^3-\sym a^2b+3abc\big)+\big(2\sum a^3-\sym a^2b\big)$: five times Schur's expression
+(Theorem~\ref{thm:schur}) plus $6\big([3,0,0]-[2,1,0]\big)\ge0$ (Muirhead, or $\sum(a+b)(a-b)^2$ when a variable is $0$).
+Equality on the right needs equality in the Muirhead part, so $a=b=c=\frac13$; on the left every monomial must vanish,
+so $(1,0,0)$ and its permutations.
 \end{solution}
 \end{example}
 
@@ -364,7 +368,7 @@ degenerate ``triangles'' $(1,1,0)$ and $(2,1,1)$. For symmetric cubics in non-ne
 the test points are $(1,1,1)$, $(1,1,0)$, $(1,0,0)$. A non-cubic inequality must first be brought to this form.
 \end{strategy}
 
-\begin{example}{}{stol-ex}
+\begin{example}{A first three-point test}{stol-ex}
 For triangle sides prove $2(a+b+c)(a^2+b^2+c^2)\ge3(a^3+b^3+c^3+3abc)$.
 \tcblower
 \begin{solution}
@@ -398,12 +402,12 @@ $(t,t,0)$ and its permutations, exactly the equality cases of Schur.
 
 \subsection*{Exercises}
 \exer{e2-29}\level{$\star$} (IMO 1964) For triangle sides prove $a^2(b+c-a)+b^2(c+a-b)+c^2(a+b-c)\le3abc$, using
-Stolarsky's theorem. (Exercise~\exref{e2-a35} asks for a proof by Schur.)
+Stolarsky's theorem. (Example~\ref{ex:c3-imo64} in Chapter~3 shows that it is equivalent to Euler's inequality $R\ge2r$.)
 \exer{e2-30}\level{$\star$} Use the three-point test to decide whether $a^3+b^3+c^3+5abc\ge \sym a^2b$ holds for (a) all non-negative reals, (b) all triangles.
 \exer{e2-b15}\level{$\star$} For triangle sides prove $\sym a^2b\ge a^3+b^3+c^3+2abc$ by the three-point test, and identify the
 difference as a product of three linear factors.
 \exer{e2-b16}\level{$\star\star$} Find the largest $m$ such that $\sym a^2b\ge m(a^3+b^3+c^3)$ for the sides of every triangle.
-\exer{e2-b17}\level{$\star\star\star$} Let $F=4\sum a^4-5\sym a^3b+2\sum a^2b^2+4abc(a+b+c)$. Show that
+\exer{e2-b17}\level{$\star\star$} Let $F=4\sum a^4-5\sym a^3b+2\sum a^2b^2+4abc(a+b+c)$. Show that
 $F(1,1,1)=F(1,1,0)=0$ and $F(1,0,0)>0$, yet $F(4,4,1)<0$. (Three test points do not suffice in degree $4$.)
 \exer{e2-b18}\level{$\star$} Prove $(a+b)(b+c)(c+a)\ge8abc$ for $a,b,c\ge0$ by Theorem~\ref{thm:c2b-cubic3}.
 
@@ -576,7 +580,7 @@ which is why checking ``two equal'' and ``one zero'' is enough.
 \end{insight}
 
 \begin{example}{$uvw$ in action}{uvw-ex}
-$a,b,c\ge0$, $a+b+c=3$. Prove $a^2+b^2+c^2+abc\ge4$. (Exercise~\exref{e2-a37} does this with Schur.)
+$a,b,c\ge0$, $a+b+c=3$. Prove $a^2+b^2+c^2+abc\ge4$.
 \tcblower
 \begin{solution}
 LHS $=9-2q+r$ is linear in $r$, so check the two cases.
@@ -622,9 +626,11 @@ $\frac14(a-b)^2$, and the third variable is untouched. If $f$ does not increase 
 \end{figure}
 
 \begin{example}{IMO 1984 again, by mixing}{c2b-smv-imo84}
-$a,b,c\ge0$, $a+b+c=1$. Prove $ab+bc+ca-2abc\le\frac7{27}$ (compare Example~\ref{ex:imo84}).
+$a,b,c\ge0$, $a+b+c=1$. Prove $ab+bc+ca-2abc\le\frac7{27}$.
 \tcblower
 \begin{solution}
+Examples~\ref{ex:c2-imo84} and~\ref{ex:imo84} used Schur's inequality. Mixing needs no named inequality at all,
+only the observation that the expression is increasing in $ab$.
 Write $f=c(a+b)+ab(1-2c)$. Let $c$ be the smallest variable, so $c\le\frac13$ and $1-2c>0$. Replacing $a,b$ by
 $t=\frac{a+b}2$ keeps $c$ and $a+b$ fixed and increases $ab$ to $t^2$ (Figure~\ref{fig:c2b-mixing}); hence
 $f(a,b,c)\le f(t,t,c)$. With $c=1-2t$ and $\frac13\le t\le\frac12$,
@@ -665,6 +671,7 @@ Summing, $\sum f(x_i)\ge\sum(x_i-1)=0$. Equality at $x_1=\dots=x_n=1$.
 \subsection*{Exercises}
 \exer{e2-31}\level{$\star$} Prove the first four SOS identities above (the fifth was derived in the text).
 \exer{e2-32}\level{$\star\star$} For $a,b,c\ge0$ with $a+b+c=3$, prove $ab+bc+ca\le 3$ and $a^2b+b^2c+c^2a+abc\le4$.
+(For the second, which is only cyclic, first rotate the variables so that $b$ lies between $a$ and $c$.)
 \exer{e2-33}\level{$\star\star$} For $a,b,c\ge0$, use the $uvw$ principle to prove $(a+b+c)^3\ge 27abc$ and identify all equality cases.
 \exer{e2-b19}\level{$\star\star$} Prove SOS criterion (3): if $a\ge b\ge c$, $S_a\ge0$, $S_c\ge0$, $S_a+2S_b\ge0$ and $S_c+2S_b\ge0$,
 then $S_a(b-c)^2+S_b(c-a)^2+S_c(a-b)^2\ge0$.
@@ -769,7 +776,7 @@ at the equality point (Examples~\ref{ex:tlt1}, \ref{ex:usamo03}); under $\prod a
 (Example~\ref{ex:c2-lagrange}).
 \item \textbf{Trigonometric substitutions}: constraints like $xy+yz+zx=1$, $x+y+z=xyz$ or $x^2+y^2+z^2+2xyz=1$ become
 angle conditions (Theorem~\ref{thm:trigsub}, Example~\ref{ex:korea98}).
-\item \textbf{Quadratics}: a quadratic with a non-negative leading coefficient is non-negative iff its discriminant
+\item \textbf{Quadratics}: a quadratic with a positive leading coefficient is non-negative iff its discriminant
 is $\le0$ (Theorem~\ref{thm:disc}).
 \item \textbf{Ravi substitution}: triangle sides $a=y+z$, $b=z+x$, $c=x+y$ remove the triangle condition (Theorem~\ref{thm:ravi}).
 \item \textbf{Schur}: the inequality with equality at both $(1,1,1)$ and $(1,1,0)$ (Theorem~\ref{thm:schur}).

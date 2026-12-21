@@ -71,8 +71,9 @@ $1-\frac1{n^2}=\left(1-\frac1n\right)\left(1+\frac1n\right)$, for $n\ge2$ we may
 \[\left(1+\tfrac1n\right)^n>\left(1-\tfrac1n\right)^{1-n}=\left(\tfrac{n}{n-1}\right)^{n-1}=\left(1+\tfrac1{n-1}\right)^{n-1},\]
 so the sequence is strictly increasing (as in \exref{e1-07}).
 
-\sol{e1-42} Weighted AM--GM with weights $r,1-r$ on the numbers $x$ and $1$: $x^r\cdot1^{1-r}\le rx+(1-r)=1+r(x-1)$, with
-equality iff $x=1$. Put $x=\frac ab$ and multiply by $b>0$: $a^rb^{-r}\cdot b\le b+r(a-b)$, i.e.\ $a^rb^{1-r}\le ra+(1-r)b$,
+\sol{e1-42} Weighted AM--GM must not be used here, since it is what we are deducing. Let $h(x)=1+r(x-1)-x^r$ for $x>0$.
+Then $h'(x)=r\left(1-x^{r-1}\right)$, and since $r-1<0$ this is negative for $x<1$ and positive for $x>1$. So $h$ has
+its minimum at $x=1$, where $h(1)=0$: hence $x^r\le1+r(x-1)$, with equality iff $x=1$. Put $x=\frac ab$ and multiply by $b>0$: $a^rb^{-r}\cdot b\le b+r(a-b)$, i.e.\ $a^rb^{1-r}\le ra+(1-r)b$,
 with equality iff $a=b$.
 
 \sol{e1-43} Write $q=xy+yz+zx$, $r=xyz$, and $P=(1-2x)(1-2y)(1-2z)$. Expanding and using $x+y+z=1$,
@@ -218,7 +219,10 @@ $x\ln x$ is convex: $\frac1n\sum x_i\ln x_i\ge\frac1n\ln\frac1n$, i.e.\ $\sum x_
 
 \sol{e1-24} $f(x)=(x+1/x)^2=x^2+2+x^{-2}$ has $f''(x)=2+6x^{-4}>0$. Jensen: $\sum f(a)\ge3f(\frac13)=3\left(\frac{10}{3}\right)^2=\frac{100}{3}$. Equality iff $a=b=c=\frac13$.
 
-\sol{e1-25} For $x,y>0$: $\frac1p x^p+\frac1q y^q\ge (x^p)^{1/p}(y^q)^{1/q}=xy$ by weighted AM--GM with weights $\frac1p,\frac1q$, with equality iff $x^p=y^q$. If $x=0$ or $y=0$ the claim is clear.
+\sol{e1-25} Let $x,y>0$. Since $\ln$ is strictly concave, Jensen with weights $\frac1p,\frac1q$ at the points $x^p,y^q$ gives
+\[\ln\Big(\frac{x^p}{p}+\frac{y^q}{q}\Big)\ge\frac1p\ln x^p+\frac1q\ln y^q=\ln(xy),\]
+and exponentiating gives the claim, with equality iff $x^p=y^q$. If $x=0$ or $y=0$ then $xy=0$, while
+$\frac{x^p}{p}+\frac{y^q}{q}\ge0$ with equality iff $x=y=0$; so in all cases equality holds iff $x^p=y^q$.
 
 \sol{e1-26} $\tan$ is convex on $(0,\frac\pi2)$; Jensen: $\sum\tan A\ge3\tan\frac\pi3=3\sqrt3$. Equality iff the triangle is equilateral.
 
@@ -249,14 +253,16 @@ Equality in either iff $a=b=c=\frac13$, where all three expressions equal $\frac
 %-- Symmetric functions section
 \sol{e1-28} With $x+y+z=3$: $3(xy+yz+zx)\le(x+y+z)^2=9$, and $xyz\le\left(\frac{x+y+z}{3}\right)^3=1$. Equality in each iff $x=y=z=1$.
 
-\sol{e1-29} $p^2\ge3q$ and $q^2\ge3pr$ were shown above. $pq\ge9r$: $p\ge3r^{1/3}$, $q\ge3r^{2/3}$ by AM--GM; multiply. Equality in each iff the three roots are equal.
+\sol{e1-29} Let the roots be $a,b,c$. Then $p^2-3q=\frac12\cyc(a-b)^2\ge0$, and applying the same identity to
+$ab,bc,ca$ gives $q^2-3pr=\frac12\cyc(ab-bc)^2\ge0$. For $pq\ge9r$: $p\ge3r^{1/3}$, $q\ge3r^{2/3}$ by AM--GM; multiply. Equality in each iff the three roots are equal.
 
 \sol{e1-30} With $p,q,r$: $a^3+b^3+c^3=p^3-3pq+3r$, so the claim is $p^3-3pq+9r\ge\frac{p^3}{4}$, i.e.\
 $3p^3-12pq+36r\ge0$, i.e.\ $p^3-4pq+12r\ge0$. Schur's inequality of degree~1 (Theorem~\ref{thm:schur}) is
 $p^3-4pq+9r\ge0$, so $p^3-4pq+12r\ge3r>0$. The inequality is therefore strict for positive $a,b,c$ (at $a=b=c=1$ the
 two sides are $9$ and $\frac{27}4$). The constant $\frac14$ is nevertheless best possible: for non-negative variables
 equality holds exactly at $(t,t,0)$ and its permutations, since it needs $r=0$ and equality in Schur;
-indeed $1+1+0+0=2=\frac{8}{4}$.
+indeed $1+1+0+0=2=\frac{8}{4}$. The sharp form for non-negative variables, $4(a^3+b^3+c^3)+15abc\ge(a+b+c)^3$,
+with equality at $a=b=c$ and at $(t,t,0)$, is Example~\ref{ex:c2b-stol-schur}.
 
 
 \sol{e1-71} $pq=(a+b+c)(ab+bc+ca)=\sym a^2b+3abc$, so $\sym a^2b=pq-3r\ge9r-3r=6r$ by $pq\ge9r$. Equality iff $a=b=c$.

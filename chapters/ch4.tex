@@ -618,7 +618,7 @@ Section~\ref{sec:c4-hints}; full solutions follow them.
 \prob{p03}\level{$\star$} For triangle sides prove $\frac a{b+c}+\frac b{c+a}+\frac c{a+b}<2$.
 \prob{p04}\level{$\star$} $a_1,\dots,a_n>0$ with $a_1a_2\cdots a_n=1$. Prove $(1+a_1)(1+a_2)\cdots(1+a_n)\ge2^n$.
 \prob{p05}\level{$\star$} $a,b,c>0$, $a+b+c=1$. Prove $\sqrt{a+b}+\sqrt{b+c}+\sqrt{c+a}\le\sqrt6$.
-\prob{p06}\level{$\star\star$} $a,b,c>0$. Prove $\frac{a^2}{a^2+2bc}+\frac{b^2}{b^2+2ca}+\frac{c^2}{c^2+2ab}\ge1$.
+\prob{p06}\level{$\star\star$} Find the minimum of $\dfrac{x^2+3}{\sqrt{x^2+2}}$ over real $x$, and where it is attained.
 \prob{p07}\level{$\star\star$} $a,b,c>0$, $a^2+b^2+c^2=3$. Prove $\frac1{1+ab}+\frac1{1+bc}+\frac1{1+ca}\ge\frac32$.
 \prob{p08}\level{$\star\star$} Find the maximum of $xy+yz$ subject to $x^2+y^2+z^2=1$.
 \prob{p24}\level{$\star$} Prove that $x^4-x+\frac12>0$ for every real $x$.
@@ -626,8 +626,8 @@ Section~\ref{sec:c4-hints}; full solutions follow them.
 let $z_1,\dots,z_n$ be any permutation of $y_1,\dots,y_n$. Prove $\displaystyle\sum_{i=1}^n(x_i-y_i)^2\le\sum_{i=1}^n(x_i-z_i)^2$.
 \prob{p26}\level{$\star$} (APMO 1991) Positive reals $a_1,\dots,a_n,b_1,\dots,b_n$ satisfy $\sum a_k=\sum b_k$. Prove
 $\displaystyle\sum_{k=1}^n\frac{a_k^2}{a_k+b_k}\ge\frac12\sum_{k=1}^na_k$.
-\prob{p27}\level{$\star$} (USAMO 1997) For $a,b,c>0$ prove
-$\displaystyle\frac1{a^3+b^3+abc}+\frac1{b^3+c^3+abc}+\frac1{c^3+a^3+abc}\le\frac1{abc}$.
+\prob{p27}\level{$\star$} An open box (no lid) with a rectangular base has volume $32$. Find the least possible total area
+of its base and four sides, and the dimensions that achieve it.
 \prob{p28}\level{$\star$} $a,b\ge0$ with $a+b=2$. Prove $a^2b^2(a^2+b^2)\le2$.
 \prob{p29}\level{$\star$} Real numbers satisfy $x+y+z=1$. Find the minimum of $x^2+2y^2+3z^2$.
 \prob{p30}\level{$\star$} A random variable $X$ takes finitely many values, all in $[0,1]$. Prove that its variance is at
@@ -640,7 +640,9 @@ $\displaystyle S=\frac a{a+b+d}+\frac b{a+b+c}+\frac c{b+c+d}+\frac d{a+c+d}$ fo
 \subsection*{Olympiad}
 
 \prob{p09}\level{$\star\star$} (Russia 2002) $a,b,c>0$, $a+b+c=3$. Prove $\sqrt a+\sqrt b+\sqrt c\ge ab+bc+ca$.
-\prob{p10}\level{$\star\star$} $a,b,c>0$. Prove $\frac ab+\frac bc+\frac ca\ge\frac{a+b+c}{\sqrt[3]{abc}}$.
+\prob{p10}\level{$\star\star$} (IMO 2007) Real numbers $a_1,\dots,a_n$ are given. For $1\le i\le n$ put
+$d_i=\max\{a_j:1\le j\le i\}-\min\{a_j:i\le j\le n\}$, and let $d=\max\{d_1,\dots,d_n\}$. (a) Prove that any real numbers
+$x_1\le x_2\le\cdots\le x_n$ satisfy $\max_i|x_i-a_i|\ge\frac d2$. (b) Show that equality holds for some such $x_1,\dots,x_n$.
 \prob{p11}\level{$\star\star$} $a,b,c>0$, $abc=1$. Prove $(a+b)(b+c)(c+a)\ge2(1+a+b+c)$.
 \prob{p12}\level{$\star\star$} Prove $\displaystyle\sum_{k=1}^n\frac{k}{k^4+k^2+1}<\frac12$.
 \prob{p13}\level{$\star\star$} Prove $n^{n+1}>(n+1)^n$ for every integer $n\ge3$. Is it true for $n=2$?
@@ -648,7 +650,9 @@ $\displaystyle S=\frac a{a+b+d}+\frac b{a+b+c}+\frac c{b+c+d}+\frac d{a+c+d}$ fo
 \prob{p15}\level{$\star\star$} $a,b,c>0$. Prove $\displaystyle\cyc\frac{a^3}{a^2+ab+b^2}\ge\frac{a+b+c}{3}$.
 \prob{p16}\level{$\star\star$} $a,b,c\in[0,1]$. Prove $\frac a{bc+1}+\frac b{ca+1}+\frac c{ab+1}\le2$.
 \prob{p17}\level{$\star\star$} (Iran 1998) $x,y,z>1$ with $\frac1x+\frac1y+\frac1z=2$. Prove $\sqrt{x+y+z}\ge\sqrt{x-1}+\sqrt{y-1}+\sqrt{z-1}$.
-\prob{p18}\level{$\star\star$} In any triangle prove $1<\cos A+\cos B+\cos C\le\frac32$.
+\prob{p18}\level{$\star\star$} (USAMO 1977) Numbers $a,b,c,d,e$ lie in the interval $[p,q]$, where $0<p\le q$. Prove
+$\displaystyle(a+b+c+d+e)\left(\frac1a+\frac1b+\frac1c+\frac1d+\frac1e\right)\le25+6\left(\sqrt{\frac pq}-\sqrt{\frac qp}\right)^2,$
+and determine when equality holds.
 \prob{p34}\level{$\star\star$} $a,b,c>0$ with $a+b+c=3$. Prove $\displaystyle\frac1{a^2+b+c}+\frac1{b^2+c+a}+\frac1{c^2+a+b}\le1$.
 \prob{p35}\level{$\star\star$} $a,b,c>0$ with $a+b+c=3$. Prove $\displaystyle\frac a{1+b^2}+\frac b{1+c^2}+\frac c{1+a^2}\ge\frac32$.
 \prob{p36}\level{$\star\star$} $a,b,c>0$ with $a^2+b^2+c^2=3$. Prove $\displaystyle\frac1{2-a}+\frac1{2-b}+\frac1{2-c}\ge3$.
@@ -656,8 +660,9 @@ $\displaystyle S=\frac a{a+b+d}+\frac b{a+b+c}+\frac c{b+c+d}+\frac d{a+c+d}$ fo
 \prob{p38}\level{$\star\star$} Prove $\left(\frac ne\right)^n<n!\le en\left(\frac ne\right)^n$ for every positive integer $n$.
 \prob{p39}\level{$\star\star$} The polynomial $P(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+1$ has non-negative coefficients and $n$
 real roots. Prove $P(2)\ge3^n$.
-\prob{p40}\level{$\star\star$} Positive reals $x_1,\dots,x_n$ ($n\ge2$) have sum $1$. Prove
-$\displaystyle\sum_{i=1}^n\frac{x_i}{\sqrt{1-x_i}}\ge\sqrt{\frac n{n-1}}$.
+\prob{p40}\level{$\star\star$} (USAMO 1998) Let $n\ge1$ and let $a_0,a_1,\dots,a_n$ be numbers in $(0,\frac\pi2)$ with
+$\tan\left(a_0-\frac\pi4\right)+\tan\left(a_1-\frac\pi4\right)+\cdots+\tan\left(a_n-\frac\pi4\right)\ge n-1$. Prove
+$\tan a_0\tan a_1\cdots\tan a_n\ge n^{n+1}$.
 \prob{p41}\level{$\star\star$} A continuous function $f$ on $[0,1]$ has $\int_0^1f=0$. Prove
 $\displaystyle\int_0^1f^2\ge12\left(\int_0^1xf(x)\,dx\right)^2$.
 \prob{p42}\level{$\star\star$} A family of $m$ subsets of an $n$-element set is such that every subset has exactly $k\ge2$
@@ -665,8 +670,8 @@ elements and any two subsets share at most one element. Prove $m\le\frac{n(n-1)}
 \prob{p43}\level{$\star\star$} Numbers $x_1,\dots,x_n$ lie in $[0,1]$. Prove $\displaystyle\sum_{1\le i<j\le n}|x_i-x_j|\le\left\lfloor\frac{n^2}4\right\rfloor$.
 \prob{p44}\level{$\star\star$} $a,b,c>0$ with $abc=1$. Prove
 $\displaystyle\frac1{a^2+2b^2+3}+\frac1{b^2+2c^2+3}+\frac1{c^2+2a^2+3}\le\frac12$.
-\prob{p45}\level{$\star\star$} $x,y,z>0$ with $x+y+z=xyz$. Prove
-$\displaystyle\frac1{\sqrt{1+x^2}}+\frac1{\sqrt{1+y^2}}+\frac1{\sqrt{1+z^2}}\le\frac32$.
+\prob{p45}\level{$\star\star$} (Sperner's theorem) A family of subsets of $\{1,2,\dots,n\}$ has the property that no
+member of the family is contained in another. Prove that the family has at most $\binom n{\lfloor n/2\rfloor}$ members.
 \prob{p46}\level{$\star\star$} (APMO 1998) For $a,b,c>0$ prove
 $\displaystyle\left(1+\frac ab\right)\left(1+\frac bc\right)\left(1+\frac ca\right)\ge2\left(1+\frac{a+b+c}{\sqrt[3]{abc}}\right)$.
 \prob{p47}\level{$\star\star$} (IMO 1982) Positive reals satisfy $1=x_0\ge x_1\ge x_2\ge\cdots$. (a) Prove that for some $n\ge1$,
@@ -674,7 +679,8 @@ $\displaystyle\frac{x_0^2}{x_1}+\frac{x_1^2}{x_2}+\cdots+\frac{x_{n-1}^2}{x_n}\g
 sum is less than $4$ for every $n$.
 \prob{p48}\level{$\star\star$} (IMO 2014) Let $a_0<a_1<a_2<\cdots$ be positive integers. Prove that there is exactly one
 integer $n\ge1$ with $\displaystyle a_n<\frac{a_0+a_1+\cdots+a_n}{n}\le a_{n+1}$.
-\prob{p49}\level{$\star\star$} (USAMO 2004) For $a,b,c>0$ prove $(a^5-a^2+3)(b^5-b^2+3)(c^5-c^2+3)\ge(a+b+c)^3$.
+\prob{p49}\level{$\star\star$} Let $L_n$ be the least common multiple of $1,2,\dots,n$. Prove that $L_{2m+1}\ge4^m$ for every
+integer $m\ge0$, and deduce that $L_n\ge2^{n-2}$ for every $n\ge1$.
 \prob{p50}\level{$\star\star\star$} (IMO 1988) Show that the set of real $x$ with $\displaystyle\sum_{k=1}^{70}\frac{k}{x-k}\ge\frac54$
 is a union of disjoint intervals whose total length is $1988$.
 \prob{p51}\level{$\star\star\star$} (IMO 1999) Let $n\ge2$. Find the least constant $C$ such that
@@ -683,10 +689,14 @@ determine when equality holds.
 
 \subsection*{Hard}
 
-\prob{p19}\level{$\star\star\star$} (IMO 2000) $a,b,c>0$, $abc=1$. Prove $\left(a-1+\frac1b\right)\left(b-1+\frac1c\right)\left(c-1+\frac1a\right)\le1$.
+\prob{p19}\level{$\star\star\star$} (IMO 2006) Find the least real number $M$ such that
+$\bigl|ab(a^2-b^2)+bc(b^2-c^2)+ca(c^2-a^2)\bigr|\le M(a^2+b^2+c^2)^2$ for all real $a,b,c$.
 \prob{p20}\level{$\star\star\star$} (IMO 2008) Real $x,y,z\ne1$ with $xyz=1$. Prove $\frac{x^2}{(x-1)^2}+\frac{y^2}{(y-1)^2}+\frac{z^2}{(z-1)^2}\ge1$.
-\prob{p21}\level{$\star\star\star$} (IMO 2005) $x,y,z>0$ with $xyz\ge1$. Prove $\displaystyle\cyc\frac{x^5-x^2}{x^5+y^2+z^2}\ge0$.
-\prob{p22}\level{$\star\star\star$} (IMO 2012) $n\ge3$ and $a_2,\dots,a_n>0$ with $a_2a_3\cdots a_n=1$. Prove $(1+a_2)^2(1+a_3)^3\cdots(1+a_n)^n>n^n$.
+\prob{p21}\level{$\star\star\star$} (USAMO 2017) Find the minimum of
+$\displaystyle\frac a{b^3+4}+\frac b{c^3+4}+\frac c{d^3+4}+\frac d{a^3+4}$ over non-negative reals $a,b,c,d$ with $a+b+c+d=4$.
+\prob{p22}\level{$\star\star\star$} (IMO 1997) Real numbers $x_1,\dots,x_n$ satisfy $|x_1+\cdots+x_n|=1$ and
+$|x_i|\le\frac{n+1}2$ for every $i$. Prove that some permutation $y_1,\dots,y_n$ of $x_1,\dots,x_n$ satisfies
+$|y_1+2y_2+\cdots+ny_n|\le\frac{n+1}2$.
 \prob{p23}\level{$\star\star\star$} (France 1996) Prove $x^y+y^x>1$ for all $x,y>0$.
 \prob{p52}\level{$\star\star\star$} Prove that $(a^2+b^2+c^2)^2\ge3(a^3b+b^3c+c^3a)$ for all real $a,b,c$.
 \prob{p53}\level{$\star\star\star$} (Carleman's inequality) For positive reals $a_1,\dots,a_n$ prove
@@ -722,21 +732,20 @@ which problem; several problems admit more than one route.
 \toprule
 \textbf{Technique} & \textbf{Problems (and examples)}\\
 \midrule
-AM--GM, plain or weighted & \pref{p01}, \pref{p04}, \pref{p09}, \pref{p10}, \pref{p22}, \pref{p27}, \pref{p39}, \pref{p46}, \pref{p47};
+AM--GM, plain or weighted & \pref{p01}, \pref{p04}, \pref{p06}, \pref{p09}, \pref{p19}, \pref{p27}, \pref{p39}, \pref{p40}, \pref{p46}, \pref{p47};
   Examples~\ref{ex:box}, \ref{ex:can}, \ref{ex:c4-vieta}, \ref{ex:c4-divisors}\\
-Cauchy--Schwarz / Engel & \pref{p05}, \pref{p06}, \pref{p07}, \pref{p08}, \pref{p17}, \pref{p26}, \pref{p29}, \pref{p34}, \pref{p41}, \pref{p57};
+Cauchy--Schwarz / Engel & \pref{p05}, \pref{p07}, \pref{p08}, \pref{p17}, \pref{p26}, \pref{p29}, \pref{p34}, \pref{p41}, \pref{p57};
   Examples~\ref{ex:c4-linear}, \ref{ex:c4-samuelson}, \ref{ex:c4-mantel}\\
-H\"older & \pref{p49}\\
 Rearrangement, Chebyshev & \pref{p25}; Example~\ref{ex:c4-chebint}\\
-Jensen and convexity & \pref{p30}, \pref{p33}, \pref{p40}, \pref{p43}, \pref{p58}; Examples~\ref{ex:c4-c4free}, \ref{ex:c4-tournament}, \ref{ex:c4-speed}\\
-Tangent line / local estimate & \pref{p21}, \pref{p35}, \pref{p36}, \pref{p49}\\
+Jensen and convexity & \pref{p18}, \pref{p30}, \pref{p33}, \pref{p43}, \pref{p58}; Examples~\ref{ex:c4-c4free}, \ref{ex:c4-tournament}, \ref{ex:c4-speed}\\
+Tangent line / local estimate & \pref{p21}, \pref{p35}, \pref{p36}\\
 Sum of squares, quadratic forms & \pref{p24}, \pref{p51}, \pref{p52}\\
-Substitution (Ravi, $\tan$, $\frac x{x-1}$) & \pref{p19}, \pref{p20}, \pref{p45}\\
+Substitution ($\tan$, $\frac x{x-1}$) & \pref{p20}, \pref{p40}\\
 Telescoping, integral comparison & \pref{p12}, \pref{p31}, \pref{p37}, \pref{p38}; Examples~\ref{ex:c4-sqrtsum}, \ref{ex:c4-basel}\\
 Vieta, symmetric functions & \pref{p11}, \pref{p39}, \pref{p50}; Examples~\ref{ex:c4-vieta}, \ref{ex:c4-newton}\\
-Double counting & \pref{p42}, \pref{p54}, \pref{p55}; Examples~\ref{ex:c4-mantel}, \ref{ex:c4-c4free}\\
-Monotone sequences, integrality & \pref{p48}, \pref{p60}\\
-Case analysis, pigeonhole on signs & \pref{p16}, \pref{p23}, \pref{p32}, \pref{p56}, \pref{p59}\\
+Double counting & \pref{p42}, \pref{p45}, \pref{p54}, \pref{p55}; Examples~\ref{ex:c4-mantel}, \ref{ex:c4-c4free}\\
+Extremal choice, integrality & \pref{p10}, \pref{p48}, \pref{p49}, \pref{p60}\\
+Case analysis, signs, discrete continuity & \pref{p16}, \pref{p22}, \pref{p23}, \pref{p32}, \pref{p56}, \pref{p59}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -760,6 +769,7 @@ Integral of a product & Integral Cauchy--Schwarz or Chebyshev & Thm.~\ref{thm:c4
 Average of a convex function & Jensen / Hermite--Hadamard & Thm.~\ref{thm:c4-hh}\\
 $\sum\frac{x_{k-1}^2}{x_k}$, $\sum\frac{a^2}{a+b}$ & Engel, or $\frac{x^2}y\ge2x-y$ & \pref{p26}, \pref{p47}\\
 Cyclic, constraint $a+b+c=3$ & Tangent line at $a=b=c=1$ & \pref{p35}\\
+Convex in each variable on a box & Push the variables to the endpoints & \pref{p18}, \pref{p43}\\
 \bottomrule
 \end{tabular}
 \end{center}

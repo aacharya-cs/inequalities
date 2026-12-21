@@ -243,7 +243,7 @@ Among $a^2-1,\ b^2-1,\ c^2-1$ two have the same sign; say $(a^2-1)(b^2-1)\ge0$. 
 \[(a^2+2)(b^2+2)-3(a^2+b^2+1)=a^2b^2-a^2-b^2+1=(a^2-1)(b^2-1)\ge0.\]
 So, by Cauchy--Schwarz with $(a,b,1)$ and $(1,1,c)$,
 \[(a^2+2)(b^2+2)(c^2+2)\ge3(a^2+b^2+1)(1+1+c^2)\ge3(a+b+c)^2.\]
-Equality at $a=b=c=1$.
+Equality iff $a=b=c=1$: the Cauchy--Schwarz step needs $a=b=\frac1c$, and the first step needs $a=1$ or $b=1$.
 \end{solution}
 \end{example}
 
@@ -300,11 +300,12 @@ Equality iff $a=b=c=1$.
 \exer{e2-06}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^3+b^3+c^3}{abc}+\frac{54abc}{(a+b+c)^3}\ge 5$.
 \emph{(Hint: put $t=\frac{(a+b+c)^3}{abc}\ge27$ and use $a^3+b^3+c^3\ge\frac{(a+b+c)^3}{9}$.)}
 \exer{e2-a07}\level{$\star$} For $a,b,c>0$ prove $(a+b)(b+c)(c+a)\ge\frac89(a+b+c)(ab+bc+ca)$.
-\exer{e2-a08}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac ab+\frac bc+\frac ca\ge\frac{a+b+c}{\sqrt[3]{abc}}$.
+\exer{e2-a08}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^3}{b^2}+\frac{b^3}{c^2}+\frac{c^3}{a^2}\ge\frac{a^2}{b}+\frac{b^2}{c}+\frac{c^2}{a}$.
 \exer{e2-a09}\level{$\star\star$} For $x,y\ge0$ with $x+y=2$, prove $x^2y^2(x^2+y^2)\le2$.
 \exer{e2-a10}\level{$\star\star$} For $a,b,c>0$ with $abc=1$, prove $\displaystyle\cyc\frac{a^2+1}{a+1}\ge3$.
-\emph{(Hint: compare each term with $1+\frac12\ln a$.)}
-\exer{e2-a11}\level{$\star$} (APMO 2004) Deduce from Example~\ref{ex:apmo04} that $(a^2+2)(b^2+2)(c^2+2)\ge9(ab+bc+ca)$ for $a,b,c>0$.
+\emph{(Hint: compare each term with $\frac{a+1}{2}$.)}
+\exer{e2-a11}\level{$\star$} (APMO 2004) Deduce from Example~\ref{ex:apmo04}, in one line, that $(a^2+2)(b^2+2)(c^2+2)\ge9(ab+bc+ca)$ for $a,b,c>0$.
+This is \exref{e1-49} again: the strengthening makes it a quick deduction.
 \exer{e2-a12}\level{$\star$} Prove $a^4+b^4+c^4\ge abc(a+b+c)$ (Example~\ref{ex:group}) a second way, by weighted
 AM--GM: find weights with $a^2bc\le\frac{2a^4+b^4+c^4}{4}$.
 
@@ -408,7 +409,7 @@ At $a=b=c=1$ both sides equal $1$. The tangent line of $f(x)=\frac1{x^2+2}$ at $
 $T(x)=\frac{5-2x}{9}$, and
 \[ f(x)-T(x)=\frac{(x-1)^2(2x-1)}{9(x^2+2)}, \]
 which is \emph{negative} for $0<x<\frac12$. The factorisation does more than block the proof: it
-points to where a counterexample should live: one variable near $0$. As $a\to0^+$ with
+points to where a counterexample should live, namely with one variable near $0$. As $a\to0^+$ with
 $b=c=\frac{3-a}{2}$, the sum tends to $\frac12+\frac{2}{17/4}=\frac{33}{34}<1$; for instance
 $(a,b,c)=\left(\frac1{10},\frac{29}{20},\frac{29}{20}\right)$ gives $\frac{100}{201}+\frac{800}{1641}=\frac{36100}{36649}<1$.
 So the inequality is false. (It is not reversed either:
@@ -505,9 +506,9 @@ Let $A,B,C$ be the angles of a triangle.
 \item If $|x|\le1$, put $x=\cos\theta$ or $\sin\theta$; if $x\in\R$, put $x=\tan\theta$.
 \end{enumerate}
 \end{theorem}
-\textit{Why (1).} Put $x=\tan\alpha$, etc., with $\alpha,\beta,\gamma\in(0,\frac\pi2)$. The identity
-$\tan(\alpha+\beta+\gamma)=\frac{\sum\tan-\prod\tan}{1-\sum\tan\alpha\tan\beta}$ shows the numerator is $0$,
-so $\alpha+\beta+\gamma\equiv0\pmod\pi$; as $0<\alpha+\beta+\gamma<\frac{3\pi}{2}$, it equals $\pi$.
+\textit{Why (1).} Put $x=\tan\alpha$, etc., with $\alpha,\beta,\gamma\in(0,\frac\pi2)$. The expansion
+\[ \sin(\alpha+\beta+\gamma)=\cos\alpha\cos\beta\cos\gamma\,(\tan\alpha+\tan\beta+\tan\gamma-\tan\alpha\tan\beta\tan\gamma) \]
+shows that $\sin(\alpha+\beta+\gamma)=0$, so $\alpha+\beta+\gamma\equiv0\pmod\pi$; as $0<\alpha+\beta+\gamma<\frac{3\pi}{2}$, it equals $\pi$.
 For (2), divide $xy+yz+zx=1$ by $xyz$: the numbers $\frac1x,\frac1y,\frac1z$ satisfy the constraint of (1), so
 $\frac1x=\tan\alpha$, etc., with $\alpha+\beta+\gamma=\pi$ and all three acute. Then
 $x=\cot\alpha=\tan\left(\frac\pi2-\alpha\right)$, and $A=\pi-2\alpha$, $B=\pi-2\beta$, $C=\pi-2\gamma$ are positive with
@@ -900,10 +901,11 @@ equality case $(\frac12,\frac12,0)$ gives only $\frac14<\frac7{27}$, because the
 \exer{e2-18}\level{$\star$} For $a,b,c\ge0$ prove $(a+b+c)^3+9abc\ge4(a+b+c)(ab+bc+ca)$.
 \exer{e2-19}\level{$\star\star$} If $a,b,c>0$ and $a+b+c=1$, prove $5(a^2+b^2+c^2)\le6(a^3+b^3+c^3)+1$.
 \exer{e2-20}\level{$\star\star\star$} For $a,b,c>0$ prove $a^2+b^2+c^2+2abc+1\ge2(ab+bc+ca)$.
-\exer{e2-a35}\level{$\star$} (IMO 1964) For triangle sides prove $a^2(b+c-a)+b^2(c+a-b)+c^2(a+b-c)\le3abc$.
+\exer{e2-a35}\level{$\star$} The sides $a,b,c$ of a triangle satisfy $a+b+c=2$. Prove $\frac{52}{27}\le a^2+b^2+c^2+2abc<2$.
+\emph{(Hint: with Ravi variables, $x+y+z=1$ and $a=1-x$.)}
 \exer{e2-a36}\level{$\star$} Prove the identity $abc-(a+b-c)(b+c-a)(c+a-b)=\cyc a(a-b)(a-c)$, so that Padoa's inequality
 (Example~\ref{ex:padoa}) is Schur's inequality for $t=1$, valid for \emph{all} $a,b,c\ge0$.
-\exer{e2-a37}\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$. Prove $a^2+b^2+c^2+abc\ge4$.
+\exer{e2-a37}\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=1$. Prove $a^2+b^2+c^2+4abc\ge\frac{13}{27}$.
 \exer{e2-a38}\level{$\star$} Show by an example that Schur's inequality for $t=1$ fails for some real (not all
 non-negative) $a,b,c$.
 \exer{e2-a39}\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=1$. Prove $a^2+b^2+c^2+9abc\ge2(ab+bc+ca)$ and find all equality cases.
@@ -971,7 +973,7 @@ $2x\ge x+y$, $\ 2x+2y\ge(x+y)+(x+z)\iff y\ge z$, and the totals agree. So $(2x,2
 Equality (for strictly convex $f$) iff $x=y=z$.
 
 Specialisations, with $a,b,c>0$ in place of $x,y,z$: $f(t)=\frac1t$ on $t>0$ gives $\frac1a+\frac1b+\frac1c\ge\frac2{a+b}+\frac2{b+c}+\frac2{c+a}$;
-$f(t)=-\ln t$ gives $(a+b)(b+c)(c+a)\ge8abc$; $f(t)=t^n$ gives $2^{n}(a^n+b^n+c^n)\ge\sum(a+b)^n$.
+$f(t)=-\ln t$ gives $(a+b)(b+c)(c+a)\ge8abc$; $f(t)=t^n$ with $n\ge1$ gives $2^{n}(a^n+b^n+c^n)\ge\sum(a+b)^n$.
 \end{solution}
 \end{example}
 
