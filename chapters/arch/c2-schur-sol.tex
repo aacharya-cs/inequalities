@@ -1,1 +1,125 @@
-% Archetypes for section c2-schur (solutions): to be written
+% Archetypes for section c2-schur (solutions)
+\subsection*{Archetypes of Schur's Inequality}
+
+\asol{c2schur-02} If $a,b,c>0$, put $x=\frac1a$, $y=\frac1b$, $z=\frac1c$. Then
+$x(x-y)(x-z)=\frac{(b-a)(c-a)}{a^3bc}$, so multiplying Schur's inequality $\cyc x(x-y)(x-z)\ge0$ by $a^3b^3c^3>0$ gives
+the claim. For positive variables equality needs $x=y=z$ (the case $(t,t,0)$ would need a reciprocal equal to $0$), i.e.\
+$a=b=c$. If a variable vanishes, say $c=0$, the expression equals $a^2b^2\cdot ab=a^3b^3\ge0$, which is $0$ iff $a=0$ or $b=0$.
+Equality iff $a=b=c$ or at least two of the variables are $0$.
+\Lesson{After a substitution, recompute the fingerprint in the new variables: $x=\frac1a$ sends Schur's boundary case
+$(t,t,0)$ to configurations with two zeros.}
+
+\asol{c2schur-03} Since $abc=1$, $\frac{a+b}c=ab(a+b)$ and $3=3abc$. The claim is
+$a^3+b^3+c^3+3abc\ge\cyc ab(a+b)$, Schur's inequality for $t=1$. Equality iff $a=b=c=1$: the second Schur case $(t,t,0)$ is
+excluded by $abc=1$.
+\Lesson{A constraint such as $abc=1$ hides the boundary equality; use it to homogenise, and the Schur form reappears.}
+
+\asol{c2schur-04} \emph{Signal:} a symmetric cubic with equality at the equilateral triangle ($q=\frac43$, $abc=\frac8{27}$: both
+sides equal $\frac{20}3$) and in the degenerate limit $(\frac12,\frac12,1)$ (both sides equal $\frac{25}4$). These are the Schur cases
+in disguise; Ravi's substitution brings them back. Put $x=1-a$, $y=1-b$, $z=1-c$; the triangle conditions say $x,y,z>0$, and
+$x+y+z=1$. With $q=ab+bc+ca$,
+\[ xy+yz+zx=3-2(a+b+c)+q=q-1,\qquad xyz=1-(a+b+c)+q-abc=q-1-abc. \]
+Schur's inequality for $x,y,z$ with $x+y+z=1$ reads $1-4(xy+yz+zx)+9xyz\ge0$, that is,
+\[ 1-4(q-1)+9(q-1-abc)=5q-4-9abc\ \ge\ 0 . \]
+Equality in Schur needs $x=y=z$ or two of $x,y,z$ equal and the third zero. For a genuine triangle $x,y,z>0$, so equality holds
+iff the triangle is equilateral, $a=b=c=\frac23$; the degenerate triangle $(\frac12,\frac12,1)$ ($x=y=\frac12$, $z=0$) is the second
+Schur case, approached but outside the domain. Without the triangle condition the claim fails: $(a,b,c)=(2,0,0)$ gives $0<4$, and
+$(\frac32,\frac12,0)$ gives $\frac{15}4<4$.
+\Lesson{For triangle sides with fixed perimeter, the Schur fingerprint is ``equilateral and the degenerate $(1,1,2)$ shape''; Ravi's substitution $x=s-a$ turns it back into $(1,1,1)$ and $(1,1,0)$ (Pattern~\ref{pat:c2schur-twin}).}
+
+\asol{c2schur-06} With $p=3$ the claim is $3r+6\ge q^2$, with $r$ on the larger side. If $q\le\frac94$, then
+$q^2\le\frac{81}{16}<6$ and $r\ge0$ suffices. If $\frac94<q\le3$, Schur gives $3r\ge4q-9$, so
+\[ 3r+6-q^2\ \ge\ -q^2+4q-3=(q-1)(3-q)\ \ge\ 0 . \]
+Equality needs $q=3$ (the factor $q-1$ is positive), hence $a=b=c=1$.
+\Lesson{After Schur's substitution the residual is a polynomial in $q$ alone; factor it and read the sign on the interval
+$\frac{p^2}4<q\le\frac{p^2}3$ where the bound is active.}
+
+\asol{c2schur-07} Here $q=3$ is fixed and $p\ge3$ (since $p^2\ge3q$). Schur reads $p^3-12p+9r\ge0$, so $3r\ge\frac{12p-p^3}3$.
+If $p\ge2\sqrt3$, then $p^2+3r\ge p^2\ge12$. If $3\le p<2\sqrt3$,
+\[ p^2+3r-12\ \ge\ p^2-12+\frac{12p-p^3}3=\frac{(p-3)(12-p^2)}3\ \ge\ 0 . \]
+Equality needs $p=3$ (then $p^2=3q$ forces $a=b=c=1$) or $p=2\sqrt3$ with $r=0$ (then $c=0$, say, $a+b=2\sqrt3$, $ab=3$,
+so $a=b=\sqrt3$). Equality iff $a=b=c=1$ or $(a,b,c)$ is a permutation of $(\sqrt3,\sqrt3,0)$.
+\Lesson{With $q$ fixed instead of $p$ the move is unchanged: Schur bounds $r$ below by $\frac{p(4q-p^2)}9$, and the
+fingerprint appears in the new normalisation.}
+
+\asol{c2schur-08} Put $x=\frac a{b+c}$, $y=\frac b{c+a}$, $z=\frac c{a+b}$ (all $\ge0$). Clearing denominators gives the identity
+\[ xy+yz+zx+2xyz=1, \qquad\text{and}\qquad xyz=\frac{abc}{(a+b)(b+c)(c+a)} . \]
+With $p,q,r$ now the symmetric functions of $x,y,z$: $q=1-2r$ and $\sum x^2=p^2-2q=p^2-2+4r$, so the claim is
+$p^2+14r\ge4$. By Nesbitt's inequality (Example~\ref{ex:nesbitt}, which also holds with one variable $0$), $p\ge\frac32$. If
+$p\ge2$ we are done. If $\frac32\le p<2$, Schur for $x,y,z$ gives $p^3-4p(1-2r)+9r\ge0$, i.e.\ $r\ge\frac{p(4-p^2)}{8p+9}$, and
+\[ p^2+14r-4\ \ge\ (p^2-4)+\frac{14p(4-p^2)}{8p+9}=\frac{(4-p^2)(6p-9)}{8p+9}\ \ge\ 0 . \]
+Equality needs $p=\frac32$ (Nesbitt's equality case, $a=b=c$) or $p=2$ with $r=0$: then $z=0$, say, so $c=0$ and
+$\frac ab+\frac ba=2$, i.e.\ $a=b$. Equality iff $a=b=c$ or $(a,b,c)$ is a permutation of $(t,t,0)$, $t>0$.
+\Lesson{A substitution that turns the fractions into new variables with a $pqr$ constraint ($q+2r=1$ here) lets Schur's
+lower bound on $r$ act in the new variables.}
+
+\asol{c2schur-10} In $p,q,r$ one checks
+\[ \textstyle\sum a^4+abc\sum a-2\sum a^2b^2=(a+b+c)\cyc a(a-b)(a-c)=\cyc a^2(a-b)(a-c)+\cyc ab(a-b)^2, \]
+which is $\ge0$ for $a,b,c\ge0$. Equality iff $a=b=c$ or $(a,b,c)$ is a permutation of $(t,t,0)$. For real numbers
+$(1,1,-1)$ gives $3-1=2$ on the left and $6$ on the right, so the inequality fails. The other inequality is Schur with $t=2$, and
+$2\cyc a^2(a-b)(a-c)=\cyc(a-b)^2(a+b-c)^2\ge0$ for all real $a,b,c$.
+\Lesson{For real variables in degree $4$ only the $t=2$ Schur survives; $(a+b+c)$ times the $t=1$ Schur is a tool for
+non-negative variables only.}
+
+\asol{c2schur-11} With $p=3$ the $t=2$ Schur $81-45q+4q^2+18r\ge0$ gives $r\ge\frac{(4q-9)(9-q)}{18}$. If $q\le\frac94$, then
+$\frac{21}{2q}\ge\frac{14}3>\frac92$. If $\frac94<q\le3$,
+\[ abc+\frac{21}{2q}-\frac92\ \ge\ \frac{(4q-9)(9-q)}{18}+\frac{21}{2q}-\frac92=\frac{(q-3)^2(21-4q)}{18q}\ \ge\ 0 . \]
+Equality needs $q=3$, i.e.\ $a=b=c=1$. With the $t=1$ bound $r\ge\frac{4q-9}3$ instead, the same computation gives
+$\frac{(q-3)(8q-21)}{6q}$, which is negative for $\frac{21}8<q<3$: that route fails, although the inequality is true.
+\Lesson{When Schur's $t=1$ bound on $r$ is too steep at the centre, the $t=2$ bound $r\ge\frac{(4q-p^2)(p^2-q)}{6p}$ is the
+next rung of the ladder.}
+
+\asol{c2schur-13} Apply Schur ($t=1$) to $u=x^{2/3}$, $v=y^{2/3}$, $w=z^{2/3}$, and then AM--GM on each pair
+$x^{4/3}y^{2/3}+x^{2/3}y^{4/3}\ge2xy$:
+\[ \textstyle x^2+y^2+z^2+3(xyz)^{2/3}\ \ge\ \sym x^{4/3}y^{2/3}\ \ge\ 2(xy+yz+zx). \]
+By AM--GM, $(xyz)^2+1+1\ge3(xyz)^{2/3}$. Adding the two gives the claim. Equality needs $xyz=1$ in the last step, so the Schur
+case $(t,t,0)$ is excluded and $x=y=z=1$ remains. Equality iff $x=y=z=1$.
+\Lesson{Constants plus a power of $abc$ are merged by AM--GM into the $(abc)^{2/3}$ that Schur in the variables $a^{2/3}$
+supplies; choose the Schur variables to match that power.}
+
+\asol{c2schur-14} Since $abc=1$, $\frac1{\sqrt c}=\sqrt{ab}$, so the claim is $a+b+c+3\ge2\big(\sqrt{ab}+\sqrt{bc}+\sqrt{ca}\big)$, which has
+degree $1$ once $3=3(abc)^{1/3}$. Apply Schur ($t=1$) to $u=a^{1/3}$, $v=b^{1/3}$, $w=c^{1/3}$ and then AM--GM on each pair:
+\[ u^3+v^3+w^3+3uvw\ \ge\ \cyc uv(u+v)\ \ge\ \cyc2(uv)^{3/2}=2\big(\sqrt{ab}+\sqrt{bc}+\sqrt{ca}\big), \]
+and $u^3+v^3+w^3+3uvw=a+b+c+3$. Equality needs $u=v=w$ (the case $(t,t,0)$ is excluded by $abc=1$), so equality iff $a=b=c=1$.
+\Lesson{Choose the Schur variables so that Schur's $uvw$ term is the power of $abc$ fixed by the constraint; the
+relay then needs no AM--GM on constants at all.}
+
+\asol{c2schur-15} \emph{Signal:} equality at $(1,1,1)$ ($1+1=2$) and at $(1,1,0)$ ($2+0=2$), the Schur fingerprint.
+Multiplying by $pq>0$, the claim is $p(p^2-2q)+9r\ge2pq$, i.e.\ $p^3-4pq+9r\ge0$, Schur's inequality in $pqr$ form. Equality iff
+$a=b=c$ or $(a,b,c)$ is a permutation of $(t,t,0)$, $t>0$.
+\Lesson{For fractions with both equality cases, clearing the common denominator should leave a multiple of Schur; if
+it does not, the fingerprint was misread.}
+
+\asol{c2schur-16} \emph{Signal (tempting):} an $abc$ term on the larger side and equality at $(1,1,1)$ and $(1,1,0)$ suggest
+Schur. But $(1,0,0)$ is also an equality case ($0=0$), and every Schur expression equals $1$ there; so for every $\lambda>0$
+the difference minus $\lambda\cyc a^2(a-b)(a-c)$ is $-\lambda<0$ at $(1,0,0)$, and no ``Schur plus a non-negative remainder''
+proof exists. The right tool is an identity:
+\[ (a^2+b^2+c^2)(ab+bc+ca)+3abc(a+b+c)-2(ab+bc+ca)^2=\cyc ab(a-b)^2 \ \ge\ 0, \]
+which is Muirhead's $(3,1,0)\succ(2,2,0)$. Equality iff every product $ab(a-b)^2$ vanishes, i.e.\ iff the non-zero
+variables are all equal: $(t,t,t)$, $(t,t,0)$, $(t,0,0)$ and permutations.
+\Lesson{Also test $(t,0,0)$: Schur is strictly positive there, so an inequality tight at $(t,0,0)$ cannot contain a Schur
+term (Pattern~\ref{pat:c2schur-twin}).}
+
+\asol{c2schur-17} \emph{Signal:} a degree-$4$ fingerprint question. The point $(1,1,0)$ gives $2$ for every $k$; the centre
+needs $\frac{16}{27}+\frac{8k}{27}\ge2$, i.e.\ $k\ge\frac{19}4$. For $k=\frac{19}4$, homogenise with $p=2$:
+\[ \textstyle 8\sum a^4+19\,p\,abc-p^4=7\cyc a^2(a-b)(a-c)+3\cyc ab(a-b)^2\ \ge\ 0, \]
+and at $p=2$ the left side is $8\big(\sum a^4+\frac{19}4abc-2\big)$. Both terms vanish iff $a=b=c$ or $(a,b,c)$ is a permutation
+of $(t,t,0)$. The smallest $k$ is $\frac{19}4$, with equality iff $a=b=c=\frac23$ or $(a,b,c)$ is a permutation of $(1,1,0)$.
+\Lesson{In degree $4$ the fingerprint still fixes the constant, but the certificate mixes the $t=2$ Schur with
+$\cyc ab(a-b)^2$, the other form with the same two zeros (Pattern~\ref{pat:c2schur-four}).}
+
+\asol{c2schur-18} \emph{Signal:} $p$ and $q$ fixed, a lower bound on $r$ wanted. Schur gives
+$r\ge\frac{4q-9}3=\frac{32/3-9}3=\frac59$. For the exact range, fix $a$: then $b+c=3-a$ and $bc=\frac83-a(3-a)$, and
+$(b+c)^2\ge4bc$ becomes $(3a-1)(3a-5)\le0$, so $a\in[\frac13,\frac53]$. Now $r=a\,bc=a^3-3a^2+\frac83a$ and
+\[ r-\frac{16}{27}=\Big(a-\frac13\Big)\Big(a-\frac43\Big)^2\ \ge\ 0,\qquad \frac{20}{27}-r=\Big(\frac53-a\Big)\Big(a-\frac23\Big)^2\ \ge\ 0 . \]
+So $\frac{16}{27}\le abc\le\frac{20}{27}$, the minimum exactly at the permutations of $(\frac43,\frac43,\frac13)$ and the maximum
+at those of $(\frac23,\frac23,\frac53)$. Schur's $\frac59=\frac{15}{27}$ is not attained.
+\Lesson{Schur is exact only at its two equality configurations ($q=p^2/3$ and $q=p^2/4$); in between it is a safe but lossy
+bound, and the exact extremes of $r$ come from two equal variables.}
+
+\asol{c2schur-19} \emph{Signal:} Schur's middle sum followed by pairwise AM--GM, as in \aref{c2schur-12}. Schur with exponent $t$ reads
+\[ \textstyle\sum a^{t+2}+abc\sum a^{t-1}\ \ge\ \cyc\left(a^{t+1}b+ab^{t+1}\right)=\cyc ab\left(a^t+b^t\right), \]
+and $a^t+b^t\ge2(ab)^{t/2}$ for each pair. Both steps are tight when $a=b=c$, and when $(a,b,c)$ is a permutation of
+$(s,s,0)$; Schur's equality cases show these are the only ones. Equality iff $a=b=c$ or a permutation of $(s,s,0)$.
+\Lesson{The relay works for every exponent: Schur's middle sum $\cyc ab(a^t+b^t)$ is always a sum of AM--GM pairs that are
+tight at $a=b$.}

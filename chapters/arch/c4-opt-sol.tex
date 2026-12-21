@@ -1,1 +1,109 @@
-% Archetypes for section c4-opt (solutions): to be written
+% Archetypes for section c4-opt (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c4-opt}: Optimisation without calculus}
+
+\asol{c4opt-02} The factors $x,x,3-x$ do not have a constant sum, but $\frac x2+\frac x2+(3-x)=3$ does:
+\[ x^2(3-x)=4\cdot\frac x2\cdot\frac x2\cdot(3-x)\le4\Big(\frac33\Big)^3=4. \]
+Equality iff $\frac x2=3-x$, i.e.\ $x=2$. The maximum is $4$.
+\Lesson{Halve the repeated factor so that the coefficients of $x$ in the pieces cancel; the equal-pieces condition is the
+optimiser (Pattern~\ref{pat:c4opt-split}).}
+
+\asol{c4opt-03} Let the base be $x\times y$ and the height $z$, with $xyz=1$, and let the sides cost $1$ per unit area.
+The cost is $C=2\cdot2xy+2xz+2yz=4xy+2xz+2yz$. The three terms have product $16x^2y^2z^2=16$, so by AM--GM
+$C\ge3\sqrt[3]{16}=6\sqrt[3]2$, with equality iff $4xy=2xz=2yz$, i.e.\ $x=y$ and $z=2x$. With $xyz=1$:
+$x=y=2^{-1/3}$, $z=2^{2/3}$. The cheapest box has a square base and height twice the side of the base.
+\Lesson{For a minimum, group the terms so that their \emph{product} is fixed by the constraint; unequal costs only change
+which terms must be equal.}
+
+\asol{c4opt-04} \textit{Hidden signal: the constraint is on squares, so square the target.} Split $y^2$ into two halves:
+$x^2+\frac{y^2}2+\frac{y^2}2+z^2=1$, so
+\[ x^2\cdot\frac{y^2}2\cdot\frac{y^2}2\cdot z^2\le\Big(\frac14\Big)^4,\qquad x^2y^4z^2\le\frac1{64},\qquad xy^2z\le\frac18. \]
+Equality iff $x^2=\frac{y^2}2=z^2=\frac14$: $x=z=\frac12$, $y=\frac1{\sqrt2}$.
+\Lesson{The exponents in the target tell how many equal pieces each variable's square must be cut into.}
+
+\asol{c4opt-06} \textit{An equation that is an equality case.} Completing squares,
+\[ x^2+y^2+1-xy-x-y=\tfrac12\big[(x-y)^2+(x-1)^2+(y-1)^2\big]\ \ge\ 0, \]
+so the equation holds iff all three squares vanish: $x=y=1$ is the only solution.
+\Lesson{One equation in two real unknowns with a unique answer is a sum of squares in disguise (Pattern~\ref{pat:c4opt-square}).}
+
+\asol{c4opt-07} Complete squares in $a$, then $b$, then $c$. Put $K=\sqrt5-1$ and $\varphi=\frac{1+\sqrt5}2$; then
+$\frac{K^2}4=1-\frac K2=\frac{3-\sqrt5}2$ and $\frac K{2-K}=\varphi$, and a direct expansion gives
+\[ a^2+b^2+c^2+d^2-K(ab+bc+cd)=\Big(a-\frac K2b\Big)^2+\frac K2(b-c)^2+\Big(1-\frac K2\Big)(c-\varphi d)^2. \]
+All coefficients are positive, so $k=K$ works. The squares vanish together at $(a,b,c,d)=(1,\varphi,\varphi,1)$, where
+$ab+bc+cd>0$; for $k>K$ the left side is negative there. The largest $k$ is $\sqrt5-1$. In three variables the same
+reduction gives $a^2+b^2+c^2-\sqrt2(ab+bc)=(a-\frac b{\sqrt2})^2+(c-\frac b{\sqrt2})^2$, the content of Problem~\pref{p08}.
+\Lesson{The best constant is the value at which the last leftover coefficient in the square completion becomes $0$;
+choose $k$ to make it so, and the vanishing point certifies optimality.}
+
+\asol{c4opt-09} For $x\le1$ the ratio is $\le0$. For $x>1$ put $u=x-1>0$; then
+$\frac{x^2+3}{x-1}=\frac{u^2+2u+4}u=u+\frac4u+2\ge6$, with equality iff $u=2$. So the ratio is at most $\frac16$, attained
+at $x=3$.
+\Lesson{Shift so that the numerator is a single power, then invert: the reciprocal is $u+\frac cu+\text{const}$
+(Pattern~\ref{pat:c4opt-recip}).}
+
+\asol{c4opt-10} Let the cone have height $H>2r$ and base radius $R$. In the axial section, the area of the isosceles
+triangle is $RH=r\big(R+\sqrt{R^2+H^2}\big)$; solving, $r^2(R^2+H^2)=R^2(H-r)^2$, i.e.\ $R^2=\frac{r^2H}{H-2r}$. So
+\[ V=\frac\pi3R^2H=\frac{\pi r^2}3\cdot\frac{H^2}{H-2r}. \]
+With $u=H-2r>0$, $\frac{H^2}{H-2r}=\frac{(u+2r)^2}u=u+\frac{4r^2}u+4r\ge8r$, with equality iff $u=2r$. The least volume
+is $\frac{8\pi r^3}3$, twice the volume of the sphere, at $H=4r$, $R=\sqrt2\,r$.
+\Lesson{A ratio of the form $\frac{(\text{linear})^2}{\text{linear}}$ is minimised by shifting to the denominator's variable
+and applying AM--GM to $u+\frac cu$.}
+
+\asol{c4opt-12} $2x+3y=1\cdot(2x)+1\cdot(3y)\le\sqrt{1+1}\,\sqrt{4x^2+9y^2}=\sqrt{144}=12$, with equality iff
+$2x=3y>0$, i.e.\ $(x,y)=(3,2)$. The maximum is $12$.
+\Lesson{Match each coefficient with the matching square root of a weight; here the weights are absorbed completely
+(Pattern~\ref{pat:c4opt-cs}).}
+
+\asol{c4opt-13} \textit{Hidden signal: a quadric with a cross term.} Complete the square:
+$x^2+xy+y^2=\frac34(x+y)^2+\frac14(x-y)^2$. So $\frac34(x+y)^2\le3$ and $x+y\le2$, with equality iff $x=y$ and
+$x+y=2$: $x=y=1$.
+The same constraint recurs with other targets: in \aref{c1cs-06} the target $x+2y$ is not a new coordinate, so Cauchy--Schwarz is still needed
+after the square is completed, and in \aref{c2quad-18} the symmetric target $x^2-xy+y^2$ is a range question settled by a discriminant in $x+y$.
+\Lesson{Diagonalise the quadric first; often the target is one of the new coordinates and no Cauchy--Schwarz is needed.}
+
+\asol{c4opt-14} \textit{Signal: a linear constraint alongside the quadric.} Subtract twice the constraint:
+$x+2y+3z=(x+2y+3z)-2(x+y+z)=z-x$. By Cauchy--Schwarz, $z-x\le\sqrt2\sqrt{x^2+z^2}\le\sqrt2$. Equality needs $y=0$,
+$z=-x$ and $x^2+z^2=1$: $(x,y,z)=(-\frac1{\sqrt2},0,\frac1{\sqrt2})$, which satisfies $x+y+z=0$. The maximum is $\sqrt2$.
+\Lesson{Use the linear constraint to replace the coefficient vector by its projection onto the constraint plane; the
+answer is the length of that projection.}
+
+\asol{c4opt-16} AM--GM on $x^2+\frac8x+\frac8x$ is tight at $x=2$, outside the domain. Re-split at the boundary $x=3$,
+where $x^2=9=\frac{27}x$:
+\[ x^2+\frac{16}x=\Big(x^2+\frac{27}x+\frac{27}x\Big)-\frac{38}x\ \ge\ 27-\frac{38}3=\frac{43}3, \]
+because the bracket is at least $3\sqrt[3]{729}=27$ and $\frac{38}x\le\frac{38}3$ for $x\ge3$. Both steps are tight at
+$x=3$: the minimum is $\frac{43}3$.
+\Lesson{Re-split so that AM--GM is tight at the boundary point, and make the leftover term monotone in the right
+direction (Pattern~\ref{pat:c4opt-bdry}).}
+
+\asol{c4opt-17} If the side parallel to the wall is $y$ ($0<y\le w$), the other two sides are $\frac{L-y}2$ and the area
+is $A(y)=\frac{y(L-y)}2$. Its AM--GM optimum $y=\frac L2$ is excluded since $w<\frac L2$. For $0<y\le w$,
+\[ A(w)-A(y)=\frac{(w-y)(L-w-y)}2\ \ge\ 0, \]
+because $w+y\le2w<L$. The largest area is $\frac{w(L-w)}2$, using the whole wall.
+\Lesson{When the optimum of a concave quadratic is cut off, the factorisation $A(w)-A(y)$ shows that the nearest boundary
+point wins.}
+
+\asol{c4opt-18} \textit{Signal: linear over quadratic; invert.} For $x>0$, $\frac{x^2+x+4}x=x+\frac4x+1\ge5$, with equality iff
+$x=2$. The maximum is $\frac15$.
+\Lesson{A ratio with a monomial numerator is inverted at once; the AM--GM point $x=\sqrt c$ is the optimiser.}
+
+\asol{c4opt-19} \textit{Signal: a product with a geometric relation; square to remove the root.} A cylinder of height $h$
+and radius $\rho$ inscribed in the sphere has $\rho^2=R^2-\frac{h^2}4$ and $V=\pi h\big(R^2-\frac{h^2}4\big)$. The pieces
+$\frac{h^2}2$, $R^2-\frac{h^2}4$, $R^2-\frac{h^2}4$ have sum $2R^2$, so
+\[ \frac{V^2}{2\pi^2}=\frac{h^2}2\Big(R^2-\frac{h^2}4\Big)^2\le\Big(\frac{2R^2}3\Big)^3,\qquad V\le\frac{4\pi R^3}{3\sqrt3}. \]
+Equality iff $\frac{h^2}2=R^2-\frac{h^2}4$, i.e.\ $h=\frac{2R}{\sqrt3}$, $\rho=R\sqrt{\frac23}$.
+\Lesson{When the target has a factor $h$ against a constraint in $h^2$, square the target before splitting.}
+
+\asol{c4opt-20} \textit{Decoy: chained AM--GM.} The tempting route is $\frac1a+\frac1b\ge\frac2{\sqrt{ab}}$ and
+$1=a+2b\ge2\sqrt{2ab}$, so $ab\le\frac18$ and $\frac1a+\frac1b\ge4\sqrt2\approx5.657$. But the first step is tight only at
+$a=b$ and the second only at $a=2b$: the bound is never attained, and the true minimum is larger. Use one inequality
+instead:
+\[ \frac1a+\frac1b=\Big(\frac1a+\frac1b\Big)(a+2b)=3+\frac{2b}a+\frac ab\ \ge\ 3+2\sqrt2, \]
+with equality iff $a=\sqrt2\,b$; with $a+2b=1$ this gives $b=\frac{2-\sqrt2}2$, $a=\sqrt2-1$. The minimum is
+$3+2\sqrt2\approx5.828$.
+\Lesson{Before chaining two inequalities, check that their equality cases are compatible; if not, multiply by the
+constraint and use a single AM--GM.}
+
+\asol{c4opt-21} \textit{Signal: $a+\frac1a\ge2$ is tight at $a=1$, but $a+b+c\le\frac32$ excludes it; the boundary point
+is $a=b=c=\frac12$.} Re-split so that AM--GM is tight at $\frac12$:
+\[ a+\frac1{4a}\ge1,\qquad \frac34\Big(\frac1a+\frac1b+\frac1c\Big)\ge\frac34\cdot\frac9{a+b+c}\ge\frac34\cdot6=\frac92. \]
+Adding, $a+b+c+\frac1a+\frac1b+\frac1c\ge3+\frac92=\frac{15}2$. Equality iff $a=b=c=\frac12$.
+\Lesson{The boundary of the constraint, not the unconstrained AM--GM point, fixes the weights of the split.}

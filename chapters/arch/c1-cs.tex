@@ -1,1 +1,189 @@
-% Archetypes for section c1-cs: to be written
+% Archetypes for section c1-cs: Engel, weights, root sums, reverse reading, upper bounds for fractions.
+\subsection{Archetypes and meta-strategies}\label{sec:c1cs-arch}
+Cauchy--Schwarz compares a sum of products with the product of two sums, and it is sharp exactly when two vectors are
+proportional. Every pattern below is a way of choosing the two vectors. For fractions we manufacture squares on top
+(Pattern~\ref{pat:c1cs-engel}); for unequal coefficients we put the constraint into one vector
+(Pattern~\ref{pat:c1cs-weight}); for square roots we split each radicand into two factors with known sums
+(Pattern~\ref{pat:c1cs-roots}); when $\sum x$ and $\sum x^2$ are both known we read the inequality backwards to trap one
+variable (Pattern~\ref{pat:c1cs-reverse}); and when a sum of fractions must be bounded \emph{above} we apply
+Cauchy--Schwarz to a complement or to a denominator (Pattern~\ref{pat:c1cs-upper}).
+
+\begin{pattern}{Engel: put a square on top}{c1cs-engel}
+\Signal A lower bound for a sum of fractions with linear (or simple) denominators, whose numerators are not squares.
+\Move Multiply the numerator and denominator of each fraction by a factor, usually the numerator, so that a square sits
+on top; choose the factor so that the new denominators add up to something comparable with $(\sum\text{numerators})^2$.
+Then apply Theorem~\ref{thm:engel} and finish with a polynomial inequality.
+\Why Engel's form needs nothing but positive denominators, and multiplying top and bottom is free. A good multiplier
+makes the denominators' sum collapse to a symmetric expression.
+\Breaks If the equality condition $\frac{x_i}{y_i}=\text{const}$ fails at the intended equality point, or the
+denominators' sum does not collapse, the bound is lossy; try another multiplier, or the patterns of
+Section~\ref{sec:c1-holder}.
+\end{pattern}
+
+\begin{testbed}{Four variables, one collapse}{c1cs-01}
+\level{$\star\star\star$} For $a,b,c,d>0$ prove that
+\[\frac a{b+2c+3d}+\frac b{c+2d+3a}+\frac c{d+2a+3b}+\frac d{a+2b+3c}\ \ge\ \frac23 .\]
+\tcblower
+\emph{Signal spotted.} A lower bound for fractions with linear denominators, and numerators $a,b,c,d$ that are not
+squares.
+\par\emph{Equality case.} $a=b=c=d$, where every term is $\frac16$. Multiplying by the numerator keeps Engel sharp there:
+$\frac{x_i}{y_i}=\frac{a}{a(b+2c+3d)}=\frac1{b+2c+3d}$ is the same for all four terms.
+\par\emph{The move.} Write each term as $\frac{a^2}{a(b+2c+3d)}$. The denominators add up to
+\[a(b+2c+3d)+b(c+2d+3a)+c(d+2a+3b)+d(a+2b+3c)=4(ab+ac+ad+bc+bd+cd)=4e_2,\]
+because every pair occurs with total coefficient $1+3$ or $2+2$. By Engel the sum is at least $\frac{(a+b+c+d)^2}{4e_2}$,
+and $\frac{(a+b+c+d)^2}{4e_2}\ge\frac23$ is $3(a+b+c+d)^2\ge8e_2$, that is
+$3\sum a^2-2e_2=\sum_{i<j}(a_i-a_j)^2\ge0$.
+\par\emph{Check.} Equality throughout iff $a=b=c=d$, where the sum is $4\cdot\frac16=\frac23$.
+\par\emph{Variations.} With coefficients $p,q,r$ in place of $1,2,3$ the denominators add up to
+$(p+r)(a+c)(b+d)+2q(ac+bd)$; this collapses to a multiple of $e_2$ exactly when $p+r=2q$, which is why $1,2,3$ works. With
+three variables, $\sum\frac{a}{b+2c}\ge1$ is \exref{e1-11}, the same pattern.
+\end{testbed}
+
+\arch{c1cs-02}\level{$\star$} For $a,b,c>0$ prove that $\dfrac1{a+b}+\dfrac1{b+c}+\dfrac1{c+a}\ge\dfrac{9}{2(a+b+c)}$.
+
+\arch{c1cs-03}\level{$\star\star$} For $a,b,c>0$ prove that $\dfrac a{(b+c)^2}+\dfrac b{(c+a)^2}+\dfrac c{(a+b)^2}\ge\dfrac{9}{4(a+b+c)}$.
+
+\begin{pattern}{Weight the vectors with the constraint}{c1cs-weight}
+\Signal A linear (or root) expression and a constraint with unequal coefficients, for example $a+2b+3c=1$; plain
+Cauchy--Schwarz with $(1,1,1)$ would aim at $a=b=c$.
+\Move Rewrite each term as (weight)$\,\times\,$(constraint piece), for instance $\sqrt b=\frac1{\sqrt2}\cdot\sqrt{2b}$, so
+that one of the two sums in Cauchy--Schwarz is exactly the constraint. The other sum is the sum of squared weights.
+\Why Cauchy--Schwarz is sharp at proportional vectors. Putting the constraint's coefficients inside one vector makes the
+proportional point lie on the constraint, so the bound is attained.
+\Breaks If the proportional point violates a sign condition (a variable that must be non-negative would be negative),
+the extremum is on the boundary and the weights must be recomputed there.
+\end{pattern}
+
+\begin{testbed}{Moving the coefficients inside}{c1cs-04}
+\level{$\star\star$} Let $a,b,c\ge0$ with $a+2b+3c=1$. Find the maximum of $\sqrt a+\sqrt b+\sqrt c$.
+\tcblower
+\emph{Signal spotted.} A root sum to be bounded above, under a linear constraint with coefficients $1,2,3$.
+\par\emph{Equality case.} Unknown, but certainly not $a=b=c$; the weights will produce it.
+\par\emph{The move.} Write $\sqrt b=\frac1{\sqrt2}\sqrt{2b}$ and $\sqrt c=\frac1{\sqrt3}\sqrt{3c}$. Then
+\[
+\Big(1\cdot\sqrt a+\tfrac1{\sqrt2}\sqrt{2b}+\tfrac1{\sqrt3}\sqrt{3c}\Big)^2\ \le\ \Big(1+\tfrac12+\tfrac13\Big)(a+2b+3c)=\frac{11}6 .
+\]
+\par\emph{Check.} Equality iff $(\sqrt a,\sqrt{2b},\sqrt{3c})$ is proportional to $(1,\frac1{\sqrt2},\frac1{\sqrt3})$, i.e.\
+$a:b:c=1:\frac14:\frac19$. The constraint gives $(a,b,c)=\big(\frac6{11},\frac3{22},\frac2{33}\big)$, all non-negative. The
+maximum is $\sqrt{11/6}$.
+\par\emph{Variations.} With $a+kb=1$ the answer is $\sqrt{1+\frac1k}$, and the optimal $b$ shrinks like $\frac1{k^2}$. If the
+coefficients may be negative the weights become imaginary and the pattern is not available; the problem is then unbounded or
+needs a boundary argument.
+\end{testbed}
+
+\arch{c1cs-05}\level{$\star$} Let $a,b,c$ be real with $a+b+c=1$. Find the minimum of $a^2+2b^2+3c^2$.
+
+\arch{c1cs-06}\level{$\star\star$} Let $x,y$ be real with $x^2+xy+y^2=3$. Find the maximum and the minimum of $x+2y$.
+
+\begin{pattern}{Square-root sums: split each radicand into two factors with known sums}{c1cs-roots}
+\Signal An upper bound for $\sum\sqrt{r_i}$ or $\sum c_i\sqrt{r_i}$, where each radicand factors (perhaps only after the
+constraint is used), or where $\sum r_i$ is known.
+\Move Write $\sqrt{r_i}=\sqrt{u_i}\sqrt{v_i}$ with both $\sum u_i$ and $\sum v_i$ known, and conclude
+$\sum\sqrt{u_iv_i}\le\sqrt{\sum u_i}\sqrt{\sum v_i}$. (With $u_i=1$ this is Example~\ref{ex:c1-cs-roots}.)
+\Why This is Cauchy--Schwarz for the vectors $(\sqrt{u_i})$ and $(\sqrt{v_i})$: a sum of geometric means is at most the
+geometric mean of the sums.
+\Breaks For \emph{lower} bounds on root sums this split gives nothing; use Minkowski (Section~\ref{sec:c1-holder}) or
+squaring. It also fails when only one of the two sums is controlled.
+\end{pattern}
+
+\begin{testbed}{A hidden factorisation}{c1cs-07}
+\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=1$. Prove that $\sqrt{a+bc}+\sqrt{b+ca}+\sqrt{c+ab}\le2$.
+\tcblower
+\emph{Signal spotted.} A root sum bounded above; the radicand $a+bc$ is not homogeneous, which suggests using the
+constraint inside it.
+\par\emph{Equality case.} $a=b=c=\frac13$, where each root is $\sqrt{\frac49}=\frac23$.
+\par\emph{The move.} Homogenise: $a+bc=a(a+b+c)+bc=(a+b)(a+c)$. Both factors have known cyclic sums,
+$\sum(a+b)=\sum(a+c)=2$, so
+\[\sum\sqrt{(a+b)(a+c)}\ \le\ \sqrt{\textstyle\sum(a+b)}\,\sqrt{\textstyle\sum(a+c)}=\sqrt{2\cdot2}=2 .\]
+\par\emph{Check.} Equality needs $\frac{a+b}{a+c}=\frac{b+c}{b+a}=\frac{c+a}{c+b}=\lambda$. The product of the three ratios is
+$1$, so $\lambda=1$, hence $b=c$ and $c=a$: equality iff $a=b=c=\frac13$.
+\par\emph{Variations.} With $a+b+c=s$ the radicand $sa+bc$ factors the same way and the bound is $2s$. With
+$\sqrt{a+b^2}$ instead the radicand does not factor and the pattern is unavailable; lower bounds for such sums are a job
+for Minkowski.
+\end{testbed}
+
+\arch{c1cs-08}\level{$\star$} Find the maximum of $3\sqrt{x-1}+4\sqrt{5-x}$ for $1\le x\le5$, and where it is attained.
+
+\arch{c1cs-09}\level{$\star\star$} Let $x,y,z\in[0,1]$. Prove that $\sqrt{xyz}+\sqrt{(1-x)(1-y)(1-z)}\le1$, and find all cases
+of equality.
+
+\begin{pattern}{Read it backwards: trap one variable}{c1cs-reverse}
+\Signal Both $\sum x_i$ and $\sum x_i^2$ are fixed (or $\sum x_i$ and $\sum_{i<j}x_ix_j$, which is the same), and the
+extreme value of one variable is asked for, or a system with fewer equations than unknowns must be solved.
+\Move Isolate the variable of interest and apply $\big(\sum_{\text{others}}x_i\big)^2\le(n-1)\sum_{\text{others}}x_i^2$ to the
+rest. Substituting the fixed sums gives a quadratic inequality in the isolated variable.
+\Why Cauchy--Schwarz with the all-ones vector says that the others cannot be less spread out than ``all equal''; so the
+extreme value of one variable occurs when all the others coincide.
+\Breaks If the constraints involve products or higher powers, or if the variables are confined to a box (then extremes
+sit at the boundary, Section~\ref{sec:c2-box}). The general statement is Samuelson's inequality,
+Example~\ref{ex:c4-samuelson}.
+\end{pattern}
+
+\begin{testbed}{The range of one root}{c1cs-10}
+\level{$\star\star$} Real numbers $x,y,z$ satisfy $x+y+z=5$ and $xy+yz+zx=3$. Find the largest and smallest possible values
+of $z$.
+\tcblower
+\emph{Signal spotted.} Two symmetric equations in three unknowns: the elementary symmetric functions $e_1,e_2$ are fixed,
+hence so is $\sum x^2=e_1^2-2e_2=19$. One variable is asked for.
+\par\emph{Equality case.} At an extreme value of $z$ the other two should be equal.
+\par\emph{The move.} Isolate $z$: $x+y=5-z$ and $x^2+y^2=19-z^2$. Cauchy--Schwarz, $(x+y)^2\le2(x^2+y^2)$, gives
+\[(5-z)^2\le2(19-z^2)\iff3z^2-10z-13\le0\iff(3z-13)(z+1)\le0 .\]
+So $-1\le z\le\frac{13}3$.
+\par\emph{Check.} $z=\frac{13}3$ with $x=y=\frac13$: the sum is $5$ and $xy+z(x+y)=\frac19+\frac{26}9=3$. $z=-1$ with $x=y=3$: the
+sum is $5$ and $9-6=3$. Both ends are attained, exactly when $x=y$.
+\par\emph{Variations.} With $n$ variables the factor $2$ becomes $n-1$, and every $x_i$ lies within
+$\frac1n\sqrt{(n-1)(nQ-S^2)}$ of the mean $\frac Sn$, where $S=\sum x_i$, $Q=\sum x_i^2$ (Example~\ref{ex:c4-samuelson};
+\exref{e2-14} is the case $n=5$). If instead $xyz$ is
+fixed together with $e_1$, the pattern does not apply; use the discriminant of the cubic.
+\end{testbed}
+
+\arch{c1cs-11}\level{$\star$} Find all real triples $(x,y,z)$ with $x+y+z=3$ and $x^2+y^2+z^2=3$.
+
+\arch{c1cs-12}\level{$\star\star$} A rectangular box has total edge length $24$ and total surface area $22$. Find the longest
+possible edge.
+
+\begin{pattern}{Upper bounds for fractions: complement or split the denominator}{c1cs-upper}
+\Signal A sum of fractions bounded \emph{above}. Engel's form only gives lower bounds, so it cannot be applied as it stands.
+\Move Either (a) write each fraction as a constant minus a complementary fraction and bound the complements \emph{below}
+by Engel; or (b) bound each denominator below by Cauchy--Schwarz, for example $\frac1{x+y}\le\frac14\big(\frac1x+\frac1y\big)$
+or $\sqrt{(x+y)(x+z)}\ge\sqrt{xz}+\sqrt{xy}$, choosing the split so that the resulting pieces add up to something simple.
+\Why An upper bound on a fraction is a lower bound on its complement or on its denominator, and both are
+Cauchy--Schwarz-shaped. Choosing the split so that the pieces regroup is what makes the final sum telescope.
+\Breaks If the complement is negative for some values, or the split pieces do not regroup into a closed form, the
+bound is lossy or false; then try SOS or the tangent line trick (Section~\ref{sec:calculus}).
+\end{pattern}
+
+\begin{testbed}{Complement, then Engel}{c1cs-13}
+\level{$\star\star$} For $a,b,c>0$ prove that $\dfrac a{2a+b}+\dfrac b{2b+c}+\dfrac c{2c+a}\le1$.
+\tcblower
+\emph{Signal spotted.} Fractions bounded above.
+\par\emph{Equality case.} $a=b=c$, each term $\frac13$.
+\par\emph{The move.} $\frac a{2a+b}=\frac12-\frac b{2(2a+b)}$, so the claim is equivalent to
+$\frac b{2a+b}+\frac c{2b+c}+\frac a{2c+a}\ge1$, a lower bound. Put squares on top (Pattern~\ref{pat:c1cs-engel}):
+\[\sum\frac{b^2}{b^2+2ab}\ \ge\ \frac{(a+b+c)^2}{(a^2+b^2+c^2)+2(ab+bc+ca)}=1 .\]
+\par\emph{Check.} Engel is sharp iff $\frac b{b^2+2ab}=\frac1{2a+b}$ is the same for all terms: $2a+b=2b+c=2c+a$, which forces
+$a=b=c$. Equality iff $a=b=c$.
+\par\emph{Variations.} The companion lower bound $\sum\frac a{a+2b}\ge1$ needs no complement: Engel applies directly. For
+$\sum\frac a{a+b}$ there is no constant on either side to aim at (the sum lies strictly between $1$ and $2$), and the
+pattern gives only these trivial bounds.
+\end{testbed}
+
+\arch{c1cs-14}\level{$\star\star$} For $a,b,c>0$ prove that $\dfrac{ab}{a+b+2c}+\dfrac{bc}{b+c+2a}+\dfrac{ca}{c+a+2b}\le\dfrac{a+b+c}4$.
+
+\arch{c1cs-15}\level{$\star\star\star$} For $x,y,z>0$ prove that
+\[\frac{x}{x+\sqrt{(x+y)(x+z)}}+\frac{y}{y+\sqrt{(y+z)(y+x)}}+\frac{z}{z+\sqrt{(z+x)(z+y)}}\ \le\ 1 .\]
+
+\subsubsection*{Pattern drill}
+\arch{c1cs-16}\level{$\star\star$} Let $x,y>0$ with $x+2y=1$. Find the minimum of $\dfrac2x+\dfrac1y$.
+
+\arch{c1cs-17}\level{$\star$} For $a,b,c,d>0$ prove that
+$(a+b+c+d)\left(\dfrac1a+\dfrac1b+\dfrac4c+\dfrac{16}d\right)\ge64$, and find when equality holds.
+
+\arch{c1cs-18}\level{$\star$} For $a,b,c>0$ prove that
+$\Big(\dfrac a{b+c}\Big)^2+\Big(\dfrac b{c+a}\Big)^2+\Big(\dfrac c{a+b}\Big)^2\ge\dfrac34$.
+
+\arch{c1cs-19}\level{$\star\star$} Find the largest constant $k$ such that $a^2+b^2+c^2\ge k(ab+2bc)$ for all real $a,b,c$.
+
+\arch{c1cs-20}\level{$\star\star\star$} Prove that for all real $a,b,c,x,y,z$,
+\[ax+by+cz+\sqrt{(a^2+b^2+c^2)(x^2+y^2+z^2)}\ \ge\ \frac23\,(a+b+c)(x+y+z),\]
+and find when equality holds.

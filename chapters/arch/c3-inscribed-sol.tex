@@ -1,1 +1,97 @@
-% Archetypes for section c3-inscribed (solutions): to be written
+% Archetypes for section c3-inscribed (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c3-inscribed}: Two Triangles, One Inscribed in the Other}
+
+\asol{c3inscribed-02} Put the rectangle at $[0,p]\times[0,q]$ with $K=(k,0)$, $L=(p,l)$, $M=(m,q)$, $N=(0,n)$. Reflecting the sides of $KLMN$ so that
+all horizontal and vertical displacements become positive (that is, unfolding the rectangle in its sides) lays the four sides end to end. Their
+horizontal displacements are $(p-k)+(p-m)+m+k=2p$ and their vertical ones $l+(q-l)+(q-n)+n=2q$, so by Minkowski (the straight segment is shortest)
+\[ KL+LM+MN+NK=\sum\sqrt{\Delta x_i^2+\Delta y_i^2}\ \ge\ \sqrt{\Big(\sum|\Delta x_i|\Big)^2+\Big(\sum|\Delta y_i|\Big)^2}=2\sqrt{p^2+q^2}. \]
+Equality holds iff the four vectors $(|\Delta x_i|,|\Delta y_i|)$ are parallel, i.e.\ every side of $KLMN$ is parallel to a diagonal of the rectangle:
+for each $k\in(0,p)$ there is exactly one such quadrilateral, a parallelogram (a closed billiard path).
+\Lesson{Reflection in the sides of a rectangle is the same as taking absolute values of the displacements; the unfolded path is then compared with one straight segment (Pattern~\ref{pat:c3inscribed-reflect}).}
+
+\asol{c3inscribed-03} \emph{Signal:} sums of square roots of sums of squares are lengths. With $X=(x,0)$, the terms are $XU$ and $XV$ for $U=(0,1)$,
+$V=(3,2)$, two points on the same side of the $x$-axis. Reflect $U$ to $U'=(0,-1)$: $XU+XV=XU'+XV\ge U'V=\sqrt{9+9}=3\sqrt2$. Equality iff $X$ is on
+segment $U'V$, which meets the axis at $x=1$; indeed $\sqrt2+\sqrt8=3\sqrt2$.
+\Lesson{An algebraic sum of distances to two fixed points from a point on a line is a mirror problem; reflect one point across the line before estimating.}
+
+\asol{c3inscribed-05} $DEF$ is the pedal triangle of $I$, so $EF=AI\sin A=\frac{r}{\sin(A/2)}\cdot2\sin\frac A2\cos\frac A2=2r\cos\frac A2$. Since cosine is
+concave on $(0,\frac\pi2)$, Jensen gives $\sum\cos\frac A2\le3\cos\frac\pi6=\frac{3\sqrt3}2$, so $DE+EF+FD\le3\sqrt3\,r$, and $3\sqrt3\,r\le s$ by
+Theorem~\ref{thm:sbounds}. Equality in both iff the triangle is equilateral.
+\Lesson{Recognise named inscribed triangles as pedal triangles of named points; the pedal formula then turns their sides into one-variable trigonometric functions of the angles.}
+
+\asol{c3inscribed-06} The quadrilateral $AFPE$ has right angles at $E,F$, so $\angle EPF=180^\circ-A$ and
+\[ EF^2=p_b^2+p_c^2+2p_bp_c\cos A=(p_b+p_c)^2\cos^2\tfrac A2+(p_b-p_c)^2\sin^2\tfrac A2\ \ge\ (p_b+p_c)^2\cos^2\tfrac A2. \]
+With $EF=PA\sin A$ this gives $PA\ge\frac{(p_b+p_c)\cos(A/2)}{\sin A}=\frac{p_b+p_c}{2\sin(A/2)}$. Equality iff $p_b=p_c$, i.e.\ $P$ lies on the bisector of
+angle $A$ (at $P=I$ it is $AI=\frac{r}{\sin(A/2)}$).
+\Lesson{The two expressions for a pedal side, one through $PA$ and one through $p_b,p_c$, give an inequality between distances to vertices and to sides for free (Pattern~\ref{pat:c3inscribed-pedal}).}
+
+\asol{c3inscribed-08} Let $X=uvw$ and $Y=(1-u)(1-v)(1-w)$. Then $\frac{[DEF]}\Delta=X+Y$ and $\frac{[AFE][BDF][CED]}{\Delta^3}=w(1-v)\,u(1-w)\,v(1-u)=XY$, so
+\[ [DEF]^2\Delta-4[AFE][BDF][CED]=\Delta^3\big((X+Y)^2-4XY\big)=\Delta^3(X-Y)^2. \]
+It vanishes iff $X=Y$, which by Ceva's theorem (and its converse) means that $AD,BE,CF$ are concurrent.
+\Lesson{When an inequality is AM--GM on two terms, its equality case $X=Y$ is a geometric condition; here it is Ceva's.}
+
+\asol{c3inscribed-09} \emph{Signal:} concurrent cevians (through $I$). By the bisector theorem $u=\frac{BD}{BC}=\frac{c}{b+c}$, $v=\frac a{c+a}$, $w=\frac b{a+b}$. By
+\aref{c3inscribed-07}, $\frac{[DEF]}\Delta=2uvw=\frac{2abc}{(a+b)(b+c)(c+a)}$, and this is $\le\frac14$ iff $(a+b)(b+c)(c+a)\ge8abc$, which is AM--GM on each
+factor. Equality iff $a=b=c$.
+\Lesson{Once the concurrency point is named, the bound of Pattern~\ref{pat:c3inscribed-ceva} turns into an algebraic inequality in the sides, often a familiar one.}
+
+\asol{c3inscribed-10} $\frac{[DEF]}\Delta=1-(u+v+w)+(uv+vw+wu)=uv+vw+wu\le\frac{(u+v+w)^2}3=\frac13$. Equality iff $u=v=w=\frac13$. (With $u+v+w=\frac32$ the same
+computation gives $-\frac12+\frac34=\frac14$, Exercise~\exref{e3-34}.)
+\Lesson{A linear constraint on the ratios removes the linear part of the area polynomial; what remains is a symmetric quadratic bounded by $\frac13(\sum u)^2$.}
+
+\asol{c3inscribed-12} Write $u=\alpha+(1-2\alpha)p$, $v=\alpha+(1-2\alpha)q$, $w=\alpha+(1-2\alpha)r$ with $p,q,r\in[0,1]$. Expanding $f=\frac{[DEF]}\Delta$,
+\begin{align*}
+f-\alpha(1-\alpha)&=(1-2\alpha)^2\big[(1-p)(1-q)(1-r)+pqr\big],\\
+(1-3\alpha+3\alpha^2)-f&=(1-2\alpha)^2\big[p(1-q)+q(1-r)+r(1-p)\big].
+\end{align*}
+Both brackets are non-negative, which proves the bounds; equality cases are as in \aref{c3inscribed-11}. The gap between the bounds is
+$(1-3\alpha+3\alpha^2)-\alpha(1-\alpha)=(1-2\alpha)^2\to0$, and both tend to $\frac14$.
+\Lesson{For a multi-affine target, parametrise each interval from $0$ to $1$; the target minus its corner value then factors into products of $p$'s and $(1-p)$'s whose signs are visible (Pattern~\ref{pat:c3inscribed-ends}).}
+
+\asol{c3inscribed-13} \emph{Signal:} squared lengths, each point on a segment. With $D=B+u(C-B)$ and $E,F$ fixed, $DE^2+FD^2$ is a quadratic in $u$ with
+leading coefficient $2a^2>0$, so the target is strictly convex in $u$, and likewise in $v$ and $w$. A maximum therefore occurs only with each of
+$D,E,F$ at an end of its side. The eight corners give: $a^2+b^2+c^2$ for $(D,E,F)=(B,C,A)$ or $(C,A,B)$; $2a^2$ for $(B,C,B)$ and $(C,C,B)$;
+$2b^2$ for $(C,C,A)$ and $(C,A,A)$; $2c^2$ for $(B,A,A)$ and $(B,A,B)$. This proves the bound, and the maximum is attained exactly at the corners
+of largest value. Since $2a^2>a^2+b^2+c^2$ iff $a^2>b^2+c^2$, the maximum is $a^2+b^2+c^2$, attained by the genuine triangle $DEF=ABC$, iff no angle
+is obtuse; for an obtuse angle at $A$ it is $2a^2$, attained only by degenerate configurations (in a right triangle both kinds occur).
+\Lesson{Convexity in each position sends the maximum to the corners, but the corners include degenerate triangles; an obtuse angle is exactly what makes a degenerate corner win.}
+
+\asol{c3inscribed-14} \emph{Signal:} least perimeter of an inscribed triangle in an acute triangle: Fagnano. The minimum is the orthic triangle's
+perimeter $\frac{2\Delta}R$, with $\Delta=\frac{\sqrt3}4$ and $R=\frac1{\sqrt3}$: $\frac{2\Delta}R=\frac32$. In the equilateral triangle the feet of the altitudes are the
+midpoints, so equality holds iff $D,E,F$ are the midpoints.
+\Lesson{Recognition first: a least-perimeter question about an acute triangle is Fagnano's theorem, whatever else the statement contains.}
+
+\asol{c3inscribed-15} \emph{Signal:} a pedal triangle and a point free in a region. By the pedal formula $DE+EF+FD=\frac1{2R}(a\,PA+b\,PB+c\,PC)$, a
+convex function of $P$. Along any line not through $A$, $PA$ is strictly convex; every line meets at most two vertices, so the sum is strictly convex
+along every segment that is not part of a side, and along a side it is strictly convex because of the third vertex. Hence the maximum over the
+closed triangle is attained only at vertices. At $P=A$ the feet are $A,A$ and the foot of the altitude, and the value is $\frac{bc+cb}{2R}=\frac{bc}R=2h_a$.
+So the bound is $2\max(h_a,h_b,h_c)$, attained only at a vertex with the longest altitude.
+\Lesson{Pedal translation turns a pedal perimeter into a weighted sum of distances, and a convex function of a point is largest at a vertex (Pattern~\ref{pat:c3inscribed-ends} for a point instead of three ratios).}
+
+\asol{c3inscribed-16} \emph{Signal:} the three cevians to the excircle touch points pass through the Nagel point, so Pattern~\ref{pat:c3inscribed-ceva}
+applies. The tangent lengths give $BD=s-c$, $CE=s-a$, $AF=s-b$, so with Ravi variables $u=\frac za$, $v=\frac xb$, $w=\frac yc$ and
+$1-u=\frac ya$, $1-v=\frac zb$, $1-w=\frac xc$; Ceva holds visibly. Then
+\[ \frac{[DEF]}\Delta=2uvw=\frac{2xyz}{abc}=\frac{2r^2s}{4Rrs}=\frac r{2R}\le\frac14 \]
+by Euler. Equality iff equilateral. The contact triangle has the same value (Example~\ref{ex:c3-contact}) because its ratios are the
+complements $1-u,1-v,1-w$.
+\Lesson{Before computing an area, ask whether the cevians are concurrent; if so the area is $2uvw\,\Delta$ and the rest is one product.}
+
+\asol{c3inscribed-17} \emph{Signal:} squared lengths depending on one common ratio; convex, so the minimum is inside. With $\vec a=C-B$, $\vec b=A-C$,
+$\vec c=B-A$ (sum $0$), $E-D=(1-t)\vec a+t\vec b$, so
+\[ \sum DE^2=\big((1-t)^2+t^2\big)\sum a^2+2t(1-t)\sum\vec a\cdot\vec b,\qquad \sum\vec a\cdot\vec b=\tfrac12\Big(\big|\textstyle\sum\vec a\big|^2-\sum a^2\Big)=-\tfrac12\sum a^2. \]
+Hence $\sum DE^2=(1-3t+3t^2)\sum a^2$, and $1-3t+3t^2=\frac14+3(t-\frac12)^2\ge\frac14$. Equality iff $t=\frac12$, the medial triangle.
+\Lesson{Convex dependence sends maxima to the ends but minima to a critical point; know which of the two the question asks for before pushing points to the corners.}
+
+\asol{c3inscribed-18} \emph{Signal:} Fagnano's question with an obtuse angle, the case excluded by the theorem. The orthic triangle is not inscribed: since
+$A>90^\circ$, the feet of the altitudes from $B$ and $C$ lie on the extensions of $CA$ and $BA$ beyond $A$. (The tempting answer $\frac{2\Delta}R=2h_a\sin A$
+is even smaller than the true infimum found below.)
+
+Fix $D$ on $BC$ and reflect it in $AB$ and $AC$ to $D_1,D_2$, so the perimeter is the length of the broken line $D_1FED_2$. Measure polar angles
+about $A$ from ray $AB$ towards $AC$; with $\varphi=\angle BAD$, the points $D_1,F,E,D_2$ have angles $-\varphi,0,A,2A-\varphi$. Each segment of the
+broken line spans less than $180^\circ$ and avoids $A$ (as $E,F\ne A$), so the polar angle runs continuously from $-\varphi$ to $2A-\varphi$ along it, and
+some point $X$ of the line has angle $A-\varphi$. Then $\angle D_1AX=\angle XAD_2=A>90^\circ$, so in triangles $D_1AX$ and $XAD_2$ the sides opposite these
+angles are the longest:
+\[ DE+EF+FD\ \ge\ D_1X+XD_2\ >\ AD_1+AD_2=2AD\ \ge\ 2h_a. \]
+So every inscribed triangle has perimeter greater than $2h_a$. Conversely, take $D$ the foot of the altitude from $A$ (inside $BC$, since $B,C$ are
+acute) and $E,F\to A$: the perimeter tends to $AD+0+DA=2h_a$. The infimum is $2h_a$, and it is not attained.
+\Lesson{A reflection argument needs the straightened segment to meet the mirrors; when an angle is obtuse it does not, the extremal object degenerates, and the infimum must be found by a separate lower bound (Pattern~\ref{pat:c3inscribed-reflect}).}

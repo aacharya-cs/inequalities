@@ -1,1 +1,162 @@
-% Archetypes for section c4-poly (solutions): to be written
+% Archetypes for section c4-poly (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c4-poly}: Polynomials and their roots}
+
+\asol{c4poly-02} Let the roots be $r_1,\dots,r_4>0$. By Vieta $e_3=\sum r_jr_kr_l=32$ and $e_4=r_1r_2r_3r_4=16$. The
+four triple products have sum $32$ and product $e_4^3=16^3$, so their arithmetic mean is $8$ and their geometric mean is
+$(16^3)^{1/4}=8$. AM--GM is an equality, so all triple products are equal. The triple product that omits $r_i$ is
+$\frac{16}{r_i}$, so all $r_i$ are equal, $r_i^4=16$ and $r_i=2$. Hence the polynomial is
+$(x-2)^4=x^4-8x^3+24x^2-32x+16$: $a=-8$, $b=24$.
+\Lesson{When the given coefficients sit at the bottom of the polynomial, apply Pattern~\ref{pat:c4poly-pin} to the
+$(n-1)$-fold products, or equivalently to the reciprocals of the roots.}
+
+\asol{c4poly-03} The constant term is $1$, so $0$ is not a root, and $t$ is a root of the reversed polynomial
+$Q(x)=x^4P(1/x)=x^4-4x^3+6x^2+ax+1$ exactly when $\frac1t$ is a root of $P$. So $P$ has four real roots iff $Q$ does.
+For the roots $t_i$ of $Q$: $\sum t_i=4$ and $\sum_{i<j}t_it_j=6$, so $\sum t_i^2=16-12=4$ and
+\[\sum_{i=1}^4(t_i-1)^2=4-8+4=0 .\]
+Hence all $t_i=1$, $Q=(x-1)^4$ and $a=-4$. Conversely $a=-4$ gives $P=(x-1)^4$. The only value is $a=-4$. AM--GM was not
+available here (the roots are only known to be real); QM--AM is.
+\Lesson{Read a polynomial from the other end when the known coefficients are the low ones: the reversed polynomial has
+reciprocal roots and keeps real-rootedness.}
+
+\asol{c4poly-04} Multiplying by $-1$ if necessary, let $P(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_0$ with every $a_i=\pm1$ and real
+roots $r_1,\dots,r_n$. For $n\ge2$,
+\[\sum r_i^2=a_{n-1}^2-2a_{n-2}=1-2a_{n-2}\le3,\qquad \prod r_i^2=a_0^2=1 .\]
+The squares are non-negative, so AM--GM applies to them whatever the signs of the roots:
+$\sum r_i^2\ge n\left(\prod r_i^2\right)^{1/n}=n$. Hence $n\le3$.
+
+If $n=3$, equality holds throughout: $a_1=-1$ and all $r_i^2=1$, so the roots are $\pm1$. The candidates
+$(x-1)^j(x+1)^{3-j}$ give $x^3+3x^2+3x+1$, $x^3+x^2-x-1$, $x^3-x^2-x+1$, $x^3-3x^2+3x-1$, and only the middle two have
+coefficients $\pm1$. If $n=2$, $x^2+bx+c$ has real roots iff $b^2\ge4c$, i.e.\ $c=-1$: $x^2\pm x-1$. If $n=1$, $x\pm1$.
+The polynomials are therefore
+\[\pm(x\pm1),\qquad \pm(x^2\pm x-1),\qquad \pm(x^3+x^2-x-1),\qquad \pm(x^3-x^2-x+1).\]
+The degree bound $3$ is attained, and only by the equality case of AM--GM.
+\Lesson{When roots may be negative, apply AM--GM to their squares: both $\sum r_i^2$ and $\prod r_i^2$ are read off the
+coefficients, and the equality case pins $|r_i|$.}
+
+\asol{c4poly-06} By Vieta $\sum r_i=5$ and $\sum r_i^2=25-2\cdot5=15$. \emph{Largest root.} Isolate it
+(Pattern~\ref{pat:c4poly-spread}): QM--AM on the other four gives $15-r^2\ge\frac{(5-r)^2}4$, i.e.\
+$5r^2-10r-35\le0$, i.e.\ $r^2-2r-7\le0$, so $r\le1+2\sqrt2$. At $r=1+2\sqrt2$ the other four roots equal
+$\frac{5-r}4=1-\frac{\sqrt2}2>0$, so the extreme configuration is admissible: the largest possible root is $1+2\sqrt2$,
+attained only for the roots $\big(1+2\sqrt2,\,1-\frac{\sqrt2}2,\dots,1-\frac{\sqrt2}2\big)$.
+
+\emph{Smallest root.} The same computation gives $r\ge1-2\sqrt2$, but there the other roots would be
+$1+\frac{\sqrt2}2$ and $r<0$ is not allowed: the positivity constraint is active. Every root is $\ge0$, and $0$ is
+attained: take the roots $0$, $t$, $s$, $s$, $s$ with $t+3s=5$, $t^2+3s^2=15$, i.e.\ $t=\frac54+\frac{\sqrt{105}}4$,
+$s=\frac54-\frac{\sqrt{105}}{12}>0$. Any five non-negative numbers with sum $5$ and sum of squares $15$ are the roots of a
+polynomial of the given form, so the smallest possible root is $0$.
+\Lesson{After isolating a root, check that the extreme configuration respects every side condition; if it does not, the
+side condition is active and the extreme sits on its boundary.}
+
+\asol{c4poly-07} The roots satisfy $\sum r_i=0$ and $\sum r_i^2=0-2a_{n-2}=n$.
+
+\emph{Upper bound.} $(M-m)^2\le2(M^2+m^2)\le2\sum r_i^2=2n$. Equality needs $M=-m$ and every other root $0$, so
+$M^2=\frac n2$ and $P(x)=x^{n-2}\left(x^2-\frac n2\right)$, which indeed has $a_{n-1}=0$ and $a_{n-2}=-\frac n2$.
+
+\emph{Lower bound.} Every root lies in $[m,M]$, so $\sum_i(M-r_i)(r_i-m)\ge0$. Expanding,
+\[-\sum r_i^2+(M+m)\sum r_i-nMm\ge0\quad\Longrightarrow\quad -n-nMm\ge0\quad\Longrightarrow\quad Mm\le-1 .\]
+Then $(M-m)^2=(M+m)^2-4Mm\ge4$, so $M-m\ge2$. Equality needs $M+m=0$, $Mm=-1$, and every root at $M$ or $m$: all roots
+are $\pm1$, and $\sum r_i=0$ forces $n$ even and $P(x)=(x^2-1)^{n/2}$. For odd $n$ the lower bound is strict.
+\Lesson{For an upper bound on a gap, set the two extreme roots against zeros; for a lower bound, use that every root lies
+between the extremes, $\sum(M-r)(r-m)\ge0$.}
+
+\asol{c4poly-09} For $x\ge0$ every term is positive, so the roots are negative: $-s_1,\dots,-s_n$ with $s_i>0$
+(Pattern~\ref{pat:c4poly-factor}), and $P(x)=a_n\prod(x+s_i)$. Then
+\[\frac{a_{n-1}}{a_n}=\sum s_i,\qquad\frac{a_1}{a_n}=\prod s_i\cdot\sum\frac1{s_i},\qquad\frac{a_0}{a_n}=\prod s_i,\]
+so $\frac{a_{n-1}a_1}{a_na_0}=\sum s_i\cdot\sum\frac1{s_i}\ge n^2$ by Cauchy--Schwarz. Equality iff all $s_i$ are equal,
+i.e.\ $P(x)=a_n(x+s)^n$. Real-rootedness is essential: $x^3+x^2+x+1=(x+1)(x^2+1)$ has $a_2a_1=1<9=9a_3a_0$.
+\Lesson{Positive coefficients plus real roots means negative roots: substitute $r_i=-s_i$, and the coefficients at the
+two ends become $\sum s_i$ and $\prod s_i\sum\frac1{s_i}$, ready for AM--HM.}
+
+\asol{c4poly-10} \emph{Factor route.} $P(x)=c\prod(x+s_i)$ with $c>0$, $s_i\ge0$. For each factor
+\[(x+s)(y+s)-\big(\sqrt{xy}+s\big)^2=s\big(\sqrt x-\sqrt y\big)^2\ge0,\]
+and all factors are positive for $x,y>0$; multiplying gives the claim. Equality iff
+$s_i(\sqrt x-\sqrt y)^2=0$ for all $i$: iff $x=y$ or all $s_i=0$ (that is, $P=cx^n$).
+
+\emph{Coefficient route.} With $P(x)=\sum a_kx^k$, Cauchy--Schwarz on the vectors $\big(\sqrt{a_kx^k}\big)$ and
+$\big(\sqrt{a_ky^k}\big)$ gives $P(x)P(y)\ge\big(\sum a_k(\sqrt{xy})^k\big)^2$, for \emph{every} polynomial with
+non-negative coefficients, real roots or not. Equality again needs $x=y$ or a single non-zero coefficient.
+\Lesson{Before factoring, ask whether the real roots are really needed: an inequality that is multiplicative in the
+variable often follows from Cauchy--Schwarz on the coefficients alone.}
+
+\asol{c4poly-11} Write $P(x)=\prod_{i=1}^n(x+s_i)$ with $s_i\ge0$ (Pattern~\ref{pat:c4poly-factor}); then $a=\sum s_i$
+and, for $x>0$, $P(x)>0$ and
+\[\frac{P'(x)}{P(x)}=\sum_{i=1}^n\frac1{x+s_i},\qquad \sum_{i=1}^n(x+s_i)=nx+a .\]
+By Cauchy--Schwarz (AM--HM), $\sum\frac1{x+s_i}\cdot\sum(x+s_i)\ge n^2$; multiplying by $P(x)>0$ gives
+$(nx+a)P'(x)\ge n^2P(x)$. Equality iff all $x+s_i$ are equal, i.e.\ $P(x)=(x+s)^n$, and then it holds for every $x$.
+Letting $x\to0^+$ recovers $a\,a_1\ge n^2a_0$, the case $a_n=1$ of \aref{c4poly-09}.
+\Lesson{The logarithmic derivative of a real-rooted polynomial is the sum of the reciprocals of its factors, so AM--HM
+applies to it directly.}
+
+\asol{c4poly-13} If $|z|\le1$: $|z^3+2z^2+3z|\le1+2+3=6<10$, so $z^3+2z^2+3z\ne-10$. If $|z|\ge4$:
+\[2|z|^2+3|z|+10\le|z|^3\left(\tfrac24+\tfrac3{16}+\tfrac{10}{64}\right)=\tfrac{54}{64}|z|^3<|z|^3,\]
+so the leading term dominates. Hence $1<|z|<4$ for every root (the roots have moduli about $2.45$, $2.02$, $2.02$).
+For the second polynomial, $w^3\big(w^{-3}+2w^{-2}+3w^{-1}+10\big)=10w^3+3w^2+2w+1$, and $w=0$ is not a root; so $w$
+is a root iff $\frac1w$ is a root of the first, and $1<\frac1{|w|}<4$.
+\Lesson{The constant term dominates near the origin and the leading term far out (Pattern~\ref{pat:c4poly-dominant});
+reversing the polynomial swaps the two regions.}
+
+\asol{c4poly-14} $M>0$ because not all $a_i$ vanish, and $|a_{n-k}|\le M^k$ for each $k$. If $|z|\ge2M$ then
+$M\le\frac{|z|}2$ and
+\[\sum_{k=1}^n|a_{n-k}||z|^{n-k}\le\sum_{k=1}^nM^k|z|^{n-k}\le|z|^n\sum_{k=1}^n2^{-k}=(1-2^{-n})|z|^n<|z|^n ,\]
+so $z^n$ dominates and $P(z)\ne0$. Thus every root has $|z|<2M$. The constant $2$ is best possible as $n$ grows: for
+$z^n-z^{n-1}-\cdots-z-1$ we have $M=1$ and the positive root tends to $2$ (it is about $1.9999995$ for $n=21$).
+\Lesson{When the coefficients have no common size, give the $k$-th coefficient the weight $M^k$; the triangle inequality
+then compares the polynomial with a geometric series.}
+
+\asol{c4poly-15} Let $P(z)=a_0+a_1z+\cdots+a_nz^n$ and multiply by $1-z$:
+\[(1-z)P(z)=a_0-\sum_{k=1}^n(a_{k-1}-a_k)z^k-a_nz^{n+1}.\]
+The coefficients $a_{k-1}-a_k$ and $a_n$ are non-negative and add up to $a_0$. If $|z|<1$, then
+\[\Big|\sum_{k=1}^n(a_{k-1}-a_k)z^k+a_nz^{n+1}\Big|\le\sum_{k=1}^n(a_{k-1}-a_k)|z|^k+a_n|z|^{n+1}<a_0,\]
+the last step strict because $a_n>0$ and $|z|^{n+1}<1$. So $(1-z)P(z)\ne0$, and $P(z)\ne0$. Every root has $|z|\ge1$.
+The bound is sharp: with all $a_k=1$, $P(z)=\frac{1-z^{n+1}}{1-z}$, whose roots are the $(n+1)$-th roots of unity other
+than $1$, all of modulus $1$. For increasing coefficients, the reversed polynomial $z^nP(1/z)=a_n+a_{n-1}z+\cdots+a_0z^n$
+has decreasing coefficients, so its roots satisfy $|z|\ge1$, and the roots of $P$ (their reciprocals) satisfy $|z|\le1$.
+\Lesson{When the coefficients are comparable and monotone, multiply by $1-z$: the differences become the small terms and
+the constant term dominates them (Pattern~\ref{pat:c4poly-dominant}).}
+
+\asol{c4poly-16} \emph{Signal:} a known root and real roots: divide it out and test the quotient. Write
+$P(x)=(x-3)Q(x)$, where $Q$ has three real roots $r_1,r_2,r_3$. Comparing coefficients, $3+\sum r_i=4$, so
+$\sum r_i=1$, and $b=3\sum r_i+\sum_{i<j}r_ir_j=3+\sum_{i<j}r_ir_j$. For real numbers,
+$\sum_{i<j}r_ir_j\le\frac13\left(\sum r_i\right)^2=\frac13$ (QM--AM, Pattern~\ref{pat:c4poly-pin}), so
+$b\le\frac{10}3$, with equality iff $r_1=r_2=r_3=\frac13$, i.e.\ $P(x)=(x-3)\left(x-\frac13\right)^3$.
+\Lesson{A known root reduces the degree; the quotient keeps real-rootedness, and the mean inequalities apply to it.}
+
+\asol{c4poly-17} \emph{Signal:} ``a non-real root whatever the lower coefficients'': only $e_1$ and $e_2$ are known, so
+test $\sum r_i^2$. If all roots were real, $\sum r_i^2=e_1^2-2e_2=(-1)^2-2\cdot1=-1<0$, which is impossible. Hence a
+non-real root exists for every $c,d$. (No equality case arises: the test fails by a margin.)
+\Lesson{The first thing to compute for a real-rootedness question is $a_{n-1}^2-2a_{n-2}$: it must be non-negative, and in
+fact at least $\frac{a_{n-1}^2}{n}$.}
+
+\asol{c4poly-18} \emph{Signal and the decoy.} Sum of roots $6$ and product $8$ give arithmetic and geometric means both
+equal to $2$, and AM--GM ``forces'' all roots to be $2$ and $b=12$. But AM--GM needs positive roots, and the roots are
+only known to be real: $-1,-1,8$ have sum $6$ and product $8$, giving $x^3-6x^2-15x-8=(x+1)^2(x-8)$ and $b=-15$.
+
+\emph{Proper solution.} The product of the roots is $8>0$, so either all three roots are positive or exactly two are
+negative. If all are positive, AM--GM is legitimate: all equal $2$, and $b=12$. Otherwise let $t>0$ be the positive root
+and $u,v<0$ the others: $u+v=6-t<0$ and $uv=\frac8t$. Such real $u,v$ exist iff $(6-t)^2\ge\frac{32}t$, i.e.
+\[t^3-12t^2+36t-32=(t-8)(t-2)^2\ge0\iff t\ge8\quad(\text{as }t>6),\]
+and then both are automatically negative. Now $b=uv+t(u+v)=g(t)=\frac8t+6t-t^2$, and
+$g'(t)=-\frac8{t^2}+6-2t<0$ for $t\ge8$, with $g(8)=-15$ and $g(t)\to-\infty$. By continuity $b$ takes every value in
+$(-\infty,-15]$. Hence
+\[b=12\quad\text{or}\quad b\le-15 .\]
+(The discriminant of the cubic is $-4(b-12)^2(b+15)$, which confirms this.)
+\Lesson{AM--GM on roots needs a proof of positivity first; for real roots, split by the signs that the product and the
+sum allow, and treat each sign pattern separately.}
+
+\asol{c4poly-19} \emph{Signal:} a region near the origin, and the constant term $1$ is the largest term there
+(Pattern~\ref{pat:c4poly-dominant}). For $|z|=r\le\ln2$,
+\[\Big|z+\frac{z^2}{2!}+\cdots+\frac{z^n}{n!}\Big|\le\sum_{k=1}^n\frac{r^k}{k!}\le e^r-1\le1,\]
+and the middle inequality is strict when $r>0$ (the tail of the exponential series is positive), while for $z=0$ the
+polynomial equals $1$. So the sum of the other terms has modulus less than $1$, and no root lies in $|z|\le\ln2$.
+\Lesson{To keep roots away from the origin, compare the non-constant part with a series whose sum is known; the radius is
+where that sum reaches the constant term.}
+
+\asol{c4poly-20} \emph{Signal:} a combination of coefficients that is the real and imaginary part of $P(i)$, and real
+roots: factor over the roots (Pattern~\ref{pat:c4poly-factor}) at a complex point. Indeed
+$P(i)=1-ai-b+ci+1=(2-b)+(c-a)i$, so $(b-2)^2+(a-c)^2=|P(i)|^2$. With roots $r_1,\dots,r_4$,
+\[|P(i)|^2=\prod_{k=1}^4|i-r_k|^2=\prod_{k=1}^4(1+r_k^2)\ \ge\ \prod_{k=1}^4 2|r_k|=16\,|r_1r_2r_3r_4|=16,\]
+by AM--GM on $1$ and $r_k^2$ and since the product of the roots is the constant term $1$. Equality iff every $|r_k|=1$:
+the roots are $\pm1$ with product $1$, so $P$ is $(x-1)^4$, $(x+1)^4$ or $(x^2-1)^2$. Each indeed gives $16$
+(for instance $(x^2-1)^2$ has $a=c=0$, $b=-2$).
+\Lesson{A sum of two squares of coefficient combinations is often $|P(i)|^2$; for a real-rooted $P$ it factors as
+$\prod(1+r_k^2)$, and each factor yields to AM--GM.}

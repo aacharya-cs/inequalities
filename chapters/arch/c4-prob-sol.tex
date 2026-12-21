@@ -1,1 +1,129 @@
-% Archetypes for section c4-prob (solutions): to be written
+% Archetypes for section c4-prob (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c4-prob}: Expectation and Jensen's inequality}
+
+\asol{c4prob-02} Let $\mathbb P(I=i)=p_i$ and $X=\frac{q_I}{p_I}$, so $\mathbb EX=\sum_ip_i\frac{q_i}{p_i}=\sum q_i=1$. For the concave
+$\ln$, $\mathbb E\ln X\le\ln\mathbb EX=0$, that is $\sum p_i\ln\frac{q_i}{p_i}\le0$, which is the claim. Since $\ln$ is strictly
+concave, equality holds iff $X$ is constant; the constant is then $\mathbb EX=1$, so $q_i=p_i$ for all $i$.
+\Lesson{To compare two distributions, take the ratio $q/p$ as the random variable under $p$: its mean is $1$ for free
+(Pattern~\ref{pat:c4prob-asexp}).}
+
+\asol{c4prob-03} Let $\mathbb P(I=i)=p_i$ and $X=p_I$. Then $\mathbb EX=\sum p_i^2$ and $\mathbb E\ln X=\sum p_i\ln p_i=-H$. Jensen for
+the concave $\ln$ gives $-H\le\ln\sum p_i^2$, which is the claim. Equality iff $X$ is constant, i.e.\ all $p_i$ are equal:
+the uniform distribution, where both sides equal $\ln n$.
+\Lesson{The same weights can carry different random variables; choosing $X=p_I$ turns $\sum p_i^2$ into an expectation and
+links entropy to the collision probability.}
+
+\asol{c4prob-04} Put $q_i=2^{-\ell_i}$ and $S=\sum q_i\le1$. Under $\mathbb P(I=i)=p_i$ let $X=\frac{q_I}{p_I}$; then $\mathbb EX=S$
+and, for the concave $\log_2$,
+\[\sum_ip_i\Bigl(-\ell_i+\log_2\frac1{p_i}\Bigr)=\mathbb E\log_2X\le\log_2S\le0.\]
+Rearranged, $\sum p_i\ell_i\ge\sum p_i\log_2\frac1{p_i}$. Equality needs $X$ constant (so $q_i=cp_i$) and $S=1$ (so $c=1$), that is
+$p_i=2^{-\ell_i}$; conversely these give equality.
+\Lesson{A hypothesis $\sum2^{-\ell_i}\le1$ makes $2^{-\ell_i}$ a sub-probability; Gibbs' inequality (\aref{c4prob-02}) then works
+with a defect $\log_2S\le0$ that only helps.}
+
+\asol{c4prob-06} For $x\in[-1,2]$, $(x+1)(2-x)\ge0$, that is $x^2\le x+2$. Adding over $i$ gives $\sum x_i^2\le\sum x_i+2n=2n$.
+Equality iff every $x_i\in\{-1,2\}$. With $a$ values $2$ and $b$ values $-1$, $\sum x_i=0$ means $b=2a$, so equality is possible
+iff $3\mid n$, with $\frac n3$ of the $x_i$ equal to $2$ and the rest equal to $-1$. In general this argument gives
+$\operatorname{Var}X\le(b-\mathbb EX)(\mathbb EX-a)$ for $a\le X\le b$.
+\Lesson{For a variable trapped in $[a,b]$, average the pointwise inequality $(X-a)(b-X)\ge0$; it is a variance bound that uses
+the mean, not only the length of the interval.}
+
+\asol{c4prob-07} Let $F(x_1,\dots,x_n)=\sum_{i<j}(x_i-x_j)^2=n\sum x_i^2-\bigl(\sum x_i\bigr)^2$. As a function of one $x_i$, with the
+others fixed, $F$ is a quadratic with leading coefficient $n-1>0$, so it is strictly convex and its maximum on $[0,1]$ is
+attained only at an endpoint. Hence every maximiser of $F$ on $[0,1]^n$ has all coordinates in $\{0,1\}$. If $k$ of them equal
+$1$, then $F=k(n-k)\le\bigl\lfloor\frac{n^2}4\bigr\rfloor$, with equality iff $k=\lfloor\frac n2\rfloor$ or $k=\lceil\frac n2\rceil$. The bound
+$\operatorname{Var}\le\frac14$ alone (\pref{p30}) gives only $\frac{n^2}4$, which is not an integer when $n$ is odd.
+\Lesson{After $\sum_{i<j}(x_i-x_j)^2=n^2\operatorname{Var}$, the variance bound is sharp only when half the mass can sit at each
+end; for an odd number of equal weights, finish by convexity in each variable.}
+
+\asol{c4prob-08} Let $u_i=x_i-\bar x$ and $v_i=y_i-\bar y$ be the centred values. Expanding, $n\sum x_iy_i-\sum x_i\sum y_i=n\sum u_iv_i$,
+$n\sum x_i^2-(\sum x_i)^2=n\sum u_i^2$ and $n\sum y_i^2-(\sum y_i)^2=n\sum v_i^2$. The claim is $n^2(\sum u_iv_i)^2\le n^2\sum u_i^2\sum v_i^2$,
+which is Cauchy--Schwarz. Equality iff $(u_i)$ and $(v_i)$ are proportional, that is, all $x_i$ are equal or $y_i=\alpha x_i+\beta$
+for constants $\alpha,\beta$.
+\Lesson{Covariance is bounded by the product of standard deviations: centre first, then Cauchy--Schwarz; the correlation
+coefficient lies in $[-1,1]$.}
+
+\asol{c4prob-10} Let $X$ be the score of a random candidate, so $0\le X\le100$ and $\mathbb EX=60$. Markov for $X\ge0$:
+$\mathbb P(X\ge80)\le\frac{\mathbb EX}{80}=\frac34$. Markov for $100-X\ge0$, which has mean $40$:
+$\mathbb P(X\le20)=\mathbb P(100-X\ge80)\le\frac{40}{80}=\frac12$. The first is attained when $\frac34$ score $80$ and $\frac14$ score $0$;
+the second when half score $20$ and half score $100$.
+\Lesson{A two-sided bound on $X$ gives two Markov inequalities, one for $X-a$ and one for $b-X$; use the one whose tail is
+asked for.}
+
+\asol{c4prob-11} For $s\ge0$ and on the event $X-\mu\ge t$, we have $X-\mu+s\ge t+s>0$, so
+$\mathbf 1\{X-\mu\ge t\}\le\frac{(X-\mu+s)^2}{(t+s)^2}$ everywhere. Taking expectations,
+$\mathbb P(X-\mu\ge t)\le\frac{\sigma^2+s^2}{(t+s)^2}$. The choice $s=\frac{\sigma^2}t$ minimises the right side and gives
+\[\frac{\sigma^2+\sigma^4/t^2}{(t+\sigma^2/t)^2}=\frac{\sigma^2(t^2+\sigma^2)/t^2}{(t^2+\sigma^2)^2/t^2}=\frac{\sigma^2}{\sigma^2+t^2}.\]
+Equality: let $X-\mu$ equal $t$ with probability $\frac{\sigma^2}{\sigma^2+t^2}$ and $-\frac{\sigma^2}t$ with probability
+$\frac{t^2}{\sigma^2+t^2}$. Its mean is $0$, its variance is $\sigma^2$, and $\mathbb P(X-\mu\ge t)$ is the bound.
+\Lesson{A one-sided tail deserves a one-sided dominating function: shift before squaring, and optimise the shift
+(Pattern~\ref{pat:c4prob-tail}).}
+
+\asol{c4prob-13} Order the vertices uniformly at random and let $I$ be the set of vertices that come before all of their
+neighbours. Two adjacent vertices cannot both precede each other, so $I$ is independent. A vertex $v$ is in $I$ iff it is
+first among itself and its $d(v)$ neighbours, which has probability $\frac1{d(v)+1}$. By linearity
+$\mathbb E|I|=\sum_v\frac1{d(v)+1}$, so some ordering gives an independent set at least that large. The function $\frac1{x+1}$ is
+convex, so by Jensen at the mean degree $\frac{2e}n$, $\sum_v\frac1{d(v)+1}\ge\frac n{2e/n+1}=\frac{n^2}{n+2e}$. For $\frac nr$ disjoint copies
+of $K_r$: every degree is $r-1$, so both bounds equal $\frac nr$, and an independent set takes at most one vertex from each copy;
+so the largest independent set has exactly $\frac nr$ vertices.
+\Lesson{Pattern~\ref{pat:c4prob-method} produces a bound in terms of all the degrees; Jensen then compresses it into a bound in
+terms of the average degree alone.}
+
+\asol{c4prob-14} Orient each game independently, each way with probability $\frac12$. A fixed ordering of the $n$ players is a
+Hamiltonian path iff its $n-1$ consecutive games all go the right way, which has probability $2^{-(n-1)}$. By linearity the
+expected number of Hamiltonian paths is $\frac{n!}{2^{n-1}}$, so some tournament has at least that many.
+\Lesson{The probabilistic method needs no structure: when the count is a sum over $n!$ objects, one line of linearity
+replaces any construction.}
+
+\asol{c4prob-15} There are infinitely many primes $p\equiv2\pmod3$: if $p_1,\dots,p_r$ were all of them, $N=3p_1\cdots p_r-1\equiv2\pmod3$
+would have a prime factor $\equiv2\pmod3$ (not all its prime factors can be $\equiv1$, and $3\nmid N$), which is none of the $p_i$.
+Let $A$ be the set, choose such a prime $p=3k+2>2\max_{a\in A}|a|$, and let $C=\{k+1,\dots,2k+1\}$. Then $C$ is sum-free modulo
+$p$: a sum of two elements of $C$ lies in $[2k+2,4k+2]$, which modulo $p$ is $[2k+2,3k+1]\cup[0,k]$, disjoint from $C$. Choose
+$x\in\{1,\dots,p-1\}$ uniformly. For each $a\in A$, $a\not\equiv0\pmod p$, so $xa\bmod p$ is uniform on the non-zero residues and lies in
+$C$ with probability $\frac{k+1}{3k+1}>\frac13$. Hence $B_x=\{a\in A:xa\bmod p\in C\}$ has $\mathbb E|B_x|=\frac{(k+1)n}{3k+1}>\frac n3$, and
+some $x$ gives $|B_x|>\frac n3$. Finally $B_x$ is sum-free: $a+b=c$ in $B_x$ would give $xa+xb\equiv xc\pmod p$ with all three
+residues in $C$.
+\Lesson{Map the problem into a setting where a large good set is obvious (the middle third of $\mathbb Z_p$), then pull it back
+by a random dilation; linearity transfers the density.}
+
+\asol{c4prob-16} \emph{Signal:} two-sided bounds on $\mathbb Ef(X)$ for convex $f=\frac1x$ on a bounded interval: Jensen gives one
+side, the chord the other. \emph{Lower:} $\mathbb E\frac1X\ge\frac1{\mathbb EX}=\frac12$, with equality iff $X\equiv2$. \emph{Upper:} on
+$[1,3]$ the graph lies below the chord, $\frac1x\le\frac{4-x}3$, since $3x\bigl(\frac{4-x}3-\frac1x\bigr)=-(x-1)(x-3)\ge0$. Averaging,
+$\mathbb E\frac1X\le\frac{4-2}3=\frac23$, with equality iff $X\in\{1,3\}$, which with $\mathbb EX=2$ means each with probability $\frac12$.
+\Lesson{Jensen bounds $\mathbb Ef(X)$ on one side; on a bounded interval the chord bounds it on the other, with the extremal
+mass at the endpoints (the probabilistic face of Theorem~\ref{thm:c4-hh}).}
+
+\asol{c4prob-17} \emph{Signal:} $\mathbb Ef(X)$ against $f(\mathbb EX)$, so Jensen for $f(x)=x^3$ is tempting. This is the decoy:
+$x^3$ is convex only on $[0,\infty)$ and concave on $[-2,0]$, and Jensen genuinely fails there: for $X=-2$ or $0$ with probability
+$\frac12$ each, $\mathbb EX^3=-4<-1=(\mathbb EX)^3$. The proper tool is the tangent line at the mean (the tangent line trick of
+Section~\ref{sec:calculus}): $x^3-(3x-2)=(x-1)^2(x+2)\ge0$ for $x\ge-2$, so $\mathbb EX^3\ge3\mathbb EX-2=1$. Equality needs
+$X\in\{-2,1\}$; if $\mathbb P(X=-2)=q$ then $\mathbb EX=1-3q$, so $q=0$ and $X\equiv1$.
+\emph{Sharpness.} Let $c>2$ and $b>1$, and let $X=-c$ with probability $\frac{b-1}{b+c}$ and $X=b$ otherwise; then $\mathbb EX=1$ and
+$(b+c)(\mathbb EX^3-1)=N(b)=-c^3(b-1)+(1+c)b^3-(b+c)$. Here $N(1)=0$ and $N'(1)=-(c+1)^2(c-2)<0$, so $\mathbb EX^3<1$ for $b$ slightly
+above $1$ (for example $c=3$, $b=1.1$).
+\Lesson{Jensen needs convexity on the whole range of $X$; when it fails, a tangent line at the mean, valid on the actual range,
+can still give the same conclusion, and its domain of validity is exactly the sharp hypothesis.}
+
+\asol{c4prob-18} \emph{Signal:} an upper bound for $\mathbb Ef(X)$ with $f$ convex on a bounded interval: the chord, as in
+\aref{c4prob-16}. For $x\in[-1,1]$ write $x=\frac{1+x}2\cdot1+\frac{1-x}2\cdot(-1)$; convexity of $s\mapsto e^{ts}$ gives
+$e^{tx}\le\frac{1+x}2e^t+\frac{1-x}2e^{-t}=\cosh t+x\sinh t$. Taking expectations with $\mathbb EX=0$ gives $\mathbb Ee^{tX}\le\cosh t$. Next,
+\[\cosh t=\sum_{k\ge0}\frac{t^{2k}}{(2k)!}\le\sum_{k\ge0}\frac{t^{2k}}{2^kk!}=e^{t^2/2},\]
+since $(2k)!=\prod_{j=1}^k(2j-1)(2j)\ge\prod_{j=1}^k2j=2^kk!$. For $t\ne0$ the chord inequality is strict on $(-1,1)$, so
+$\mathbb Ee^{tX}=\cosh t$ iff $X=\pm1$ with probability $\frac12$ each (for $t=0$ it is always an equality).
+\Lesson{The chord is the reverse of Jensen; with the mean fixed at the centre it turns into the exponential moment bound behind
+Hoeffding's inequality.}
+
+\asol{c4prob-19} \emph{Signal:} the probability of an event from the first two moments: variance-type Cauchy--Schwarz with an
+indicator. Since $X\ge0$, $X=X\mathbf 1\{X>0\}$, so
+$(\mathbb EX)^2=\bigl(\mathbb E[X\mathbf 1\{X>0\}]\bigr)^2\le\mathbb EX^2\cdot\mathbb E\mathbf 1\{X>0\}=\mathbb EX^2\,\mathbb P(X>0)$. Hence
+$\mathbb P(X>0)\ge\frac45$. Equality needs $X$ proportional to $\mathbf 1\{X>0\}$: $X=\frac52$ with probability $\frac45$ and $0$ otherwise,
+which has $\mathbb EX=2$ and $\mathbb EX^2=5$.
+\Lesson{To show that $X$ is often positive, apply Cauchy--Schwarz to $X$ times the indicator of $\{X>0\}$: the second-moment
+method.}
+
+\asol{c4prob-20} \emph{Signal:} existence of a colouring with few bad configurations: Pattern~\ref{pat:c4prob-method}. Colour each
+edge independently red or blue with probability $\frac12$. A fixed set of four vertices spans six edges, all of one colour with
+probability $2\cdot2^{-6}=\frac1{32}$. By linearity the expected number of monochromatic $K_4$ is $\binom n4/32$, so some colouring has at
+most that many; being an integer, the count is then at most $\bigl\lfloor\binom n4/32\bigr\rfloor$. (For $n=6$ the bound is $0$, and indeed
+$K_6$ can be coloured with no monochromatic $K_4$.)
+\Lesson{``Some outcome is at most the average'' combined with integrality gives the floor of the expectation at no extra cost.}

@@ -1,1 +1,131 @@
-% Archetypes for section c2-major (solutions): to be written
+% Archetypes for section c2-major (solutions)
+\subsection*{Archetypes of the Majorisation Technique}
+
+\asol{c2major-02} Let $a\ge b\ge c$. Then $a+b-c\ge a+c-b\ge b+c-a>0$, so the vector $\mathbf u=(a+b-c,\,a+c-b,\,b+c-a)$ is sorted, and
+\[ a+b-c\ge a,\qquad (a+b-c)+(a+c-b)=2a\ge a+b,\qquad \textstyle\sum\mathbf u=a+b+c . \]
+So $\mathbf u\succ(a,b,c)$, and Karamata with the convex $f(t)=\frac1t$ on $(0,\infty)$ gives the claim. By strict convexity, equality
+iff $\mathbf u=(a,b,c)$, i.e.\ $b=c$ and $a=b$: the triangle is equilateral. The convex $f(t)=-\ln t$ gives
+$\ln\big((b+c-a)(c+a-b)(a+b-c)\big)\le\ln(abc)$, which is Padoa's inequality.
+\Lesson{An ordering $a\ge b\ge c$ often makes a vector built from the variables comparable with the variables themselves;
+one majorisation then yields a whole family of inequalities, one for each convex $f$.}
+
+\asol{c2major-03} Let $A\ge B\ge C$. Then $A\le\frac{2\pi}3$, $A+B=\pi-C\le\pi$, and the totals are $\pi$, so
+$\big(\frac{2\pi}3,\frac\pi3,0\big)\succ(A,B,C)$. Since $\sin$ is concave on $[0,\pi]$, Karamata reverses:
+\[ \sin A+\sin B+\sin C\ \ge\ \sin\tfrac{2\pi}3+\sin\tfrac\pi3+\sin0=\sqrt3 . \]
+Equality would need $(A,B,C)=(\frac{2\pi}3,\frac\pi3,0)$, which is not a triangle, so the inequality is strict. Triangles with
+angles $(\frac{2\pi}3,\frac\pi3-\varepsilon,\varepsilon)$ have $\sum\sin\to\sqrt3$ as $\varepsilon\to0$, so $\sqrt3$ cannot be increased.
+\Lesson{A cap on the largest angle is a cap on the first partial sum: the extreme vector is assembled from the cap and the
+total, even when it lies just outside the domain.}
+
+\asol{c2major-04} Let $x\ge y\ge z$, and write $u=\frac{x+y}2\ge v=\frac{x+z}2\ge w=\frac{y+z}2$. We show that the six-term vector
+$(x,y,z,s,s,s)$ majorises $(u,u,v,v,w,w)$; Karamata then gives the claim. Note $x\ge u$ and $w\ge z$, and $v\le s$ iff
+$x+z\le2y$ iff $y\ge s$.
+
+\emph{Case $y\ge s$.} The sorted vector is $(x,y,s,s,s,z)$. Its partial sums minus those of $(u,u,v,v,w,w)$ are
+\[ x-u\ge0,\quad 0,\quad s-v\ge0,\quad 2s-(x+z)=y-s\ge0,\quad \tfrac{y-z}2\ge0,\quad 0 . \]
+\emph{Case $y\le s$.} The sorted vector is $(x,s,s,s,y,z)$, and the differences are
+\[ x-u\ge0,\quad s-y\ge0,\quad \tfrac{s-y}2\ge0,\quad 0,\quad \tfrac{y-z}2\ge0,\quad 0 . \]
+(The middle values use $x+y+z=3s$.) In both cases the majorisation holds, so
+$f(x)+f(y)+f(z)+3f(s)\ge2\big(f(u)+f(v)+f(w)\big)$. For strictly convex $f$, equality forces the two sorted vectors to coincide;
+comparing largest entries gives $x=u$, i.e.\ $x=y$, and comparing smallest gives $y=z$. Equality iff $x=y=z$.
+\Lesson{When the position of a mean among the variables is unknown, split into cases by where it falls; each case fixes
+the sorted order and makes the partial sums computable.}
+
+\asol{c2major-06} The corner vector for the box $[0,1]$ with sum $\frac52$ is $(1,1,\frac12,0)$; it majorises every admissible
+$(a,b,c,d)$ (Section~\ref{sec:c2-box}). Since $t^3$ is convex on $[0,1]$,
+$\sum a^3\le1+1+\frac18=\frac{17}8$. Equality iff $(a,b,c,d)$ is a permutation of $(1,1,\frac12,0)$.
+\Lesson{In a box with a fixed sum the maximum of a convex sum is read off the corner vector: fill to the top, one entry in
+between, the rest at the bottom.}
+
+\asol{c2major-07} \emph{Signal:} a product, so take logarithms: $\ln(abc)=\sum\ln a$ with $\ln$ concave. The corner vector of
+$[1,3]$ with sum $6$ is $(3,2,1)$, which majorises $(a,b,c)$, so Karamata for the concave $\ln$ gives
+$\sum\ln a\ge\ln3+\ln2+\ln1$, i.e.\ $abc\ge6$, with equality iff $(a,b,c)$ is a permutation of $(3,2,1)$. The upper bound is
+AM--GM (equivalently Jensen for $\ln$): $abc\le\big(\frac{a+b+c}3\big)^3=8$, with equality iff $a=b=c=2$.
+\Lesson{A product is a sum of logarithms: with a box and a fixed sum, the concave $\ln$ puts the minimum of the product at
+the corner vector and the maximum at the centre.}
+
+\asol{c2major-09} Let $\mathbf y=(n,n-1,\dots,1)$. The hypothesis says $X_k\le Y_k$ for every $k$, including $k=n$, so $\mathbf y$
+weakly majorises $\mathbf x$. As in \aref{c2major-08}, with $c_i=x_i+y_i$,
+\[ \textstyle\sum\big(y_i^2-x_i^2\big)=\sum_{k<n}(c_k-c_{k+1})(Y_k-X_k)+c_n(Y_n-X_n)\ \ge\ 0 . \]
+Since $c_k-c_{k+1}\ge1$ and $c_n\ge1$, equality iff $\mathbf x=\mathbf y$. For the concave $\sqrt t$ the conclusion fails: with $n=2$ and
+$\mathbf x=(\frac32,\frac32)$ the hypotheses hold ($\frac32\le2$, $3\le3$), yet $2\sqrt{3/2}\approx2.449>1+\sqrt2\approx2.414$.
+\Lesson{Weak majorisation transfers only through increasing convex functions; a concave function sees the bottom of the
+vector, where the hypotheses say nothing.}
+
+\asol{c2major-10} Let $a\ge b\ge c\ge0$. Both $(a^2,b^2,c^2)$ and $(ab,ac,bc)$ are sorted, and
+\[ a^2\ge ab,\qquad a^2+b^2-ab-ac\ \ge\ a^2+b^2-2ab=(a-b)^2\ge0,\qquad a^2+b^2+c^2\ge ab+bc+ca . \]
+The totals differ, so this is weak majorisation, and $f(t)=e^t$ is convex and increasing: $\sum e^{a^2}\ge\sum e^{ab}$
+(\aref{c2major-08}). The same holds for every increasing convex $f$ on $[0,\infty)$. A direct check also gives the equality case:
+$f(a^2)+f(b^2)\ge2f\big(\frac{a^2+b^2}2\big)\ge2f(ab)$, with equality iff $a=b$ (for $f=\exp$); summing over the three pairs and
+halving gives the claim again, with equality iff $a=b=c$.
+\Lesson{A comparison whose totals are ordered in the right direction is still usable: check monotonicity of $f$ and apply weak
+majorisation.}
+
+\asol{c2major-12} \emph{Signal:} a fixed sum, the cube changing convexity at $0$, and a box. Smoothing as in
+\aref{c2major-11} pushes the positive entries up to $2$ and makes the non-positive entries equal, say to $-u$. The line through
+the two values must touch $t^3$ at $-u$ and meet it at $2$, so $t^3-L(t)=(t+u)^2(t-2)$; the coefficient of $t^2$ vanishes only
+for $u=1$, which is the end of the box. Indeed
+\[ 3x+2-x^3=(x+1)^2(2-x)\ \ge\ 0\qquad(x\le2). \]
+Summing and using $\sum x_i=0$ gives $\sum x_i^3\le2n$. Equality iff every $x_i\in\{-1,2\}$; then $\sum x_i=0$ needs twice as many
+entries $-1$ as entries $2$. So equality is attainable iff $3\mid n$, with $\frac n3$ entries $2$ and $\frac{2n}3$ entries $-1$.
+\Lesson{Solve for the tangency point from the shape $(t+u)^2(t-b)$ of the line; when it lands on an end of the box, the concave
+region collapses to that end and the extremal vector uses only the two endpoints (Pattern~\ref{pat:c2major-split}).}
+
+\asol{c2major-13} \emph{Signal:} as in \aref{c2major-11}, but $3\nmid4$, so the line gives only $1$ and the exact maximum needs the
+smoothing itself. Let $k$ entries be positive with sum $S$, and the other $m=4-k$ entries non-positive with sum $-S$. If $S=0$ all
+entries are $0$. Otherwise $1\le k\le3$ and $S\le\min(k,m)$, since every entry is at most $1$ in absolute value. On $[-1,0]$ the cube is concave, so by Jensen the
+non-positive entries contribute at most $m\big(-\frac Sm\big)^3=-\frac{S^3}{m^2}$. On $[0,1]$ the cube is convex, so by the corner
+vector of Section~\ref{sec:c2-box} the positive entries contribute at most $g(S)=\lfloor S\rfloor+\{S\}^3$. Now:
+\begin{itemize}
+\item $k=1$, $m=3$, $S\le1$: total $\le S^3-\frac{S^3}9=\frac89S^3\le\frac89$;
+\item $k=2$, $m=2$, $S\le2$: for $S\le1$ the total is $\le\frac34S^3\le\frac34$; for $1\le S\le2$ it is $\le h(S)=1+(S-1)^3-\frac{S^3}4$,
+and $h'(S)=3\big(\frac S2-1\big)\big(\frac{3S}2-1\big)\le0$, so $h(S)\le h(1)=\frac34$;
+\item $k=3$, $m=1$, $S\le1$: total $\le S^3-S^3=0$.
+\end{itemize}
+So $\sum x^3\le\frac89$, with equality only in the first case with $S=1$ and equal non-positive entries: $(x,y,z,w)$ is a permutation of
+$(1,-\frac13,-\frac13,-\frac13)$.
+\Lesson{Smoothing reduces a sum with a sign change of convexity to finitely many shapes indexed by how many variables
+sit on each side; the exact optimum is the best of those shapes.}
+
+\asol{c2major-14} \emph{Signal:} the simplex, with the concave $\sqrt t$. By Example~\ref{ex:c2-maj-simplex},
+$(1,0,0)\succ(a,b,c)\succ(\frac13,\frac13,\frac13)$, and Karamata reverses for concave functions:
+\[ \sqrt1+\sqrt0+\sqrt0\ \le\ \sqrt a+\sqrt b+\sqrt c\ \le\ 3\sqrt{\tfrac13}=\sqrt3 . \]
+Equality on the left iff $(a,b,c)$ is a permutation of $(1,0,0)$, on the right iff $a=b=c=\frac13$.
+\Lesson{For a concave function the two extreme vectors swap roles: the corner gives the minimum, the centre the maximum.}
+
+\asol{c2major-15} \emph{Signal:} a box and a fixed sum. The corner vector of $[0,2]$ with sum $3$ is $(2,1,0)$, and $t^4$ is convex, so
+$\sum x^4\le16+1+0=17$. Equality iff $(x,y,z)$ is a permutation of $(2,1,0)$.
+\Lesson{The corner vector does not depend on the convex function; once it is known, every convex power is bounded at once.}
+
+\asol{c2major-16} \emph{Signal:} acute means every angle lies in the box $[0,\frac\pi2]$, with total $\pi$. The corner vector is
+$(\frac\pi2,\frac\pi2,0)$ and it majorises $(A,B,C)$. Since $\cos$ is concave on $[0,\frac\pi2]$,
+$\sum\cos A\ge\cos\frac\pi2+\cos\frac\pi2+\cos0=1$, and equality would need $C=0$, so the inequality is strict.
+(It holds in every triangle, since $\sum\cos A=1+\frac rR$; see Chapter~3.)
+\Lesson{An angle condition such as ``acute'' is a box constraint on the angles; the corner vector then gives the bound.}
+
+\asol{c2major-17} \emph{Signal (tempting):} for $x>0$ the function $t\mapsto x^t$ is convex, and the claim reads
+$x^4+x^1+x^1\ge x^3+x^3+x^0$, which looks like Karamata for $(4,1,1)$ against $(3,3,0)$. But these vectors are incomparable:
+$4\ge3$ while $4+1<3+3$ (\exref{e2-a41}). The weak version fails for the same reason. In fact no argument that uses only the
+convexity of $t\mapsto x^t$ can work, because the inequality is false for $x=\frac12$: $\frac1{16}+1<\frac14+1$. The right proof
+uses $x\ge1$:
+\[ x^4-2x^3+2x-1=(x-1)^3(x+1)\ \ge\ 0 . \]
+Equality iff $x=1$.
+\Lesson{When the vectors are incomparable, majorisation is silent and the inequality depends on more than convexity; find
+the extra fact (here $x\ge1$) and use it directly.}
+
+\asol{c2major-18} \emph{Signal:} a box and a product, so take logarithms. With $u=\ln a$, $v=\ln b$, $w=\ln c$: $u,v,w\in[-\ln2,\ln2]$
+and $u+v+w=0$. The corner vector is $(\ln2,0,-\ln2)$, and $e^t$ is convex, so
+$a+b+c=e^u+e^v+e^w\le2+1+\frac12=\frac72$. Equality iff $(a,b,c)$ is a permutation of $(2,1,\frac12)$.
+\Lesson{Multiplicative constraints become additive after logarithms; the box survives the change of variable, and the target
+becomes a sum of the convex function $e^t$.}
+
+\asol{c2major-19} \emph{Signal:} a box with a free sum. Fix $s=a+b+c\in[3,6]$; then $\sum\frac1a$ is a convex sum on the box $[1,2]$,
+maximised at the corner vector. This gives
+\[ s\sum\frac1a\ \le\ F(s)=\begin{cases} s\left(2+\frac1{s-2}\right), & 3\le s\le4\quad (s-2,1,1),\\[2pt]
+s\left(\frac32+\frac1{s-3}\right), & 4\le s\le5\quad (2,s-3,1),\\[2pt]
+s\left(1+\frac1{s-4}\right), & 5\le s\le6\quad (2,2,s-4). \end{cases} \]
+On $[3,4]$, $F'=2-\frac2{(s-2)^2}\ge0$, so $F\le F(4)=10$. On $[4,5]$, with $u=s-3\in[1,2]$, $F=\frac{11}2+\frac{3u}2+\frac3u$ is convex in $u$ and
+equals $10$ at both ends, so $F\le10$. On $[5,6]$, $F'=\frac{(s-2)(s-6)}{(s-4)^2}\le0$, so $F\le F(5)=10$. Hence the product is at
+most $10$. Equality needs $s\in\{4,5\}$ and the corner vector: $(a,b,c)$ is a permutation of $(2,1,1)$ or $(2,2,1)$.
+\Lesson{When the sum is not fixed, fix it: the box pattern solves the inner problem for each sum, and a one-variable
+optimisation over the sum finishes.}

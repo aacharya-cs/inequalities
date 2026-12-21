@@ -1,1 +1,118 @@
-% Archetypes for section c1-amgm (solutions): to be written
+% Archetypes for section c1-amgm (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c1-amgm}: The Arithmetic Mean--Geometric Mean Inequality}
+
+\asol{c1amgm-02} The denominator is $x-1$, so put $t=x-1>0$. Then
+\[\frac{x^2}{x-1}=\frac{(t+1)^2}{t}=t+2+\frac1t\ \ge\ 2+2\sqrt{t\cdot\tfrac1t}=4 .\]
+Equality iff $t=1$, that is $x=2$. The minimum is $4$.
+\Lesson{Substitute the denominator as a new variable first; the split then becomes visible
+(Pattern~\ref{pat:c1amgm-split}).}
+
+\asol{c1amgm-03} Use weighted AM--GM (Theorem~\ref{thm:wamgm}) with weights $\frac q{p+q}$ and $\frac p{p+q}$, crossing the
+exponents over:
+\[
+x^p+\frac C{x^q}=\frac q{p+q}\Big(\frac{p+q}{q}x^p\Big)+\frac p{p+q}\Big(\frac{p+q}{p}\cdot\frac C{x^q}\Big)
+\ \ge\ \Big(\frac{p+q}{q}x^p\Big)^{\frac q{p+q}}\Big(\frac{p+q}{p}\cdot\frac C{x^q}\Big)^{\frac p{p+q}} .
+\]
+The powers of $x$ are $x^{pq/(p+q)}$ and $x^{-pq/(p+q)}$, which cancel, so
+\[x^p+\frac C{x^q}\ \ge\ (p+q)\,q^{-\frac q{p+q}}\,p^{-\frac p{p+q}}\,C^{\frac p{p+q}} .\]
+Equality iff the two bracketed quantities are equal, i.e.\ $x^{p+q}=\frac{qC}{p}$; so this is the minimum. For $p=2$,
+$q=1$, $C=16$ it gives $3\cdot2^{-2/3}\cdot16^{2/3}=3\cdot8^{2/3}=12$ at $x=2$, as in Example~\ref{ex:amgm-split}.
+\Lesson{The weight on each term is the \emph{other} term's exponent: that is what makes the exponents cancel.}
+
+\asol{c1amgm-05} Pad each fraction with the two target terms that cancel its denominator:
+$\frac{a^3}{bc}+b+c\ge3\sqrt[3]{a^3}=3a$. Adding cyclically, $\sum\frac{a^3}{bc}+2\sum a\ge3\sum a$. Equality iff
+$\frac{a^3}{bc}=b=c$ cyclically, that is $a=b=c$.
+\Lesson{The padding is read off the denominator: one target term for each factor to be cancelled
+(Pattern~\ref{pat:c1amgm-pad}).}
+
+\asol{c1amgm-06} At the equality point $a=b=c=1$ the fraction is $\frac14$ and $\frac{1+b}8=\frac14$, so pad with
+$\frac{1+b}8$ and $\frac{1+c}8$, which cancel the denominator:
+\[
+\frac{a^3}{(1+b)(1+c)}+\frac{1+b}8+\frac{1+c}8\ \ge\ 3\sqrt[3]{\frac{a^3}{64}}=\frac{3a}4 .
+\]
+Adding cyclically, with $p=a+b+c$: $\sum\frac{a^3}{(1+b)(1+c)}\ge\frac34p-\frac{6+2p}{8}=\frac{2p-3}{4}$. By AM--GM,
+$p\ge3\sqrt[3]{abc}=3$, so the sum is at least $\frac34$. Equality needs $p=3$, so $a=b=c=1$, where the sum is $\frac34$.
+\Lesson{When the equality point is not where the raw pieces agree, scale the padding so that every piece takes the same
+value there.}
+
+\asol{c1amgm-08} Split $x$ into three equal pieces and $y$ into two, so that the pieces have constant sum $x+y=5$:
+\[1=\frac{3\cdot\frac x3+2\cdot\frac y2}{5}\ \ge\ \sqrt[5]{\Big(\frac x3\Big)^3\Big(\frac y2\Big)^2}=\sqrt[5]{\frac{x^3y^2}{108}} .\]
+So $x^3y^2\le108$, with equality iff $\frac x3=\frac y2$, i.e.\ $(x,y)=(3,2)$.
+\Lesson{To maximise $x^my^n$ under $x+y=s$, split into $m$ pieces $\frac xm$ and $n$ pieces $\frac yn$; the equality point
+divides $s$ in the ratio $m:n$ (Pattern~\ref{pat:c1amgm-coef}).}
+
+\asol{c1amgm-09} The hidden constraint is $\sin^2\theta+\cos^2\theta=1$, so square: with $u=\sin^2\theta$, $v=\cos^2\theta$ we
+maximise $uv^2$ under $u+v=1$. AM--GM on $2u,v,v$ (sum $2$):
+\[2uv^2\le\Big(\frac{2u+v+v}{3}\Big)^3=\frac8{27},\qquad uv^2\le\frac4{27}.\]
+Hence $\sin\theta\cos^2\theta\le\frac2{3\sqrt3}=\frac{2\sqrt3}9$, with equality iff $2u=v$, i.e.\ $\tan\theta=\frac1{\sqrt2}$.
+\Lesson{A trigonometric product hides the linear constraint $\sin^2+\cos^2=1$; square to expose it, then weight as usual.}
+
+\asol{c1amgm-11} Subtract first: $\frac1{1+a^2}=1-\frac{a^2}{1+a^2}\ge1-\frac{a^2}{2a}=1-\frac a2$, by $1+a^2\ge2a$. Adding,
+the sum is at least $3-\frac{a+b+c}2=\frac32$. Equality iff $a=b=c=1$.
+\Lesson{The minus trick and the tangent line trick produce the same linear bound $1-\frac a2$; the minus trick finds it
+without derivatives (Pattern~\ref{pat:c1amgm-minus}).}
+
+\asol{c1amgm-12} Subtract, then use $b^2+1\ge2b$ in the correction:
+\[\frac{a+1}{b^2+1}=(a+1)-\frac{(a+1)b^2}{b^2+1}\ \ge\ a+1-\frac{(a+1)b}{2}=a+1-\frac{ab+b}2 .\]
+Adding, the sum is at least $(a+b+c+3)-\frac{(ab+bc+ca)+(a+b+c)}2=6-\frac{ab+bc+ca+3}2$. Since
+$ab+bc+ca\le\frac{(a+b+c)^2}3=3$, this is at least $3$. Equality iff $a=b=c=1$.
+\Lesson{After the minus trick a symmetric polynomial is left over; check its bound separately, since that is where the
+argument can fail.}
+
+\asol{c1amgm-13} \emph{Minus trick.} $1+b^2c\ge2b\sqrt c$, so
+$\frac a{1+b^2c}=a-\frac{ab^2c}{1+b^2c}\ge a-\frac{ab\sqrt c}{2}$. It remains to show
+$ab\sqrt c+bc\sqrt d+cd\sqrt a+da\sqrt b\le4$. \emph{AM--GM again.} $ab\sqrt c=b\sqrt{a\cdot ac}\le\frac{b(a+ac)}2$, so the
+cyclic sum is at most $\frac12\big[(ab+bc+cd+da)+(abc+bcd+cda+dab)\big]$. Now
+$ab+bc+cd+da=(a+c)(b+d)\le\big(\frac{a+b+c+d}2\big)^2=4$, and
+\[abc+bcd+cda+dab=ab(c+d)+cd(a+b)\le\Big(\frac{a+b}2\Big)^2(c+d)+\Big(\frac{c+d}2\Big)^2(a+b)=(a+b)(c+d)\le4 .\]
+So the cyclic sum is at most $4$ and the original sum is at least $4-2=2$. Equality needs $a=ac$, so $c=1$, and
+cyclically all variables equal $1$; at $a=b=c=d=1$ the sum is $2$. Equality iff $a=b=c=d=1$.
+\Lesson{After one minus trick the correction may still be awkward; a second AM--GM, sharp at the same point, finishes it.}
+
+\asol{c1amgm-15} Split $2=1+1$ in each factor: $2+a_i=1+1+a_i\ge3\sqrt[3]{a_i}$. Multiplying,
+$\prod(2+a_i)\ge3^n\sqrt[3]{a_1\cdots a_n}=3^n$. Equality iff every $a_i=1$.
+\Lesson{Split the constant in each factor so that the factor's AM--GM produces a power of the constrained variable; the
+product then telescopes into the constraint (Pattern~\ref{pat:c1amgm-group}).}
+
+\asol{c1amgm-16} Homogenise with the constraint: $\frac1{x_i}-1=\frac{\sum_{j\ne i}x_j}{x_i}\ge\frac{(n-1)\big(\prod_{j\ne
+i}x_j\big)^{1/(n-1)}}{x_i}$. In the product over $i$, each $x_j$ occurs in $n-1$ of the radicands, so the numerators
+multiply to $(n-1)^n\prod x_j$, which cancels the denominators: $\prod\big(\frac1{x_i}-1\big)\ge(n-1)^n$. Equality iff for
+every $i$ the $x_j$ with $j\ne i$ are equal, that is all $x_i=\frac1n$.
+\Lesson{Replace each constant by the constraint, then apply AM--GM factor by factor; count how often each variable
+appears to see the product telescope.}
+
+\asol{c1amgm-17} \emph{Signal:} a split with equality point $x=1$, which is outside the domain. \emph{The tempting move
+fails.} $x+\frac1x\ge2$ is true but equality needs $x=1$, so $2$ is not attained on $x\ge2$. \emph{What works.} The
+minimum should be at the boundary $x=2$; split so the AM--GM pieces agree there, $\frac x4=\frac1x$ at $x=2$:
+\[x+\frac1x=\Big(\frac x4+\frac1x\Big)+\frac{3x}4\ \ge\ 2\sqrt{\tfrac14}+\frac{3\cdot2}4=\frac52 .\]
+Equality iff $\frac x4=\frac1x$ and $x=2$, that is $x=2$. The minimum is $\frac52$.
+\Lesson{If the natural equality point is excluded, move it to the boundary by splitting unevenly and bound the leftover
+term by the domain.}
+
+\asol{c1amgm-18} \emph{Signal:} symmetric with fixed sum, so pass to $P=xy\in[0,1]$. Then
+$x^3+y^3=(x+y)^3-3xy(x+y)=8-6P$, and the claim is $P^3(8-6P)\le2$, i.e.\ $3P^4+1\ge4P^3$. This is AM--GM on
+$P^4,P^4,P^4,1$: $\frac{3P^4+1}4\ge\sqrt[4]{P^{12}}=P^3$. Equality iff $P=1$, that is $x=y=1$. (Indeed
+$3P^4-4P^3+1=(P-1)^2(3P^2+2P+1)$.)
+\Lesson{Reduce a symmetric two-variable problem to the product $xy$; the one-variable remainder is a weighted AM--GM with
+the constant $1$ as a piece.}
+
+\asol{c1amgm-19} \emph{Signal:} a lower bound with $a+b^2$ downstairs, so the minus trick
+(Pattern~\ref{pat:c1amgm-minus}). Since $a+b^2\ge2b\sqrt a$,
+\[\frac{a^2}{a+b^2}=a-\frac{ab^2}{a+b^2}\ \ge\ a-\frac{b\sqrt a}2 .\]
+Next $b\sqrt a=\sqrt{b\cdot ab}\le\frac{b+ab}2$, so $\sum b\sqrt a\le\frac{3+(ab+bc+ca)}2\le\frac{3+3}2=3$. Hence the sum is at
+least $3-\frac32=\frac32$. Equality iff $a=b=c=1$.
+\Lesson{A square root left by the minus trick is removed by a second AM--GM, chosen to be sharp at the same point.}
+
+\asol{c1amgm-20} \emph{Signal:} the constraint is a sum of fractions; substitute so that it becomes linear. Put
+$y_i=\frac1{1+x_i}\in(0,1)$. Then $\sum y_i=1$ and $x_i=\frac{1-y_i}{y_i}=\frac1{y_i}-1$, so the claim is
+$\prod\big(\frac1{y_i}-1\big)\ge(n-1)^n$, which is \aref{c1amgm-16}. Equality iff all $y_i=\frac1n$, that is all $x_i=n-1$.
+\Lesson{A constraint of the form $\sum\frac1{1+x_i}=1$ is a linear constraint in disguise; after the substitution the
+grouping pattern applies verbatim.}
+
+\asol{c1amgm-21} \emph{Signal:} the exponents are the variables themselves and sum to $1$, so they are weights. Weighted
+AM--GM with weights $a,b$:
+\[a^ab^b\le a\cdot a+b\cdot b=a^2+b^2,\qquad a^bb^a\le b\cdot a+a\cdot b=2ab\]
+(the second with the values $a$ and $b$ weighted by $b$ and $a$). Adding, $a^ab^b+a^bb^a\le(a+b)^2=1$. Equality in
+weighted AM--GM requires the two values to be equal, so $a=b=\frac12$, where the sum is $\frac12+\frac12=1$.
+\Lesson{Variable exponents that add up to $1$ are weights; read the inequality as weighted AM--GM before reaching for
+logarithms.}

@@ -1,1 +1,96 @@
-% Archetypes for section c2-ravi (solutions): to be written
+% Archetypes for section c2-ravi (solutions)
+\subsection*{Archetypes: A Useful Transformation: the Ravi Substitution}
+
+\asol{c2ravi-02} With $a=y+z$, etc., the denominators on the left are $2x,2y,2z$. By AM--HM,
+$\frac1{2x}+\frac1{2y}=\frac12\left(\frac1x+\frac1y\right)\ge\frac{2}{x+y}=\frac2c$. Adding the three such inequalities, each $\frac1{2x}$ appears
+twice, so $2\sum\frac1{b+c-a}\ge2\sum\frac1a$. Equality iff $x=y=z$: the equilateral triangle.
+\Lesson{After Ravi, $b+c-a$ and $a$ are a single variable and a sum of two, so ``smaller denominators'' inequalities are pairwise AM--HM.}
+
+\asol{c2ravi-03} In Ravi variables the left side is $\sum\frac{y+z}{2x}=\frac12\sum_{\mathrm{sym}}\frac yx$, the sum of the six ratios. On the right,
+$\frac{2x}{y+z}\le\frac{x}{2}\left(\frac1y+\frac1z\right)$ by AM--HM, so the right side is at most $\frac12\sum_{\mathrm{sym}}\frac xy$, the same six ratios.
+Equality needs $y=z$, $z=x$, $x=y$: the equilateral triangle.
+\Lesson{Ravi turns a fraction and its reciprocal-like partner into $\frac{y+z}{2x}$ and $\frac{2x}{y+z}$, and AM--HM compares them term by term.}
+
+\asol{c2ravi-04} The hidden triangle: $a<1$ and $b+c=2-a>1$ give $a<b+c$, and similarly for $b,c$; so $a,b,c$ are triangle sides with $s=1$.
+Put $a=1-x$, etc., with $x+y+z=1$, $x,y,z>0$. Then $ab+bc+ca=3-2+q=1+q$ and $abc=q-r$, so
+\[ ab+bc+ca-abc=1+r=1+xyz. \]
+Hence the value exceeds $1$, and $r\le\frac1{27}$ gives the upper bound, with equality iff $x=y=z$, i.e.\ $a=b=c=\frac23$. The lower bound $1$
+is approached as $(x,y,z)\to(1,0,0)$ and is best possible.
+\Lesson{``Each variable is less than half the sum'' is the triangle condition in disguise; recognise it, then the fixed perimeter collapses the expression (Pattern~\ref{pat:c2ravi-sides}).}
+
+\asol{c2ravi-06} With $a=y+z$, etc.: $x-y=b-a$ and $x-z=c-a$, and $b+c-a=2x$. So the expression is
+\[ 2\big[x(x-y)(x-z)+y(y-z)(y-x)+z(z-x)(z-y)\big]\ \ge\ 0 \]
+by Schur's inequality. Equality in Schur needs $x=y=z$ or two equal and the third $0$; for a genuine triangle $x,y,z>0$, so equality iff
+the triangle is equilateral. The condition is needed: $(a,b,c)=(3,1,1)$ gives $(-1)\cdot2\cdot2+0+0=-4<0$ (there $x=-\frac12<0$).
+\Lesson{When the factors $a-b$, $a-c$ appear next to $b+c-a$, the expression is Schur in Ravi variables read off directly, with no expansion.}
+
+\asol{c2ravi-07} \emph{Signal:} test values. The difference vanishes at $(1,1,1)$ and at $(2,1,1)$, the Ravi point $(1,1,0)$. Expanding in Ravi variables
+($a=y+z$, \dots, now with real $x,y,z$; the map is linear and invertible) one finds that the difference equals
+\[ \cyc(b+c-a)^2(a-b)(a-c)=4\cyc x^2(x-y)(x-z)=2\cyc(x-y)^2(x+y-z)^2\ \ge\ 0, \]
+the degree-$4$ Schur in its sum-of-squares form, valid for all real $x,y,z$. Equality iff every $(x-y)(x+y-z)=0$, cyclically. If $x=y$, this forces
+$z=0$ or $z=x$; if $x\ne y$, then $z=x+y$ and the other two conditions force $x=0$ or $y=0$. So $(x,y,z)$ is $(t,t,t)$ or a permutation of $(t,t,0)$:
+in the sides, $a=b=c$ or $(a,b,c)$ is a permutation of $(t,t,2t)$, for any real $t$.
+\Lesson{If the Ravi form of a triangle inequality is true for all real $x,y,z$, the triangle hypothesis can be dropped: the substitution is a linear change of variables.}
+
+\asol{c2ravi-09} With $s=1$ and $a=1-x$, etc.: $ab+bc+ca=1+q$, $q=xy+yz+zx\in(0,\frac13]$ since $q\le\frac{p^2}3=\frac13$. So $1<ab+bc+ca\le\frac43$, with equality
+on the right iff $a=b=c=\frac23$. As $(x,y,z)\to(1,0,0)$, i.e.\ the sides tend to $(0,1,1)$, $q\to0$: the constant $1$ is best and not attained.
+\Lesson{The lower constant of a symmetric triangle bound is read at the doubly degenerate point where two Ravi variables vanish (Pattern~\ref{pat:c2ravi-boundary}).}
+
+\asol{c2ravi-10} Each $S-a_i>\frac S2$, so $\frac{a_i}{S-a_i}<\frac{2a_i}{S}$; summing, the total is $<2$. For sharpness take $a_1=a_2=1$ and
+$a_3=\dots=a_n=\delta>0$: each $a_i<\frac S2=1+\frac{(n-2)\delta}2$, and the sum exceeds $\frac{2}{1+(n-2)\delta}\to2$ as $\delta\to0$.
+For $n\ge4$ there is no Ravi substitution, but the half-perimeter form of the condition survives and gives the proof.
+\Lesson{The polygon condition $a_i<\frac S2$ is the version of the triangle condition that generalises; the extremal shape is again the degenerate polygon with two long sides.}
+
+\asol{c2ravi-12} Two factors have positive sum ($2a$, $2b$ or $2c$), so at most one is negative and at most one is zero. If some factor is
+$\le0$, the product is $\le0<1$. Otherwise the three factors are positive with sum $a+b+c=3$, and AM--GM gives product $\le1$. Equality iff
+the factors are equal, i.e.\ $a=b=c=1$.
+\Lesson{Pattern~\ref{pat:c2ravi-signs} in one line: a negative factor settles the sign, positive factors are a triangle.}
+
+\asol{c2ravi-13} Write $P_a=b^2+c^2-a^2$ and $Q_a=b+c-a$, cyclically. A direct expansion gives the pairwise identity
+\[ Q_b^2Q_c^2-P_bP_c=\bigl(a^2-(b-c)^2\bigr)^2-\bigl(a^4-(b^2-c^2)^2\bigr)=2(b-c)^2P_a. \]
+Two of the $P$'s have positive sum ($P_a+P_b=2c^2$), so at most one is $\le0$. If one is, the left side is $\le0\le$ right side; equality would need
+some $Q$ to vanish, say $a=b+c$, but then $P_a=-2bc<0$ while $P_b,P_c>0$, so the left side is negative. If all $P>0$, then $a^2<b^2+c^2<(b+c)^2$
+gives all $Q>0$, and the identity gives $0<P_bP_c\le Q_b^2Q_c^2$ and its two cyclic versions. Multiplying, $(P_aP_bP_c)^2\le(Q_aQ_bQ_c)^4$, and taking
+square roots of these non-negative numbers gives the claim. Equality forces each pairwise equality, i.e.\ $(b-c)^2P_a=0$ with $P_a>0$, so $b=c$,
+and cyclically: $a=b=c$.
+\Lesson{When a product inequality resists, split it into three pairwise comparisons whose differences are squares times one of the sign-controlled factors.}
+
+\asol{c2ravi-14} \emph{Signal:} positive reals and factors $b+c-a$: Pattern~\ref{pat:c2ravi-signs} first. At most one factor is negative; if one is
+$\le0$, the left side is $\le0$ and there is nothing to prove. Otherwise $a,b,c$ are triangle sides, and in Ravi variables (with $p,q,r$ for $x,y,z$)
+the left side is $3\cdot2p\cdot8xyz=48pr$ while $ab+bc+ca=p^2+q$. Using $p^2\ge3q$ and then $q^2\ge3pr$,
+\[ (ab+bc+ca)^2=(p^2+q)^2\ \ge\ (4q)^2=16q^2\ \ge\ 48pr. \]
+Equality needs $p^2=3q$, i.e.\ $x=y=z$: so equality iff $a=b=c$. Geometrically, the left side is $48\Delta^2$ by Heron, so the claim is
+$ab+bc+ca\ge4\sqrt3\,\Delta$ (Exercise~\exref{e3-06}), and the sign rule extends it to all positive reals.
+\Lesson{A product of the three factors $b+c-a$ is Heron's $16\Delta^2/(a+b+c)$ in disguise; the sign rule removes the triangle hypothesis and Ravi turns the rest into $pqr$ estimates.}
+
+\asol{c2ravi-15} \emph{Signal:} a tempting analogy, to be tested before it is believed. For $(a,b,c)=(3,4,5)$ the factors are $6,4,2$, and
+$36+16+4=56>50=9+16+25$. So the claim is false. With $\sigma=a+b+c$, the true relation is
+\[ \cyc(b+c-a)^2-\cyc a^2=\cyc(\sigma-2a)^2-\cyc a^2=3\cyc a^2-\sigma^2=\cyc(a-b)^2\ \ge\ 0, \]
+valid for all real $a,b,c$ (in Ravi variables it is $4\sum x^2\ge2\sum x^2+2q$). Equality iff $a=b=c$. So the sum of squares goes the
+\emph{other} way: $\sum(b+c-a)^2\ge\sum a^2$.
+\Lesson{Padoa is a statement about products; sums of the same factors can compare the opposite way, so never transfer a multiplicative pattern to an additive one without a test.}
+
+\asol{c2ravi-16} \emph{Signal:} the sums $x+y$, $y+z$, $z+x$ and $\sqrt{xyz(x+y+z)}$ are the sides and the Heron area of the triangle with tangent lengths $x,y,z$.
+Read backwards (Theorem~\ref{thm:ravi}), the claim is $a^2+b^2+c^2\ge4\sqrt3\,\Delta$: Weitzenb\"ock's inequality, Example~\ref{ex:c2-weitz}. Directly,
+with $p,q,r$ for $x,y,z$: the left side is $2p^2-2q\ge4q$ (as $p^2\ge3q$) and $4q\ge4\sqrt{3pr}$ (as $q^2\ge3pr$). Equality iff $x=y=z$.
+\Lesson{An inequality in positive $x,y,z$ built from $x+y$, $y+z$, $z+x$ and $xyz(x+y+z)$ is a triangle inequality in disguise; reverse Ravi to recognise it.}
+
+\asol{c2ravi-17} \emph{Signal:} $s-a=x$. In Ravi variables, $\sum a^2(s-a)=\sum x(y+z)^2=\sum_{\mathrm{sym}}x^2y+6xyz$ and
+$abc=(x+y)(y+z)(z+x)=\sum_{\mathrm{sym}}x^2y+2xyz$. So
+\[ a^2(s-a)+b^2(s-b)+c^2(s-c)-abc=4xyz=4(s-a)(s-b)(s-c)>0. \]
+The inequality is strict for every triangle; the gap tends to $0$ for degenerate triangles. Together with Exercise~\exref{e2-29}:
+$abc<\sum a^2(s-a)\le\frac32abc$.
+\Lesson{An expression that differs from $abc$ by a multiple of $(s-a)(s-b)(s-c)$ is an identity in Ravi variables; the sign of $xyz$ decides it.}
+
+\asol{c2ravi-18} \emph{Signal:} $a$ and $b+c-a$ have sum $b+c$: a term-wise AM--GM, with no substitution needed. Indeed
+$\sqrt{a(b+c-a)}\le\frac{a+(b+c-a)}{2}=\frac{b+c}2$, and summing gives $a+b+c$. Equality iff $a=b+c-a$ for each term, i.e.\ $2a=b+c$, $2b=c+a$,
+$2c=a+b$: the equilateral triangle. The triangle condition is used only to make the roots real.
+\Lesson{Before substituting, check whether the paired quantities already have a simple sum; if so, AM--GM finishes and Ravi is unnecessary.}
+
+\asol{c2ravi-19} \emph{Signal:} the denominators $\sqrt{b+c-a}$ are real only for triangles, and the equality case is equilateral. By Cauchy--Schwarz
+in Engel form,
+\[ \cyc\frac{a}{\sqrt{b+c-a}}=\cyc\frac{a^2}{a\sqrt{b+c-a}}\ \ge\ \frac{(a+b+c)^2}{\sum a\sqrt{b+c-a}}. \]
+By Cauchy--Schwarz again, $\sum\sqrt a\cdot\sqrt{a(b+c-a)}\le\sqrt{(a+b+c)\sum a(b+c-a)}$, and $\sum a(b+c-a)=2\sum ab-\sum a^2\le\sum ab\le\frac{(a+b+c)^2}3$.
+Hence $\sum a\sqrt{b+c-a}\le\frac{(a+b+c)^{3/2}}{\sqrt3}$, and the left side is at least $\sqrt3\,(a+b+c)^{1/2}$. (In Ravi variables $\sum a(b+c-a)=4(xy+yz+zx)$.)
+Equality needs $b+c-a=c+a-b=a+b-c$ in the first step: the equilateral triangle, where equality indeed holds.
+\Lesson{For a sum of fractions over $\sqrt{b+c-a}$, Cauchy--Schwarz reduces it to $\sum a(b+c-a)$, which Ravi shows is $4(xy+yz+zx)$ and is at most $\sum ab$.}

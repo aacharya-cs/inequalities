@@ -1,1 +1,108 @@
-% Archetypes for section c1-rearr (solutions): to be written
+% Archetypes for section c1-rearr (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c1-rearr}: The Rearrangement Inequality}
+
+\asol{c1rearr-02} The lists $(x_i^2)$ and $(\frac1{x_i})$ are oppositely ordered, so their diagonal pairing
+$\sum x_i^2\cdot\frac1{x_i}=\sum x_i$ is the minimum over all pairings; the cyclic pairing $\sum x_i^2\cdot\frac1{x_{i+1}}$ is one of
+them. By the shift lemma of \aref{c1rearr-01}, equality iff all $x_i$ are equal.
+\Lesson{The number of variables never matters to a pairing argument; only the two multisets do
+(Pattern~\ref{pat:c1rearr-cyclic}).}
+
+\asol{c1rearr-03} Divide by $abc>0$: the claim becomes $\frac{a^2}c+\frac{b^2}a+\frac{c^2}b\ge a+b+c$, which pairs $(a^2,b^2,c^2)$ with
+$\big(\frac1c,\frac1a,\frac1b\big)$, a permutation of the oppositely ordered list $\big(\frac1a,\frac1b,\frac1c\big)$. The diagonal
+$\sum a^2\cdot\frac1a=\sum a$ is the minimum. Equality iff $a=b=c$ (the shift lemma, run with $i\mapsto i-1$).
+\Lesson{A polynomial cyclic sum may be a pairing of fractions in disguise; divide by the common monomial and look for
+two single-variable lists.}
+
+\asol{c1rearr-04} Put $u=x+y$, $v=y+z$, $w=z+x$. The claim is $\frac{u^2}v+\frac{v^2}w+\frac{w^2}u\ge u+v+w$, which is
+\aref{c1rearr-02} with $n=3$ (also \exref{e1-12}). Equality iff $u=v=w$, i.e.\ $x=y=z$.
+\Lesson{When blocks such as $x+y,\ y+z,\ z+x$ appear in both numerators and denominators, name them: the scrambled
+pairing becomes visible only in the new variables.}
+
+\asol{c1rearr-06} The list $(a^2,b^2,c^2)$ is ordered like $(a,b,c)$. Comparing the diagonal with both cyclic shifts,
+$\sum a^2\cdot a\ge\sum a^2b$ and $\sum a^2\cdot a\ge\sum a^2c$. Adding gives $2\sum a^3\ge\sym a^2b$. Equality iff $a=b=c$.
+\Lesson{A symmetric sum of mixed monomials is the sum of the non-trivial shifts; one rearrangement per shift
+(Pattern~\ref{pat:c1rearr-shifts}).}
+
+\asol{c1rearr-07} The list $(x_1,\dots,x_n)$ is similarly ordered with itself, for real numbers of any sign; the cyclic shift
+$(x_2,\dots,x_n,x_1)$ is a permutation of it. So $\sum x_ix_{i+1}\le\sum x_i\cdot x_i$. Equality iff all $x_i$ are equal (the shift
+lemma with $f=g$ the identity).
+\Lesson{Rearrangement needs no positivity when the same list is paired with itself; positivity enters only through
+the monotone functions applied to it.}
+
+\asol{c1rearr-09} The total $\sum s_i=\sum x_i+\sum y_i$ does not depend on $\sigma$, so neither does $\bar s$, and
+$\sum(s_i-\bar s)^2=\sum s_i^2-n\bar s^2$. Expand: $\sum s_i^2=\sum x_i^2+\sum y_i^2+2\sum x_iy_{\sigma(i)}$, and the square terms do
+not depend on the pairing either. So the spread is smallest exactly when $\sum x_iy_{\sigma(i)}$ is smallest, which by rearrangement
+happens for the oppositely ordered pairing $\sigma(i)=n+1-i$. Other pairings tie with it iff they give the same value of
+$\sum x_iy_{\sigma(i)}$ (for instance, when all $x_i$ are equal every pairing is optimal).
+\Lesson{A cost that is a sum of squares of pair sums or pair differences is a sum of products after expanding, because the square
+terms do not depend on the pairing; the sign in front of the product decides between equal and opposite order
+(Pattern~\ref{pat:c1rearr-assign}).}
+
+\asol{c1rearr-10} \emph{The exchange.} Let $x\le x'$ and $y\le y'$, and put $u=x-y'$, $v=x'-y$. Then $t_1=x-y$ and $t_2=x'-y'$
+lie in $[u,v]$ and $t_1+t_2=u+v$. If $u<v$, convexity gives $\varphi(t)\le\frac{(v-t)\varphi(u)+(t-u)\varphi(v)}{v-u}$ for $t\in[u,v]$;
+adding the cases $t=t_1,t_2$,
+\[\varphi(x-y)+\varphi(x'-y')\ \le\ \varphi(u)+\varphi(v)=\varphi(x-y')+\varphi(x'-y),\]
+and if $u=v$ this is an equality. \emph{The sort.} If $\sigma$ has $i<j$ with $y_{\sigma(i)}>y_{\sigma(j)}$, exchanging
+$\sigma(i)$ and $\sigma(j)$ does not increase the cost (take $x=x_i$, $x'=x_j$, $y=y_{\sigma(j)}$, $y'=y_{\sigma(i)}$) and
+reduces the number of inversions. After finitely many exchanges $\sigma$ is the identity. For $\varphi(t)=t^2$ this is
+Problem~\pref{p25}, and with $y$ replaced by $-y$ it gives \aref{c1rearr-09}; for $\varphi(t)=|t|$ it is the matching statement.
+\Lesson{The exchange argument survives whenever the cost of a pair is a convex function of the difference: ``in order''
+is optimal for every convex cost, not just for products.}
+
+\asol{c1rearr-11} For $a\le a'$ and $b\le b'$,
+\[(a+b')(a'+b)-(a+b)(a'+b')=(a'-a)(b'-b)\ \ge\ 0.\]
+So, all other factors being positive, uncrossing an inversion (putting the larger $b$ with the larger $a$) never increases the product,
+and crossing never decreases it. Exchanges as in Theorem~\ref{thm:rearr} reach the same-order pairing from any $\sigma$ without
+increasing the product, and the opposite-order pairing without decreasing it. (The exchange of \aref{c1rearr-10} with the convex function
+$-\ln$ on $(0,\infty)$ gives the same result, since $a_i+b_{\sigma(i)}=a_i-(-b_{\sigma(i)})$.)
+\Lesson{For a product of sums the roles flip: big with small \emph{maximises}; always test the two-element exchange
+before assuming which order wins.}
+
+\asol{c1rearr-13} Let $b_1<\cdots<b_n$ be the $a_k$ sorted. The weights $n+1-k$ decrease, so by rearrangement
+$\sum(n+1-k)a_k\ge\sum(n+1-k)b_k$, and $b_k\ge k$ gives $\sum(n+1-k)b_k\ge\sum_{k=1}^n(n+1-k)k=\frac{n(n+1)(n+2)}6$. Equality
+needs $b_k=k$ for all $k$ and, since weights and values are distinct, the opposite pairing $a_k=b_k$. So equality iff $a_k=k$.
+\Lesson{Decreasing weights against unknown distinct integers: sort first, then the floor $b_k\ge k$ does the rest
+(Pattern~\ref{pat:c1rearr-integers}).}
+
+\asol{c1rearr-14} Take logarithms: the claim is $\sum\frac{\ln a_k}k\ge\sum\frac{\ln k}k$. With $b_k$ the sorted values, the weights $\frac1k$
+decrease and $\ln b_k$ increases, so $\sum\frac{\ln a_k}k\ge\sum\frac{\ln b_k}k\ge\sum\frac{\ln k}k$, using $b_k\ge k$. Equality in the second
+step forces $b_k=k$ for all $k$; equality in the first then forces $a_k=b_k$, as the weights and values are distinct. So
+equality iff $a_k=k$.
+\Lesson{A product with varying exponents is a pairing in logarithms; the pattern is the same once $\ln$ makes the values
+an increasing list.}
+
+\asol{c1rearr-15} \emph{Decoy.} The tempting argument for (i) pairs $(a^2,b^2,c^2)$ with $(a,b,c)$. For real numbers these lists
+are \emph{not} similarly ordered ($x\mapsto x^2$ is not monotone on $\R$), and (i) is false: at $(a,b,c)=(1,-2,0)$ the left side
+is $-7$ and the right side is $-2$. (It is true for $a,b,c\ge0$, which is \exref{e1-18}.)
+
+(ii) is true for all reals: $x\mapsto x^3$ and $x\mapsto x$ are both increasing on $\R$, so $(a^3,b^3,c^3)$ and $(a,b,c)$ are similarly
+ordered and $\sum a^3\cdot a\ge\sum a^3b$. By the shift lemma of \aref{c1rearr-01} (both functions strictly increasing),
+equality iff $a=b=c$.
+\Lesson{Before pairing $f(x)$ with $g(x)$, check that both are monotone on the whole domain; odd powers survive negative
+numbers, even powers do not.}
+
+\asol{c1rearr-16} \emph{Signal:} a full square of a sum is the sum of \emph{all} shifts (Pattern~\ref{pat:c1rearr-shifts}). For each
+$k=0,1,\dots,n-1$, the shifted pairing satisfies $\sum_ix_ix_{i+k}\le\sum_ix_i^2$ (as in \aref{c1rearr-07}). Adding over $k$,
+$\big(\sum x_i\big)^2=\sum_k\sum_ix_ix_{i+k}\le n\sum x_i^2$. Equality iff all $x_i$ are equal (already the shift $k=1$ forces it).
+\Lesson{Adding all $n$ shifts of a pairing produces a product of sums: this is how rearrangement contains Chebyshev.}
+
+\asol{c1rearr-17} \emph{Signal:} a product $abc$ is a pairing of each number with its cofactor. First, $(a^2,b^2,c^2)$ is ordered like
+$(a,b,c)$, so $\sum a^3\ge\sum a^2b$ (Pattern~\ref{pat:c1rearr-cyclic}). Next write $a^2b=(ab)\cdot a$: this pairs the list
+$(ab,bc,ca)=\big(\frac{P}{c},\frac{P}{a},\frac{P}{b}\big)$, $P=abc$, with $(a,b,c)$. Since $x\mapsto\frac Px$ is decreasing, the cofactor
+pairing $\frac Pc\cdot c+\frac Pa\cdot a+\frac Pb\cdot b=3abc$ is the minimum, so $\sum a^2b\ge3abc$. Equality iff $a=b=c$ (the first
+step, by the shift lemma).
+\Lesson{To bound a sum below by $n$ times a product, pair each factor with its cofactor $\frac Px$; that pairing is
+oppositely ordered and so is the minimum.}
+
+\asol{c1rearr-18} \emph{Signal:} a product of sums over a pairing (\aref{c1rearr-11}). With $a_k=b_k=k$, the maximum is the opposite
+pairing $\sigma(k)=n+1-k$, which gives $(n+1)^n$. It is the only maximiser: if $i<j$ and $\sigma(i)<\sigma(j)$, the exchange multiplies
+the two factors' product by more than $1$ (the gain $(j-i)(\sigma(j)-\sigma(i))$ is positive). Alternatively, AM--GM gives
+$\prod(k+\sigma(k))\le\big(\frac1n\sum(k+\sigma(k))\big)^n=(n+1)^n$, with equality iff all $k+\sigma(k)$ are equal, i.e.\ iff
+$\sigma(k)=n+1-k$.
+\Lesson{If the sums $a_i+b_{\sigma(i)}$ can all be made equal, the opposite pairing does it, and AM--GM confirms that it is optimal.}
+
+\asol{c1rearr-19} \emph{Signal:} a cyclic sum of mixed monomials against a power sum (Pattern~\ref{pat:c1rearr-cyclic}). For $p,q\ge0$
+the lists $(a^p,b^p,c^p)$ and $(a^q,b^q,c^q)$ are similarly ordered, so the cyclic pairing $\sum a^pb^q$ is at most the diagonal
+$\sum a^pa^q$. If $p,q>0$, equality iff $a=b=c$ (shift lemma); if $p=0$ or $q=0$ both sides coincide. This contains
+\exref{e1-18} ($p=2$, $q=1$) and \exref{e1-54} ($p=3$, $q=1$).
+\Lesson{One rearrangement covers every cyclic monomial sum $\sum a^pb^q$ at once; only the signs of the exponents matter.}

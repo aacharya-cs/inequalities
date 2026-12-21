@@ -1,1 +1,156 @@
-% Archetypes for section c1-cheb: to be written
+% Archetypes for section c1-cheb (Chebyshev's inequality)
+\subsection{Archetypes and meta-strategies}\label{sec:c1cheb-arch}
+
+Chebyshev's inequality has one hypothesis, that two lists are ordered alike or oppositely, and one effect: a sum of
+products becomes a product of sums. Every pattern below is a way of spotting that hypothesis when the statement hides it.
+Pattern~\ref{pat:c1cheb-uncouple} finds two factors of one term that grow with the same variable; Pattern~\ref{pat:c1cheb-ladder}
+uses $x^{r}=x^{s}\cdot x^{r-s}$ to compare power sums; Pattern~\ref{pat:c1cheb-reverse} turns opposite orders into upper
+bounds; Pattern~\ref{pat:c1cheb-weights} lets one list be a position, an indicator or a weight. Throughout, the proof of
+Theorem~\ref{thm:cheb} is the engine: the defect is $\frac1{2n^2}\sum_{i,j}(a_i-a_j)(b_i-b_j)$, so \emph{pairwise} agreement
+of signs is all that is ever needed.
+
+\begin{pattern}{Two factors that rise together: uncouple}{c1cheb-uncouple}
+\Signal A symmetric sum $\sum u(x_i)\,v(x_i)$ in which each term splits into two factors that both increase (or both
+decrease) with the same variable, often after a constraint turns $S-x_i$ or $b+c$ into a function of $x_i$ alone.
+\Move Sort the variables (symmetry allows it), apply Chebyshev to get $\frac1n\big(\sum u\big)\big(\sum v\big)$, and bound
+each factor separately by a mean inequality whose equality case is again the centre.
+\Why The defect $\sum_{i,j}(u_i-u_j)(v_i-v_j)$ has non-negative terms, and the two separate sums are easier than the coupled one.
+\Breaks when one of the separate bounds points the wrong way (a factor $\sum x_i$ that the constraint bounds only from
+above, as in \aref{c1cheb-17}), or when a denominator involves the other variables and is not monotone in $x_i$ (check
+every pair, as in \aref{c1cheb-04}; a cyclic denominator such as $2a+b$ gives no order at all).
+\end{pattern}
+
+\begin{testbed}{Powers over the complement}{c1cheb-01}
+\level{$\star\star$} Let $n\ge2$, $x_1,\dots,x_n>0$, $S=x_1+\cdots+x_n$ and real $k\ge1$. Prove
+\[\sum_{i=1}^n\frac{x_i^k}{S-x_i}\ \ge\ \frac{n^{2-k}}{n-1}\,S^{k-1}.\]
+(For $n=3$ this is \exref{e1-52}.)
+\tcblower
+\textbf{Signal spotted.} Each term is $x_i^k\cdot\frac1{S-x_i}$, and with $S$ fixed both factors increase with $x_i$.\\
+\textbf{Equality case.} At $x_i=\frac Sn$ both sides equal $\frac{n}{n-1}\big(\frac Sn\big)^{k-1}$, so every later bound
+must be tight at the centre.\\
+\textbf{The move.} Order $x_1\ge\cdots\ge x_n$; then $(x_i^k)$ and $\big(\frac1{S-x_i}\big)$ are similarly ordered, and
+\[\sum\frac{x_i^k}{S-x_i}\ \ge\ \frac1n\Big(\sum x_i^k\Big)\Big(\sum\frac1{S-x_i}\Big)
+\ \ge\ \frac1n\cdot n\Big(\frac Sn\Big)^k\cdot\frac{n^2}{(n-1)S}=\frac{n^{2-k}}{n-1}S^{k-1},\]
+by the power-mean inequality ($k\ge1$) and by $\HM\le\AM$ for the numbers $S-x_i$, whose sum is $(n-1)S$.\\
+\textbf{Check.} All three steps are equalities when the $x_i$ are equal, and only then: the $\HM$--$\AM$ step is strict unless all $S-x_i$ are equal.\\
+\textbf{Variations.} The denominator may be any power $(S-x_i)^m$, $m>0$: both factors still rise together. For $0<k<1$ the
+Chebyshev step survives but the power-mean step reverses, and the claim itself is false for large $n$: with $n=5$, $k=\frac12$
+and $x=(1,1,1,1,\frac1{100})$ the left side is below the right.
+\end{testbed}
+
+\arch{c1cheb-02}\level{$\star$} For $a,b,c>0$ prove $\displaystyle\cyc\frac{a^3}{b+c}\ge\frac{a^2+b^2+c^2}{2}$.
+
+\arch{c1cheb-03}\level{$\star\star$} Let $a,b,c>0$ with $a^2+b^2+c^2=3$. Prove $\displaystyle\cyc\frac{a^3}{b^2+c^2}\ge\frac32$.
+
+\arch{c1cheb-04}\level{$\star\star\star$} For $a,b,c>0$ prove $\displaystyle\cyc\frac{a^3}{b^2+bc+c^2}\ge\frac{a+b+c}3$.
+
+\begin{pattern}{Climbing the power-sum ladder}{c1cheb-ladder}
+\Signal Two power sums $\sum x_i^r$ and $\sum x_i^s$ with $r>s$ are to be compared, under a constraint that pins
+down some other power sum or the product.
+\Move Write $x^r=x^s\cdot x^{r-s}$ and use Chebyshev: $n\sum x^r\ge\big(\sum x^s\big)\big(\sum x^{r-s}\big)$; then bound the
+second factor below by $n$ using the constraint. Climb one rung at a time if needed.
+\Why For $s,r-s\ge0$ the lists $(x_i^s)$ and $(x_i^{r-s})$ are similarly ordered, whatever the order of the $x_i$.
+\Breaks when the exponents $s$ and $r-s$ have opposite signs: the lists are then oppositely ordered and the inequality reverses.
+The ladder cannot be climbed down past exponent $0$.
+\end{pattern}
+
+\begin{testbed}{The ladder under a product constraint}{c1cheb-05}
+\level{$\star\star$} Let $x_1,\dots,x_n>0$ with $x_1x_2\cdots x_n=1$, and let $r\ge s\ge0$ be real. Prove $\sum x_i^r\ge\sum x_i^s$.
+\tcblower
+\textbf{Signal spotted.} Two power sums and a product constraint; this generalises Example~\ref{ex:c1-cheb-power}, where
+the constraint was on the sum.\\
+\textbf{Equality case.} All $x_i=1$ (or $r=s$). The bound for the leftover factor must be tight at $x_i=1$: AM--GM is.\\
+\textbf{The move.} Since $s\ge0$ and $r-s\ge0$, the lists $(x_i^s)$ and $(x_i^{r-s})$ are similarly ordered, so
+\[n\sum x_i^r=n\sum x_i^s\,x_i^{r-s}\ \ge\ \Big(\sum x_i^s\Big)\Big(\sum x_i^{r-s}\Big)\ \ge\ \Big(\sum x_i^s\Big)\cdot n,\]
+the last step by AM--GM, since $\prod x_i^{r-s}=1$.\\
+\textbf{Check.} If $r>s$, equality in AM--GM forces all $x_i^{r-s}$ equal, hence all $x_i=1$, where equality holds.\\
+\textbf{Variations.} With $s<0<r$ the claim fails: $x=(\frac14,2,2)$ has product $1$ but $\sum x_i=4.25<5=\sum\frac1{x_i}$.
+With $0\ge r\ge s$ the substitution $x_i\to\frac1{x_i}$ gives $\sum x_i^{s}\ge\sum x_i^{r}$ instead.
+\end{testbed}
+
+\arch{c1cheb-06}\level{$\star$} Let $a,b,c>0$ with $ab+bc+ca=3$. Prove $a^3+b^3+c^3\ge a+b+c$.
+
+\arch{c1cheb-07}\level{$\star$} Let $a,b,c>0$ with $\frac1a+\frac1b+\frac1c=3$. Prove $a^2+b^2+c^2\ge a+b+c$.
+
+\arch{c1cheb-08}\level{$\star\star$} Let $u,v,w$ be real with $u+v+w=0$. Prove $e^{3u}+e^{3v}+e^{3w}\ge e^{u}+e^{v}+e^{w}$, and
+decide whether $e^{u}+e^{v}+e^{w}\ge e^{-u}+e^{-v}+e^{-w}$ also holds for all such $u,v,w$.
+
+\begin{pattern}{Opposite orders give upper bounds}{c1cheb-reverse}
+\Signal An upper bound is wanted for $\sum u_iv_i$, where $u$ grows and $v$ falls along the same ordering: a side against
+the cosine of its angle, $x$ against $\frac1{1+x}$, $x_i$ against $S-x_i$. Or, read backwards, a lower bound is wanted for
+a product of two sums.
+\Move Apply the reversed inequality $n\sum u_iv_i\le\big(\sum u_i\big)\big(\sum v_i\big)$, then bound the sums.
+\Why When $u_i-u_j$ and $v_i-v_j$ always have opposite signs, every term of the defect is $\le0$.
+\Breaks when the order is only partly opposite; check every pair, not just the largest and smallest.
+\end{pattern}
+
+\begin{testbed}{Sides against cosines}{c1cheb-09}
+\level{$\star\star\star$} In a triangle with sides $a,b,c$ opposite angles $A,B,C$, prove $a\cos A+b\cos B+c\cos C\le\frac{a+b+c}{2}$.
+\tcblower
+\textbf{Signal spotted.} An upper bound, and the two lists move oppositely: $a\ge b\iff A\ge B\iff\cos A\le\cos B$.\\
+\textbf{Equality case.} The equilateral triangle, where both sides equal $\frac32a$.\\
+\textbf{The move.} By the reversed Chebyshev inequality,
+\[a\cos A+b\cos B+c\cos C\ \le\ \frac13(a+b+c)(\cos A+\cos B+\cos C).\]
+It remains to show $\sum\cos A\le\frac32$. With $\cos A+\cos B=2\sin\frac C2\cos\frac{A-B}2\le2\sin\frac C2$ and
+$\cos C=1-2\sin^2\frac C2$,
+\[\cos A+\cos B+\cos C\ \le\ 1+2\sin\tfrac C2-2\sin^2\tfrac C2=\tfrac32-2\big(\sin\tfrac C2-\tfrac12\big)^2\ \le\ \tfrac32.\]
+\textbf{Check.} Equality needs $A=B$ and $\sin\frac C2=\frac12$, i.e.\ the equilateral triangle; there the Chebyshev step
+is also an equality.\\
+\textbf{Variations.} Since $\sum a\cos A=\frac{2\Delta}{R}$ (the perimeter of the orthic triangle) and $\Delta=rs$, the
+result reads $\frac{2rs}{R}\le s$: it is Euler's inequality $R\ge2r$. Replacing $\cos$ by any decreasing function of the
+angle keeps the pattern; replacing it by $\sin$ (increasing with the side) switches to Pattern~\ref{pat:c1cheb-uncouple}.
+\end{testbed}
+
+\arch{c1cheb-10}\level{$\star$} For $x_1,\dots,x_n>0$ prove $\big(\sum x_i^3\big)\big(\sum\frac1{x_i}\big)\ge n\sum x_i^2$
+(a variation of \exref{e1-51}).
+
+\arch{c1cheb-11}\level{$\star$} In a triangle with sides $a,b,c$ opposite angles $A,B,C$ (in radians), prove
+$\dfrac Aa+\dfrac Bb+\dfrac Cc\le\dfrac\pi3\Big(\dfrac1a+\dfrac1b+\dfrac1c\Big)$ (compare Example~\ref{ex:c1-cheb-tri}).
+
+\begin{pattern}{Positions, indicators and weights}{c1cheb-weights}
+\Signal One of the two ``lists'' is not data but structure: the position $k$ itself, an indicator of the first $k$
+places, or a system of weights (probabilities, masses) attached to the terms.
+\Move Treat the structure as the second list, check that it is ordered like (or against) the data, and apply Chebyshev;
+with weights use $\big(\sum w_i\big)\big(\sum w_ia_ib_i\big)\ge\big(\sum w_ia_i\big)\big(\sum w_ib_i\big)$ ($w_i\ge0$, $a,b$ similarly ordered).
+\Why The weighted defect is $\frac12\sum_{i,j}w_iw_j(a_i-a_j)(b_i-b_j)$, a sum of terms of one sign; weights only rescale them.
+The continuous form, with integrals in place of sums, is the business of Section~\ref{sec:c4-integral} on integral
+inequalities, where the same double-sum proof becomes a double integral.
+\Breaks when the structure list is not monotone along the data's order (an indicator of a middle block, a weight that
+rises and then falls); split the range or use Abel summation instead.
+\end{pattern}
+
+\begin{testbed}{Prefix averages}{c1cheb-12}
+\level{$\star$} Let $a_1\ge a_2\ge\cdots\ge a_n$ be real and $1\le k\le n$. Prove $\dfrac{a_1+\cdots+a_k}{k}\ge\dfrac{a_1+\cdots+a_n}{n}$, and find when
+equality holds.
+\tcblower
+\textbf{Signal spotted.} An average over the first $k$ places: the indicator $b_i=1$ ($i\le k$), $b_i=0$ ($i>k$) is hidden in the
+statement, and it is decreasing, like $(a_i)$.\\
+\textbf{Equality case.} Clearly $k=n$, or all $a_i$ equal; the proof must show nothing else works.\\
+\textbf{The move.} Chebyshev for the similarly ordered lists $(a_i)$ and $(b_i)$:
+\[n\sum_{i=1}^na_ib_i\ \ge\ \Big(\sum_{i=1}^na_i\Big)\Big(\sum_{i=1}^nb_i\Big),\qquad\text{i.e.}\qquad n(a_1+\cdots+a_k)\ \ge\ k(a_1+\cdots+a_n).\]
+\textbf{Check.} The defect is $\frac12\sum_{i,j}(a_i-a_j)(b_i-b_j)=\sum_{i\le k<j}(a_i-a_j)$, a sum of non-negative terms. It vanishes iff
+$a_i=a_j$ whenever $i\le k<j$, which (with the ordering) forces all $a_i$ equal, unless $k=n$ and there are no such pairs.\\
+\textbf{Variations.} With weights: the weighted mean of the first $k$ terms is at least the weighted mean of all. With the
+position as second list, Chebyshev bounds $\sum ka_k$ (\aref{c1cheb-13}). In the continuous limit the claim becomes
+$\frac1t\int_0^tf\ge\int_0^1f$ for decreasing $f$, a statement for Section~\ref{sec:c4-integral}.
+\end{testbed}
+
+\arch{c1cheb-13}\level{$\star$} Let $a_1\ge a_2\ge\cdots\ge a_n\ge0$. Prove $\displaystyle\sum_{k=1}^nk\,a_k\le\frac{n+1}{2}\sum_{k=1}^na_k$.
+
+\arch{c1cheb-14}\level{$\star\star$} Let $p_1,\dots,p_n\ge0$ with $\sum p_i=1$, and $x_1,\dots,x_n\ge0$. Prove
+\[\sum p_ix_i^3\ \ge\ \Big(\sum p_ix_i\Big)\Big(\sum p_ix_i^2\Big)\ \ge\ \Big(\sum p_ix_i\Big)^3.\]
+
+\arch{c1cheb-15}\level{$\star$} Let $a_1\ge a_2\ge\cdots\ge a_n\ge0$ and $H_n=1+\frac12+\cdots+\frac1n$. Prove
+$\displaystyle\sum_{k=1}^n\frac{a_k}k\ge\frac{H_n}n\sum_{k=1}^na_k$.
+
+\subsubsection*{Pattern drill}
+
+\arch{c1cheb-16}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove
+$a^3(b+c)+b^3(c+a)+c^3(a+b)\le2(a^3+b^3+c^3)$.
+
+\arch{c1cheb-17}\level{$\star\star\star$} Let $a,b,c>0$ with $a^2+b^2+c^2=3$. Prove $\displaystyle\frac a{b^2+c^2}+\frac b{c^2+a^2}+\frac c{a^2+b^2}\ge\frac32$.
+
+\arch{c1cheb-18}\level{$\star\star$} In a triangle with sides $a,b,c$, prove
+$\displaystyle\frac{a^2}{b+c-a}+\frac{b^2}{c+a-b}+\frac{c^2}{a+b-c}\ge a+b+c$.
+
+\arch{c1cheb-19}\level{$\star\star$} In a triangle with angles $A,B,C$ (in radians), prove $A\cos A+B\cos B+C\cos C\le\dfrac\pi2$.

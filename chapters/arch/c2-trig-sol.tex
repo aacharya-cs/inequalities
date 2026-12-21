@@ -1,1 +1,127 @@
-% Archetypes for section c2-trig (solutions): to be written
+% Archetypes for section c2-trig (solutions)
+\subsection*{Archetypes: Trigonometric Substitutions}
+
+\asol{c2trig-02} The constraint mixes degrees $2$ and $3$ with constant $4=2^2$, so put $a=2x$, $b=2y$, $c=2z$:
+\[ 4(x^2+y^2+z^2)+8xyz=4\iff x^2+y^2+z^2+2xyz=1. \]
+By Theorem~\ref{thm:trigsub}, $x=\cos A$, $y=\cos B$, $z=\cos C$ for an acute triangle, and
+$a+b+c=2(\cos A+\cos B+\cos C)\le3$ by Lemma~\ref{lem:cos32}. Equality iff the triangle is equilateral, i.e.\ $a=b=c=1$.
+\Lesson{Match the constant of a mixed-degree constraint by scaling ($a=kx$ with $k$ fixed by the degrees) before looking for the identity of Pattern~\ref{pat:c2trig-angle}.}
+
+\asol{c2trig-03} The constraint gives $a=\tan A$, etc., for an acute triangle. With $\cos A>0$,
+\[ \frac{\sqrt{1+a^2}-1}{a}=\frac{\sec A-1}{\tan A}=\frac{1-\cos A}{\sin A}=\tan\frac A2. \]
+The half-angle tangents satisfy $\sum\tan\frac A2\tan\frac B2=1$ (Exercise~\exref{e3-16}), so with $t=\sum\tan\frac A2>0$
+we get $t^2\ge3\sum\tan\frac A2\tan\frac B2=3$, i.e.\ $t\ge\sqrt3$. Equality iff the three half-angle tangents are equal: the equilateral
+triangle, $a=b=c=\sqrt3$.
+\Lesson{If a substituted term simplifies to a half-angle function, switch to the half-angle constraint $\sum xy=1$, where $(\sum x)^2\ge3$ is immediate.}
+
+\asol{c2trig-04} Trigonometrically the claim is $\sum\tan A\tan B\ge3+\sum\sec A$; we prove it algebraically.
+Put $u=\frac1x$, $v=\frac1y$, $w=\frac1z$. Dividing the constraint by $xyz$ gives $uv+vw+wu=1$, so
+\[ 1+x^2=\frac{u^2+uv+vw+wu}{u^2}=\frac{(u+v)(u+w)}{u^2},\qquad \sqrt{1+x^2}\le\frac{(u+v)+(u+w)}{2u}=1+\frac{v+w}{2u}. \]
+On the other side, $xy+yz+zx=\frac{u+v+w}{uvw}=\frac{(u+v+w)(uv+vw+wu)}{uvw}=3+\cyc\frac{v+w}{u}$. So it suffices that
+\[ 3+\cyc\frac{v+w}{u}\ \ge\ 6+\frac12\cyc\frac{v+w}{u}\iff\cyc\frac{v+w}{u}\ge6, \]
+which is AM--GM on the six ratios $\frac vu,\frac wu,\dots$. Equality needs $v=w$ (and cyclically) in each AM--GM step, so
+$u=v=w$: equality iff $x=y=z=\sqrt3$.
+\Lesson{Under $\sum xy=1$ every $1+x^2$ factors as $(x+y)(x+z)$; reach that form by passing to reciprocals when the constraint is $x+y+z=xyz$.}
+
+\asol{c2trig-06} With $x=\tan\theta$, $\theta\in(-\frac\pi2,\frac\pi2)$, multiply by $\cos^3\theta$:
+\[ \frac{3x-x^3}{(1+x^2)^{3/2}}=3\sin\theta\cos^2\theta-\sin^3\theta=3\sin\theta-4\sin^3\theta=\sin3\theta. \]
+As $3\theta$ runs over $(-\frac{3\pi}2,\frac{3\pi}2)$, which contains $\pm\frac\pi2$, the range is $[-1,1]$. The maximum $1$ is attained
+only at $\theta=\frac\pi6$, i.e.\ $x=\frac1{\sqrt3}$, and the minimum $-1$ only at $x=-\frac1{\sqrt3}$.
+\Lesson{A numerator of degree $n$ over $(1+x^2)^{n/2}$ is a degree-$n$ trigonometric form, and its extremes sit at angles $\frac{\pi}{2n}$ (Pattern~\ref{pat:c2trig-sec}).}
+
+\asol{c2trig-07} Put $x=\tan\alpha$, $y=\tan\beta$, $z=\tan\gamma$ with angles in $(-\frac\pi2,\frac\pi2)$. Then
+$x-y=\frac{\sin(\alpha-\beta)}{\cos\alpha\cos\beta}$ and $\sqrt{1+x^2}=\frac1{\cos\alpha}$, so $d(x,y)=|\sin(\alpha-\beta)|$.
+With $u=\alpha-\gamma$, $v=\gamma-\beta$,
+\[ |\sin(u+v)|=|\sin u\cos v+\cos u\sin v|\le|\sin u|\,|\cos v|+|\cos u|\,|\sin v|\le|\sin u|+|\sin v|, \]
+which is the claim. Equality in the last step needs $|\sin u|(1-|\cos v|)=|\sin v|(1-|\cos u|)=0$. If $\sin u\ne0$ and $\sin v\ne0$
+this forces $|\cos v|=1$, i.e.\ $\sin v=0$, a contradiction. So $\sin u=0$ or $\sin v=0$; as $|u|,|v|<\pi$ this means
+$u=0$ or $v=0$, i.e.\ $z=x$ or $z=y$, and in both cases equality clearly holds.
+\Lesson{A quotient by $\sqrt{1+x^2}\sqrt{1+y^2}$ is a function of the angle difference; a triangle inequality for it is the addition formula for $\sin$.}
+
+\asol{c2trig-08} Expand $\prod_k(1+ia_k)$, where $i^2=-1$: the real part is $1-e_2+e_4$ and the imaginary part is $e_1-e_3$.
+Taking squared moduli,
+\[ (1-e_2+e_4)^2+(e_1-e_3)^2=(1+a^2)(1+b^2)(1+c^2)(1+d^2). \]
+Both inequalities follow, the first with equality iff $e_1=e_3$, the second iff $e_2=1+e_4$. In angles, $a=\tan\alpha$, etc.: the two
+parts are $\cos\sigma$ and $\sin\sigma$ times $\prod\sec\alpha$, with $\sigma=\alpha+\beta+\gamma+\delta$; so the first is an equality iff
+$\sigma\equiv0\pmod\pi$ and the second iff $\sigma\equiv\frac\pi2\pmod\pi$.
+\Lesson{A product of factors $1+a_k^2$ is a squared modulus: its real and imaginary parts are $\cos$ and $\sin$ of the angle sum, and each is bounded by the whole.}
+
+\asol{c2trig-10} Put $x=\sin\alpha$, $y=\sin\beta$ with $\alpha,\beta\in[0,\frac\pi2]$; then $\sqrt{1-x^2}=\cos\alpha$ and
+$\sqrt{1-y^2}=\cos\beta$, both $\ge0$. The left side is $\sin\alpha\cos\beta+\sin\beta\cos\alpha=\sin(\alpha+\beta)\le1$.
+Equality iff $\alpha+\beta=\frac\pi2$, i.e.\ $y=\cos\alpha=\sqrt{1-x^2}$, i.e.\ $x^2+y^2=1$.
+\Lesson{$\sqrt{1-x^2}$ next to $x$ is a cosine next to a sine: look for the addition formula.}
+
+\asol{c2trig-11} Write $a=c\cos\theta$, $b=c\sin\theta$ with $0<\theta<\frac\pi2$. Since $0<\cos\theta,\sin\theta<1$,
+$\cos^3\theta+\sin^3\theta<\cos^2\theta+\sin^2\theta=1$, so $a^3+b^3<c^3$. For the lower bound put $t=\cos\theta+\sin\theta\in(1,\sqrt2]$;
+then $\sin\theta\cos\theta=\frac{t^2-1}2$ and
+\[ \cos^3\theta+\sin^3\theta=t(1-\sin\theta\cos\theta)=\frac{t(3-t^2)}{2}=:g(t),\qquad g'(t)=\frac{3(1-t^2)}{2}<0. \]
+So $g(t)\ge g(\sqrt2)=\frac1{\sqrt2}$, with equality iff $t=\sqrt2$, i.e.\ $\theta=\frac\pi4$: the isosceles right triangle $a=b$.
+Exponent $2$ is the equality $a^2+b^2=c^2$, and the pattern bends with the exponent: for $k>2$ the same argument gives
+$a^k+b^k<c^k$, for $0<k<2$ it gives $a^k+b^k>c^k$.
+\Lesson{A right triangle is a point of a circle; comparing powers of $\cos$ and $\sin$ with the exponent $2$ decides every exponent at once.}
+
+\asol{c2trig-12} \emph{Case $|x|\le1$.} Put $x=\cos\theta$. Then $P_n(x)=\cos n\theta$ for all $n$: it holds for $n=0,1$, and
+$\cos(n+1)\theta+\cos(n-1)\theta=2\cos\theta\cos n\theta$ is exactly the recursion. Hence $|P_n(x)|\le1$, with equality at
+$x=\cos\frac{k\pi}{n}$.
+
+\emph{Case $|x|>1$.} By induction $P_n(-x)=(-1)^nP_n(x)$, so take $x>1$ and write $x=\cosh t=\frac{e^t+e^{-t}}2$ with $t>0$.
+The identity $\cosh(n+1)t+\cosh(n-1)t=2\cosh t\cosh nt$ gives $P_n(x)=\cosh nt$, and $\cosh nt>1$ for $n\ge1$.
+So $[-1,1]$ is exactly the set of $x$ where every $|P_n(x)|\le1$.
+\Lesson{A three-term recursion $P_{n+1}=2xP_n-P_{n-1}$ is the addition formula for $\cos$; outside $[-1,1]$ the same recursion is the one for $\cosh$, and the bound fails.}
+
+\asol{c2trig-14} With $x=\tan\frac A2$, etc., $xy+yz+zx=1$ (Exercise~\exref{e3-16}), and
+$x^2+y^2+z^2-(xy+yz+zx)=\frac12\sum(x-y)^2\ge0$. So the sum of squares is at least $1$, with equality iff $x=y=z$: the equilateral triangle.
+\Lesson{After de-trigonometrising (Pattern~\ref{pat:c2trig-detrig}) a half-angle inequality is often the most basic symmetric inequality, with $q=1$.}
+
+\asol{c2trig-15} With $x=\tan\frac A2$, etc., and $q=1$: $1+\cos A=\frac{2}{1+x^2}=\frac{2}{(x+y)(x+z)}$. Hence
+\[ (1+\cos A)(1+\cos B)(1+\cos C)=\frac{8}{\big((x+y)(y+z)(z+x)\big)^2}=\frac{8}{(p-r)^2}\le\frac{8}{(8/(3\sqrt3))^2}=\frac{27}{8}, \]
+using $p-r\ge\frac{8}{3\sqrt3}$ from Test bed~\aref{c2trig-13}. Equality iff $x=y=z$: the equilateral triangle.
+\Lesson{Once one triangle inequality is reduced to a bound on $p-r=(x+y)(y+z)(z+x)$, every product of $1+\cos$, $\sin$ or $\cos^2\frac A2$ terms reduces to the same bound.}
+
+\asol{c2trig-16} \emph{Signal:} $ab+bc+ca=3$ is the half-angle constraint scaled by $\sqrt3$. Put $a=\sqrt3x$, etc., so $xy+yz+zx=1$ and
+$x=\tan\frac A2$. Then
+\[ \frac{a}{a^2+3}=\frac{1}{\sqrt3}\cdot\frac{x}{1+x^2}=\frac{1}{2\sqrt3}\sin A, \]
+and the sum is at most $\frac1{2\sqrt3}\cdot\frac{3\sqrt3}2=\frac34$ (Example~\ref{ex:sines}). Algebraically, $a^2+3=a^2+ab+bc+ca=(a+b)(a+c)$, so the sum is
+$\frac{2(ab+bc+ca)}{(a+b)(b+c)(c+a)}=\frac{6}{3p-r}$ with $p=a+b+c\ge3$ and $r=abc\le1$, hence at most $\frac{6}{9-1}=\frac34$.
+Equality iff $a=b=c=1$.
+\Lesson{The trigonometric reading and the factorisation $a^2+q=(a+b)(a+c)$ are the same fact; either one finishes a scaled half-angle problem.}
+
+\asol{c2trig-17} \emph{Signal:} $xy+yz+zx=1$ gives half-angle tangents, and $\frac{2x}{1-x^2}=\tan A$. The tempting conclusion
+``$\sum\tan A=\prod\tan A\ge3\sqrt3$'' assumes an acute triangle, and half-angle tangents produce every triangle. For the
+triangle with angles $30^\circ,30^\circ,120^\circ$, take $x=y=\tan15^\circ=2-\sqrt3$ and $z=\tan60^\circ=\sqrt3$. Then
+$xy+yz+zx=1$, and the sum is $\frac{1}{\sqrt3}+\frac1{\sqrt3}-\sqrt3=-\frac1{\sqrt3}<3\sqrt3$. The claim is false.
+
+\emph{Correct statement.} The bound holds iff $x,y,z<1$. Indeed $x<1\iff\frac A2<\frac\pi4\iff A<\frac\pi2$. If all three are $<1$, the triangle is acute,
+the three tangents $t_A,t_B,t_C$ are positive and $S=\sum t_A=\prod t_A\le\left(\frac S3\right)^3$, so $S\ge3\sqrt3$, with equality iff
+$x=y=z=\frac1{\sqrt3}$. If some $x>1$, the triangle is obtuse and $\sum\tan A=\prod\tan A<0$.
+\Lesson{Half-angle tangents cover all triangles, but full-angle tangents only behave on acute ones: translate the domain along with the variables.}
+
+\asol{c2trig-18} \emph{Signal:} the cosine constraint, with $\sqrt{1-y^2}$ a sine. Put $x=\cos A$, etc., for an acute triangle;
+then $\sqrt{1-y^2}=\sin B>0$. Since $\cos A=-\cos(B+C)=\sin B\sin C-\cos B\cos C$,
+\[ \frac{x}{\sqrt{(1-y^2)(1-z^2)}}=\frac{\cos A}{\sin B\sin C}=1-\cot B\cot C. \]
+Summing, the expression equals $3-(\cot A\cot B+\cot B\cot C+\cot C\cot A)=3-1=2$, by the identity $\sum\cot A\cot B=1$ of any triangle
+(the tangent identity divided by $\tan A\tan B\tan C$). So the only possible value is $2$.
+\Lesson{When the reading of Pattern~\ref{pat:c2trig-angle} turns every term into $1$ minus a product of cotangents, the expression is a constant and the ``inequality'' is an identity.}
+
+\asol{c2trig-19} \emph{Signal:} $\sqrt{1+x^2}$ under a degree-one numerator. With $x=\tan\theta$, $\theta\in(-\frac\pi2,\frac\pi2)$,
+\[ \frac{x+\sqrt3}{\sqrt{1+x^2}}=\sin\theta+\sqrt3\cos\theta=2\sin\left(\theta+\frac\pi3\right). \]
+The tempting answer $[-2,2]$ ignores the domain: $\theta+\frac\pi3$ runs over $(-\frac\pi6,\frac{5\pi}6)$, where $\sin$ takes exactly the
+values in $(-\frac12,1]$. So the range is $(-1,2]$. The maximum $2$ is attained at $\theta=\frac\pi6$, i.e.\ $x=\frac1{\sqrt3}$; the value $-1$ is
+approached as $x\to-\infty$ and never attained.
+\Lesson{$x=\tan\theta$ covers only a half-turn of angles, so after the substitution intersect the trigonometric range with $\theta\in(-\frac\pi2,\frac\pi2)$.}
+
+\asol{c2trig-20} \emph{Signal:} the tangent constraint, but without positivity. Put $x=\tan\alpha$, etc., with
+$\alpha,\beta,\gamma\in(-\frac\pi2,\frac\pi2)$, and $\sigma=\alpha+\beta+\gamma$. Expanding,
+\[ \sin\sigma=\cos\alpha\cos\beta\cos\gamma\,(x+y+z-xyz)=0,\qquad \cos\sigma=\cos\alpha\cos\beta\cos\gamma\,\bigl(1-(xy+yz+zx)\bigr). \]
+So $\sigma\in\{-\pi,0,\pi\}$, and $\sum\frac1{\sqrt{1+x^2}}=\cos\alpha+\cos\beta+\cos\gamma$.
+
+(a) Take $(x,y,z)=(1,-2,\frac13)$: then $x+y+z=-\frac23=xyz$, and the sum is $\frac1{\sqrt2}+\frac1{\sqrt5}+\frac3{\sqrt{10}}>2>\frac32$.
+Here $xy+yz+zx=-\frac73<1$ and $\sigma=0$.
+
+(b) If $xy+yz+zx>1$ then $\cos\sigma<0$, so $\sigma=\pm\pi$; changing all signs (which keeps the constraint and the sum) we may take $\sigma=\pi$.
+If, say, $\gamma\le0$, then $\alpha+\beta\ge\pi$, impossible as each is $<\frac\pi2$. So $\alpha,\beta,\gamma>0$ are the angles of an acute triangle
+and the sum is at most $\frac32$ by Lemma~\ref{lem:cos32}, with equality iff $x=y=z=\pm\sqrt3$.
+
+(c) Each cosine is at most $1$, so the sum is at most $3$, attained at $x=y=z=0$.
+The case $xy+yz+zx=1$ cannot occur (it would give $\sin\sigma=\cos\sigma=0$).
+\Lesson{The identity behind Pattern~\ref{pat:c2trig-angle} fixes the angle sum only modulo $\pi$; the sign of $1-(xy+yz+zx)$ decides whether the angles form a triangle at all.}

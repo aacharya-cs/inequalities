@@ -1,1 +1,135 @@
-% Archetypes for section c3-ptolemy (solutions): to be written
+% Archetypes for section c3-ptolemy (solutions). Checks: verify/arch/c3-ptolemy_checks.py
+\subsection*{Archetypes of Section~\ref{sec:c3-ptolemy}: Ptolemy's Inequality}
+
+\asol{c3ptolemy-02} Ptolemy for $C,A,P,B$ (diagonals $CP$ and $AB$) with equal sides gives Pompeiu's bound $PC\le PA+PB=7$. Equality needs
+$P$ on the arc $AB$ of the circumcircle not containing $C$; there $\angle APB=180^\circ-60^\circ=120^\circ$, so
+$AB^2=3^2+4^2+3\cdot4=37$. Conversely, for side $\sqrt{37}$ the triangle with sides $3,4,\sqrt{37}$ has a $120^\circ$ angle, so the point $P$ with
+$PA=3$, $PB=4$ on the side of $AB$ away from $C$ lies on that arc, and $PC=7$. The maximum is $7$, for side $\sqrt{37}$.
+\Lesson{A ``find the maximum'' over a family of figures is a Ptolemy problem when the equality case (a concyclic position) can be met by
+choosing the free size; the size is read off the equality configuration.}
+
+\asol{c3ptolemy-03} The two $30^\circ$ angles make $ABC$ isosceles with $BA=BC$ and $\angle ABC=120^\circ$, and the law of sines gives
+$AC=\sqrt3\,AB$. The free point is the vertex $D$. Ptolemy for $A,B,C,D$ (diagonals $AC$, $BD$):
+$AB\cdot CD+BC\cdot DA\ge AC\cdot BD$; dividing by $AB=BC$ gives $AD+CD\ge\sqrt3\,BD$. Equality iff $ABCD$ is cyclic (the order is already
+right because $ABCD$ is convex), i.e.\ iff $\angle ADC=180^\circ-120^\circ=60^\circ$.
+\Lesson{Angle data that force two equal sides at a vertex are the isosceles corner in disguise, and the ``free point'' of
+Pattern~\ref{pat:c3ptolemy-linear} may be a vertex of the figure.}
+
+\asol{c3ptolemy-04} Triangles $BCD$ and $EFA$ are equilateral, so $BD=BC=AB$ and $EA=EF=DE$. Thus in the quadrilateral $ABDE$, $B$ and $E$ are
+both equidistant from $A$ and $D$: the line $BE$ is the perpendicular bisector of $AD$ and an axis of symmetry of $ABDE$. Reflect $C,F$ in
+$BE$ to $C',F'$. The reflection maps $D$ to $A$, so $ABC'$ is equilateral (the image of $DBC$) and, likewise, $DEF'$ is equilateral; also
+$C'F'=CF$. Since the hexagon is convex, $C$ is on the other side of $BD$ from $E$, so $C'$ is on the other side of $AB$ from $E$, hence from
+$G$. Now $\angle AGB+\angle AC'B=120^\circ+60^\circ=180^\circ$, so $A,G,B,C'$ are concyclic in this order, and Ptolemy's theorem for the
+equilateral triangle $ABC'$ gives $AG+GB=GC'$ (the equality case of Pompeiu). In the same way $DH+HE=HF'$. Hence
+\[ AG+GB+GH+DH+HE=C'G+GH+HF'\ \ge\ C'F'=CF. \]
+Equality iff $G$ and $H$ lie on the segment $C'F'$, in the order $C',G,H,F'$.
+\Lesson{Two equality cases of Pattern~\ref{pat:c3ptolemy-linear} convert broken paths $AG+GB$ into single segments $GC'$; the problem then
+collapses to one triangle inequality along a straight line.}
+
+\asol{c3ptolemy-06} Put $A=0$, $B=z$, $C=1$, $D=w$. The identity $(0-z)(1-w)+(0-w)(z-1)=(0-1)(z-w)$ is Ptolemy's identity for these four
+points; taking moduli gives $|z|\,|1-w|+|w|\,|1-z|\ge|z-w|$. Equality iff the two terms on the left have the same direction, i.e.\ iff
+$0,z,1,w$ lie on a circle in this cyclic order, or on a line with $0,1$ separating $z,w$ (cases with $z$ or $w$ equal to $0$ or $1$ included).
+\Lesson{An inequality between products of moduli of differences is Ptolemy's inequality once the four ``points'' $0,1,z,w$ are named:
+Pattern~\ref{pat:c3ptolemy-identity} at its smallest.}
+
+\asol{c3ptolemy-07} Put the centre at $0$ and the vertices at $A=\alpha+i\beta$, $B=-\alpha+i\beta$, $C=-A$, $D=-B$ with $\alpha,\beta>0$; then
+$AB=2\alpha$ and $BC=2\beta$. For $P=z$,
+\[ (z-A)(z-C)-(z-B)(z-D)=(z^2-A^2)-(z^2-B^2)=B^2-A^2=-4i\alpha\beta. \]
+Taking moduli, $PA\cdot PC+PB\cdot PD\ge4\alpha\beta=AB\cdot BC$. Equality iff $z^2-A^2$ and $B^2-z^2$ point in the same direction (or one
+vanishes), i.e.\ iff $z^2$ lies on the segment from $A^2=\alpha^2-\beta^2+2i\alpha\beta$ to $B^2=\alpha^2-\beta^2-2i\alpha\beta$. For a square
+($\alpha=\beta$) this says $z^2=it$ with $|t|\le2\alpha^2$: $z$ lies on one of the lines $y=\pm x$ with $|z|\le\sqrt2\,\alpha$, i.e.\ $P$ is on
+one of the two diagonals $AC$, $BD$.
+\Lesson{When the products pair opposite vertices of a centrally symmetric figure, the difference of the products is constant; the
+identity is the whole proof and its alignment condition is the equality locus.}
+
+\asol{c3ptolemy-08} Let $a_j=\omega^j$ with $\omega=e^{2\pi i/n}$, and $P=z$. Lagrange interpolation of the constant $1$ at the $n$ nodes gives
+$\sum_k\prod_{j\ne k}\frac{z-a_j}{a_k-a_j}=1$. Here $\prod_{j\ne k}(a_k-a_j)$ is the derivative of $z^n-1$ at $a_k$, namely $na_k^{n-1}$, of
+modulus $n$. Taking moduli gives $\frac1n\sum_k\prod_{j\ne k}PA_j\ge1$.
+
+Equality iff all terms $w_k=\prod_{j\ne k}\frac{z-a_j}{a_k-a_j}$ are non-negative reals. At a vertex $z=a_m$ only $w_m=1$ is non-zero. At
+$z=0$, $\prod_{j\ne k}(-a_j)=\frac1{a_k}$ (the product of all $n$-th roots of unity is $(-1)^{n-1}$), so $w_k=\frac{1}{na_k^n}=\frac1n$ for every $k$:
+equality. Conversely, let $z\ne0$ be no vertex. Since $a_k^n=1$, $w_k=\frac{a_k(z^n-1)}{n(z-a_k)}=\frac{z^n-1}{n}\cdot\frac{1}{z\bar a_k-1}$. All
+$w_k>0$ would force the $n$ numbers $z\bar a_k-1$ to have one common argument, i.e.\ the $n$ points $z\bar a_k$ would lie on one ray from $1$.
+But they are $n\ge3$ distinct points of the circle $|\zeta|=|z|$, and a ray meets a circle in at most two points. So equality holds only at
+the centre and the vertices.
+\Lesson{For $n$ points the Ptolemy identity is Lagrange interpolation; the equality analysis is the same as for four points: all terms of
+the identity must be aligned (Pattern~\ref{pat:c3ptolemy-identity}).}
+
+\asol{c3ptolemy-10} Let the bisector from $A$ meet the circumcircle again at $A_1$. By \aref{c3ptolemy-09}, $b+c=2\,AA_1\cos\frac A2$, and the
+chord $AA_1$ is at most the diameter $2R$, so $b+c\le4R\cos\frac A2$. Equality iff $AA_1$ is a diameter. As $A_1$ is the midpoint of the arc
+$BC$, this happens iff $A$ is the midpoint of the other arc, i.e.\ iff $b=c$.
+\Lesson{After Pattern~\ref{pat:c3ptolemy-complete} has turned a sum of sides into one chord, the only inequality left is ``a chord is
+at most a diameter''.}
+
+\asol{c3ptolemy-11} $A,B,P,C$ are concyclic in this order, so Ptolemy's theorem gives
+$PA\cdot a=c\cdot PC+b\cdot PB\ge a\,(PB+PC)$, because $b,c\ge a$. Hence $PA\ge PB+PC$. Equality iff $(b-a)PB+(c-a)PC=0$; as $PB,PC>0$
+this means $b=c=a$. Conversely, for an equilateral triangle this is Pompeiu's equality case. The hypothesis matters: if $BC$ is a diameter
+of the unit circle, $A=(0,1)$ and $P=(0,-1)$, then $PA=2<2\sqrt2=PB+PC$.
+\Lesson{On the circle Ptolemy is an equation with weights; an inequality between unweighted sums appears only after the weights are
+compared, which is where the hypothesis on the sides enters.}
+
+\asol{c3ptolemy-13} By Example~\ref{ex:c3-quadarea} and AM--GM,
+\[ [ABCD]\le\tfrac12(pt+qu)\le\tfrac12\Big(\tfrac{p^2+t^2}2+\tfrac{q^2+u^2}2\Big)=\tfrac14(p^2+q^2+t^2+u^2). \]
+Equality needs a cyclic quadrilateral with perpendicular diagonals and $p=t$, $q=u$. Opposite sides equal make a parallelogram; a cyclic
+parallelogram is a rectangle; a rectangle with perpendicular diagonals is a square. Conversely the square gives equality.
+\Lesson{Chaining the diagonal bound with AM--GM keeps every earlier equality condition, so the extremal figure is the intersection of all
+of them (Pattern~\ref{pat:c3ptolemy-area}).}
+
+\asol{c3ptolemy-14} With signed (oriented) areas, $[ABCD]=[PAB]+[PBC]+[PCD]+[PDA]$ for every point $P$. Hence
+\[ [ABCD]\le\tfrac12\big(PA\cdot PB+PB\cdot PC+PC\cdot PD+PD\cdot PA\big)=\tfrac12(PA+PC)(PB+PD), \]
+using $|[PXY]|\le\frac12PX\cdot PY$. Equality needs the four angles $APB,BPC,CPD,DPA$ to be right angles with no cancellation of signs, so
+they fill the full turn around $P$: then $A,P,C$ are collinear with $P$ between them, likewise $B,P,D$, and $AC\perp BD$. So $P$ is the
+intersection of perpendicular diagonals; conversely such a point gives equality. (If $P$ is a vertex, say $A$, equality would need
+$\angle BAC=\angle CAD=90^\circ$, impossible in a convex quadrilateral.)
+\Lesson{Products of distances from a point bound an area through the fan of triangles at that point; the equality case is the point where
+all the fan angles are right.}
+
+\asol{c3ptolemy-15} \emph{Signal}: a point on the circumcircle of a square, so Ptolemy is an equation (Pattern~\ref{pat:c3ptolemy-complete})
+and the side equals the square's side (Pattern~\ref{pat:c3ptolemy-linear}). By symmetry let $P$ be on the arc $AB$, in the circular order
+$A,P,B,C,D$. Ptolemy's theorem for $APBC$ and for $PBDA$:
+\[ PC=PA+\sqrt2\,PB,\qquad PD=PB+\sqrt2\,PA,\qquad\text{so}\qquad \sum PA=(2+\sqrt2)(PA+PB). \]
+On this arc $\angle APB=135^\circ$, so $1=PA^2+PB^2+\sqrt2\,PA\cdot PB$, i.e.\ with $x=PA+PB$, $x^2=1+(2-\sqrt2)\,PA\cdot PB$. Since
+$0\le PA\cdot PB\le\frac{x^2}4$, we get $1\le x^2\le\frac{4}{2+\sqrt2}$. Hence
+\[ 2+\sqrt2\ \le\ PA+PB+PC+PD\ \le\ (2+\sqrt2)\frac{2}{\sqrt{2+\sqrt2}}=2\sqrt{2+\sqrt2}. \]
+The minimum is attained at the vertices ($PA\cdot PB=0$), the maximum at the midpoints of the arcs ($PA=PB$).
+\Lesson{On the circumcircle, Ptolemy reduces several distances to two, and the remaining two-variable problem is controlled by the
+law of cosines and AM--GM.}
+
+\asol{c3ptolemy-16} \emph{Signal}: three square roots are the distances from $P=(x,y)$ to $A=(0,0)$, $B=(1,0)$,
+$C=(\frac12,\frac{\sqrt3}2)$, the vertices of an equilateral triangle, and the claim is $PA\le PB+PC$: Pompeiu
+(Pattern~\ref{pat:c3ptolemy-linear} with $\alpha=60^\circ$). Ptolemy for $A,B,P,C$ gives it. Equality iff $P$ lies on the arc $BC$ of the
+circumcircle not containing $A$: $(x-\frac12)^2+(y-\frac{\sqrt3}6)^2=\frac13$ and $\sqrt3\,x+y\ge\sqrt3$ (the side of the line $BC$ away from
+$A$).
+\Lesson{Square roots of quadratics are distances; when the points they name form a regular figure, the inequality is usually a Ptolemy
+equality case away from being an identity.}
+
+\asol{c3ptolemy-17} \emph{Signal}: products of distances among four points, so Ptolemy, but with the lone product $AD\cdot BC$ on the right.
+Ptolemy for the labelling $A,B,D,C$ (diagonals $AD$, $BC$) gives $AB\cdot DC+BD\cdot CA\ge AD\cdot BC$, which is the claim. Equality would need
+$A,B,D,C$ concyclic \emph{in this order} (or collinear). For a convex quadrilateral $ABCD$ the cyclic order of the four points is $A,B,C,D$,
+so a circle through them has them in that order, not in the order $A,B,D,C$; hence the inequality is strict, and no cyclic quadrilateral
+attains it. The tempting reading ``equality for cyclic quadrilaterals'' fails because the order is wrong. The bound is still best possible:
+for the rhombus $A=(-1,0)$, $B=(0,-\varepsilon)$, $C=(1,0)$, $D=(0,\varepsilon)$ the ratio $\frac{AB\cdot CD+AC\cdot BD}{AD\cdot BC}=1+\frac{4\varepsilon}{1+\varepsilon^2}\to1$.
+The same rhombus answers the last question: $AC\cdot BD=4\varepsilon<1+\varepsilon^2=AB\cdot CD$, so the diagonal product need not be the largest.
+What is true is $AC\cdot BD\ge|AB\cdot CD-AD\cdot BC|$, from the two other labellings.
+\Lesson{Ptolemy holds for all three pairings of four points, but each pairing has its own equality order; before claiming sharpness,
+check that the required cyclic order is compatible with the figure.}
+
+\asol{c3ptolemy-18} \emph{Signal}: a cyclic quadrilateral and its diagonals invite Ptolemy, but Ptolemy here is an \emph{equation} about
+products and says nothing about differences. The right tool is the pair of similar triangles at the intersection $E$ of the diagonals. Let
+$EA=x$, $EB=y$, $EC=z$, $ED=w$. Inscribed angles give $\triangle EAB\sim\triangle EDC$ with ratio $k=\frac{AB}{CD}=\frac xw=\frac yz$, so
+$x=kw$, $y=kz$ and
+\[ AC-BD=(x+z)-(y+w)=(k-1)(w-z). \]
+In triangle $ECD$, $|w-z|\le CD$, so $|AC-BD|\le|k-1|\,CD=|AB-CD|$. Likewise $\triangle EAD\sim\triangle EBC$ gives $|AC-BD|\le|AD-BC|$.
+Adding proves the claim. Equality needs $|AC-BD|=|AB-CD|$; as $|w-z|<CD$ for a genuine triangle, this forces $k=1$, so $AB=CD$ and $AC=BD$,
+and then $AD=BC$ as well. A cyclic quadrilateral with both pairs of opposite sides equal is a rectangle; conversely a rectangle gives
+$0=0$. Equality iff $ABCD$ is a rectangle.
+\Lesson{A circle in the statement does not mean Ptolemy; when the target is a difference of lengths, look for the similar triangles that
+make the differences proportional.}
+
+\asol{c3ptolemy-19} \emph{Signal}: an angle bisector extended to the circumcircle (Pattern~\ref{pat:c3ptolemy-complete}). By
+\aref{c3ptolemy-09}, $AM=\frac{b+c}{2\cos(A/2)}$ and $MB=\frac{a}{2\cos(A/2)}$. Also $MI=MB$: $\angle MBI=\angle MBC+\angle CBI=\frac A2+\frac B2$,
+and $\angle MIB=\frac A2+\frac B2$ as an exterior angle of triangle $ABI$. Since $I$ lies between $A$ and $M$,
+\[ AI=AM-MI=\frac{b+c-a}{2\cos\frac A2},\qquad MI=\frac{a}{2\cos\frac A2}. \]
+So $AI\ge MI$ iff $b+c-a\ge a$ iff $b+c\ge2a$, with $AI=MI$ exactly when $b+c=2a$.
+\Lesson{Once Ptolemy has expressed every length on the bisector chord in the sides, a comparison of lengths becomes a comparison of
+side sums.}

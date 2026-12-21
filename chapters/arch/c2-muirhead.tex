@@ -1,1 +1,184 @@
-% Archetypes for section c2-muirhead: to be written
+% Archetypes for section c2-muirhead (Muirhead's Theorem)
+\subsection{Archetypes and meta-strategies}\label{sec:c2muirhead-arch}
+Muirhead's theorem turns a symmetric polynomial inequality into bookkeeping with exponent vectors. The patterns below cover
+the bookkeeping itself and its limits. First, expand into brackets and pair them so that the weights balance; one test on
+``up-sets'' of exponent vectors decides whether a pairing exists. Second, a constraint such as $abc=1$ is a homogeniser,
+and fractional exponents are allowed. Third, when the most balanced bracket sits on the larger side, Muirhead alone is
+impossible and a Schur term must be split off. Fourth, when the vectors are incomparable or the sums only cyclic, rays
+give counterexamples and weighted AM--GM over the cyclic hull takes over. Throughout, $[\alpha]$ is the average over all
+permutations, as in Section~\ref{sec:c2b-muirhead}, and the coefficient of $[\alpha]$ in an expansion is the sum of the
+coefficients of all monomials of type $\alpha$.
+
+\begin{pattern}{Expand, bracket, pair: the weights must balance}{c2muirhead-pair}
+\Signal A symmetric homogeneous inequality, perhaps after clearing a symmetric denominator, with equality only at $a=b=c$.
+\Move Expand both sides into brackets and cancel common brackets. Check that the total weights agree, then pair each
+bracket on the smaller side with brackets on the larger side that majorise it.
+\Why Each pair $[\alpha]-[\beta]$ with $\alpha\succ\beta$ is $\ge0$ by Muirhead, and equal totals is exactly equality at $a=b=c$. A
+pairing exists iff every \emph{up-set} $U$ (a set of exponent vectors containing everything that majorises one of its
+members) carries at least as much weight on the larger side as on the smaller side.
+\Breaks An up-set with a deficit rules out pure Muirhead: either the most balanced bracket is on the larger side
+(Pattern~\ref{pat:c2muirhead-split}) or the inequality needs another method (\aref{c2muirhead-16}). The sums must be
+symmetric (Pattern~\ref{pat:c2muirhead-rays}).
+\end{pattern}
+
+\begin{testbed}{Bookkeeping in degree four}{c2muirhead-01}
+For $a,b,c>0$ prove
+\[ (a+b+c)(a+b)(b+c)(c+a)\ \ge\ \frac83\,(ab+bc+ca)^2 . \]
+\tcblower
+\textbf{Signal spotted.} Symmetric, homogeneous of degree $4$, a polynomial on each side.
+
+\textbf{Equality case.} At $a=b=c=1$ both sides are $24$, so the total weights must agree.
+
+\textbf{The move.} Expand into brackets of degree $4$:
+\begin{align*}
+(a+b+c)(a+b)(b+c)(c+a)&=6[3,1,0]+6[2,2,0]+12[2,1,1],\\
+\tfrac83(ab+bc+ca)^2&=8[2,2,0]+16[2,1,1] .
+\end{align*}
+Both totals are $24$. Cancelling the common brackets leaves
+\[ 6[3,1,0]\ \ge\ 2[2,2,0]+4[2,1,1], \]
+and the pairing is $2\big([3,1,0]-[2,2,0]\big)+4\big([3,1,0]-[2,1,1]\big)\ge0$, since $(3,1,0)\succ(2,2,0)$ and $(3,1,0)\succ(2,1,1)$.
+
+\textbf{Check.} Muirhead's equality case: $a=b=c$. All variables are positive, as the theorem requires. The up-set test
+agrees: the proper up-sets are $\{(4,0,0)\}$, $\{(4,0,0),(3,1,0)\}$ and $\{(4,0,0),(3,1,0),(2,2,0)\}$, carrying weights $0,6,6$
+on the larger side and $0,0,2$ on the smaller.
+
+\textbf{Variations.} The same bookkeeping proves the two halves of the chain
+$p(a+b)(b+c)(c+a)\ge\frac89p^2q\ge\frac83q^2$ (the first half is Example~\ref{ex:c2b-muir-expand}). The constant $\frac83$ cannot be
+increased, because $a=b=c$ is tight.
+\end{testbed}
+
+\arch{c2muirhead-02}\level{$\star$} For $a,b,c>0$ prove
+\[ (a+b+c)(a^2+b^2+c^2)(a^3+b^3+c^3)\ \le\ 9(a^6+b^6+c^6). \]
+
+\arch{c2muirhead-03}\level{$\star\star$} For $a,b,c>0$ prove
+\[ \frac{b+c}a+\frac{c+a}b+\frac{a+b}c\ \ge\ 4\left(\frac a{b+c}+\frac b{c+a}+\frac c{a+b}\right). \]
+
+\arch{c2muirhead-04}\level{$\star\star$} (Newton's inequality for four variables; compare Theorem~\ref{thm:newton}.) Let $a,b,c,d>0$,
+$e_1=a+b+c+d$, $e_2=ab+ac+ad+bc+bd+cd$, $e_3=abc+abd+acd+bcd$. Prove $4e_2^2\ge9e_1e_3$ with Muirhead's theorem in four
+variables, where brackets average over all $24$ permutations.
+
+\begin{pattern}{A constraint is a homogeniser}{c2muirhead-homog}
+\Signal A non-homogeneous symmetric inequality with a constraint such as $abc=1$, $a+b+c=3$ or $ab+bc+ca=3$.
+\Move Multiply each term by the power of the normalised constraint that equalises degrees: $(abc)^t$ adds $(t,t,t)$ to an
+exponent vector (fractional $t$ is allowed); $\big(\frac{a+b+c}3\big)^m$ or $\big(\frac{ab+bc+ca}3\big)^m$ expands into several
+brackets. Then bracket and pair.
+\Why On the constraint surface the multiplier equals $1$, so the homogeneous inequality is equivalent there, and by scaling it
+is the same statement for all positive $a,b,c$. Muirhead holds for real non-negative exponents.
+\Breaks A sum or $q$ constraint spreads the multiplier over several brackets, some of them low; the pairing can then
+fail (\aref{c2muirhead-16}), and $pqr$ methods take over. With $abc=1$ a shift can create a negative exponent; see
+\aref{c2muirhead-17}.
+\end{pattern}
+
+\begin{testbed}{Fractional exponents from \texorpdfstring{$abc=1$}{abc=1}}{c2muirhead-05}
+Let $a,b,c>0$ with $abc=1$. Prove $a+b+c\ge\sqrt a+\sqrt b+\sqrt c$.
+\tcblower
+\textbf{Signal spotted.} Degrees $1$ and $\frac12$, and the constraint $abc=1$: a homogeniser.
+
+\textbf{Equality case.} $a=b=c=1$.
+
+\textbf{The move.} Multiply each $\sqrt a$ by $(abc)^{1/6}=1$: $\sqrt a\,(abc)^{1/6}=a^{2/3}b^{1/6}c^{1/6}$. The claim becomes
+\[ 3\,[1,0,0]\ \ge\ 3\,\big[\tfrac23,\tfrac16,\tfrac16\big], \]
+and $(1,0,0)\succ(\frac23,\frac16,\frac16)$ because $1\ge\frac23$, $1\ge\frac56$ and both totals are $1$. Muirhead applies.
+
+\textbf{Check.} Equality iff $a=b=c$, which with $abc=1$ means $a=b=c=1$. All exponents are non-negative.
+
+\textbf{Variations.} The same computation gives $\sum a^k\ge\sum a^m$ under $abc=1$ for all $k\ge m\ge0$: the shifted vector
+$\big(\frac{2m+k}3,\frac{k-m}3,\frac{k-m}3\big)$ is majorised by $(k,0,0)$ exactly because $k\ge m$. For $m<0$ the shifted vector may
+contain a negative entry, and then the shift must be chosen differently (\aref{c2muirhead-17}).
+\end{testbed}
+
+\arch{c2muirhead-06}\level{$\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove $a^4+b^4+c^4\ge a^3+b^3+c^3$.
+
+\arch{c2muirhead-07}\level{$\star\star$} Let $a,b,c>0$ with $ab+bc+ca=3$. Prove $a^4+b^4+c^4\ge a^2+b^2+c^2$.
+
+\begin{pattern}{The bottom bracket on the larger side: Muirhead plus Schur}{c2muirhead-split}
+\Signal After cancelling, the most balanced bracket of the degree ($[1,1,1]$, $[2,1,1]$, $[3,1,1]$, \dots) has a positive net
+coefficient on the larger side.
+\Move Split off a multiple of Schur, which in brackets reads $[t+2,0,0]-2[t+1,1,0]+[t,1,1]\ge0$, so as to absorb the bottom
+bracket; pair the rest by Muirhead.
+\Why Every Muirhead difference $[\alpha]-[\beta]$ puts the more balanced bracket on the smaller side, so a positive bottom
+bracket on the larger side can never be produced by Muirhead (the up-set of everything above the bottom has a
+deficit). Schur is the basic inequality that carries $[t,1,1]$ on its larger side.
+\Breaks If the misplaced bracket is not the bottom one (for example $[2,2,1]$ against $[3,1,1]$ in degree $5$), no Schur
+form of this shape fits, and $pqr$ or SOS is needed (\aref{c2muirhead-16}). A Schur term also requires non-negative
+variables, a condition Muirhead does not need on the positive orthant.
+\end{pattern}
+
+\begin{testbed}{Splitting off the \texorpdfstring{$t=2$}{t=2} Schur}{c2muirhead-09}
+For $a,b,c\ge0$ prove
+\[ a^4+b^4+c^4+abc(a+b+c)\ \ge\ \frac23(ab+bc+ca)(a^2+b^2+c^2). \]
+\tcblower
+\textbf{Signal spotted.} In brackets the left side is $3[4,0,0]+3[2,1,1]$ and the right side is $\frac23\big(6[3,1,0]+3[2,1,1]\big)$, so
+the difference is
+\[ 3[4,0,0]-4[3,1,0]+[2,1,1]. \]
+The bottom bracket $[2,1,1]$ appears with coefficient $+1$ on the larger side: pure Muirhead is impossible.
+
+\textbf{Equality case.} At $(1,1,1)$ both sides are $6$. At $(1,1,0)$ the sides are $2$ and $\frac43$, so the Schur part must come
+with a Muirhead part that is strict at $(1,1,0)$.
+
+\textbf{The move.} Absorb $[2,1,1]$ with the $t=2$ Schur $[4,0,0]-2[3,1,0]+[2,1,1]$:
+\[ 3[4,0,0]-4[3,1,0]+[2,1,1]=\big([4,0,0]-2[3,1,0]+[2,1,1]\big)+2\big([4,0,0]-[3,1,0]\big)\ \ge\ 0 . \]
+
+\textbf{Check.} The Muirhead part vanishes only at $a=b=c$, so equality iff $a=b=c$. Non-negativity of the variables is
+needed for the Schur part.
+
+\textbf{Variations.} Raising the weight of $abc(a+b+c)$ until the Muirhead part disappears gives Schur itself,
+$\sum a^4+abc\sum a\ge\cyc ab(a^2+b^2)$, tight also at $(1,1,0)$. The degree-$3$ analogue is \aref{c2muirhead-11}.
+\end{testbed}
+
+\arch{c2muirhead-10}\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$. Prove $a^3+b^3+c^3+3abc\ge2(ab+bc+ca)$.
+
+\arch{c2muirhead-11}\level{$\star\star\star$} Find all real $k$ such that, for all $a,b,c\ge0$,
+\[ a^3+b^3+c^3+k\,abc\ \ge\ \frac{k+3}6\,\sym a^2b . \]
+For which of these $k$ does Muirhead's theorem alone suffice?
+
+\begin{pattern}{Incomparable or cyclic: rays and the cyclic hull}{c2muirhead-rays}
+\Signal An exponent comparison where majorisation fails, or a cyclic (not symmetric) sum of monomials.
+\Move For symmetric sums, test the rays $(t,1,1)$ and $(t,t,1)$ as $t\to\infty$, and the point $(1,1,0)$: along a ray with $k$ entries
+$t$ a bracket grows like $t^{\alpha_1+\dots+\alpha_k}$, so each failed partial-sum condition gives a counterexample. For
+cyclic sums, write the smaller monomial as a weighted geometric mean of the cyclic shifts of the larger one.
+\Why The leading exponent along the ray is the $k$-th partial sum, so majorisation is also \emph{necessary} for
+$[\alpha]\ge[\beta]$. A cyclic sum offers only the three cyclic shifts, a triangle in Figure~\ref{fig:c2b-simplex}
+instead of a hexagon, so membership in that triangle is the test.
+\Breaks Rays prove only failure. A cyclic inequality may be true with weights that are not symmetric, or false
+(\exref{e2-25}).
+\end{pattern}
+
+\begin{testbed}{Two incomparable brackets}{c2muirhead-12}
+Show that neither $\sym a^5bc\ge\sym a^4b^3$ nor $\sym a^4b^3\ge\sym a^5bc$ holds for all positive $a,b,c$.
+\tcblower
+\textbf{Signal spotted.} $(5,1,1)$ against $(4,3,0)$: $5\ge4$ but $5+1<4+3$. The vectors are incomparable, so Muirhead says nothing and
+rays should decide.
+
+\textbf{Equality case.} There is none to aim for; the goal is a counterexample in each direction.
+
+\textbf{The move.} On the ray $(t,1,1)$ the bracket $[5,1,1]$ has degree $5$ in $t$ and $[4,3,0]$ degree $4$, so for large $t$ the first
+is larger; already at $(2,1,1)$, $[5,1,1]=12>\frac{25}3=[4,3,0]$. On the ray $(t,t,1)$ the degrees are $6$ and $7$, so the second
+wins for large $t$; at the limit point $(1,1,0)$, $[5,1,1]=0<\frac13=[4,3,0]$.
+
+\textbf{Check.} Both counterexamples use positive variables (take $(1,1,\varepsilon)$ for small $\varepsilon>0$ in place of $(1,1,0)$).
+
+\textbf{Variations.} Incomparable brackets are still sandwiched: $(5,2,0)$ majorises both vectors and $(4,2,1)$ is majorised
+by both, so $[5,2,0]\ge\max\big([5,1,1],[4,3,0]\big)$ and $\min\big([5,1,1],[4,3,0]\big)\ge[4,2,1]$. In degree $6$ the only incomparable pair
+is $(4,1,1)$, $(3,3,0)$ (\exref{e2-b02}).
+\end{testbed}
+
+\arch{c2muirhead-13}\level{$\star\star$} Find all $s\in[0,2]$ such that $\sym a^4b^sc^{2-s}\ge\sym a^3b^3$ for all positive $a,b,c$.
+
+\arch{c2muirhead-14}\level{$\star\star$} For $a,b,c>0$ prove $a^4b+b^4c+c^4a\ge abc(a^2+b^2+c^2)$, although the sum on the left is
+only cyclic.
+
+\subsubsection*{Pattern drill}
+
+\arch{c2muirhead-15}\level{$\star$} For $a,b,c>0$ prove
+\[ \frac{a^2}{bc}+\frac{b^2}{ca}+\frac{c^2}{ab}\ \ge\ \frac12\left(\frac{b+c}a+\frac{c+a}b+\frac{a+b}c\right). \]
+
+\arch{c2muirhead-16}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove $abc\,(a^2+b^2+c^2)\le3$.
+
+\arch{c2muirhead-17}\level{$\star$} For $a,b,c>0$ prove
+\[ \frac{a^2}b+\frac{a^2}c+\frac{b^2}a+\frac{b^2}c+\frac{c^2}a+\frac{c^2}b\ \ge\ 2(a+b+c). \]
+
+\arch{c2muirhead-18}\level{$\star\star\star$} For $a,b,c>0$ prove
+\[ \frac{a^2}{b^2+bc+c^2}+\frac{b^2}{c^2+ca+a^2}+\frac{c^2}{a^2+ab+b^2}\ \ge\ 1 . \]
+
+\arch{c2muirhead-19}\level{$\star\star$} Let $a,b,c>0$ with $abc=1$. Prove $a^2+b^2+c^2\ge\sqrt{3(a+b+c)}$.

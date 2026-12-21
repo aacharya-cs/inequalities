@@ -1,1 +1,196 @@
-% Archetypes for section c4-integral: to be written
+% Archetypes for section c4-integral (Functional and integral inequalities)
+\subsubsection{Archetypes and meta-strategies}\label{sec:c4integral-arch}
+
+The three theorems of this section each answer one kind of question. Cauchy--Schwarz bounds an energy $\int f^2w$ by a
+constraint $\int fg$, and the whole art is the choice of the partner $g$ (Pattern~\ref{pat:c4integral-cs}). Chebyshev
+compares $\int fg$ with $\int f\int g$ when $f$ and $g$ are monotone, and the monotone factor may hide inside the measure
+(Pattern~\ref{pat:c4integral-cheb}). Hermite--Hadamard sandwiches the average of a convex function, and applied piece by
+piece it estimates sums and means (Pattern~\ref{pat:c4integral-hh}). The fourth pattern concerns inequalities that hold
+only with equality: a functional or integral inequality whose two sides are forced to meet, so that it determines the
+function (Pattern~\ref{pat:c4integral-force}).
+
+\begin{pattern}{Cauchy--Schwarz with a chosen partner}{c4integral-cs}
+\Signal A lower bound for an ``energy'' $\int f^2w$ or $\int f'^2$, given the value of a linear quantity such as $\int f$,
+$\int fg$ or $f(1)-f(0)$.
+\Move Write the given quantity as $\int(f\sqrt w)\cdot\frac g{\sqrt w}$, integrating by parts first if it involves $f$ and
+the energy involves $f'$; then $\bigl(\int fg\bigr)^2\le\int f^2w\int\frac{g^2}w$. The extremal $f$ is $\frac{cg}w$.
+\Why Cauchy--Schwarz is equality exactly when the two factors are proportional, so the partner is chosen to be the
+extremal function itself; the inequality then costs nothing at the optimum.
+\Breaks when $\int\frac{g^2}w$ diverges (the bound is then $0$ and the infimum is usually not attained,
+\aref{c4integral-17}), or when there are several constraints: then the partner must be a combination of them
+(\exref{e4-14}, \pref{p41}).
+\end{pattern}
+
+\begin{testbed}{A weighted energy}{c4integral-01}
+\level{$\star\star$} Let $f$ be continuous on $[0,1]$ with $\int_0^1f(x)\,dx=1$. Prove $\displaystyle\int_0^1\frac{f(x)^2}{1+x}\,dx\ge\frac23$,
+and find all $f$ that give equality.
+\tcblower
+\emph{Signal spotted.} A weighted energy $\int f^2w$ with $w=\frac1{1+x}$, and one linear constraint $\int f=1$.
+
+\emph{Equality case.} The extremal $f$ is the one for which $\frac{f}{\sqrt{1+x}}$ is proportional to the partner
+$\sqrt{1+x}$, that is $f=c(1+x)$; the constraint gives $c\cdot\frac32=1$, so $f=\frac23(1+x)$.
+
+\emph{The move.} Split the constraint as $\int f=\int\frac f{\sqrt{1+x}}\cdot\sqrt{1+x}$ and apply Cauchy--Schwarz
+(Theorem~\ref{thm:c4-integral}(1)):
+\[1=\Bigl(\int_0^1\frac{f}{\sqrt{1+x}}\cdot\sqrt{1+x}\,dx\Bigr)^2\le\int_0^1\frac{f^2}{1+x}\,dx\cdot\int_0^1(1+x)\,dx=\frac32\int_0^1\frac{f^2}{1+x}\,dx.\]
+
+\emph{Check.} For $f=\frac23(1+x)$, $\int\frac{f^2}{1+x}=\frac49\int(1+x)=\frac23$. Equality in Cauchy--Schwarz needs the two
+factors proportional, so this $f$ is the only extremal function.
+
+\emph{Variations.} For any positive continuous weight, $\int f^2w\ge\frac{(\int f)^2}{\int 1/w}$, with extremal $f\propto\frac1w$.
+With $w=\frac1x$ the bound $\frac{(\int f)^2}{\int x}=2$ is attained by $f=2x$; with $w=x$ the partner $\frac1x$ is not integrable and the
+pattern collapses (\aref{c4integral-17}). An energy in $f'$ needs integration by parts first (\aref{c4integral-03}).
+\end{testbed}
+
+\arch{c4integral-02}\level{$\star$} For every continuous $f$ on $[0,\pi]$ prove
+$\displaystyle\Bigl(\int_0^\pi f(x)\sin x\,dx\Bigr)^2\le\frac\pi2\int_0^\pi f(x)^2\,dx$, and find when equality holds.
+
+\arch{c4integral-03}\level{$\star\star$} Let $f$ be continuously differentiable on $[0,1]$ with $f(0)=0$. Prove
+$\displaystyle\int_0^1f'(x)^2\,dx\ge3\Bigl(\int_0^1f(x)\,dx\Bigr)^2$, and find when equality holds.
+
+\arch{c4integral-04}\level{$\star\star\star$} (Carlson's inequality) Let $f\ge0$ be continuous on $[0,\infty)$, not identically
+zero, with $A=\int_0^\infty f^2$ and $B=\int_0^\infty x^2f^2$ finite. Prove
+\[\Bigl(\int_0^\infty f(x)\,dx\Bigr)^4\le\pi^2\int_0^\infty f(x)^2\,dx\int_0^\infty x^2f(x)^2\,dx,\]
+and show that $f(x)=\frac1{1+x^2}$ gives equality.
+
+\begin{pattern}{Chebyshev: monotone factors, possibly inside the measure}{c4integral-cheb}
+\Signal An integral of a product of two monotone functions to be compared with the product of their integrals; or a ratio
+of weighted averages such as $\frac{\int xf^2}{\int xf}$ against $\frac{\int f^2}{\int f}$.
+\Move Identify the two monotone factors and whether they are ordered alike (inequality $\ge$) or oppositely ($\le$). If a
+positive factor is left over, absorb it into the measure, $d\mu=h(x)\,dx$, and run the double-integral proof of
+Theorem~\ref{thm:c4-integral}(2) with that measure.
+\Why The double integral $\iint\bigl(F(x)-F(y)\bigr)\bigl(G(x)-G(y)\bigr)\,d\mu(x)\,d\mu(y)$ has an integrand of fixed sign
+when $F$ and $G$ are similarly or oppositely ordered, and expanding it gives exactly the Chebyshev difference.
+\Breaks when one factor is not monotone on the whole interval (split the interval, or use Cauchy--Schwarz instead), or when
+a sharp constant is wanted: Chebyshev's bound is attained only when a factor is constant, so for non-constant monotone
+factors it is strict but rarely sharp (\aref{c4integral-06}).
+\end{pattern}
+
+\begin{testbed}{Moments against an exponential}{c4integral-05}
+\level{$\star$} Prove that $\displaystyle\int_0^1x^ne^x\,dx>\frac{e-1}{n+1}$ for every integer $n\ge1$.
+\tcblower
+\emph{Signal spotted.} The integrand is a product of two increasing functions, and the right side is
+$\int_0^1x^n\,dx\cdot\int_0^1e^x\,dx$.
+
+\emph{Equality case.} Chebyshev is an equality only if one factor is constant; neither $x^n$ nor $e^x$ is, so the
+inequality is strict.
+
+\emph{The move.} By Theorem~\ref{thm:c4-integral}(2) on $[0,1]$, with $x^n$ and $e^x$ both increasing,
+\[\int_0^1x^ne^x\,dx\ \ge\ \int_0^1x^n\,dx\int_0^1e^x\,dx=\frac{e-1}{n+1},\]
+and the inequality is strict.
+
+\emph{Check.} For $n=1$, $\int_0^1xe^x\,dx=1>\frac{e-1}2\approx0.859$.
+
+\emph{Variations.} With $e^{-x}$ (decreasing) the factors are oppositely ordered and the inequality reverses:
+$\int_0^1x^ne^{-x}\,dx<\frac{1-e^{-1}}{n+1}$. On $[a,b]$ the factor $b-a$ appears, as in the theorem. If one factor is
+$\sin x$ on $[0,\pi]$, which is not monotone, the pattern breaks; split at $\frac\pi2$ or choose another tool.
+\end{testbed}
+
+\arch{c4integral-06}\level{$\star$} Prove that $\displaystyle\int_0^1\frac{\sqrt x}{1+x}\,dx<\frac23\ln2$. Compute the integral
+exactly and compare.
+
+\arch{c4integral-07}\level{$\star\star$} Let $f$ be continuous, positive and decreasing on $[0,1]$. Prove
+\[\frac{\int_0^1xf(x)^2\,dx}{\int_0^1xf(x)\,dx}\ \le\ \frac{\int_0^1f(x)^2\,dx}{\int_0^1f(x)\,dx},\]
+with equality iff $f$ is constant.
+
+\begin{pattern}{Hermite--Hadamard on each piece}{c4integral-hh}
+\Signal A sum $\sum g(k)$, or a mean defined through an integral or a logarithm, to be compared with a simpler expression;
+the summand or integrand is convex or concave.
+\Move Apply Theorem~\ref{thm:c4-hh} on each interval $[k-\frac12,k+\frac12]$ (midpoint form: the value at $k$ bounds the
+integral) or $[k,k+1]$ (trapezoid form: the endpoint average bounds the integral), then add the pieces so that the sums
+telescope.
+\Why A convex graph lies above its tangent at the midpoint and below its chord. Integrating these two lines gives the two
+sides, and on adjacent intervals the endpoint terms telescope.
+\Breaks when the function changes convexity inside an interval (split at the inflection point), or when the error terms
+do not telescope because the intervals overlap or leave gaps.
+\end{pattern}
+
+\begin{testbed}{The logarithm between two harmonic averages}{c4integral-08}
+\level{$\star$} Prove that for every $x>0$,
+\[\frac1{x+\frac12}\ <\ \ln\Bigl(1+\frac1x\Bigr)\ <\ \frac12\Bigl(\frac1x+\frac1{x+1}\Bigr).\]
+\tcblower
+\emph{Signal spotted.} $\ln(1+\frac1x)=\int_x^{x+1}\frac{dt}t$ is the average of the convex function $\frac1t$ over an
+interval of length $1$; the two outer expressions are its value at the midpoint and the average of its endpoint values.
+
+\emph{Equality case.} Hermite--Hadamard is an equality only for linear functions, and $\frac1t$ is strictly convex, so
+both inequalities are strict for every $x>0$.
+
+\emph{The move.} Theorem~\ref{thm:c4-hh} with $f(t)=\frac1t$ on $[x,x+1]$ gives
+$f\bigl(x+\frac12\bigr)<\int_x^{x+1}\frac{dt}t<\frac{f(x)+f(x+1)}2$, which is the claim.
+
+\emph{Check.} At $x=1$: $\frac23\approx0.667<\ln2\approx0.693<\frac34$. As $x\to\infty$ all three are
+$\frac1x+O(x^{-2})$, consistent with strictness.
+
+\emph{Variations.} Summing the right inequality over $x=1,\dots,n-1$ gives $\ln n<H_n-\frac12-\frac1{2n}$; summing the left with
+$x=k-\frac12$ gives $\frac1k<\ln\frac{2k+1}{2k-1}$. These two-sided estimates of harmonic sums are the subject of
+\aref{c4integral-09}. With $f=\ln$ (concave) on $[k,k+1]$ the same move gives Stirling-type bounds (\pref{p38}).
+\end{testbed}
+
+\arch{c4integral-09}\level{$\star\star$} Let $S_n=\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}$. Prove that
+$\ln2-\frac1{4n}<S_n<\ln2$ for every $n\ge1$.
+
+\arch{c4integral-10}\level{$\star\star$} For $0<a<b$ prove
+\[\sqrt{ab}\ <\ \frac1e\Bigl(\frac{b^b}{a^a}\Bigr)^{1/(b-a)}\ <\ \frac{a+b}2.\]
+
+\arch{c4integral-11}\level{$\star\star$} Let $f$ be convex and continuous on $[a,b]$, $m=\frac{a+b}2$. Prove
+\[\frac12\Bigl(f\bigl(\tfrac{3a+b}4\bigr)+f\bigl(\tfrac{a+3b}4\bigr)\Bigr)\ \le\ \frac1{b-a}\int_a^bf\ \le\ \frac{f(a)+2f(m)+f(b)}4,\]
+show that both bounds are sharper than those of Theorem~\ref{thm:c4-hh}, and deduce $\frac{24}{35}<\ln2<\frac{17}{24}$.
+
+\begin{pattern}{An inequality that forces the function}{c4integral-force}
+\Signal A functional or integral inequality that ``looks too strong'': $f$ is bounded by a simple function in one
+direction and a structural inequality (subadditivity, a product rule, an integral identity) holds in the other.
+\Move Substitute the special values $0$, $-x$ (or iterate $n$ times) to obtain the reverse inequality; or, for an
+integral condition, substitute to bring all terms to one variable and complete a square, so that the condition reads
+$\int(\cdots)^2\le0$.
+\Why Two opposite inequalities between the same quantities force equality; a non-negative continuous integrand with
+integral at most $0$ vanishes identically.
+\Breaks when the domain has no ``$-x$'' to pair with (on $(0,\infty)$, $f(x)=\frac x2$ is subadditive and at most $x$), or
+when continuity is dropped from an integral condition (the integrand need then vanish only almost everywhere).
+\end{pattern}
+
+\begin{testbed}{Subadditive and below the diagonal}{c4integral-12}
+\level{$\star\star$} Find all functions $f:\mathbb R\to\mathbb R$ such that $f(x+y)\le f(x)+f(y)$ and $f(x)\le x$ for all
+real $x,y$.
+\tcblower
+\emph{Signal spotted.} An upper bound $f(x)\le x$ and a subadditivity inequality that also points upwards. The pair
+$x$, $-x$ should turn one into a lower bound.
+
+\emph{Equality case.} $f(x)=x$ satisfies both conditions with equality, and it is the natural guess.
+
+\emph{The move.} With $x=y=0$: $f(0)\le2f(0)$, so $f(0)\ge0$; with $f(0)\le0$ this gives $f(0)=0$. Then for every $x$,
+\[0=f(0)=f\bigl(x+(-x)\bigr)\le f(x)+f(-x)\le x+(-x)=0,\]
+so both inequalities are equalities, and since $f(x)\le x$ and $f(-x)\le-x$ add to an equality, $f(x)=x$.
+
+\emph{Check.} $f(x)=x$ satisfies $x+y\le x+y$ and $x\le x$; it is the only solution.
+
+\emph{Variations.} On $(0,\infty)$ the move fails (there is no $-x$) and indeed $f(x)=\frac x2$ is another solution. With
+$f(x)\ge x$ and $f(x+y)\ge f(x)+f(y)$ the same argument gives $f(x)=x$. With a multiplicative structure the substitution
+$-x$ is preceded by an iteration (\aref{c4integral-14}).
+\end{testbed}
+
+\arch{c4integral-13}\level{$\star$} A function $f:\mathbb R\to\mathbb R$ satisfies $|f(x)-f(y)|\le(x-y)^2$ for all real $x,y$.
+Prove that $f$ is constant.
+
+\arch{c4integral-14}\level{$\star\star\star$} Find all functions $f:\mathbb R\to\mathbb R$ such that $f(x+y)\ge f(x)f(y)$ and
+$f(x)\ge1+x$ for all real $x,y$.
+
+\arch{c4integral-15}\level{$\star\star\star$} Find all continuous $f:[0,1]\to\mathbb R$ such that
+\[\int_0^1f(x)\,dx\ \ge\ \frac13+\int_0^1f(x^2)^2\,dx.\]
+
+\paragraph{Pattern drill}
+The problems below are not labelled. Each needs one of the four patterns; one is a decoy.
+
+\arch{c4integral-16}\level{$\star\star$} Let $f$ be continuously differentiable on $[0,1]$ with $f(0)=0$ and $f(1)=1$. Prove
+$\displaystyle\int_0^1(1+x)f'(x)^2\,dx\ge\frac1{\ln2}$, and find when equality holds.
+
+\arch{c4integral-17}\level{$\star\star$} Find the minimum of $\displaystyle\int_0^1xf(x)^2\,dx$ over all continuous functions
+$f$ on $[0,1]$ with $\int_0^1f(x)\,dx=1$.
+
+\arch{c4integral-18}\level{$\star\star\star$} (Opial's inequality) Let $a>0$ and let $f$ be continuously differentiable on
+$[0,a]$ with $f(0)=0$. Prove $\displaystyle\int_0^a|f(x)f'(x)|\,dx\le\frac a2\int_0^af'(x)^2\,dx$, and find when equality holds.
+
+\arch{c4integral-19}\level{$\star$} Let $f$ be continuous and decreasing on $[0,1]$, and $0<a<1$. Prove
+$\displaystyle\int_0^af(x)\,dx\ge a\int_0^1f(x)\,dx$, and find when equality holds.
+
+\arch{c4integral-20}\level{$\star\star$} Let $f\ge0$ be continuous on $[0,1]$. Prove
+$\displaystyle\int_0^1f\cdot\int_0^1x^2f\ge\Bigl(\int_0^1xf\Bigr)^2$, and show that equality holds only for $f\equiv0$.

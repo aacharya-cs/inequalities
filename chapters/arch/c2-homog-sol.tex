@@ -1,1 +1,140 @@
-% Archetypes for section c2-homog (solutions): to be written
+% Archetypes for section c2-homog (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c2b-homog}: Homogenisation}
+
+\asol{c2homog-02} Pad the right side with one factor $\frac{a+b+c}3$: the claim becomes
+$3\sum a^3\ge(a+b+c)\sum a^2=\sum a^3+\sym a^2b$, that is $2\sum a^3\ge\sym a^2b$. This is Muirhead for
+$[3,0,0]\succ[2,1,0]$, or the sum over pairs of $a^3+b^3-a^2b-ab^2=(a+b)(a-b)^2\ge0$. Equality iff $a=b=c=1$.
+\Lesson{After padding, a one-step majorisation such as $[3,0,0]\succ[2,1,0]$ is usually all that is left
+(Pattern~\ref{pat:c2homog-pad}).}
+
+\asol{c2homog-03} Three degrees occur: $3$, $0$ and $2$. Pad the constant with $\big(\frac{a+b+c}3\big)^3$ and the
+squares with $\frac{a+b+c}3$; after multiplying by $9$ the claim is $9\sum a^3+(a+b+c)^3\ge6(a+b+c)\sum a^2$. Expanding
+with $(a+b+c)^3=\sum a^3+3\sym a^2b+6abc$ and $(a+b+c)\sum a^2=\sum a^3+\sym a^2b$, the difference is
+\[ \textstyle4\sum a^3-3\sym a^2b+6abc=3\big(\sum a^3-\sym a^2b+3abc\big)+\big(\sum a^3-3abc\big)\ \ge\ 0, \]
+Schur plus AM--GM. Schur alone would allow $(\frac32,\frac32,0)$, but the AM--GM part vanishes only at $a=b=c$. Equality
+iff $a=b=c=1$.
+\Lesson{A lone constant needs the full power $\big(\frac{a+b+c}3\big)^m$; after expanding, split the difference into
+pieces whose equality cases intersect exactly at the expected point.}
+
+\asol{c2homog-04} \emph{Pad inside the term.} The lone $b$ in the numerator has degree $1$ next to $a^2$, so
+$b=b(a+b+c)$:
+\[ \frac{a^2+b}{b+c}=\frac{a^2+ab+b(b+c)}{b+c}=\frac{a(a+b)}{b+c}+b,\qquad
+\cyc\frac{a^2+b}{b+c}=\cyc\frac{a(a+b)}{b+c}+1 . \]
+So it suffices that $\cyc\frac{a(a+b)}{b+c}\ge a+b+c$, that is $D=\cyc\frac{a(a-c)}{b+c}\ge0$. Put $u_a=\frac a{b+c}=\frac a{1-a}$,
+an increasing function of $a$, and similarly $u_b,u_c$. Then
+\[ D=(a-c)u_a+(b-a)u_b+(c-b)u_c=(a-c)(u_a-u_b)+(c-b)(u_c-u_b)=(b-a)(u_b-u_c)+(a-c)(u_a-u_c). \]
+$D$ is cyclic, so let $a$ be the largest. If $a\ge b\ge c$, both products in the first form are $\ge0$. If $a\ge c\ge b$, both
+products in the second form are $\ge0$. (This is the rearrangement inequality, Section~\ref{sec:c1-rearr}, for a cyclic shift.) If $D=0$ with $a\ge b\ge c$,
+then $a=c$ or $u_a=u_b$ (so $a=b$), and $c=b$ or $u_c=u_b$; either way $a=b=c$. The second case is the same. Equality iff
+$a=b=c=\frac13$.
+\Lesson{Padding inside a term can turn a mixed-degree numerator into a homogeneous one plus a free linear piece; what
+remains is often a rearrangement statement (Pattern~\ref{pat:c2homog-pad}).}
+
+\asol{c2homog-06} Homogenise: $1+a=2a+b+c=(a+b)+(a+c)$. By $\frac1{x+y}\le\frac14\big(\frac1x+\frac1y\big)$,
+\[ \frac a{(a+b)+(a+c)}\ \le\ \frac14\Big(\frac a{a+b}+\frac a{a+c}\Big). \]
+Summing, the six fractions pair up as $\frac a{a+b}+\frac b{a+b}=1$ and so on, so the total is $\le\frac14\cdot3=\frac34$.
+Equality needs $a+b=a+c$ in every term, so $a=b=c=\frac13$.
+\Lesson{Once a constant has been homogenised, a denominator such as $2a+b+c$ splits into two pair sums; split the
+fraction accordingly (Pattern~\ref{pat:c2homog-term}).}
+
+\asol{c2homog-07} Inside the $c$-term, $c+ab=c(a+b+c)+ab=(c+a)(c+b)$. So
+\[ \cyc\frac{ab}{(c+a)(c+b)}=\frac{\sum ab(a+b)}{(a+b)(b+c)(c+a)}=\frac{pq-3r}{pq-r} \]
+in $p,q,r$ notation. The claim $4(pq-3r)\ge3(pq-r)$ is $pq\ge9r$, which is AM--GM on each factor. Equality iff $a=b=c=\frac13$.
+\Lesson{Under $a+b+c=1$, look for $c+ab=(c+a)(c+b)$ and $1-a=b+c$: the denominators factor into pair sums.}
+
+\asol{c2homog-08} Inside each term, $a^2+3=a^2+ab+bc+ca=(a+b)(a+c)$. Hence
+\[ \cyc\frac1{(a+b)(a+c)}=\frac{2(a+b+c)}{(a+b)(b+c)(c+a)} . \]
+The claim is $8p\le3(a+b)(b+c)(c+a)$. Homogenised with $q=3$ it reads $8pq\le9(pq-r)$, that is $pq\ge9r$. Equality iff
+$a=b=c=1$.
+\Lesson{A quadratic constraint homogenises a term $a^2+k$ just as a linear one homogenises $1-a$. Here
+\aref{c2homog-07} and this problem have the same core $(a+b)(b+c)(c+a)\ge\frac89(a+b+c)(ab+bc+ca)$.}
+
+\asol{c2homog-10} The degrees are $2$ and $\frac12$, a gap of $\frac32$, so padding needs $(abc)^{1/2}$; to make every exponent
+an integer put $a=x^6$, $b=y^6$, $c=z^6$ with $xyz=1$. Then $\sqrt a=x^3$ and $(abc)^{1/2}=x^3y^3z^3$, and the homogeneous claim
+of degree $12$ is
+\[ x^6y^6+y^6z^6+z^6x^6\ \ge\ x^3y^3z^3\,(x^3+y^3+z^3)=x^6y^3z^3+y^6z^3x^3+z^6x^3y^3, \]
+which is Muirhead for $[6,6,0]\succ[6,3,3]$. Equality iff $x=y=z$, that is $a=b=c=1$.
+\Lesson{Under $abc=1$ a degree gap $g$ is bridged by $(abc)^{g/3}$; substitute $a=x^k$ with $k$ the least integer making all
+exponents integral ($k=3$ for gaps $1,2$; $k=6$ for half-integer gaps), then read off the Muirhead comparison
+(Pattern~\ref{pat:c2homog-abc}).}
+
+\asol{c2homog-11} \emph{Signal:} a cyclic sum of degree $0$ in ratios. Divide by $y$: $\frac y{x+2y}=\frac1{a+2}$ with
+$a=\frac xy$, and likewise $b=\frac yz$, $c=\frac zx$, so $abc=1$. Clearing denominators in $\sum\frac1{a+2}\le1$:
+\[ \textstyle\sum(b+2)(c+2)=q+4p+12\ \le\ (a+2)(b+2)(c+2)=abc+2q+4p+8=2q+4p+9, \]
+that is $q\ge3$. This is the homogeneous $q\ge3(abc)^{2/3}$ (AM--GM). Equality iff $ab=bc=ca$, so $a=b=c=1$, i.e.\ $x=y=z$.
+This is \aref{c2calculus-18} in disguise.
+\Lesson{Read the substitution $a=\frac xy$ backwards: a cyclic degree-$0$ sum of ratios is an $abc=1$ problem in
+disguise, and $abc=1$ turns $r$ into a constant.}
+
+\asol{c2homog-12} \emph{Signal:} $a^5$ in a denominator. Put $x=\frac1a$, $y=\frac1b$, $z=\frac1c$ (so $xyz=1$). Then
+$b+2c=\frac{z+2y}{yz}$ and
+\[ \frac1{a^5(b+2c)^2}=\frac{x^5y^2z^2}{(2y+z)^2}=\frac{x^3(xyz)^2}{(2y+z)^2}=\frac{x^3}{(2y+z)^2}. \]
+By H\"older (Section~\ref{sec:c1-holder}) with the three sequences $\frac{x^3}{(2y+z)^2}$, $2y+z$, $2y+z$,
+\[ \Big(\cyc\frac{x^3}{(2y+z)^2}\Big)\Big(\cyc(2y+z)\Big)^2\ \ge\ (x+y+z)^3, \]
+and $\sum(2y+z)=3(x+y+z)$. Hence the sum is $\ge\frac{x+y+z}9\ge\frac{3\sqrt[3]{xyz}}9=\frac13$. Equality needs
+$x=y=z$ (AM--GM), and then H\"older is also sharp. So equality iff $a=b=c=1$.
+\Lesson{When $a$ appears to a high power in a denominator, substitute $a=\frac1x$; the constraint survives as $xyz=1$
+and the powers move to the numerator, where H\"older can use them.}
+
+\asol{c2homog-14} The homogeneous form is $\sum\frac1{a+b}\ge\frac32\sqrt{\frac3{a^2+b^2+c^2}}$. By Cauchy--Schwarz,
+$\sum\frac1{a+b}\ge\frac9{2(a+b+c)}$, and $a+b+c\le\sqrt{3(a^2+b^2+c^2)}=3$. So the sum is $\ge\frac96=\frac32$.
+Equality iff $a=b=c=1$.
+\Lesson{For a degree $-1$ expression against a quadratic constraint, chain a degree $-1$ bound in $a+b+c$ with QM--AM
+(Pattern~\ref{pat:c2homog-root}).}
+
+\asol{c2homog-15} Write $p,q,r$. Then $\sum a^3+6abc=p^3-3pq+9r$, and Schur (Theorem~\ref{thm:schur}) in the form
+$p^3-4pq+9r\ge0$ gives
+\[ a^3+b^3+c^3+6abc\ \ge\ pq . \]
+This is homogeneous of degree $3$. The bridge $p\ge\sqrt{3q}=3$ gives $pq\ge9$. Equality needs $p=\sqrt{3q}$, so $a=b=c$, and then $a=b=c=1$. (Schur's
+other equality case $(t,t,0)$ has $p=2\sqrt3>3$.)
+\Lesson{Reduce to the product of two symmetric functions with a homogeneous tool first; only then spend the root
+bridge on the one factor whose degree is wrong.}
+
+\asol{c2homog-17} Since $abc\ge1$, $a+b+c\le(abc)^{2/3}(a+b+c)$: padding the smaller side upward is the safe direction.
+So it suffices to prove the homogeneous $\sum a^3\ge(abc)^{2/3}\sum a$. With $a=x^3$ and so on this is
+$\sum x^9\ge\sum x^5y^2z^2$, Muirhead for $[9,0,0]\succ[5,2,2]$. Equality needs $x=y=z$ and $(abc)^{2/3}=1$, so $a=b=c=1$.
+Under $abc\le1$ the claim fails: $a=b=c=\frac12$ gives $\frac38<\frac32$.
+\Lesson{With $abc\ge1$ multiply the side that must be smaller by a power of $abc$; never the other one
+(Pattern~\ref{pat:c2homog-oneside}).}
+
+\asol{c2homog-18} The constraint compares degrees $1$ and $3$, and we use it once, in the allowed direction:
+\[ (a^2+b^2+c^2)^2\ \ge\ (ab+bc+ca)^2\ \ge\ 3abc(a+b+c)\ \ge\ 3abc\cdot abc . \]
+(The middle step is $X^2+Y^2+Z^2\ge XY+YZ+ZX$ for $X=ab$, $Y=bc$, $Z=ca$.) Taking square roots,
+$a^2+b^2+c^2\ge\sqrt3\,abc$. Equality needs $a=b=c=t$ and $a+b+c=abc$, so $3t=t^3$ and $t=\sqrt3$. Then both sides equal $9$.
+\Lesson{A non-homogeneous one-sided constraint is a licence to trade one symmetric function for another in one
+direction; place it at the step of the chain that needs exactly that trade.}
+
+\asol{c2homog-19} \emph{Signal:} the shape of Example~\ref{ex:abc1}, but with $abc\ge1$. \emph{The tempting move fails.}
+Copying the example, we would replace $1$ by $\sqrt[3]{abc}$ and claim $\frac1{a+b+1}\le\frac1{a+b+\sqrt[3]{abc}}$. This
+is false whenever $abc>1$: at $a=b=c=2$ it says $\frac15\le\frac16$. The padding points the wrong way.
+\emph{Proper solution.} Collapse to the scale. Let $\lambda=\sqrt[3]{abc}\ge1$ and $a=\lambda a'$, $b=\lambda b'$,
+$c=\lambda c'$, so $a'b'c'=1$. Then $a+b+1=\lambda(a'+b')+1\ge a'+b'+1$, so
+\[ \cyc\frac1{a+b+1}\ \le\ \cyc\frac1{a'+b'+1}\ \le\ 1 \]
+by Example~\ref{ex:abc1}. Equality needs $\lambda=1$ (otherwise the first step is strict) and $a'=b'=c'=1$, so $a=b=c=1$.
+\Lesson{Under a one-sided constraint, first ask which way the expression moves under scaling; if padding goes the
+wrong way, rescale onto the equality surface instead (Pattern~\ref{pat:c2homog-oneside}).}
+
+\asol{c2homog-20} \emph{Signal:} fractional exponents, so padding would bring factors $\big(\frac{a+b+c}3\big)^{5/3}$ and no
+monomial tool. Spend the constraint on the right side instead: $2(ab+bc+ca)=(a+b+c)^2-\sum a^2=9-\sum a^2$, so the claim is
+\[ \textstyle\sum\big(2a^2+3\sqrt[3]a\big)\ \ge\ 15=5(a+b+c)=\sum5a . \]
+To compare term by term, choose weights in AM--GM so that $\alpha a^2+\beta a^{1/3}$ has the exponent $1$: this needs
+$2\alpha+\frac13\beta=\alpha+\beta$, that is $\alpha:\beta=2:3$. Then, with two copies of $a^2$ and three of $\sqrt[3]a$,
+\[ 2a^2+3\sqrt[3]a\ \ge\ 5\sqrt[5]{a^4\cdot a}=5a . \]
+Adding the three terms proves the claim. Equality needs $a^2=\sqrt[3]a$, so $a\in\{0,1\}$, and likewise for $b,c$; with $a+b+c=3$
+this forces $a=b=c=1$. For $\sqrt a$ the same computation gives the weights $1:2$, and that is $a^2+2\sqrt a\ge3a$, the term
+bound behind Problem~\pref{p09}.
+\Lesson{When exponents are fractional, do the reverse of homogenising: use the constraint to turn the right side into a
+sum of one-variable terms, and let the exponent equation of weighted AM--GM fix the coefficients (Pattern~\ref{pat:c2homog-root},
+``Breaks'').}
+
+\asol{c2homog-21} \emph{Signal:} constants inside the terms. Homogenise term by term: $1-a=b+c$, so the claim is
+$\sum\frac a{(b+c)^2}\ge\frac9{4(a+b+c)}$. By Cauchy--Schwarz with weights $a$,
+\[ \Big(\cyc a\cdot\frac1{(b+c)^2}\Big)\Big(\cyc a\Big)\ \ge\ \Big(\cyc\frac a{b+c}\Big)^2\ \ge\ \frac94, \]
+using Nesbitt. With $a+b+c=1$ this is the claim. Equality iff $a=b=c=\frac13$.
+\Lesson{After homogenising each term, a power of a known sum (here Nesbitt squared) is often one Cauchy--Schwarz away
+(Pattern~\ref{pat:c2homog-term}).}
+
+\asol{c2homog-22} \emph{Signal:} constants inside the terms under a linear constraint. $2-a=b+c$, and $\frac94=\frac9{2(a+b+c)}$. By Cauchy--Schwarz,
+$\big(\sum\frac1{b+c}\big)\big(\sum(b+c)\big)\ge9$, and $\sum(b+c)=2(a+b+c)$. Equality iff $a=b=c=\frac23$.
+\Lesson{Homogenise both sides: the constant on the right is $\frac9{2(a+b+c)}$ in disguise, and the claim is the
+classical $\sum\frac1{b+c}\ge\frac9{2(a+b+c)}$.}

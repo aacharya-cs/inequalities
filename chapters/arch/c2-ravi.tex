@@ -1,1 +1,181 @@
-% Archetypes for section c2-ravi: to be written
+% Archetypes for section c2-ravi (the Ravi substitution)
+\subsection{Archetypes and meta-strategies}\label{sec:c2ravi-arch}
+The Ravi substitution $a=y+z$, $b=z+x$, $c=x+y$ trades the triangle condition for positivity, and $x\to0$ is the
+degenerate triangle. The four patterns below are four ways of using this dictionary. Substitute and expand, and a fixed
+perimeter often collapses the expression (Pattern~\ref{pat:c2ravi-sides}). An equality case at the degenerate triangle $(1,1,2)$
+signals Schur's inequality in $x,y,z$ (Pattern~\ref{pat:c2ravi-schur}). Best constants for triangles live where Ravi variables
+vanish (Pattern~\ref{pat:c2ravi-boundary}). When no triangle is given at all, the factors $b+c-a$ still obey a sign rule
+(Pattern~\ref{pat:c2ravi-signs}). For symmetric \emph{cubic} triangle inequalities, Stolarsky's three-point test
+(Theorem~\ref{thm:stolarsky}) is a faster check; the patterns here explain why that test works and reach beyond cubics.
+
+\begin{pattern}{Sides become tangent lengths}{c2ravi-sides}
+\Signal ``$a,b,c$ are the sides of a triangle'', expressions $b+c-a$ or $s-a$, or a fixed perimeter.
+\Move Put $a=y+z$, $b=z+x$, $c=x+y$ ($x=s-a$, \dots) and expand. With a fixed perimeter $2s$, write $a=s-x$:
+symmetric expressions in $a,b,c$ become polynomials in $q=xy+yz+zx$ and $r=xyz$ with $p=s$ known, and often
+everything but $r$ cancels.
+\Why The three triangle inequalities become $x,y,z>0$, every factor $b+c-a=2x$ becomes a single variable, and the
+equilateral triangle becomes $x=y=z$, where AM--GM is tight.
+\Breaks when the inequality is not strict for degenerate triangles that matter, or when the expanded form has negative
+coefficients that AM--GM cannot absorb; then look for Schur (Pattern~\ref{pat:c2ravi-schur}).
+\end{pattern}
+
+\begin{testbed}{Perimeter $2$: everything collapses to $xyz$}{c2ravi-01}
+Let $a,b,c$ be the sides of a triangle with $a+b+c=2$. Prove
+\[ \frac{16}{9}\ \le\ a^3+b^3+c^3+3abc\ <\ 2, \]
+and show that both constants are best possible.
+\tcblower
+\textbf{Signal spotted.} Triangle sides with a fixed perimeter, and a symmetric target of mixed degree.
+
+\textbf{Equality case.} The equilateral triangle $a=b=c=\frac23$ gives $\frac89+\frac89=\frac{16}9$. The degenerate
+$(1,1,0)$ gives $2$: the upper bound is a degenerate limit.
+
+\textbf{The move.} Here $s=1$, so $a=1-x$, $b=1-y$, $c=1-z$ with $x+y+z=1$ and $x,y,z>0$. With $q=xy+yz+zx$, $r=xyz$, and
+$\sum x^2=1-2q$, $\sum x^3=1-3q+3r$:
+\[ \sum a^3=3-3+3(1-2q)-(1-3q+3r)=2-3q-3r,\qquad abc=1-1+q-r=q-r, \]
+so $a^3+b^3+c^3+3abc=2-6r$. Everything except $r$ has cancelled.
+
+\textbf{Check.} $r>0$ gives the strict upper bound, and AM--GM gives $r\le\left(\frac13\right)^3$, i.e.\ the lower bound $2-\frac29$, with equality iff
+$x=y=z$ (equilateral). As $(x,y,z)\to(1,0,0)$, $r\to0$ and the value tends to $2$, so $2$ is best possible.
+
+\textbf{Variations.} The coefficient $3$ of $abc$ is exactly what kills $q$; for $a^2+b^2+c^2$ the killing coefficient is $2$, which is
+Exercise~\exref{e2-a35}, and for $ab+bc+ca$ it is $-1$ (\aref{c2ravi-04}). Without the triangle condition the upper bound fails: $(1.9,0.05,0.05)$ gives
+about $6.87$.
+\end{testbed}
+
+\arch{c2ravi-02}\level{$\star$} For triangle sides prove $\displaystyle\frac1{b+c-a}+\frac1{c+a-b}+\frac1{a+b-c}\ge\frac1a+\frac1b+\frac1c$.
+
+\arch{c2ravi-03}\level{$\star\star$} For triangle sides prove
+\[ \frac{a}{b+c-a}+\frac{b}{c+a-b}+\frac{c}{a+b-c}\ \ge\ \frac{b+c-a}{a}+\frac{c+a-b}{b}+\frac{a+b-c}{c}. \]
+
+\arch{c2ravi-04}\level{$\star\star$} Let $a,b,c\in(0,1)$ with $a+b+c=2$. Prove $1<ab+bc+ca-abc\le\frac{28}{27}$.
+
+\begin{pattern}{Equality at the degenerate triangle $(1,1,2)$ means Schur}{c2ravi-schur}
+\Signal A symmetric triangle inequality, tight at the equilateral triangle and also at (or in the limit) $(1,1,2)$; or a best constant
+approached by triangles of shape $(1,1,2)$.
+\Move Pass to Ravi variables. The point $(1,1,2)$ is $(x,y,z)=(1,1,0)$, an equality case of Schur's inequality
+(Theorem~\ref{thm:schur}). Write the difference as a non-negative combination of $p^3-4pq+9r$ (or its degree-$4$ form) and AM--GM terms.
+\Why AM--GM and sums of squares vanish only at $x=y=z$; a second zero at $(1,1,0)$ can only come from Schur, whose
+equality cases are exactly $x=y=z$ and $(t,t,0)$.
+\Breaks when the second equality case is $(1,1,0)$ in the \emph{sides} (two Ravi variables zero): that is an AM--GM-type
+boundary (Pattern~\ref{pat:c2ravi-boundary}), not Schur.
+\end{pattern}
+
+\begin{testbed}{Two degenerate triangles, two constants}{c2ravi-05}
+For the sides of a triangle prove
+\[ \frac{7}{32}(a+b+c)^3\ <\ a^2(b+c)+b^2(c+a)+c^2(a+b)\ <\ \frac14(a+b+c)^3, \]
+and show that neither constant can be improved.
+\tcblower
+\textbf{Signal spotted.} Test the three shapes: the ratio of the middle term to $(a+b+c)^3$ is $\frac29$ at $(1,1,1)$, $\frac14$ at $(1,1,0)$
+and $\frac{14}{64}=\frac7{32}$ at $(1,1,2)$. The lower constant comes from $(1,1,2)$: Schur in Ravi variables.
+
+\textbf{Equality case.} Neither bound is attained; both are approached by degenerate triangles of different kinds.
+
+\textbf{The move.} With $a=y+z$, etc., and $p,q,r$ for $x,y,z$: $a+b+c=2p$, $ab+bc+ca=p^2+q$, $abc=pq-r$, and
+\[ \sym a^2b=(a+b+c)(ab+bc+ca)-3abc=2p^3-pq+3r. \]
+Dividing by $(2p)^3=8p^3$: the upper bound is $2p^3-pq+3r<2p^3$, i.e.\ $pq>3r$, true as $pq\ge9r>3r$. The lower bound is
+\[ 2p^3-pq+3r>\tfrac74p^3\iff p^3-4pq+12r>0, \]
+which is Schur ($p^3-4pq+9r\ge0$) plus $3r>0$.
+
+\textbf{Check.} Best constants: $(x,y,z)=(1,1,\varepsilon)$, i.e.\ the near-degenerate triangle $(1+\varepsilon,1+\varepsilon,2)$, makes $p^3-4pq\to0$
+and $r\to0$, so the ratio tends to $\frac7{32}$; $(x,y,z)=(\varepsilon,\varepsilon,1)$, i.e.\ the triangle $(1+\varepsilon,1+\varepsilon,2\varepsilon)$, gives $q,r\to0$ and
+the ratio tends to $\frac14$.
+
+\textbf{Variations.} Stolarsky's test (Theorem~\ref{thm:stolarsky}) confirms the two cubic inequalities from the same three values. The
+lower bound needs the triangle: $(1,0,0)$ gives ratio $0$. A quartic analogue uses the degree-$4$ Schur (\aref{c2ravi-07}).
+\end{testbed}
+
+\arch{c2ravi-06}\level{$\star$} For triangle sides prove $(b+c-a)(a-b)(a-c)+(c+a-b)(b-c)(b-a)+(a+b-c)(c-a)(c-b)\ge0$, with equality iff
+the triangle is equilateral. Show that the triangle condition cannot be dropped.
+
+\arch{c2ravi-07}\level{$\star\star\star$} Prove that for \emph{all real} $a,b,c$
+\[ a^4+b^4+c^4+8(a^2b^2+b^2c^2+c^2a^2)\ \ge\ 3(a^3b+ab^3+b^3c+bc^3+c^3a+ca^3)+3abc(a+b+c), \]
+and find all cases of equality.
+
+\begin{pattern}{Best constants sit at degenerate triangles}{c2ravi-boundary}
+\Signal ``Prove a strict inequality for all triangles'' or ``find the best constant'', where the equilateral triangle is not the
+extremal case.
+\Move In Ravi variables the degenerate triangles are the boundary $x=0$ (shape $(1,1,2)$) and $x=y=0$ (shape $(1,1,0)$).
+Evaluate there to guess the constant; then prove the bound with an estimate that is tight exactly on that boundary,
+such as $y+z<p$ or a chord of a concave function.
+\Why Without the triangle condition, the extremum of a symmetric expression often runs off to $(1,0,0)$. The triangle
+condition cuts that point off, and the new extremum is the nearest admissible boundary point.
+\Breaks when the extremum is interior (equilateral): then the triangle condition is usually irrelevant and the
+inequality holds for all positive reals.
+\end{pattern}
+
+\begin{testbed}{Square roots of the sides}{c2ravi-08}
+Find the best constants $m,M$ such that every triangle satisfies
+\[ m\sqrt{a+b+c}\ <\ \sqrt a+\sqrt b+\sqrt c\ \le\ M\sqrt{a+b+c}. \]
+\tcblower
+\textbf{Signal spotted.} A best constant; the ratio is $\sqrt3$ at $(1,1,1)$, $\frac{2+\sqrt2}{2}\approx1.71$ at $(1,1,2)$ and $\sqrt2\approx1.41$ at $(1,1,0)$.
+For arbitrary positive reals it can be close to $1$, at $(1,0,0)$.
+
+\textbf{Equality case.} The upper constant is attained at the equilateral triangle; the lower one is only approached, at $(1,1,0)$.
+
+\textbf{The move.} The upper bound $M=\sqrt3$ is concavity, or Cauchy--Schwarz (Exercise~\exref{e1-10}), with equality iff $a=b=c$. For the lower bound
+put $a=y+z$, etc., and $p=x+y+z$, so $a+b+c=2p$. Since $0<y+z<p$,
+\[ \sqrt{y+z}=\frac{y+z}{\sqrt{y+z}}>\frac{y+z}{\sqrt p},\qquad\text{so}\qquad\sum\sqrt a>\frac{2p}{\sqrt p}=2\sqrt p=\sqrt2\,\sqrt{a+b+c}. \]
+
+\textbf{Check.} For $(a,b,c)=(1,1,\varepsilon)$ the ratio is $\frac{2+\sqrt\varepsilon}{\sqrt{2+\varepsilon}}\to\sqrt2$, so $m=\sqrt2$ is best and is not attained.
+
+\textbf{Variations.} The estimate $\sqrt t>\frac{t}{\sqrt p}$ on $(0,p)$ is a chord below the concave function $\sqrt t$ through $t=0$ and $t=p$: exactly the two values
+that the degenerate triangle $(1,1,0)$ uses. For $k$-th roots ($k\ge2$) the same chord gives $\sum\sqrt[k]a>2^{1-1/k}\sqrt[k]{a+b+c}$.
+\end{testbed}
+
+\arch{c2ravi-09}\level{$\star$} Let $a,b,c$ be the sides of a triangle with $a+b+c=2$. Prove $1<ab+bc+ca\le\frac43$, and that both constants are best possible.
+
+\arch{c2ravi-10}\level{$\star\star$} Positive numbers $a_1,\dots,a_n$ ($n\ge3$) with sum $S$ are the sides of a polygon, i.e.\ each $a_i<\frac S2$.
+Prove $\displaystyle\sum_{i=1}^n\frac{a_i}{S-a_i}<2$, and show that $2$ is best possible. (For $n=3$ this is Exercise~\exref{e2-a30}.)
+
+\begin{pattern}{No triangle given: at most one factor is negative}{c2ravi-signs}
+\Signal Arbitrary positive reals, but factors of the shape $b+c-a$ (or $b^2+c^2-a^2$, or any $u+v-w$ built from positive $u,v,w$).
+\Move Note that any two of the factors have positive sum ($(b+c-a)+(c+a-b)=2c$), so at most one is negative. If one is negative,
+the product side has a sign and the claim is usually trivial; if none is, the numbers are the sides of a (possibly degenerate)
+triangle and Ravi applies.
+\Why The sign rule is the triangle inequality read backwards: ``all three factors positive'' is exactly ``triangle''. So the case
+split costs one line and reduces to Pattern~\ref{pat:c2ravi-sides}.
+\Breaks when the statement involves sums rather than products of the factors: a negative factor then does not settle the
+sign, and the triangle case must be compared with the general case directly.
+\end{pattern}
+
+\begin{testbed}{Squares in place of sides}{c2ravi-11}
+For all positive reals $a,b,c$ prove
+\[ (a^2+b^2-c^2)(b^2+c^2-a^2)(c^2+a^2-b^2)\ \le\ a^2b^2c^2, \]
+with equality iff $a=b=c$.
+\tcblower
+\textbf{Signal spotted.} Factors $u+v-w$ with $u=a^2$, $v=b^2$, $w=c^2$; no triangle is assumed.
+
+\textbf{Equality case.} $a=b=c$ gives $a^6\le a^6$. In a triangle $a^2+b^2-c^2=2ab\cos C$, so the claim reads $\cos A\cos B\cos C\le\frac18$.
+
+\textbf{The move.} Two factors sum to $2a^2$, $2b^2$ or $2c^2>0$, so at most one factor is $\le0$. If one is, the left side is $\le0<a^2b^2c^2$.
+Otherwise $a^2,b^2,c^2$ are the sides of a triangle: put $a^2=Y+Z$, $b^2=Z+X$, $c^2=X+Y$ with $X,Y,Z>0$, so the factors are $2Z$, $2X$, $2Y$ and
+the claim is $8XYZ\le(Y+Z)(Z+X)(X+Y)$, which is AM--GM (Example~\ref{ex:padoa}).
+
+\textbf{Check.} Equality forces the second case and $X=Y=Z$, i.e.\ $a^2=b^2=c^2$, i.e.\ $a=b=c$.
+
+\textbf{Variations.} With $a,b,c$ themselves the same argument gives Padoa's inequality for all positive reals, which is Schur's
+inequality (Example~\ref{ex:c2-imo2000}). For $a,b,c$ the sides of an obtuse triangle the left side is negative, matching $\cos A\cos B\cos C<0$.
+\end{testbed}
+
+\arch{c2ravi-12}\level{$\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove $(b+c-a)(c+a-b)(a+b-c)\le1$.
+
+\arch{c2ravi-13}\level{$\star\star\star$} For all positive reals $a,b,c$ prove
+\[ (b^2+c^2-a^2)(c^2+a^2-b^2)(a^2+b^2-c^2)\ \le\ (b+c-a)^2(c+a-b)^2(a+b-c)^2, \]
+with equality iff $a=b=c$.
+
+\subsubsection*{Pattern drill}
+\arch{c2ravi-14}\level{$\star\star$} For all positive reals $a,b,c$ prove
+\[ 3(a+b+c)(b+c-a)(c+a-b)(a+b-c)\ \le\ (ab+bc+ca)^2. \]
+
+\arch{c2ravi-15}\level{$\star\star$} By analogy with Padoa's inequality $(b+c-a)(c+a-b)(a+b-c)\le abc$, one might expect
+$(b+c-a)^2+(c+a-b)^2+(a+b-c)^2\le a^2+b^2+c^2$ for triangle sides. Decide, and prove the correct inequality.
+
+\arch{c2ravi-16}\level{$\star\star$} For $x,y,z>0$ prove $(x+y)^2+(y+z)^2+(z+x)^2\ge4\sqrt{3xyz(x+y+z)}$.
+
+\arch{c2ravi-17}\level{$\star$} For triangle sides, with $s=\frac{a+b+c}2$, prove $a^2(s-a)+b^2(s-b)+c^2(s-c)>abc$.
+(Compare Exercise~\exref{e2-29}, which bounds the same sum above.)
+
+\arch{c2ravi-18}\level{$\star$} For triangle sides prove $\sqrt{a(b+c-a)}+\sqrt{b(c+a-b)}+\sqrt{c(a+b-c)}\le a+b+c$.
+
+\arch{c2ravi-19}\level{$\star\star\star$} For triangle sides prove
+\[ \frac{a}{\sqrt{b+c-a}}+\frac{b}{\sqrt{c+a-b}}+\frac{c}{\sqrt{a+b-c}}\ \ge\ \sqrt{3(a+b+c)}. \]

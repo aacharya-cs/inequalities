@@ -1,1 +1,207 @@
-% Archetypes for section c4-nt: to be written
+% Archetypes for section c4-nt: Inequalities in number theory
+\subsubsection{Archetypes and meta-strategies}\label{sec:c4nt-arch}
+
+In number theory an inequality gains power from the integers it lives on. A strict inequality between integers comes
+with a free margin of $1$ (Pattern~\ref{pat:c4nt-gap}). Products outgrow sums, so ordering the unknowns of a Diophantine
+equation traps them in a finite box (Pattern~\ref{pat:c4nt-size}). Multiplicative functions such as $d(n)$, $\sigma(n)$
+and $\varphi(n)$ split over prime powers, so a bound for all $n$ reduces to finitely many one-prime checks
+(Pattern~\ref{pat:c4nt-multiplicative}), which sharpens the pairing bounds of Example~\ref{ex:c4-divisors}. And
+Legendre's formula turns the prime factorisation of factorials and binomial coefficients into sums of floors
+(Pattern~\ref{pat:c4nt-legendre}), the engine behind Example~\ref{ex:c4-primorial}. Throughout, $v_p(m)$ denotes the
+exponent of the prime $p$ in $m$, and $p^e\,\|\,n$ means $v_p(n)=e\ge1$.
+
+\begin{pattern}{A non-zero integer is at least 1}{c4nt-gap}
+\Signal Integers and a strict inequality; an integer expression known to be non-zero ($p^2-2q^2$, a difference of
+distinct integers, a non-zero remainder); a divisibility $a\mid b$ with $b\ne0$.
+\Move Upgrade: $a>b\Rightarrow a\ge b+1$; $N\ne0\Rightarrow|N|\ge1$; $a\mid b$, $b\ne0\Rightarrow|a|\le|b|$. Then divide by
+the factor that converts the integer statement into the real quantity asked about.
+\Why Integers are spaced $1$ apart, so a strict inequality carries a margin that no real-number argument can see.
+\Breaks the quantities are only rational (the margin shrinks to $\frac1{\text{denominator}}$ and must be tracked),
+or when the non-zero integer has no useful size relation to the target; then look for a larger forced gap, such as a
+non-zero multiple of $m$ being at least $m$ in size.
+\end{pattern}
+
+\begin{testbed}{How well can $\sqrt2$ be approximated?}{c4nt-01}
+\level{$\star\star$} Prove that $\left|\sqrt2-\dfrac pq\right|>\dfrac1{3q^2}$ for all integers $p$ and $q\ge1$.
+\tcblower
+\textbf{Signal spotted.} A rational approximation of an irrational quadratic number: $p^2-2q^2$ is an integer, and it is
+non-zero because $\sqrt2$ is irrational. So $|p^2-2q^2|\ge1$.
+
+\textbf{Equality case.} The best approximations $\frac11,\frac32,\frac75,\frac{17}{12},\dots$ have $|p^2-2q^2|=1$ and
+$\big|\sqrt2-\frac pq\big|\approx\frac1{2\sqrt2\,q^2}$. So any constant above $2\sqrt2\approx2.83$ can work for close
+approximations, and $3$ leaves room for the crude ones.
+
+\textbf{The move.} Let $\delta=\big|\sqrt2-\frac pq\big|$. If $p\le0$ then $\delta\ge\sqrt2$. If $p>0$,
+\[\delta=\frac{|2q^2-p^2|}{q^2\big(\sqrt2+\frac pq\big)}\ \ge\ \frac1{q^2\big(\sqrt2+\frac pq\big)} .\]
+If $\frac pq<3-\sqrt2$, the denominator is less than $3q^2$ and $\delta>\frac1{3q^2}$. If $\frac pq\ge3-\sqrt2$, then
+$\delta\ge3-2\sqrt2>0.17$, which exceeds $\frac1{3q^2}$ for $q\ge2$; and for $q=1$, $p\ge2$ gives $\delta\ge2-\sqrt2>\frac13$.
+
+\textbf{Check.} The inequality is strict in every case. It is fairly tight: $\frac{17}{12}$ gives
+$\delta\approx0.00245$ against $\frac1{432}\approx0.00231$.
+
+\textbf{Variations.} For $\sqrt[3]2$ the non-zero integer is $p^3-2q^3$, and dividing by
+$p^2+pq\sqrt[3]2+q^2\sqrt[3]4$ gives a bound of the form $\frac c{q^3}$. The same gap, applied to $\lfloor n\sqrt2\rfloor$,
+bounds fractional parts (\aref{c4nt-03}).
+\end{testbed}
+
+\arch{c4nt-02}\level{$\star$} Find all positive integers $n$ for which $n+1$ divides $n^2+7$.
+
+\arch{c4nt-03}\level{$\star\star$} Prove that the fractional part of $n\sqrt2$ exceeds $\dfrac1{2\sqrt2\,n}$ for every
+positive integer $n$.
+
+\arch{c4nt-04}\level{$\star\star$} Let $a_1,\dots,a_n$ be distinct positive integers. Prove
+\[a_1^3+a_2^3+\cdots+a_n^3\ \ge\ (a_1+a_2+\cdots+a_n)^2,\]
+with equality iff $\{a_1,\dots,a_n\}=\{1,2,\dots,n\}$.
+
+\begin{pattern}{Order the unknowns, let the largest dominate}{c4nt-size}
+\Signal A Diophantine equation that mixes sums with products, or factorials with sums, in a symmetric or nearly
+symmetric way, and a request for all solutions.
+\Move Order the variables, $a\le b\le c$. Replace every variable on the dominant side by the smallest (or largest) one to
+get an inequality that bounds the smallest variable; for each of its finitely many values, repeat with the next variable.
+\Why Products grow faster than sums, so after ordering the equation becomes an inequality in one variable that holds only
+for small values: a finite search.
+\Breaks the equation has a parametric family of solutions (such as $x^2+y^2=z^2$), so no size bound exists; then
+structure must replace size: factorisation, or descent, which is itself a size argument (\aref{c4nt-08}).
+\end{pattern}
+
+\begin{testbed}{A product of three factors equal to $2$}{c4nt-05}
+\level{$\star\star$} Find all triples of positive integers $(a,b,c)$ with
+$\left(1+\frac1a\right)\left(1+\frac1b\right)\left(1+\frac1c\right)=2$.
+\tcblower
+\textbf{Signal spotted.} A product of factors, each decreasing in its variable, equals a constant: order the variables and
+let the smallest one dominate.
+
+\textbf{Equality case.} The ordering bound is tight when all three are equal: $(1+\frac1a)^3=2$ at $a\approx3.85$, so
+$a\le3$.
+
+\textbf{The move.} Let $a\le b\le c$. Then $2\le(1+\frac1a)^3$, and $(1+\frac14)^3=\frac{125}{64}<2$ gives $a\le3$; also
+$a=1$ is impossible (the product would exceed $2$). So $a\in\{2,3\}$.
+\begin{itemize}
+\item $a=2$: $(1+\frac1b)(1+\frac1c)=\frac43$. Then $1+\frac1b<\frac43$ gives $b\ge4$, and $(1+\frac1b)^2\ge\frac43$ gives
+$b\le6$. Solving $3(b+1)(c+1)=4bc$ gives $c=\frac{3(b+1)}{b-3}$: $b=4,5,6$ give $c=15,9,7$.
+\item $a=3$: $(1+\frac1b)(1+\frac1c)=\frac32$ with $b\ge3$, and $(1+\frac1b)^2\ge\frac32$ gives $b\le4$. Then
+$b=3$ gives $1+\frac1c=\frac98$, $c=8$; $b=4$ gives $1+\frac1c=\frac65$, $c=5$.
+\end{itemize}
+
+\textbf{Check.} All five triples $(2,4,15)$, $(2,5,9)$, $(2,6,7)$, $(3,3,8)$, $(3,4,5)$ satisfy the equation and respect
+$a\le b\le c$. The solutions are these and their permutations.
+
+\textbf{Variations.} With two factors, $(1+\frac1a)(1+\frac1b)=2$ becomes $(a-1)(b-1)=2$: only $\{2,3\}$. With four
+factors the search is longer but still finite. If the variables could be negative integers, the
+factors would no longer exceed $1$, ordering would bound nothing, and the solution set would be infinite
+(for instance $c=-a-1$ makes $(1+\frac1a)(1+\frac1c)=1$).
+\end{testbed}
+
+\arch{c4nt-06}\level{$\star$} Find all positive integers $a,b,c$ with $a!+b!=c!$.
+
+\arch{c4nt-07}\level{$\star\star$} Find all triples of positive integers $(a,b,c)$ with $abc=2(a+b+c)$.
+
+\arch{c4nt-08}\level{$\star\star\star$} (IMO 1988) Positive integers $a$ and $b$ are such that $ab+1$ divides $a^2+b^2$.
+Prove that $\dfrac{a^2+b^2}{ab+1}$ is the square of an integer.
+
+\begin{pattern}{Bound prime power by prime power}{c4nt-multiplicative}
+\Signal An inequality for all $n$ between a multiplicative function ($d(n)$, $\sigma(n)$, $\varphi(n)$) and a power of
+$n$, often with a best constant or a request for all $n$ attaining it.
+\Move Write the ratio as a product over the prime powers $p^e\,\|\,n$, say $F(n)=\prod f(p,e)$. Find the largest value of
+each factor. Only finitely many pairs $(p,e)$ have $f(p,e)>1$, so the maximum of $F$ is the product of those maxima, and
+equality forces every factor to its maximum.
+\Why Multiplicativity decouples the primes: an extremum over all integers becomes finitely many one-variable problems,
+and large primes or large exponents always shrink the ratio.
+\Breaks the function is not multiplicative ($\sigma(n)+\varphi(n)$, or $d(n+1)$ against $d(n)$); then split it
+into multiplicative pieces first (\aref{c4nt-19}).
+\end{pattern}
+
+\begin{testbed}{The best constant in $d(n)\le C\sqrt n$}{c4nt-09}
+\level{$\star\star$} Prove that $d(n)\le\sqrt{3n}$ for every positive integer $n$, with equality iff $n=12$.
+\tcblower
+\textbf{Signal spotted.} A sharp constant for a multiplicative function against $\sqrt n$; Example~\ref{ex:c4-divisors}
+gave the constant $2$ by pairing, without equality case.
+
+\textbf{Equality case.} Trying small $n$, $\frac{d(n)^2}n$ peaks at $n=12$, where it equals $\frac{36}{12}=3$.
+
+\textbf{The move.} $\frac{d(n)^2}n=\prod_{p^e\|n}f(p,e)$ with $f(p,e)=\frac{(e+1)^2}{p^e}$. Since
+$\frac{f(p,e+1)}{f(p,e)}=\frac1p\left(\frac{e+2}{e+1}\right)^2$, each $f(p,\cdot)$ increases while
+$\big(\frac{e+2}{e+1}\big)^2>p$ and then decreases. So:
+\begin{itemize}
+\item $p=2$: $f=2,\ \frac94,\ 2,\ \frac{25}{16},\dots$, largest $\frac94$, at $e=2$ only;
+\item $p=3$: $f=\frac43,\ 1,\ \frac{16}{27},\dots$, largest $\frac43$, at $e=1$ only;
+\item $p\ge5$: $f(p,e)\le\frac{(e+1)^2}{5^e}\le\frac45<1$.
+\end{itemize}
+Hence $\frac{d(n)^2}n\le\frac94\cdot\frac43=3$.
+
+\textbf{Check.} Equality needs $2^2\,\|\,n$, $3\,\|\,n$ and no other prime: $n=12$, and indeed $d(12)=6=\sqrt{36}$.
+
+\textbf{Variations.} The same bookkeeping with $\frac{(e+1)^3}{p^e}$ (maxima $8$ at $2^3$, $3$ at $3^2$, $\frac85$ at $5$,
+$\frac87$ at $7$, all other factors below $1$) gives $d(n)^3\le\frac{1536}{35}n$, with equality iff $n=2520$. For every
+$\varepsilon>0$ it gives $d(n)\le C_\varepsilon n^\varepsilon$.
+\end{testbed}
+
+\arch{c4nt-10}\level{$\star$} Prove that $\varphi(n)\le n-\sqrt n$ for every composite $n$, with equality iff $n$ is the
+square of a prime.
+
+\arch{c4nt-11}\level{$\star\star$} Prove that $\frac{n^2}2<\varphi(n)\,\sigma(n)\le n^2$ for every positive integer $n$,
+with equality on the right iff $n=1$.
+
+\arch{c4nt-12}\level{$\star\star\star$} Find all positive integers $n$ with $d(n)^2=n$.
+
+\begin{pattern}{Count prime powers with Legendre}{c4nt-legendre}
+\Signal Divisibility of factorials or binomial coefficients by primes; the size of an lcm or of a product of primes;
+integrality of a ratio of factorials.
+\Move Write $v_p(m!)=\sum_{k\ge1}\lfloor m/p^k\rfloor$ and compare term by term. Each term of a ratio of factorials is a
+combination of floors, boxed in by $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$ and by facts such as
+$\lfloor2x\rfloor-2\lfloor x\rfloor\in\{0,1\}$.
+\Why Legendre's formula turns a multiplicative question about factorials into an additive one about floors, prime by
+prime and power by power, and each floor combination takes only a few integer values.
+\Breaks the question needs the primes themselves (where they are, not how often they divide): Legendre bounds prime
+powers from above, and lower bounds for the number of primes have to come back through size, as in \aref{c4nt-13} and
+\aref{c4nt-20}.
+\end{pattern}
+
+\begin{testbed}{Prime powers in the central binomial coefficient}{c4nt-13}
+\level{$\star\star$} Prove that $p^{v_p(N)}\le2n$ for every prime $p$, where $N=\binom{2n}n$ and $n\ge1$. Deduce that
+$N\le(2n)^{\pi(2n)}$, where $\pi(x)$ is the number of primes up to $x$, and hence
+\[\pi(2n)\ \ge\ \frac{n\ln4-\ln\big(2\sqrt n\big)}{\ln(2n)} .\]
+\tcblower
+\textbf{Signal spotted.} Prime powers dividing a binomial coefficient: Legendre's formula.
+
+\textbf{Equality case.} The cap $p^{v_p(N)}\le2n$ is attained for $n=1$ ($N=2$, $p=2$), but the deduced bound for
+$\pi(2n)$ is far from sharp. What matters is that no single prime contributes more than $2n$, whatever $n$ is.
+
+\textbf{The move.} By Legendre,
+\[v_p(N)=v_p\big((2n)!\big)-2v_p(n!)=\sum_{k\ge1}\Big(\Big\lfloor\frac{2n}{p^k}\Big\rfloor-2\Big\lfloor\frac n{p^k}\Big\rfloor\Big).\]
+With $x=\frac n{p^k}$ and $x=\lfloor x\rfloor+\alpha$, $0\le\alpha<1$, each term is $\lfloor2\alpha\rfloor\in\{0,1\}$, and it
+is $0$ when $p^k>2n$ (both floors vanish). So $v_p(N)$ is at most the number of $k\ge1$ with $p^k\le2n$, and
+$p^{v_p(N)}\le2n$. Every prime factor of $N$ is at most $2n$, so $N=\prod_{p\le2n}p^{v_p(N)}\le(2n)^{\pi(2n)}$. With
+$N\ge\frac{4^n}{2\sqrt n}$ (Example~\ref{ex:c4-central}), taking logarithms gives the bound for $\pi(2n)$.
+
+\textbf{Check.} For $n=10$ the bound gives $\pi(20)\ge4.01$, so $\pi(20)\ge5$ (truly $8$). The bound grows like
+$\frac{2n\ln2}{\ln 2n}$, the correct order of $\pi(2n)$.
+
+\textbf{Variations.} Since each $p^{v_p(N)}\le2n$ divides $\operatorname{lcm}(1,\dots,2n)$, also $N$ divides
+$\operatorname{lcm}(1,\dots,2n)$, another route to Problem~\pref{p49}. Combined with Example~\ref{ex:c4-primorial}, this
+gives Chebyshev's theorem that $\pi(x)$ has order $\frac x{\ln x}$.
+\end{testbed}
+
+\arch{c4nt-14}\level{$\star$} Prove that $v_p(n!)<\frac n{p-1}$ for every prime $p$ and $n\ge1$. Deduce that $2^n$ never
+divides $n!$, and prove that $v_2(n!)=n-1$ iff $n$ is a power of $2$.
+
+\arch{c4nt-15}\level{$\star\star$} Let $n\ge3$. Prove that every prime $p$ with $n<p\le2n$ divides $\binom{2n}n$, and
+that no prime $p$ with $\frac{2n}3<p\le n$ does.
+
+\arch{c4nt-16}\level{$\star\star\star$} (IMO 1972) Prove that $\dfrac{(2m)!\,(2n)!}{m!\,n!\,(m+n)!}$ is an integer for all
+non-negative integers $m$ and $n$.
+
+\paragraph{Pattern drill}
+
+\arch{c4nt-17}\level{$\star$} Positive integers $a<b<c<d$ satisfy $a+d=b+c$. Prove $ad\le bc-2$, and find when equality
+holds.
+
+\arch{c4nt-18}\level{$\star\star$} Find the largest product of positive integers whose sum is $29$.
+
+\arch{c4nt-19}\level{$\star\star\star$} Prove that $\sigma(n)+\varphi(n)\ge2n$ for every positive integer $n$, with
+equality iff $n=1$ or $n$ is prime.
+
+\arch{c4nt-20}\level{$\star\star$} Prove that $\pi(N)\ge\frac12\log_2N$ for every $N\ge1$, by writing each integer
+$m\le N$ as $m=a^2b$ with $b$ square-free.
+
+\arch{c4nt-21}\level{$\star\star\star$} Find all positive integers $n$ with $\varphi(n)=d(n)$.

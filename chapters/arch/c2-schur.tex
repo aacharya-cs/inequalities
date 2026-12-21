@@ -1,1 +1,198 @@
-% Archetypes for section c2-schur: to be written
+% Archetypes for section c2-schur (Schur's Inequality)
+\subsection{Archetypes and meta-strategies}\label{sec:c2schur-arch}
+Schur's inequality is the tool for symmetric problems that are tight in two places, at the centre $a=b=c$ and on the
+boundary at $(t,t,0)$. Four patterns grow out of this. The first reads the two equality cases as a fingerprint
+that forces the Schur form. The second uses Schur in $pqr$ form as the standard \emph{lower} bound on $abc$, the bound
+that AM--GM can never supply. The third climbs to degree four, where the exponent $t=2$ is sharper than
+$(a+b+c)$ times the case $t=1$. The fourth chains Schur with AM--GM, Schur providing the $abc$ term and AM--GM finishing.
+Generic advice on testing equality cases is in the introduction to this chapter; here the test is aimed at one question:
+is $(t,t,0)$ an equality case?
+
+\begin{pattern}{Two equality cases: the Schur fingerprint}{c2schur-twin}
+\Signal A symmetric inequality in $a,b,c\ge0$ is tight both at $a=b=c$ and at $(t,t,0)$.
+\Move Homogenise. In degree $3$ the difference must be a multiple of $\cyc a(a-b)(a-c)$; in higher degree subtract the
+multiple of a Schur expression fixed by the boundary case and prove the remainder by AM--GM, Muirhead or SOS.
+\Why The symmetric cubic forms are spanned by $\sum a^3$, $\sym a^2b$ and $abc$. Vanishing at $(1,1,1)$ and at $(1,1,0)$ imposes two
+linear conditions on the three coefficients, and the only solution is a multiple of Schur. In degree $3$ every Muirhead
+difference, such as $[3,0,0]-[2,1,0]$ or $[2,1,0]-[1,1,1]$, is strictly positive at $(1,1,0)$, so AM--GM-type tools alone cannot
+prove such an inequality.
+\Breaks The boundary case may lie outside the domain (positive variables, $abc=1$, triangles); then the fingerprint is
+hidden and homogenising brings it back. In degree $4$ or more, other forms such as $\cyc ab(a-b)^2$ share both zeros
+(\aref{c2schur-16}). If equality also holds at $(t,0,0)$, Schur is excluded, because it is positive there.
+\end{pattern}
+
+\begin{testbed}{Locating the best constant}{c2schur-01}
+Let $a,b,c\ge0$ with $a+b+c=2$. Find the smallest constant $k$ such that
+\[ a^2+b^2+c^2+k\,abc\ \ge\ 2 \]
+for all such $a,b,c$.
+\tcblower
+\textbf{Signal spotted.} At $(1,1,0)$ the left side is $2$ \emph{whatever} $k$ is: a boundary equality is built in.
+At the centre $(\frac23,\frac23,\frac23)$ the claim reads $\frac43+\frac{8k}{27}\ge2$, i.e.\ $k\ge\frac94$.
+
+\textbf{Equality case.} At $k=\frac94$ both $(\frac23,\frac23,\frac23)$ and $(1,1,0)$ are tight: this is the fingerprint, so the
+inequality should be Schur itself.
+
+\textbf{The move.} Homogenise with $p=a+b+c=2$, writing $2=\frac{p^3}4$ and $a^2+b^2+c^2=\frac p2(p^2-2q)$:
+\[ \tfrac p2(p^2-2q)+\tfrac94r-\tfrac{p^3}4=\tfrac14\left(p^3-4pq+9r\right)=\tfrac14\cyc a(a-b)(a-c)\ \ge\ 0 . \]
+So $k=\frac94$ works, and no smaller $k$ does.
+
+\textbf{Check.} Equality holds iff $a=b=c=\frac23$ or $(a,b,c)$ is a permutation of $(1,1,0)$, the Schur cases scaled to $p=2$.
+All variables stay in the domain $a,b,c\ge0$, where Schur is valid.
+
+\textbf{Variations.} For $k>\frac94$ the inequality remains true and only $(1,1,0)$ stays tight. If $a,b,c$ are the sides of a
+triangle, the case $(1,1,0)$ is degenerate and the bound improves (\exref{e2-a35}). In degree $4$ the analogous question
+has a less rigid answer (\aref{c2schur-17}).
+\end{testbed}
+
+\arch{c2schur-02}\level{$\star$} For $a,b,c\ge0$ prove
+\[ b^2c^2(a-b)(a-c)+c^2a^2(b-c)(b-a)+a^2b^2(c-a)(c-b)\ \ge\ 0, \]
+and find all equality cases.
+
+\arch{c2schur-03}\level{$\star\star$} Let $a,b,c>0$ with $abc=1$. Prove
+\[ a^3+b^3+c^3+3\ \ge\ \frac{a+b}{c}+\frac{b+c}{a}+\frac{c+a}{b}. \]
+
+\arch{c2schur-04}\level{$\star\star$} Let $a,b,c$ be the sides of a triangle with $a+b+c=2$. Prove
+\[ 5(ab+bc+ca)\ \ge\ 4+9abc, \]
+find when equality holds, and show that the inequality fails for some non-negative $a,b,c$ with $a+b+c=2$ that are not sides
+of a triangle.
+
+\begin{pattern}{Schur as the lower bound on \texorpdfstring{$abc$}{abc}}{c2schur-pqr}
+\Signal The constraint fixes $p=a+b+c$ (or $q=ab+bc+ca$), and in $p,q,r$ the inequality needs a \emph{lower} bound on
+$r=abc$: $r$ sits on the larger side, or $-r$ on the smaller side.
+\Move Replace $r$ by Schur's bound $r\ge\frac{p(4q-p^2)}9$ when $4q>p^2$, and by $r\ge0$ otherwise. The problem becomes
+an inequality in one variable.
+\Why AM--GM bounds $r$ only from above ($r\le\frac{p^3}{27}$, $r\le\frac{q^2}{3p}$). Schur is the simplest lower bound, and it is
+exact at both Schur equality points, so the one-variable inequality stays tight wherever the original is.
+\Breaks Between the two equality points the bound is lossy (\aref{c2schur-18}). If the reduction fails, try the
+sharper degree-$4$ bound (Pattern~\ref{pat:c2schur-four}) or the $uvw$ principle (Theorem~\ref{thm:uvw}).
+\end{pattern}
+
+\begin{testbed}{A case split on \texorpdfstring{$q$}{q}}{c2schur-05}
+Let $a,b,c\ge0$ with $a+b+c=3$ and $ab+bc+ca>0$. Prove
+\[ abc+\frac{12}{ab+bc+ca}\ \ge\ 5 . \]
+\tcblower
+\textbf{Signal spotted.} With $p=3$ fixed the claim is $r+\frac{12}{q}\ge5$: $r$ appears with a plus sign on the larger side,
+so a lower bound on $r$ is needed, and AM--GM points the wrong way.
+
+\textbf{Equality case.} The centre gives $1+4=5$. The boundary point $(\frac32,\frac32,0)$ gives $\frac{12}{9/4}=\frac{16}3>5$, so
+equality is expected only at $a=b=c=1$. Schur's bound $r\ge\frac{4q-9}3$ is exact at $q=3$, which is all we need.
+
+\textbf{The move.} Split at $q=\frac94$, where Schur's bound changes sign. If $q\le\frac94$, then $\frac{12}q\ge\frac{16}3>5$. If
+$\frac94<q\le3$ (recall $q\le\frac{p^2}3=3$), then
+\[ abc+\frac{12}q-5\ \ge\ \frac{4q-9}3+\frac{12}q-5=\frac{4q^2-24q+36}{3q}=\frac{4(q-3)^2}{3q}\ \ge\ 0 . \]
+
+\textbf{Check.} Equality needs $q=3$, hence $a=b=c=1$, where Schur is also tight. The hypothesis $q>0$ keeps the fraction defined.
+
+\textbf{Variations.} Replace $12$ by $k$ and $5$ by $1+\frac k3$. The same route works exactly when $k\ge12$ (the slope
+$\frac43-\frac k9$ at $q=3$ must be $\le0$). The degree-$4$ bound pushes the route down to $k=\frac{21}2$ (\aref{c2schur-11}). For
+$k=9$ the inequality is false: $(\frac54,\frac54,\frac12)$ gives $abc+\frac9q=3.98125<4$. So the best
+constant lies in the interval $(9,\frac{21}2]$; numerical evidence puts it near $9.85$, but locating it exactly is beyond the reach
+of either Schur bound and is not attempted here.
+\end{testbed}
+
+\arch{c2schur-06}\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$. Prove $3abc+6\ge(ab+bc+ca)^2$ and find all equality cases.
+
+\arch{c2schur-07}\level{$\star\star$} Let $a,b,c\ge0$ with $ab+bc+ca=3$. Prove
+\[ (a+b+c)^2+3abc\ \ge\ 12, \]
+and find all equality cases.
+
+\arch{c2schur-08}\level{$\star\star\star$} Let $a,b,c\ge0$, at most one of them zero. Prove
+\[ \Big(\frac a{b+c}\Big)^2+\Big(\frac b{c+a}\Big)^2+\Big(\frac c{a+b}\Big)^2+\frac{10abc}{(a+b)(b+c)(c+a)}\ \ge\ 2 . \]
+
+\begin{pattern}{Degree four: use \texorpdfstring{$t=2$}{t=2}, not \texorpdfstring{$(a+b+c)$}{(a+b+c)} times \texorpdfstring{$t=1$}{t=1}}{c2schur-four}
+\Signal A symmetric inequality of degree $4$ (after homogenising) with both Schur equality cases; or real variables in
+a degree-$4$ problem; or a lower bound on $r$ that the $t=1$ bound makes too weak.
+\Move Use $\cyc a^2(a-b)(a-c)\ge0$, that is $p^4-5p^2q+4q^2+6pr\ge0$, or with $p$ fixed
+$r\ge\frac{(4q-p^2)(p^2-q)}{6p}$.
+\Why $(a+b+c)\cyc a(a-b)(a-c)=\cyc a^2(a-b)(a-c)+\cyc ab(a-b)^2$, so the case $t=2$ is the sharper statement; and
+$2\cyc a^2(a-b)(a-c)=\cyc(a-b)^2(a+b-c)^2$ holds for all real $a,b,c$.
+\Breaks If the target is weaker than $t=2$ Schur by a Muirhead term, either version works. In degree $4$ the
+fingerprint no longer forces Schur, since $\cyc ab(a-b)^2$ has the same zeros (\aref{c2schur-16}). In degree $5$ or more
+use larger $t$ or SOS.
+\end{pattern}
+
+\begin{testbed}{The tempting multiplier fails}{c2schur-09}
+Let $a,b,c\ge0$ with $a+b+c=1$. Prove
+\[ 1+4(ab+bc+ca)^2+6abc\ \ge\ 5(ab+bc+ca). \]
+\tcblower
+\textbf{Signal spotted.} At the centre, $q=\frac13$, $r=\frac1{27}$: $1+\frac49+\frac29=\frac53=5q$. At $(\frac12,\frac12,0)$, $q=\frac14$, $r=0$:
+$1+\frac14=\frac54=5q$. Both Schur cases are tight. Homogenised with $p=1$ the claim is
+\[ p^4-5p^2q+4q^2+6pr\ \ge\ 0, \]
+which has degree $4$.
+
+\textbf{Equality case.} The two Schur points; a degree-$4$ Schur expression is needed.
+
+\textbf{The move.} The tempting step multiplies the $t=1$ Schur by $p$ and gets $p^4-4p^2q+9pr\ge0$. That is weaker:
+\[ p\,(p^3-4pq+9r)-(p^4-5p^2q+4q^2+6pr)=p^2q-4q^2+3pr=\cyc ab(a-b)^2, \]
+which equals $2>0$ at $(2,1,0)$. Instead the target is exactly the $t=2$ Schur, and
+\[ 2\big(p^4-5p^2q+4q^2+6pr\big)=2\cyc a^2(a-b)(a-c)=\cyc(a-b)^2(a+b-c)^2\ \ge\ 0 . \]
+
+\textbf{Check.} The sum of squares vanishes iff $(a-b)(a+b-c)=(b-c)(b+c-a)=(c-a)(c+a-b)=0$, which forces $a=b=c$ or a permutation
+of $(t,t,0)$. With $a+b+c=1$: equality iff $a=b=c=\frac13$ or $(a,b,c)$ is a permutation of $(\frac12,\frac12,0)$.
+
+\textbf{Variations.} The identity makes the inequality true for \emph{all real} $a,b,c$ with $a+b+c=1$; the $t=1$ analogue
+fails for real variables (\exref{e2-a38}). Read as a bound on $r$, the claim is $r\ge\frac{(4q-1)(1-q)}6$, which beats the
+$t=1$ bound $r\ge\frac{4q-1}9$ whenever $4q>1$, because $1-q\ge\frac23$.
+\end{testbed}
+
+\arch{c2schur-10}\level{$\star$} For $a,b,c\ge0$ prove
+\[ a^4+b^4+c^4+abc(a+b+c)\ \ge\ 2(a^2b^2+b^2c^2+c^2a^2). \]
+Show that it fails for some real $a,b,c$, although $a^4+b^4+c^4+abc(a+b+c)\ge\cyc ab(a^2+b^2)$ holds for all real $a,b,c$.
+
+\arch{c2schur-11}\level{$\star\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$ and $ab+bc+ca>0$. Prove
+\[ abc+\frac{21}{2(ab+bc+ca)}\ \ge\ \frac92, \]
+and show that the route of \aref{c2schur-05} (the $t=1$ bound on $abc$) cannot prove it.
+
+\begin{pattern}{The relay: Schur feeds AM--GM}{c2schur-relay}
+\Signal The target's right side consists of geometric means of the terms in Schur's middle sum $\cyc ab(a+b)$ (such as
+$(ab)^{3/2}$), or a non-homogeneous statement has an $abc$ term and constants that AM--GM can merge into $(abc)^{2/3}$.
+\Move Chain the two: Schur supplies the $abc$ term that AM--GM cannot produce; AM--GM converts Schur's middle sum into the
+target, or converts the constants into the power of $abc$ that Schur needs.
+\Why Each link is tight where the target is. The AM--GM step $a+b\ge2\sqrt{ab}$ is tight at $a=b$ and trivial on terms that contain a
+zero variable, so the case $(t,t,0)$ survives the relay.
+\Breaks A link that is not tight at $(t,t,0)$, such as $\cyc ab(a+b)\ge6abc$, destroys the boundary equality and the chain
+becomes too weak. With constants present the boundary case disappears and every link must be tight at the centre.
+\end{pattern}
+
+\begin{testbed}{Schur, then the pairwise AM--GM}{c2schur-12}
+For $a,b,c\ge0$ prove
+\[ a^3+b^3+c^3+3abc\ \ge\ 2\left[(ab)^{3/2}+(bc)^{3/2}+(ca)^{3/2}\right]. \]
+\tcblower
+\textbf{Signal spotted.} The right side is not a polynomial, but $2(ab)^{3/2}=ab\cdot2\sqrt{ab}$ is the AM--GM lower bound of
+$ab(a+b)$, a term of Schur's middle sum.
+
+\textbf{Equality case.} $(1,1,1)$ gives $6=6$ and $(1,1,0)$ gives $2=2$: the Schur fingerprint, so Schur must be the first link
+and the second link must keep both cases.
+
+\textbf{The move.} Schur ($t=1$) and then $a+b\ge2\sqrt{ab}$ on each pair:
+\[ a^3+b^3+c^3+3abc\ \ge\ \cyc ab(a+b)\ \ge\ \cyc 2ab\sqrt{ab}. \]
+
+\textbf{Check.} The first step is tight iff $a=b=c$ or $(a,b,c)$ is a permutation of $(t,t,0)$. In both cases each pair has equal
+entries or contains a $0$, so the second step is also tight. Equality iff $a=b=c$ or a permutation of $(t,t,0)$.
+
+\textbf{Variations.} With $a=x^2$ it reads $\sum x^6+3x^2y^2z^2\ge2\sum x^3y^3$. Every exponent works the same way
+(\aref{c2schur-19}). Stopping at $\cyc ab(a+b)\ge6abc$ instead would lose $(t,t,0)$ and give only the weaker AM--GM.
+\end{testbed}
+
+\arch{c2schur-13}\level{$\star\star$} (A variation of \exref{e2-20}.) For $x,y,z\ge0$ prove
+\[ x^2+y^2+z^2+x^2y^2z^2+2\ \ge\ 2(xy+yz+zx). \]
+
+\arch{c2schur-14}\level{$\star\star$} Let $a,b,c>0$ with $abc=1$. Prove
+\[ a+b+c+3\ \ge\ 2\left(\frac1{\sqrt a}+\frac1{\sqrt b}+\frac1{\sqrt c}\right). \]
+
+\subsubsection*{Pattern drill}
+
+\arch{c2schur-15}\level{$\star$} For $a,b,c\ge0$, at most one of them zero, prove
+\[ \frac{a^2+b^2+c^2}{ab+bc+ca}+\frac{9abc}{(a+b+c)(ab+bc+ca)}\ \ge\ 2 . \]
+
+\arch{c2schur-16}\level{$\star\star$} For $a,b,c\ge0$ prove
+\[ (a^2+b^2+c^2)(ab+bc+ca)+3abc(a+b+c)\ \ge\ 2(ab+bc+ca)^2 . \]
+
+\arch{c2schur-17}\level{$\star\star\star$} Let $a,b,c\ge0$ with $a+b+c=2$. Find the smallest $k$ such that
+$a^4+b^4+c^4+k\,abc\ge2$ for all such $a,b,c$.
+
+\arch{c2schur-18}\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$ and $ab+bc+ca=\frac83$. Show that Schur gives
+$abc\ge\frac59$, and find the exact range of $abc$.
+
+\arch{c2schur-19}\level{$\star\star$} Let $t\ge1$ and $a,b,c\ge0$ (with $0^0=1$). Prove
+\[ a^{t+2}+b^{t+2}+c^{t+2}+abc\left(a^{t-1}+b^{t-1}+c^{t-1}\right)\ \ge\ 2\left[(ab)^{1+\frac t2}+(bc)^{1+\frac t2}+(ca)^{1+\frac t2}\right]. \]

@@ -1,1 +1,187 @@
-% Archetypes for section c3-beyond: to be written
+% Archetypes for section c3-beyond (Beyond the Triangle). Checks: verify/arch/c3-beyond_checks.py
+\subsection{Archetypes and meta-strategies}\label{sec:c3beyond-arch}
+
+Without the identities of the triangle, the section's three tools each become a pattern with a recognisable trigger. The triangle
+inequality is used on segments \emph{chosen in pairs}, each pair closing up along a diagonal (Pattern~\ref{pat:c3beyond-pair}); in the
+other direction, two crossing segments can always be shortened by swapping their ends (Pattern~\ref{pat:c3beyond-uncross}).
+Pigeonhole needs a cover by pieces of small diameter or small area (Pattern~\ref{pat:c3beyond-pigeon}). And in three dimensions the
+extremal questions about boxes and right-angled tetrahedra are AM--GM with one more factor (Pattern~\ref{pat:c3beyond-space}). The drill
+checks where the planar habits fail in space and where ``the regular figure is the unique optimum'' fails for quadrilaterals.
+
+\begin{pattern}{Pair the terms along diagonals}{c3beyond-pair}
+\Signal A sum of distances from a free point $P$ to the vertices of a polygon or polyhedron, to be bounded below, or a minimum of a sum of
+square roots of quadratics.
+\Move Split the vertices into pairs $\{X,Y\}$ and use $PX+PY\ge XY$ for each pair. Choose the pairs so that the segments $XY$ have a
+common point.
+\Why Each pair is sharp exactly when $P$ lies on the segment $XY$; if all the segments pass through one point, that point makes every
+pair sharp at once, so the bound is the true minimum.
+\Breaks If the segments have no common point (odd polygons, opposite edges of a tetrahedron), the bound is true but not attained; the
+replacement is projection onto unit vectors, $PA_i\ge(\vec{A_i}-\vec P)\cdot\mathbf u_i$ with $\sum\mathbf u_i=\mathbf 0$ (\aref{c3beyond-14}).
+\end{pattern}
+
+\begin{testbed}{Distances to a regular polygon}{c3beyond-01}
+$A_1A_2\dots A_{2m}$ ($m\ge2$) is a regular polygon inscribed in a circle of radius $R$ with centre $O$, and $P$ is any point of the plane. Prove
+$PA_1+PA_2+\dots+PA_{2m}\ge2mR$, with equality only at $P=O$.
+\tcblower
+\textbf{Signal spotted.} A sum of distances to vertices, and an even number of vertices in centrally symmetric position.
+
+\textbf{Equality case.} By symmetry, $P=O$, where every distance is $R$. The centre lies on every long diagonal $A_iA_{i+m}$, which tells
+us how to pair.
+
+\textbf{The move.} Pair $A_i$ with the opposite vertex $A_{i+m}$: $PA_i+PA_{i+m}\ge A_iA_{i+m}=2R$. Adding the $m$ pairs gives $2mR$.
+
+\textbf{Check.} Equality needs $P$ on all $m\ge2$ diameters, whose only common point is $O$; and $P=O$ gives equality.
+
+\textbf{Variations.} The cube's four space diagonals meet at the centre, so pairing works in space too (\aref{c3beyond-02}). Any convex
+$2m$-gon gives $\sum PA_i\ge\sum A_iA_{i+m}$, sharp iff the main diagonals are concurrent (\aref{c3beyond-19}). For a regular polygon with an
+odd number $n$ of vertices there are no opposite vertices; the bound $\sum PA_i\ge nR$ is still true, but the proof is projection: with
+$\mathbf u_i=\overrightarrow{OA_i}/R$, $PA_i\ge\overrightarrow{PA_i}\cdot\mathbf u_i$, and $\sum\mathbf u_i=\mathbf 0$ makes the sum $nR$.
+\end{testbed}
+
+\arch{c3beyond-02}\level{$\star$} Prove that the sum of the distances from any point of space to the eight vertices of a unit cube is at least
+$4\sqrt3$. Where is it attained?
+
+\arch{c3beyond-03}\level{$\star\star$} Find the minimum over all real $x,y$ of
+\[ \sqrt{x^2+y^2}+\sqrt{(x-5)^2+y^2}+\sqrt{(x-6)^2+(y-8)^2}+\sqrt{x^2+(y-12)^2}, \]
+and the point where it is attained.
+
+\begin{pattern}{Crossing segments can be shortened}{c3beyond-uncross}
+\Signal A configuration of segments (a matching, a closed path, two pairs of points) that is chosen to minimise total length, or a
+comparison of $AB+CD$ with $AC+BD$.
+\Move If two segments $AB$ and $CD$ cross at $X$, replace them by $AD$ and $CB$ (or by $AC$ and $BD$): by the triangle inequality in
+the triangles at $X$, the new pair is strictly shorter. So a minimal configuration has no crossings.
+\Why $AD+CB<(AX+XD)+(CX+XB)=AB+CD$: the two diagonals of a convex quadrilateral beat either pair of opposite sides.
+\Breaks Turning it round fails: a configuration of \emph{maximal} length need not consist of crossing segments (\aref{c3beyond-15}), because
+two disjoint segments need not be opposite sides of a convex quadrilateral.
+\end{pattern}
+
+\begin{testbed}{Red and blue points}{c3beyond-04}
+$n$ red and $n$ blue points lie in the plane, no three on a line. Prove that the points can be joined in $n$ red--blue pairs by $n$ segments
+no two of which cross.
+\tcblower
+\textbf{Signal spotted.} An existence statement about segments without crossings: take the shortest configuration.
+
+\textbf{Equality case.} Nothing is to be attained; the inequality we need is the strict one, so that a crossing would contradict minimality.
+
+\textbf{The move.} There are $n!$ red--blue matchings; choose one of least total length. Suppose two of its segments, $R_1B_1$ and $R_2B_2$,
+cross at $X$. Replace them by $R_1B_2$ and $R_2B_1$, again red--blue segments (figure):
+\[ R_1B_2+R_2B_1\ <\ (R_1X+XB_2)+(R_2X+XB_1)=R_1B_1+R_2B_2, \]
+strict because no three of the points are collinear. The new matching is shorter, a contradiction. So the shortest matching has no
+crossings.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (R1) at (0,0); \coordinate (B1) at (3,2); \coordinate (R2) at (0,2); \coordinate (B2) at (3,0);
+\draw[gray,thick] (R1)--(B1) (R2)--(B2);
+\draw[NavyBlue,thick,dashed] (R1)--(B2) (R2)--(B1);
+\fill[BrickRed] (R1) circle (2pt) (R2) circle (2pt); \fill[NavyBlue] (B1) circle (2pt) (B2) circle (2pt);
+\node[left] at (R1){$R_1$}; \node[left] at (R2){$R_2$}; \node[right] at (B1){$B_1$}; \node[right] at (B2){$B_2$};
+\node[above] at (1.5,1.05){\small $X$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Check.} The domain hypothesis (no three collinear) is exactly what makes the inequality strict.
+
+\textbf{Variations.} Without colours, the swap may go either way. For a closed path through all points, only one of the two swaps keeps the
+path in one piece, and it still shortens (\aref{c3beyond-06}). With ``longest'' instead of ``shortest'' the argument collapses
+(\aref{c3beyond-15}).
+\end{testbed}
+
+\arch{c3beyond-05}\level{$\star\star$} $ABCD$ is a convex quadrilateral with $AB+BD\le AC+CD$. Prove $AB<AC$.
+
+\arch{c3beyond-06}\level{$\star\star$} $n\ge4$ points lie in the plane, no three on a line. Prove that a shortest closed polygonal path through all of
+them (each visited once) does not cross itself.
+
+\begin{pattern}{Pigeonhole on a cover of small pieces}{c3beyond-pigeon}
+\Signal ``Among any $N$ points of a region, two are within distance $d$'' (or three form a small triangle, or $k$ fit in a small disc).
+\Move Cover the region by $N-1$ pieces of diameter $d$ (or by $\lceil N/k\rceil-1$ pieces each fitting the wanted shape). Two points fall in one
+piece.
+\Why A piece of diameter $d$ cannot contain two points farther apart than $d$; the work is in choosing pieces whose diameter is the
+target and whose number is one less than the points.
+\Breaks If the natural pieces have diameter larger than the target, either change their shape (sectors instead of squares, triangles
+instead of squares) or the bound is false; a sharp configuration (one point per piece, all at distance $\ge d$) shows the count cannot be
+lowered.
+\end{pattern}
+
+\begin{testbed}{Seven points in a hexagon}{c3beyond-07}
+Prove that among any seven points of a closed regular hexagon with side $1$ some two are at distance at most $1$, and that $1$ cannot be
+replaced by a smaller number.
+\tcblower
+\textbf{Signal spotted.} $N=7$ points, target distance $1$: look for $6$ pieces of diameter $1$.
+
+\textbf{Equality case.} The six vertices and the centre have all mutual distances at least $1$, with equality for neighbours: this is the
+sharp configuration, one point per piece, and it shows which pieces to use.
+
+\textbf{The move.} The segments from the centre to the vertices cut the hexagon into six closed equilateral triangles of side $1$. Two of the
+seven points lie in one triangle, and two points of a triangle are at most its longest side apart, which is $1$.
+
+\textbf{Check.} The pieces cover the closed hexagon (boundaries shared), and the vertex-and-centre configuration shows that for any $d<1$
+there are seven points with all distances greater than $d$.
+
+\textbf{Variations.} For the unit square, five points give $\frac{\sqrt2}2$ (Example~\ref{ex:c3-fivepts}); for a unit equilateral triangle,
+five points give $\frac12$ (\aref{c3beyond-17}). In space, a unit cube with nine points gives $\frac{\sqrt3}2$ (\aref{c3beyond-08}). Replacing
+``distance'' by ``area of a triangle'' changes the piece property needed (\aref{c3beyond-09}).
+\end{testbed}
+
+\arch{c3beyond-08}\level{$\star$} Prove that among any nine points of a closed unit cube, two are at distance at most $\frac{\sqrt3}2$.
+
+\arch{c3beyond-09}\level{$\star\star$} Nine points lie in a closed unit square, no three on a line. Prove that some three of them form a triangle of
+area at most $\frac18$.
+
+\arch{c3beyond-10}\level{$\star\star$} Fifty-one points lie in a closed unit square. Prove that some three of them lie in a closed disc of radius
+$\frac17$.
+
+\begin{pattern}{In space, AM--GM with one more factor}{c3beyond-space}
+\Signal A box or a tetrahedron with three perpendicular edges at a vertex; a volume against a surface area, an edge sum, or a face area.
+\Move Express everything in the three edges $a,b,c$: the volume is the product ($abc$ or $\frac{abc}{6}$), the other data are symmetric sums,
+and AM--GM with three terms compares them. With two constraints, reduce to the cubic whose roots are $a,b,c$.
+\Why The three-dimensional data are the elementary symmetric functions of $a,b,c$, exactly as the side data of a rectangle are those of
+two numbers; AM--GM is sharp at the cube.
+\Breaks When two symmetric functions are both fixed, the cube is usually not admissible, and the extremes are at two equal edges
+(\aref{c3beyond-13}); for a general tetrahedron there are no three free edges, and the planar tools need replacing (\aref{c3beyond-14}).
+\end{pattern}
+
+\begin{testbed}{A box of given surface}{c3beyond-11}
+A rectangular box has surface area $S$, volume $V$ and space diagonal $d$. Prove $V\le\big(\frac S6\big)^{3/2}$ and $d\ge\sqrt{S/2}$.
+\tcblower
+\textbf{Signal spotted.} A box, its volume and its surface: AM--GM in the three edges $a,b,c$.
+
+\textbf{Equality case.} The cube with $S=6a^2$ has $V=a^3=(S/6)^{3/2}$ and $d=\sqrt3a=\sqrt{S/2}$: both bounds are sharp there.
+
+\textbf{The move.} $S=2(ab+bc+ca)$. AM--GM on the three face areas $ab,bc,ca$:
+\[ V^2=(ab)(bc)(ca)\le\Big(\frac{ab+bc+ca}{3}\Big)^3=\Big(\frac S6\Big)^3. \]
+And $d^2=a^2+b^2+c^2\ge ab+bc+ca=\frac S2$.
+
+\textbf{Check.} Both equalities need $a=b=c$; the cube attains them.
+
+\textbf{Variations.} This is the solid version of ``a rectangle of given perimeter is largest when it is a square''. With the edge sum fixed
+instead, $V\le\big(\frac{a+b+c}3\big)^3$. With both the edge sum and the surface fixed the cube is excluded and the answer is a box with two
+equal edges (\aref{c3beyond-13}).
+\end{testbed}
+
+\arch{c3beyond-12}\level{$\star\star$} In the tetrahedron $OABC$ the edges $OA,OB,OC$ are pairwise perpendicular, and its volume is $V$. Prove
+\[ [ABC]\ \ge\ \frac{\sqrt3}{2}\,(6V)^{2/3}. \]
+
+\arch{c3beyond-13}\level{$\star\star\star$} A rectangular box has total edge length $20$ and surface area $14$. Find the largest and the smallest possible
+volume.
+
+\subsubsection*{Pattern drill}
+
+\arch{c3beyond-14}\level{$\star\star$} $ABCD$ is a regular tetrahedron with edge $1$ and $P$ any point of space. Pairing opposite edges gives
+$PA+PB+PC+PD\ge AB+CD=2$. Is $2$ the minimum? Find the true minimum and where it is attained.
+
+\arch{c3beyond-15}\level{$\star\star\star$} $2n$ points lie in the plane, no three on a line, and they are joined in pairs by $n$ segments of largest
+possible total length. Must every two of these segments cross? Prove that they must when the $2n$ points are the vertices of a convex
+polygon.
+
+\arch{c3beyond-16}\level{$\star\star$} A convex quadrilateral has all its sides and diagonals at most $1$. Prove that its area is at most $\frac12$. Is
+the square the only quadrilateral attaining this?
+
+\arch{c3beyond-17}\level{$\star$} Prove that among any five points of a closed equilateral triangle of side $1$, two are at distance at most
+$\frac12$, and that $\frac12$ cannot be lowered.
+
+\arch{c3beyond-18}\level{$\star\star$} In the tetrahedron $OABC$ the edges $OA,OB,OC$ are pairwise perpendicular, and the sum of its six edges is $L$.
+Prove that its volume is at most $\dfrac{L^3}{162(1+\sqrt2)^3}$.
+
+\arch{c3beyond-19}\level{$\star$} $ABCDEF$ is a convex hexagon and $P$ any point of its plane. Prove $PA+PB+PC+PD+PE+PF\ge AD+BE+CF$. When is
+there a point giving equality?

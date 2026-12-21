@@ -1,1 +1,112 @@
-% Archetypes for section c1-holder (solutions): to be written
+% Archetypes for section c1-holder (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c1-holder}: H\"older's and Minkowski's Inequalities}
+
+\asol{c1holder-02} Two copies of $x+y=1$ cancel the squares:
+\[(x+y)(x+y)\Big(\frac1{x^2}+\frac8{y^2}\Big)\ \ge\ \Big(\sqrt[3]{x\cdot x\cdot\tfrac1{x^2}}+\sqrt[3]{y\cdot y\cdot\tfrac8{y^2}}\Big)^3=(1+2)^3=27.\]
+Equality iff $(x,y)$, $(x,y)$ and $\big(\frac1{x^2},\frac8{y^2}\big)$ are proportional: $\frac xy=\frac{y^2}{8x^2}$, i.e.\ $y=2x$. So the minimum is
+$27$, at $(x,y)=\big(\frac13,\frac23\big)$, where $9+18=27$.
+\Lesson{Coefficients pass through H\"older as $k$-th roots: the minimum of $\sum\frac{c_i}{x_i^2}$ on $\sum x_i=1$ is
+$\big(\sum c_i^{1/3}\big)^3$, at $x_i\propto c_i^{1/3}$ (Pattern~\ref{pat:c1holder-kill}).}
+
+\asol{c1holder-03} The two factors of each denominator have known sums, $\sum(a+b)=\sum(a+c)=2(a+b+c)$, so the partners need
+not be two copies of one sum. H\"older with the three sequences $\frac{a^3}{(a+b)(a+c)}$, $(a+b)$, $(a+c)$:
+\[\Big(\cyc\frac{a^3}{(a+b)(a+c)}\Big)\Big(\cyc(a+b)\Big)\Big(\cyc(a+c)\Big)\ \ge\ (a+b+c)^3.\]
+Dividing by $4(a+b+c)^2$ gives the claim. Equality iff the sequences are proportional: $a+b\propto a+c$ forces $b=c$, and
+cyclically $a=b=c$; conversely $a=b=c$ gives equality.
+\Lesson{Each factor of a product denominator may get its own partner sum; all that matters is that every partner has a
+known total (Pattern~\ref{pat:c1holder-kill}).}
+
+\asol{c1holder-04} H\"older with $\big(\frac1x\big)$ twice and $(x^2)$: the termwise product is $1$, so
+$\big(\sum\frac1x\big)^2\big(\sum x^2\big)\ge(1+1+1)^3=27$, whence $\big(\sum\frac1x\big)^2\ge9$. Equality iff $x=y=z=1$.
+\Lesson{To bound $\sum x_i^{-1}$ by a constraint on $\sum x_i^{2}$, take as many copies of the reciprocal sum as make the
+product of exponents vanish: $(-1)+(-1)+2=0$.}
+
+\asol{c1holder-06} Let $S$ be the sum. H\"older as in Pattern~\ref{pat:c1holder-exponent}, with partner $\sum a(a+2b)$:
+\[S^2\cyc a(a+2b)\ \ge\ (a+b+c)^3=27.\]
+The partner is a perfect square, $\sum a(a+2b)=a^2+b^2+c^2+2(ab+bc+ca)=(a+b+c)^2=9$, so $S^2\ge3$. Equality iff the sequences are
+proportional, i.e.\ $(a+2b)^{3/2}$ is constant, i.e.\ $a+2b=b+2c=c+2a$, i.e.\ $a=b=c=1$.
+\Lesson{Before bounding the partner sum, expand it: with the weights $a$ chosen by the pattern it often collapses to a
+power of the constraint.}
+
+\asol{c1holder-07} Put $x=a^2$, $y=b^2$, $z=c^2$. The claim becomes $\sum\frac x{\sqrt{x^2+8yz}}\ge1$, which is Example~\ref{ex:imo01}. Equality iff $a=b=c$.
+\Lesson{When every variable appears only through its square, substitute first; the pattern may be a known one in new
+clothes.}
+
+\asol{c1holder-09} Complete the squares: $x^2\pm x+1=\big(x\pm\frac12\big)^2+\big(\frac{\sqrt3}2\big)^2$. The vectors $u=\big(x+\frac12,\frac{\sqrt3}2\big)$ and
+$w=\big(\frac12-x,\frac{\sqrt3}2\big)$ add to $(1,\sqrt3)$, of length $2$, so $|u|+|w|\ge2$, with equality iff $x+\frac12=\frac12-x$, i.e.\ $x=0$.
+For the difference use $v=\big(x-\frac12,\frac{\sqrt3}2\big)$, with $|v|=|w|$: $\big||u|-|v|\big|\le|u-v|=|(1,0)|=1$, with equality only if
+$u,v$ are parallel, which would need $x+\frac12=x-\frac12$. So the difference is strictly less than $1$.
+\Lesson{Minkowski bounds a sum of lengths below; the same vectors with the reverse triangle inequality bound a
+difference of lengths above (Pattern~\ref{pat:c1holder-mink}).}
+
+\asol{c1holder-10} Write $a^2+ab+b^2=\big(a+\frac b2\big)^2+\big(\frac{\sqrt3}2b\big)^2$, and similarly for the others. The vectors
+$\big(a+\frac b2,\frac{\sqrt3}2b\big)$, $\big(b+\frac c2,\frac{\sqrt3}2c\big)$, $\big(c+\frac a2,\frac{\sqrt3}2a\big)$ add to
+$\big(\frac32s,\frac{\sqrt3}2s\big)$ with $s=a+b+c$, of length $s\sqrt{\frac94+\frac34}=\sqrt3\,s$. Equality iff the vectors are parallel:
+$\frac ab+\frac12=\frac bc+\frac12=\frac ca+\frac12$, so the three ratios are equal with product $1$, so $a=b=c$.
+(Geometrically, $\sqrt{a^2+ab+b^2}$ is the side opposite a $120^\circ$ angle between sides $a$ and $b$.)
+\Lesson{A quadratic form $a^2+kab+b^2$ with $|k|<2$ is a squared length after completing the square; the cyclic structure
+then makes the vectors add up.}
+
+\asol{c1holder-11} Group the four roots in two pairs whose vectors add to constants:
+\[\big|(x,y)\big|+\big|(1-x,1-y)\big|\ge\big|(1,1)\big|=\sqrt2,\qquad \big|(1-x,y)\big|+\big|(x,1-y)\big|\ge\big|(1,1)\big|=\sqrt2.\]
+Adding gives $2\sqrt2$. The first is an equality iff $(x,y)$ lies on the segment from $(0,0)$ to $(1,1)$, the second iff it lies on
+the segment from $(1,0)$ to $(0,1)$. So equality iff $(x,y)=\big(\frac12,\frac12\big)$. The sum is the total distance from $(x,y)$ to the
+corners of the unit square, minimised at the centre.
+\Lesson{With several roots, pairing matters: choose pairs whose vectors add to constants, and the equality cases of the
+pairs must intersect.}
+
+\asol{c1holder-13} Young with $p=\frac43$ for $x^3$ and $q=4$ for $y$ ($\frac34+\frac14=1$):
+$x^3y\le\frac{(x^3)^{4/3}}{4/3}+\frac{y^4}4=\frac{3x^4+y^4}4$, with equality iff $x^4=y^4$, i.e.\ $x=y$. Adding the three cyclic copies,
+$\sum a^3b\le\sum\frac{3a^4+b^4}4=\sum a^4$. Equality iff $a=b=c$.
+\Lesson{The exponents in Young are the reciprocals of the shares of the degree: $x^3y$ has shares $\frac34,\frac14$, so
+$p=\frac43$, $q=4$ (Pattern~\ref{pat:c1holder-young}).}
+
+\asol{c1holder-14} Young with $p=\frac32$ for $x^2$ and $q=3$ for $y$: $x^2y\le\frac23x^3+\frac13y^3$, equality iff $x=y$. Adding
+cyclically, $x^2y+y^2z+z^2x\le\big(\frac23+\frac13\big)(x^3+y^3+z^3)=3$. Equality iff $x=y=z=1$.
+\Lesson{A cyclic monomial sum under a power-sum constraint of the same degree is a sum of Young splits; the shares add
+to $1$ because every variable appears once in each role.}
+
+\asol{c1holder-15} Fix $a\ge0$ and let $\varphi(b)=e^b-1-b-ab$. It is convex with $\varphi'(b)=e^b-1-a$, so its minimum over $b\ge0$ is at
+$b_0=\ln(1+a)$, where $\varphi(b_0)=a-(1+a)\ln(1+a)$. Hence $e^b-1-b-ab\ge a-(1+a)\ln(1+a)$, which is the claim, with equality iff
+$b=\ln(1+a)$, i.e.\ $a=e^b-1$. \emph{Areas.} With $f(t)=e^t-1$ (increasing, $f(0)=0$) and $f^{-1}(s)=\ln(1+s)$,
+\[\int_0^bf(t)\,dt=e^b-1-b,\qquad\int_0^af^{-1}(s)\,ds=(1+a)\ln(1+a)-a.\]
+The region under the graph of $f$ over $[0,b]$ and the region to its left over $[0,a]$ together cover the rectangle
+$[0,b]\times[0,a]$, exactly when the corner lies on the graph, $a=f(b)$.
+\Lesson{Young's inequality holds for every increasing $f$ with $f(0)=0$: $ab\le\int_0^bf+\int_0^af^{-1}$; the power case is $f(t)=t^{p-1}$.}
+
+\asol{c1holder-16} \emph{Decoy.} Pattern~\ref{pat:c1holder-mink} applies at once: $(x,2)$ and $(3-x,1)$ add to $(3,3)$, so
+$f(x)\ge3\sqrt2\approx4.243$. But equality needs $(x,2)\parallel(3-x,1)$, i.e.\ $x=2(3-x)$, i.e.\ $x=2$, which is outside the domain
+$x\ge3$. So $3\sqrt2$ is a lower bound that is never attained there, and it is not the minimum.
+
+\emph{Solution.} $f$ is convex (each root is the length of a vector depending affinely on $x$, and lengths are convex), and
+its global minimum on $\R$ is at $x=2$. A convex function is increasing to the right of its minimum point, so on $[3,\infty)$
+the minimum is $f(3)=\sqrt{13}+1\approx4.606$, attained only at $x=3$.
+\Lesson{The direction condition of Minkowski is part of the answer: if the parallel point is not admissible, the bound is
+not attained, and the extremum moves to the boundary of the domain.}
+
+\asol{c1holder-17} \emph{Signal:} a product of four factors against a fourth power. Place the variable in a different slot of each
+factor, so the ``diagonal'' collects $a,b,c,d$:
+\[(a^4+1+1+1)(1+b^4+1+1)(1+1+c^4+1)(1+1+1+d^4)\ \ge\ (a+b+c+d)^4\]
+by four-fold H\"older on the columns. Equality iff the four rows are proportional; comparing coordinates equal to $1$ forces
+the factor of proportionality to be $1$, so $a^4=b^4=c^4=d^4=1$, i.e.\ $a=b=c=d=1$.
+\Lesson{For $\prod(x_i^k+k-1)\ge(\sum x_i)^k$, write each factor as a sum of $k$ terms and rotate the variable along the
+diagonal; the $1$'s fill the other places.}
+
+\asol{c1holder-18} \emph{Signal:} an \emph{upper} bound for a sum of cube roots. H\"older reads both ways:
+$\sum\sqrt[3]{u_iv_iw_i}\le\sqrt[3]{\sum u_i\sum v_i\sum w_i}$. Split each radicand as $a\cdot a\cdot(b+c)$:
+\[\cyc\sqrt[3]{a\cdot a\cdot(b+c)}\ \le\ \sqrt[3]{(a+b+c)(a+b+c)\cdot2(a+b+c)}=\sqrt[3]{54}=3\sqrt[3]2.\]
+Equality iff $(a)$, $(a)$ and $(b+c)$ are proportional; as $b+c=3-a$ this forces $a=b=c=1$.
+\Lesson{To bound a sum of roots above, factor each radicand into pieces whose sums are known; the root order is the
+number of pieces.}
+
+\asol{c1holder-19} \emph{Signal:} a product of sums against a cube. H\"older with the three sequences $(a,x)$, $(b,y)$, $(c,z)$:
+$(a+x)(b+y)(c+z)\ge\big(\sqrt[3]{abc}+\sqrt[3]{xyz}\big)^3$. Equality iff the sequences are proportional: $\frac ax=\frac by=\frac cz$.
+For $x=y=z=1$ this is \exref{e1-20}.
+\Lesson{The geometric mean is superadditive: $\sqrt[3]{(a+x)(b+y)(c+z)}\ge\sqrt[3]{abc}+\sqrt[3]{xyz}$, the multiplicative twin of
+Minkowski.}
+
+\asol{c1holder-20} \emph{Signal:} power sums of different degrees, with no constraint. H\"older with $(a^3)$ twice and a column of
+ones: $\big(\sum a^3\big)\big(\sum a^3\big)(1+1+1)\ge\big(\sum\sqrt[3]{a^6}\big)^3=\big(\sum a^2\big)^3$. Equality iff $(a^3)$ is proportional
+to $(1,1,1)$, i.e.\ $a=b=c$.
+\Lesson{A column of ones turns H\"older into the power-mean inequality; the number of ones needed is fixed by the degrees
+($3+3+0=3\cdot2$).}

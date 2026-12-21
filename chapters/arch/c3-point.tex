@@ -1,1 +1,186 @@
-% Archetypes for section c3-point: to be written
+% Archetypes for section c3-point: Let P be a point ...
+\subsection{Archetypes and meta-strategies}\label{sec:c3point-arch}
+
+A point $P$ inside a triangle carries three families of numbers: distances to the sides $p_a,p_b,p_c$, distances to the vertices $R_a,R_b,R_c$,
+and area coordinates $\alpha=\frac{[PBC]}\Delta$, $\beta=\frac{[PCA]}\Delta$, $\gamma=\frac{[PAB]}\Delta$. Each family has its own move. The distances to the
+sides obey one linear identity, $ap_a+bp_b+cp_c=2\Delta$, which is the constraint for Cauchy--Schwarz (Pattern~\ref{pat:c3point-area}). Distances to
+vertices are compared with distances to sides by projection, as in the Erd\H{o}s--Mordell lemma (Pattern~\ref{pat:c3point-project}). Sums of
+distances to vertices are straightened by a rotation, as in the Fermat problem (Pattern~\ref{pat:c3point-rotate}). Ratios along cevians are
+functions of the area coordinates, which sum to $1$ (Pattern~\ref{pat:c3point-cevian}). The drill ends with two decoys, in which a statement
+that is true for interior points, or for angles below $120^\circ$, is pushed beyond its hypothesis.
+
+\begin{pattern}{The area identity as a linear constraint}{c3point-area}
+\Signal A function of $p_a,p_b,p_c$ alone (a sum of squares, of roots, of reciprocals) is to be bounded or optimised over interior points.
+\Move Use $ap_a+bp_b+cp_c=2\Delta$ as the constraint and apply Cauchy--Schwarz (or H\"older, or AM--GM) pairing each $p_a$ with $a$. Read off the
+optimal point from the equality case: $p_a:p_b:p_c$ determines $P$.
+\Why Every positive triple with $\sum ap_a=2\Delta$ is the distance triple of exactly one interior point (its area coordinates are $\frac{ap_a}{2\Delta}$), so
+the geometric problem is an algebraic optimisation on a simplex with no hidden condition.
+\Breaks when the target also involves $R_a,R_b,R_c$ (Pattern~\ref{pat:c3point-project}), or when it is linear in $p_a,p_b,p_c$: then the optimum is
+at a vertex of the triangle, not inside (\aref{c3point-02}).
+\end{pattern}
+
+\begin{testbed}{The point nearest to the three sides}{c3point-01}
+For $P$ inside triangle $ABC$ prove $p_a^2+p_b^2+p_c^2\ge\dfrac{4\Delta^2}{a^2+b^2+c^2}$, and find the point where equality holds.
+\tcblower
+\textbf{Signal spotted.} A sum of squares of the $p$'s, with no vertex distances: the linear identity is the only information needed.
+
+\textbf{Equality case.} Cauchy--Schwarz with the vectors $(a,b,c)$ and $(p_a,p_b,p_c)$ is sharp when they are parallel, so the candidate is
+$p_a:p_b:p_c=a:b:c$.
+
+\textbf{The move.}
+\[ 4\Delta^2=\big(ap_a+bp_b+cp_c\big)^2\le\big(a^2+b^2+c^2\big)\big(p_a^2+p_b^2+p_c^2\big). \]
+
+\textbf{Check.} Equality iff $p_a=\frac{2\Delta a}{a^2+b^2+c^2}$ and cyclically. These are positive and satisfy the identity, so they belong to one
+interior point, whose area coordinates are proportional to $ap_a$, i.e.\ to $a^2:b^2:c^2$: the symmedian point $K$.
+
+\textbf{Variations.} The same point minimises the sum of the squared sides of the pedal triangle (\aref{c3inscribed-04}): two different targets, one
+optimal point, because both reduce to weights $a^2,b^2,c^2$. With reciprocals, $\sum\frac a{p_a}$ is least at $I$ (Example~\ref{ex:c3-imo81}); with
+square roots the optimum moves to $p_a\propto\frac1{a^2}$ (\aref{c3point-03}).
+\end{testbed}
+
+\arch{c3point-02}\level{$\star$} For $P$ inside triangle $ABC$ prove $p_a+p_b+p_c\ge\min(h_a,h_b,h_c)$, with equality iff the triangle is
+equilateral.
+
+\arch{c3point-03}\level{$\star\star$} For $P$ inside triangle $ABC$ prove $\sqrt{p_a}+\sqrt{p_b}+\sqrt{p_c}\le\sqrt{h_a+h_b+h_c}$, and describe the point
+where equality holds.
+
+\begin{pattern}{Project: vertex distances dominate side distances}{c3point-project}
+\Signal Distances $R_a,R_b,R_c$ to the vertices against distances $p_a,p_b,p_c$ to the sides, in sums, ratios or products.
+\Move Use the projection bound $a\,R_a\ge c\,p_b+b\,p_c$ (Lemma~\ref{lem:em-key}, after reflecting $P$ in the bisector) or its unreflected form
+$a\,R_a\ge b\,p_b+c\,p_c$, one for each vertex; then collect terms so that each pair $\frac{p_b}{p_a},\frac{p_a}{p_b}$ (or each pair $\frac bc,\frac cb$) appears
+together, and finish with AM--GM on the pairs.
+\Why The bound is an area computed twice: $[ABP]+[APC]$ is half of $AP$ times the sum of the distances of $B,C$ from line $AP$, and that sum is at
+most $a$. The choice of reflection decides which side multiplies which distance.
+\Breaks when $P$ is outside the triangle, since $B$ and $C$ may then lie on the same side of $AP$ (\aref{c3point-16}).
+\end{pattern}
+
+\begin{testbed}{Ratios of the two kinds of distance}{c3point-04}
+For $P$ inside triangle $ABC$ prove
+\[ \frac{PA}{p_a}+\frac{PB}{p_b}+\frac{PC}{p_c}\ \ge\ 2\Big(\frac a{\sqrt{bc}}+\frac b{\sqrt{ca}}+\frac c{\sqrt{ab}}\Big)\ \ge\ 6, \]
+with equality throughout iff the triangle is equilateral and $P$ is its centre.
+\tcblower
+\textbf{Signal spotted.} Each vertex distance is divided by the distance to the opposite side: a job for the lemma, one vertex at a time.
+
+\textbf{Equality case.} Equilateral centre: $PA=2p_a$, so the sum is $6$. The lemma is sharp there, which is why its reflected form is the one to use.
+
+\textbf{The move.} Dividing $aR_a\ge cp_b+bp_c$ by $ap_a$, and similarly at $B$ and $C$,
+\[ \frac{R_a}{p_a}\ge\frac ca\frac{p_b}{p_a}+\frac ba\frac{p_c}{p_a},\qquad \frac{R_b}{p_b}\ge\frac ab\frac{p_c}{p_b}+\frac cb\frac{p_a}{p_b},\qquad
+\frac{R_c}{p_c}\ge\frac bc\frac{p_a}{p_c}+\frac ac\frac{p_b}{p_c}. \]
+Group the six terms into reciprocal pairs and apply AM--GM to each:
+\[ \frac ca\frac{p_b}{p_a}+\frac cb\frac{p_a}{p_b}\ge\frac{2c}{\sqrt{ab}},\qquad \frac ba\frac{p_c}{p_a}+\frac bc\frac{p_a}{p_c}\ge\frac{2b}{\sqrt{ca}},\qquad
+\frac ab\frac{p_c}{p_b}+\frac ac\frac{p_b}{p_c}\ge\frac{2a}{\sqrt{bc}}. \]
+Finally the three numbers $\frac a{\sqrt{bc}},\frac b{\sqrt{ca}},\frac c{\sqrt{ab}}$ have product $1$, so their sum is at least $3$.
+
+\textbf{Check.} The last step forces $a=b=c$; the pairs then force $p_a=p_b=p_c$, so $P=I$, the centre, where equality does hold.
+
+\textbf{Variations.} The middle expression is a triangle-dependent sharpening of $6$. Replacing $\frac{R_a}{p_a}$ by $\frac{R_a}{p_b+p_c}$ calls for the pedal form
+of the projection instead (\aref{c3point-17}); products are handled in \aref{c3point-18}.
+\end{testbed}
+
+\arch{c3point-05}\level{$\star$} For $P$ inside triangle $ABC$, prove $a\cdot PA\ge b\,p_b+c\,p_c$ without reflecting $P$, and deduce
+$a\cdot PA+b\cdot PB+c\cdot PC\ge4\Delta$ (a second route to Exercise~\exref{e3-12}). When does equality hold?
+
+\arch{c3point-06}\level{$\star\star$} Apply the Erd\H{o}s--Mordell inequality to the circumcentre of an acute triangle and show that it becomes Euler's
+inequality $R\ge2r$. What does it give at the orthocentre?
+
+\begin{pattern}{Rotate to straighten a sum of distances}{c3point-rotate}
+\Signal A sum $\lambda PA+\mu PB+\nu PC$ of distances from a free point to the vertices, or a sum of radicals of the form
+$\sqrt{x^2+xy+y^2}$ (a $120^\circ$ cosine rule in disguise).
+\Move Rotate about one vertex, say $B$, by the angle $\theta$ with $2\sin\frac\theta2=\mu$ (so $PP'=\mu\,PB$); for $\mu=1$ this is the $60^\circ$ rotation of
+the Fermat problem. The sum becomes a broken line from the rotated vertex $A'$ to $C$, at least $A'C$, which the cosine rule computes.
+\Why A rotation preserves lengths, so $PA=P'A'$, and the isosceles triangle $BPP'$ converts the weight of $PB$ into a length. The broken line has
+fixed ends, so the straight segment bounds it.
+\Breaks when the straight segment $A'C$ does not pass through a point $P$ inside the triangle at the required angles: then the bound is not
+attained and the minimiser is a vertex (\aref{c3point-15}).
+\end{pattern}
+
+\begin{testbed}{A weighted Fermat problem}{c3point-07}
+Prove that for every point $P$ of the plane
+\[ PA+\sqrt2\,PB+PC\ \ge\ \sqrt{a^2+c^2+4\Delta}, \]
+with equality iff $P$ is a point inside the triangle with $\angle APB=\angle BPC=135^\circ$ (and so $\angle CPA=90^\circ$).
+\tcblower
+\textbf{Signal spotted.} A sum of vertex distances with weights $1,\sqrt2,1$. Since $\sqrt2=2\sin45^\circ$, a rotation by $90^\circ$ about $B$ converts $\sqrt2\,PB$
+into a segment.
+
+\textbf{Equality case.} In the unweighted problem the optimal point sees each side at $120^\circ$; here the rotation angle is $90^\circ$, and the
+angles will turn out to be $180^\circ-45^\circ=135^\circ$ at $B$'s two sides.
+
+\textbf{The move.} Rotate the plane by $90^\circ$ about $B$ in the direction that takes $A$ to a point $A'$ on the far side of $AB$ from $C$, and let $P$ go to
+$P'$. Then $P'A'=PA$, and $BPP'$ is a right isosceles triangle, so $PP'=\sqrt2\,PB$. Hence
+\[ PA+\sqrt2\,PB+PC=A'P'+P'P+PC\ \ge\ A'C. \]
+In triangle $A'BC$, $A'B=c$, $BC=a$ and the angle at $B$ is $B+90^\circ$ (or its explement), whose cosine is $-\sin B$ either way. So
+$A'C^2=a^2+c^2+2ac\sin B=a^2+c^2+4\Delta$.
+
+\textbf{Check.} Equality needs $A',P',P,C$ collinear in this order. Then $\angle BPC=180^\circ-\angle BPP'=135^\circ$ and $\angle BPA=\angle BP'A'=180^\circ-\angle BP'P=135^\circ$;
+conversely these angles give the collinearity. Such a $P$ lies inside the triangle, because for a point outside one of the three angles
+$\angle APB,\angle BPC,\angle CPA$ is the sum of the other two, and $135,135,90$ admit no such relation. The statement does not assert that the
+point exists; when it does not, the inequality is strict for every $P$. It exists in the equilateral triangle: the point $P$ on the axis through
+$B$ at distance $\frac{AC}2$ from the midpoint of $AC$ lies inside (the height is $\frac{\sqrt3}2AC>\frac{AC}2$) and has $\angle CPA=90^\circ$,
+so by symmetry $\angle APB=\angle BPC=135^\circ$. Numerical evidence suggests that it exists exactly when $B<90^\circ$ and $A,C<135^\circ$; a proof is
+beyond this section.
+
+\textbf{Variations.} Weight $\sqrt3$ on $PB$ means a $120^\circ$ rotation and optimal angles of $150^\circ$; weight $1$ gives Theorem~\ref{thm:c3-fermat}. A weight
+$\mu\ge2$ cannot be produced by any rotation, and indeed then $PA+\mu PB+PC\ge(PA+PB)+(PB+PC)\ge c+a$, the value at $P=B$: the minimiser is the
+vertex.
+\end{testbed}
+
+\arch{c3point-08}\level{$\star\star$} For positive $x,y,z$ prove $\sqrt{x^2+xy+y^2}+\sqrt{y^2+yz+z^2}>\sqrt{z^2+zx+x^2}$.
+
+\arch{c3point-09}\level{$\star\star\star$} $ABC$ is equilateral and $P$ is inside it. Prove $PA^2<PB^2+PC^2+PB\cdot PC$.
+
+\begin{pattern}{Area coordinates turn cevian ratios into one constraint}{c3point-cevian}
+\Signal Ratios along the cevians $AD,BE,CF$ through $P$ ($\frac{AP}{PD}$, $\frac{PD}{AD}$, \dots), or areas of pieces cut out by lines through $P$.
+\Move Put $\alpha=\frac{[PBC]}\Delta$, $\beta=\frac{[PCA]}\Delta$, $\gamma=\frac{[PAB]}\Delta$, so $\alpha+\beta+\gamma=1$, and use $\frac{PD}{AD}=\alpha$, $\frac{AP}{PD}=\frac{1-\alpha}\alpha$. The problem is
+then an inequality on the simplex: AM--GM, Cauchy--Schwarz or power means.
+\Why Triangles $PBC$ and $ABC$ share the base $BC$, and their heights are in the ratio $PD:AD$. So every cevian ratio is a function of a single area
+coordinate, and the only relation among the three is that they sum to $1$.
+\Breaks when the cevians are replaced by arbitrary points on the sides (Pattern~\ref{pat:c3inscribed-ceva}, where Ceva is needed), or when lengths such
+as $AD$ themselves enter (\aref{c3point-12}).
+\end{pattern}
+
+\begin{testbed}{Products and sums of cevian ratios}{c3point-10}
+The cevians $AD,BE,CF$ pass through a point $P$ inside triangle $ABC$. Prove
+\[ \frac{AP}{PD}\cdot\frac{BP}{PE}\cdot\frac{CP}{PF}\ge8\qquad\text{and}\qquad\frac{AP}{PD}+\frac{BP}{PE}+\frac{CP}{PF}\ge6, \]
+with equality in either iff $P$ is the centroid.
+\tcblower
+\textbf{Signal spotted.} Ratios along cevians through one point: area coordinates.
+
+\textbf{Equality case.} At $G$ every ratio is $2$; so the extremum is at $\alpha=\beta=\gamma=\frac13$.
+
+\textbf{The move.} $\frac{AP}{PD}=\frac{1-\alpha}{\alpha}=\frac{\beta+\gamma}\alpha$, and cyclically. Then
+\[ \prod\frac{\beta+\gamma}{\alpha}\ge\prod\frac{2\sqrt{\beta\gamma}}{\alpha}=8,\qquad \sum\frac{1-\alpha}{\alpha}=\Big(\sum\frac1\alpha\Big)-3\ge\frac{9}{\alpha+\beta+\gamma}-3=6. \]
+
+\textbf{Check.} Both steps are sharp iff $\alpha=\beta=\gamma$, i.e.\ $P=G$.
+
+\textbf{Variations.} The two statements are in fact equivalent, because the three ratios satisfy one identity (\aref{c3point-11}). The same coordinates
+give $\sum\frac{PD}{AD}=1$, hence $\sum\frac{AD}{PD}\ge9$, and the areas of the pieces cut out by parallels through $P$ (\aref{c3point-13}).
+\end{testbed}
+
+\arch{c3point-11}\level{$\star\star$} With $X=\frac{AP}{PD}$, $Y=\frac{BP}{PE}$, $Z=\frac{CP}{PF}$ as in \aref{c3point-10}, prove $XYZ=X+Y+Z+2$. Deduce that the two
+inequalities of \aref{c3point-10} are equivalent, and that $XY+YZ+ZX\ge12$.
+
+\arch{c3point-12}\level{$\star\star$} The cevians $AD,BE,CF$ pass through a point $P$ inside triangle $ABC$. Prove
+$PD+PE+PF\le\max(AD,BE,CF)$, and find when equality holds.
+
+\arch{c3point-13}\level{$\star\star$} Through a point $P$ inside triangle $ABC$ lines are drawn parallel to the three sides. They cut the triangle into
+three parallelograms and three triangles with a vertex at $P$. Prove that the three triangles have total area at least $\frac13\Delta$, and the three
+parallelograms total area at most $\frac23\Delta$.
+
+\subsubsection*{Pattern drill}
+
+\arch{c3point-14}\level{$\star$} Every angle of triangle $ABC$ is less than $120^\circ$, and $F$ is its Fermat point. Prove
+$FA+FB+FC<a+b+c-\max(a,b,c)$.
+
+\arch{c3point-15}\level{$\star\star$} In triangle $ABC$ the angle at $A$ is at least $120^\circ$. Find the least value of $PA+PB+PC$ over all points $P$ of the
+plane, and the points where it is attained.
+
+\arch{c3point-16}\level{$\star\star$} Does the Erd\H{o}s--Mordell inequality $PA+PB+PC\ge2(d_a+d_b+d_c)$ hold for every point $P$ of the plane, where
+$d_a,d_b,d_c$ are the distances from $P$ to the lines $BC,CA,AB$?
+
+\arch{c3point-17}\level{$\star\star$} For $P$ inside triangle $ABC$ prove $\dfrac{PA}{p_b+p_c}+\dfrac{PB}{p_c+p_a}+\dfrac{PC}{p_a+p_b}\ge3$.
+
+\arch{c3point-18}\level{$\star\star\star$} For $P$ inside triangle $ABC$ prove
+\[ PA\cdot PB\cdot PC\ \ge\ \frac R{2r}\,(p_a+p_b)(p_b+p_c)(p_c+p_a)\ \ge\ 8\,p_ap_bp_c. \]
+
+\arch{c3point-19}\level{$\star$} For positive $x,y,z$ prove
+$\sqrt{x^2+xy+y^2}+\sqrt{y^2+yz+z^2}+\sqrt{z^2+zx+x^2}\ge\sqrt3\,(x+y+z)$.

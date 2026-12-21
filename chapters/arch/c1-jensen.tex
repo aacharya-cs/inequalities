@@ -1,1 +1,233 @@
-% Archetypes for section c1-jensen: to be written
+% Archetypes for section c1-jensen
+\subsection{Archetypes and meta-strategies}\label{sec:c1jensen-arch}
+
+Jensen's inequality turns a sum $\sum f(x_i)$ under a linear constraint into one second-derivative check. The work is in
+the decisions around that check, and each pattern below is one of them: how to expose the one-variable function
+(Pattern~\ref{pat:c1jensen-separate}); where the weights come from when the terms are not alike
+(Pattern~\ref{pat:c1jensen-weights}); why the angles of a triangle are the commonest hidden linear constraint
+(Pattern~\ref{pat:c1jensen-angles}); on which interval convexity must be tested (Pattern~\ref{pat:c1jensen-reach}); and what
+to do when all variables but one lie where $f$ is convex (Pattern~\ref{pat:c1jensen-partial}). The generic questions
+(where equality holds, whether the statement is homogeneous) are those of Patterns~\ref{pat:c2intro-hunt}
+and~\ref{pat:c2intro-homog}.
+
+\begin{pattern}{One function, one linear constraint}{c1jensen-separate}
+\Signal A sum of terms of one shape, each depending on a single variable (possibly after normalising, or after writing
+$b+c=s-a$), with the variables tied by a linear constraint; equality expected when all variables are equal.
+\Move Name the one-variable function $f$, compute $f''$ on the interval the variables can reach, and apply Jensen at the
+mean. A product of identical factors becomes such a sum after taking logarithms.
+\Why For convex $f$ and a fixed mean, Jensen says exactly that the sum is smallest when all points sit at the mean.
+\Breaks when $f''$ changes sign where the variables can go (Patterns~\ref{pat:c1jensen-reach} and~\ref{pat:c1jensen-partial},
+or the tangent line trick of Section~\ref{sec:calculus}); when the constraint is not linear in the variable of $f$
+(change variables first: $\ln$ for products, $u=x^2$ for squares); and when the terms are not separable at all.
+\end{pattern}
+
+\begin{testbed}{A separable sum in disguise}{c1jensen-01}
+For $a,b,c>0$ prove $\displaystyle\frac{a^2}{(b+c)^2}+\frac{b^2}{(c+a)^2}+\frac{c^2}{(a+b)^2}\ge\frac34$.
+\tcblower
+\textbf{Signal spotted.} Each term sees $a$ and $b+c$ only, and $b+c=s-a$ once $s=a+b+c$ is fixed. The left side is homogeneous
+of degree $0$, so we may normalise $s=1$ (Pattern~\ref{pat:c2intro-homog}); the sum becomes $\sum f(a)$ with
+$f(x)=\dfrac{x^2}{(1-x)^2}$ on $(0,1)$.
+
+\textbf{Equality case.} At $a=b=c=\frac13$ each term is $\big(\frac{1/3}{2/3}\big)^2=\frac14$, so the sum is $\frac34$. Equality at
+the centre is the Jensen signature.
+
+\textbf{The move.} Since $f'(x)=\dfrac{2x}{(1-x)^3}$,
+\[ f''(x)=\frac{2+4x}{(1-x)^4}>0\qquad(0<x<1). \]
+Jensen gives $\sum f(a)\ge3f\big(\tfrac13\big)=\frac34$ when $s=1$; for general $s$ apply it to $\frac as,\frac bs,\frac cs$, which
+leaves every term unchanged.
+
+\textbf{Check.} $f$ is strictly convex, so equality holds iff $a=b=c$. The normalised variables lie in $(0,1)$, where $f''>0$.
+
+\textbf{Variations.} With exponent $k\ge1$, $\big(\frac x{1-x}\big)^k$ is convex (an increasing convex power of a positive convex
+function), so $\sum\big(\frac a{b+c}\big)^k\ge\frac3{2^k}$; $k=1$ is Nesbitt (Example~\ref{ex:nesbitt}). For $0<k<1$ the function is
+concave near $0$ and the pattern breaks: for $k=\frac12$ the bound $\frac3{\sqrt2}$ is false, since $(1,1,\varepsilon)$ gives a sum
+near $2$ (\aref{c1jensen-19}). With $n$ variables, $\sum\frac{x_i^2}{(s-x_i)^2}\ge\frac n{(n-1)^2}$. The weighted relative
+$\sum\frac a{(b+c)^2}\ge\frac9{4(a+b+c)}$ is not of this form; it is \aref{c1cs-03}, and \aref{c1jensen-06} treats it by
+Pattern~\ref{pat:c1jensen-weights}.
+\end{testbed}
+
+\arch{c1jensen-02}\level{$\star$} Let $x_1,\dots,x_n>0$ ($n\ge2$) with $x_1+\cdots+x_n=1$. Prove
+$\displaystyle\sum_{i=1}^n\frac{1+x_i}{1-x_i}\ge\frac{n(n+1)}{n-1}$.
+
+\arch{c1jensen-03}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=1$. Prove
+$\displaystyle\Big(a+\frac1a\Big)\Big(b+\frac1b\Big)\Big(c+\frac1c\Big)\ge\frac{1000}{27}$.
+
+\begin{pattern}{Weights from the constraint or from a denominator}{c1jensen-weights}
+\Signal The terms are not alike, but their coefficients match the coefficients of the constraint ($\sum c_if(x_i)$ with
+$\sum c_ix_i$ fixed); or each term has the form $b\,g(a/b)$, homogeneous of degree one in $(a,b)$; or the variables themselves
+multiply the terms ($\sum a\,g(\cdot)$ with $\sum a=1$).
+\Move Use weights $w_i=c_i/\sum c_j$ and weighted Jensen. For $b\,g(a/b)$ use the weights $b_i/\sum b_j$ at the points $a_i/b_i$;
+their weighted mean is $\sum a_i/\sum b_i$.
+\Why Weighted Jensen needs only that $\sum w_ix_i$ is known. The form $b\,g(a/b)$ is built so that
+$\sum b_i\cdot\frac{a_i}{b_i}=\sum a_i$ is known.
+\Breaks when the weighted mean of the points is not fixed: Jensen then gives $g(\text{something variable})$, and a second
+inequality must bound that something in the direction set by the monotonicity of $g$. That second inequality may be false
+(\aref{c1jensen-07} for $\lambda<8$).
+\end{pattern}
+
+\begin{testbed}{The log-sum inequality}{c1jensen-04}
+Let $a_1,\dots,a_n,b_1,\dots,b_n>0$, $A=\sum a_i$, $B=\sum b_i$. Prove
+$\displaystyle\sum_{i=1}^na_i\ln\frac{a_i}{b_i}\ \ge\ A\ln\frac AB$.
+\tcblower
+\textbf{Signal spotted.} $a\ln\frac ab=b\,\varphi\big(\frac ab\big)$ with $\varphi(t)=t\ln t$: each term is $b$ times a function of
+$a/b$. There is no constraint and no symmetry, but the sum of the $b_i$ is a natural normaliser.
+
+\textbf{Equality case.} If $a_i/b_i=A/B$ for all $i$, each term is $a_i\ln\frac AB$ and the sum is $A\ln\frac AB$. Equality is
+\emph{proportionality}, $a\parallel b$, not ``all variables equal''; the weights must be chosen so that this is where all
+Jensen points coincide.
+
+\textbf{The move.} Weights $w_i=b_i/B$, points $t_i=a_i/b_i$, so $\sum w_it_i=A/B$. As $\varphi''(t)=\frac1t>0$, Jensen gives
+\[ \sum\frac{b_i}{B}\cdot\frac{a_i}{b_i}\ln\frac{a_i}{b_i}\ \ge\ \frac AB\ln\frac AB, \]
+and multiplying by $B$ gives the claim.
+
+\textbf{Check.} The weights are positive and $\varphi$ is strictly convex, so equality holds iff all $t_i$ are equal,
+i.e.\ iff $(a_i)$ is proportional to $(b_i)$.
+
+\textbf{Variations.} The same perspective trick with $\varphi(t)=t^2$ is the Engel form $\sum\frac{a_i^2}{b_i}\ge\frac{A^2}{B}$
+of Cauchy--Schwarz (Section~\ref{sec:c1-cs}); with $t^p$, $p>1$, it is $\sum\frac{a_i^p}{b_i^{p-1}}\ge\frac{A^p}{B^{p-1}}$; with the
+concave $\sqrt t$ it reverses to $\sum\sqrt{a_ib_i}\le\sqrt{AB}$. With $A=B=1$ the inequality says $\sum a_i\ln\frac{a_i}{b_i}\ge0$
+for two probability vectors (\aref{c1jensen-21} hides it).
+\end{testbed}
+
+\arch{c1jensen-05}\level{$\star$} Let $x,y,z>0$ with $x+2y+3z=6$. Prove $\dfrac1{1+x}+\dfrac2{1+y}+\dfrac3{1+z}\ge3$.
+
+\arch{c1jensen-06}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=1$, and let $k>0$. Prove
+$\displaystyle\frac{a}{(b+c)^k}+\frac{b}{(c+a)^k}+\frac{c}{(a+b)^k}\ge\Big(\frac32\Big)^k$, using the variables themselves as
+weights. (For $k=2$ this is \aref{c1cs-03}, proved there by Cauchy--Schwarz.)
+
+\arch{c1jensen-07}\level{$\star\star\star$} Let $a,b,c>0$ and $\lambda\ge8$. Prove
+\[ a\sqrt{a^2+\lambda bc}+b\sqrt{b^2+\lambda ca}+c\sqrt{c^2+\lambda ab}\ \le\ \sqrt{\frac{1+\lambda}{9}}\,(a+b+c)^2, \]
+and show that it fails for every $\lambda\in(0,8)$. (For $\lambda=8$ the right side is $(a+b+c)^2$; the reciprocal sum
+$\sum\frac a{\sqrt{a^2+8bc}}\ge1$ is IMO 2001, Example~\ref{ex:c2b-imo2001}.)
+
+\begin{pattern}{Angles of a triangle: a linear constraint for free}{c1jensen-angles}
+\Signal A symmetric sum or product of one trigonometric function of the angles (or half-angles) of a triangle; or positive
+variables with $xy+yz+zx=1$ or $x+y+z=xyz$, which are tangents of angles (Theorem~\ref{thm:trigsub}).
+\Move Use $A+B+C=\pi$ as the linear constraint and test the sign of $f''$ on the interval the angles can reach: $(0,\pi)$ in
+any triangle, $(0,\frac\pi2)$ for acute triangles and for half-angles. Take logarithms of products.
+\Why The constraint is linear, the domain is an interval, and the common trigonometric functions are convex or concave on
+$(0,\frac\pi2)$.
+\Breaks when $f$ changes convexity on $(0,\pi)$ ($\cos$, $\sin2x$, $\cot$) and the triangle may be obtuse; then use
+Pattern~\ref{pat:c1jensen-partial}. A function that changes sign ($\cos$, $\sec$) also blocks the logarithm.
+\end{pattern}
+
+\begin{testbed}{A product of half-angle cosines}{c1jensen-08}
+In any triangle prove $\cos\frac A2\cos\frac B2\cos\frac C2\le\frac{3\sqrt3}{8}$.
+\tcblower
+\textbf{Signal spotted.} A symmetric product of one function of the half-angles. The half-angles lie in $(0,\frac\pi2)$ and sum to
+$\frac\pi2$, a linear constraint.
+
+\textbf{Equality case.} The equilateral triangle gives $\cos^3\frac\pi6=\big(\frac{\sqrt3}2\big)^3=\frac{3\sqrt3}8$.
+
+\textbf{The move.} All factors are positive, so take logarithms: $f(x)=\ln\cos x$ on $(0,\frac\pi2)$ has $f'(x)=-\tan x$ and
+$f''(x)=-\sec^2x<0$. Jensen for the concave $f$:
+\[ \ln\cos\tfrac A2+\ln\cos\tfrac B2+\ln\cos\tfrac C2\ \le\ 3\ln\cos\tfrac{A+B+C}{6}=3\ln\tfrac{\sqrt3}2. \]
+Exponentiating gives the claim.
+
+\textbf{Check.} Strict concavity gives equality iff $A=B=C$. The domain $(0,\frac\pi2)$ is the whole range of a half-angle.
+
+\textbf{Variations.} $\prod\sin\frac A2\le\frac18$ follows the same way, since $\ln\sin$ is concave on $(0,\frac\pi2)$. For the
+angles themselves, $\prod\cos A\le\frac18$ cannot be logged in an obtuse triangle, because a factor is negative; there the bound is
+trivial, and the acute case is this pattern. For the $n$ angles of a convex $n$-gon (sum $(n-2)\pi$) the same steps give
+$\prod\cos\frac{A_i}{2}\le\cos^n\frac{(n-2)\pi}{2n}$.
+\end{testbed}
+
+\arch{c1jensen-09}\level{$\star$} In any triangle prove $\dfrac1{\sin A}+\dfrac1{\sin B}+\dfrac1{\sin C}\ge2\sqrt3$.
+
+\arch{c1jensen-10}\level{$\star\star$} Let $x,y,z>0$ with $xy+yz+zx=1$. Prove
+$\displaystyle\sqrt{1+\frac1{x^2}}+\sqrt{1+\frac1{y^2}}+\sqrt{1+\frac1{z^2}}\ge6$.
+
+\arch{c1jensen-11}\level{$\star$} Prove that $\dfrac1{\cos A}+\dfrac1{\cos B}+\dfrac1{\cos C}\ge6$ in every acute triangle, and show
+by an example that it fails for some obtuse triangle.
+
+\begin{pattern}{Test convexity only where the variables can go}{c1jensen-reach}
+\Signal $f''$ changes sign somewhere on the natural domain of $f$, but the hypotheses (a fixed sum of positive variables, a
+lower bound, a triangle condition) keep every variable inside an interval where $f''$ has one sign.
+\Move Compute the reachable interval first: $(0,s)$ for positive variables with sum $s$, $(0,\frac s2)$ for the sides of a
+triangle with perimeter $s$, $[m,s-(n-1)m]$ under lower bounds $x_i\ge m$. Test $f''$ only there.
+\Why Jensen uses convexity only on the segment between points that actually occur.
+\Breaks when the reachable interval crosses an inflection point. Jensen is then unavailable even if the inequality is true
+(\aref{c1jensen-18}); the tangent line trick (Section~\ref{sec:calculus}) or Pattern~\ref{pat:c1jensen-partial} takes over.
+\end{pattern}
+
+\begin{testbed}{An inflection point out of reach}{c1jensen-12}
+Let $a,b,c>0$ with $a+b+c=1$. Prove $\dfrac{a}{a^2+1}+\dfrac{b}{b^2+1}+\dfrac{c}{c^2+1}\le\dfrac9{10}$.
+\tcblower
+\textbf{Signal spotted.} One function $f(x)=\frac{x}{x^2+1}$ and a linear constraint (Pattern~\ref{pat:c1jensen-separate}), but $f$
+is not concave on $(0,\infty)$: $f''(x)=\dfrac{2x(x^2-3)}{(x^2+1)^3}$ is negative on $(0,\sqrt3)$ and positive beyond.
+
+\textbf{Equality case.} $a=b=c=\frac13$ gives $3\cdot\frac{1/3}{10/9}=\frac9{10}$.
+
+\textbf{The move.} Reach: each variable lies in $(0,1)$, inside $(0,\sqrt3)$ where $f$ is concave. Jensen gives
+$\sum f(a)\le3f\big(\frac13\big)=\frac9{10}$.
+
+\textbf{Check.} $f$ is strictly concave on $(0,1)$, so equality holds iff $a=b=c=\frac13$.
+
+\textbf{Variations.} \emph{Sum $3$:} the reach $(0,3)$ crosses $\sqrt3$, so Jensen is lost; but now $f'(1)=0$ and each term is at most
+$\frac12$ by $x^2+1\ge2x$, so $\sum f\le\frac32$ trivially. \emph{Negative variables} $a,b,c\ge-\frac34$ with sum $1$: $f$ is
+convex on $(-\sqrt3,0)$, Jensen fails, and the tangent line at $\frac13$ rescues the bound, because
+$\frac{36x+3}{50}-f(x)=\frac{(3x-1)^2(4x+3)}{50(x^2+1)}\ge0$ for $x\ge-\frac34$.
+\end{testbed}
+
+\arch{c1jensen-13}\level{$\star$} Let $a,b,c\ge\frac35$ with $a+b+c=3$. Prove $\dfrac1{1+a^2}+\dfrac1{1+b^2}+\dfrac1{1+c^2}\ge\dfrac32$ by
+Jensen's inequality. (Example~\ref{ex:tlt1} proves it for all positive $a,b,c$ by the tangent line trick.)
+
+\arch{c1jensen-14}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=1$. Prove $(1+a^2)(1+b^2)(1+c^2)\ge\dfrac{1000}{729}$.
+
+\arch{c1jensen-15}\level{$\star\star\star$} Let $a,b,c$ be the sides of a triangle and $k\ge1$. Prove
+\[ \frac{a^k}{b+c-a}+\frac{b^k}{c+a-b}+\frac{c^k}{a+b-c}\ \ge\ 3\Big(\frac{a+b+c}{3}\Big)^{k-1}. \]
+(For $k=1$ this is \exref{e2-16}.)
+
+\begin{pattern}{Jensen on all variables but one}{c1jensen-partial}
+\Signal $f$ is convex (or concave) on one side of an inflection point $c$, and the constraint lets at most one variable cross
+$c$: two angles of a triangle are always acute; two positive numbers with sum $s$ cannot both exceed $\frac s2$.
+\Move Let $x_n$ be the exceptional (largest) variable. Apply Jensen to $x_1,\dots,x_{n-1}$, which replaces them by their mean
+$m=\frac{s-x_n}{n-1}$; then prove the one-variable inequality $f(x_n)+(n-1)f(m)\ge nf\big(\frac sn\big)$.
+\Why After the Jensen step the worst case has $n-1$ equal variables. This is the ``$n-1$ equal variables'' principle of
+Section~\ref{sec:c2b-symmetric}, here with a complete proof.
+\Breaks when two or more variables can lie on the wrong side of $c$; then split into cases, or use SOS and mixing variables
+(Section~\ref{sec:c2b-symmetric}).
+\end{pattern}
+
+\begin{testbed}{Double angles}{c1jensen-16}
+In any triangle prove $\sin2A+\sin2B+\sin2C\le\dfrac{3\sqrt3}2$. (Since $\sum\sin2A=4\prod\sin A$, this is equivalent to
+\exref{e1-67}; here the point is the method.)
+\tcblower
+\textbf{Signal spotted.} One function of the angles (Pattern~\ref{pat:c1jensen-angles}), but $f(x)=\sin2x$ has $f''(x)=-4\sin2x$:
+concave on $(0,\frac\pi2)$, convex on $(\frac\pi2,\pi)$. Plain Jensen is out. So is the tangent line at $\frac\pi3$,
+$T(x)=\frac{\sqrt3}2-\big(x-\frac\pi3\big)$: an upper bound needs $f\le T$, but $T(\pi)=\frac{\sqrt3}2-\frac{2\pi}3<0=f(\pi)$, so
+$f>T$ near $\pi$.
+
+\textbf{Equality case.} The equilateral triangle: $3\sin\frac{2\pi}3=\frac{3\sqrt3}2$.
+
+\textbf{The move.} Let $C$ be the largest angle. Then $A,B<\frac\pi2$ (if $B\ge\frac\pi2$ then $B+C\ge\pi$). On $(0,\frac\pi2)$ $f$ is
+concave, so
+\[ \sin2A+\sin2B\le2\sin(A+B)=2\sin C. \]
+It remains to bound $g(C)=2\sin C+\sin2C=2\sin C\,(1+\cos C)=8s\,c^3$, where $s=\sin\frac C2$, $c=\cos\frac C2$. AM--GM on
+$3s^2$ and three copies of $c^2$ gives $3s^2c^6\le\big(\frac{3s^2+3c^2}{4}\big)^4=\frac{81}{256}$, so $sc^3\le\frac{3\sqrt3}{16}$ and
+$g(C)\le\frac{3\sqrt3}{2}$.
+
+\textbf{Check.} Equality needs $A=B$ (strict concavity) and $3s^2=c^2$, i.e.\ $\tan\frac C2=\frac1{\sqrt3}$, $C=\frac\pi3$: the
+equilateral triangle. No angle left $(0,\pi)$.
+
+\textbf{Variations.} The same two steps prove $\cos A+\cos B+\cos C\le\frac32$ (Lemma~\ref{lem:cos32}: $\cos$ is concave on
+$(0,\frac\pi2)$) and $\cot A+\cot B+\cot C\ge\sqrt3$ (Example~\ref{ex:c3-cot}: $\cot$ is convex on $(0,\frac\pi2)$, giving
+$\cot A+\cot B\ge2\tan\frac C2$, and then $2t+\frac{1-t^2}{2t}=\frac{3t^2+1}{2t}\ge\sqrt3$ with $t=\tan\frac C2$).
+\end{testbed}
+
+\arch{c1jensen-17}\level{$\star\star\star$} Let $x,y,z>0$ with $xy+yz+zx=1$. Prove
+\[ \frac{x(1-x^2)}{(1+x^2)^2}+\frac{y(1-y^2)}{(1+y^2)^2}+\frac{z(1-z^2)}{(1+z^2)^2}\ \le\ \frac{3\sqrt3}{8}. \]
+
+\subsubsection*{Pattern drill}
+
+\arch{c1jensen-18}\level{$\star\star\star$} Let $x,y,z>0$ with $x+y+z=1$. Prove
+$\Big(\dfrac1x-x\Big)\Big(\dfrac1y-y\Big)\Big(\dfrac1z-z\Big)\ge\Big(\dfrac83\Big)^3$. Then decide whether
+$\big(\frac1x-x\big)\big(\frac1y-y\big)\ge\big(\frac32\big)^2$ for all $x,y>0$ with $x+y=1$.
+
+\arch{c1jensen-19}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\sqrt{\frac a{b+c}}+\sqrt{\frac b{c+a}}+\sqrt{\frac c{a+b}}>2$,
+and show that $2$ cannot be replaced by any larger constant.
+
+\arch{c1jensen-20}\level{$\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove $a^a+b^b+c^c\ge3$.
+
+\arch{c1jensen-21}\level{$\star\star$} For $a,b,c>0$ prove
+$\displaystyle a\ln\frac{2a}{b+c}+b\ln\frac{2b}{c+a}+c\ln\frac{2c}{a+b}\ge0$.

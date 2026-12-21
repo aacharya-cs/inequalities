@@ -1,1 +1,184 @@
-% Archetypes for section c2-major: to be written
+% Archetypes for section c2-major (The Majorisation Technique)
+\subsection{Archetypes and meta-strategies}\label{sec:c2major-arch}
+Karamata's inequality needs two things: a comparison of sorted partial sums and a convex function. Problems rarely state
+either. The patterns below are four ways of finding them. Partial-sum hypotheses, or an ordering of the variables, may
+already \emph{be} a majorisation, and the caps form the extreme vector. A box together with a fixed sum has a corner vector that
+majorises everything. When the totals differ, weak majorisation still works for increasing $f$. When $f$ changes convexity, each
+region is smoothed separately and the extremal shape is read off. Jensen's inequality is the special case in which the smaller
+vector is constant; that case belongs to Chapter~1.
+
+\begin{pattern}{Partial-sum hypotheses are a majorisation}{c2major-caps}
+\Signal Ordered variables with bounds on their partial sums ($x_1\le C_1$, $x_1+x_2\le C_2$, \dots, total fixed), or an
+ordering $a\ge b\ge c$ that makes two vectors built from the variables comparable; the target is $\sum f(x_i)$ with $f$
+convex or concave.
+\Move Sort both vectors decreasingly, compare partial sums, and apply Karamata. When the hypotheses are caps, the caps
+themselves give the majorising vector $(C_1,\,C_2-C_1,\,C_3-C_2,\dots)$.
+\Why Karamata asks for exactly these inequalities between partial sums, together with equal totals. The vector of caps is
+the most spread-out vector the constraints allow, so it majorises every admissible one.
+\Breaks If the totals differ, use weak majorisation (Pattern~\ref{pat:c2major-weak}). If the sorted order depends on the
+data, split into cases (\aref{c2major-04}). If $f$ is not convex on the whole range, see Pattern~\ref{pat:c2major-split}.
+\end{pattern}
+
+\begin{testbed}{Caps on partial sums}{c2major-01}
+Let $x\ge y\ge z\ge0$ with $x\le3$, $x+y\le5$ and $x+y+z=6$. Prove
+\[ x^3+y^3+z^3\ \le\ 36\qquad\text{and}\qquad \sqrt x+\sqrt y+\sqrt z\ \ge\ \sqrt3+\sqrt2+1 . \]
+\tcblower
+\textbf{Signal spotted.} The variables are sorted, the first two partial sums are capped at $3$ and $5$, and the total is
+fixed at $6$: these are the partial sums of $(3,2,1)$.
+
+\textbf{Equality case.} The cap vector $(3,2,1)$ satisfies every constraint with equality, and both targets are tight there:
+$27+8+1=36$.
+
+\textbf{The move.} $(3,2,1)$ is sorted, and $3\ge x$, $5\ge x+y$, $6=x+y+z$, so $(3,2,1)\succ(x,y,z)$. Karamata with the convex
+$f(t)=t^3$ on $[0,\infty)$ gives $\sum x^3\le36$; with the concave $f(t)=\sqrt t$ the inequality reverses and gives
+$\sum\sqrt x\ge\sqrt3+\sqrt2+1$.
+
+\textbf{Check.} Both functions are strictly convex or strictly concave, so equality holds iff $(x,y,z)=(3,2,1)$. All entries lie
+in $[0,\infty)$, where the functions have the required shape.
+
+\textbf{Variations.} Without the cap $x+y\le5$ the extreme vector becomes $(3,3,0)$ and the bound becomes $54$. With $n$
+variables and caps $C_1,C_2,\dots$ the argument is identical provided the increments $C_1,\,C_2-C_1,\dots$ decrease; otherwise
+the cap vector is not sorted and is not the extreme vector.
+\end{testbed}
+
+\arch{c2major-02}\level{$\star$} (A variation of \exref{e2-a32}.) Let $a,b,c$ be the sides of a triangle. Prove
+\[ \frac1{b+c-a}+\frac1{c+a-b}+\frac1{a+b-c}\ \ge\ \frac1a+\frac1b+\frac1c, \]
+by showing that $(a+b-c,\ a+c-b,\ b+c-a)\succ(a,b,c)$ when $a\ge b\ge c$. Which function gives Padoa's inequality
+(Example~\ref{ex:padoa}) from the same majorisation?
+
+\arch{c2major-03}\level{$\star\star$} In a triangle every angle is at most $\frac{2\pi}3$. Prove $\sin A+\sin B+\sin C>\sqrt3$, and
+show that the constant $\sqrt3$ cannot be increased.
+
+\arch{c2major-04}\level{$\star\star\star$} (Popoviciu's inequality) Let $f$ be convex on an interval $I$ and $x,y,z\in I$, with
+$s=\frac{x+y+z}3$. Prove
+\[ f(x)+f(y)+f(z)+3f(s)\ \ge\ 2\left[f\Big(\frac{x+y}2\Big)+f\Big(\frac{y+z}2\Big)+f\Big(\frac{z+x}2\Big)\right]. \]
+
+\begin{pattern}{A box and a fixed sum: the corner vector}{c2major-box}
+\Signal Each variable lies in an interval $[m,M]$, the sum is fixed, and the target is the maximum of a convex sum (or the
+minimum of a concave one), possibly after a monotone change of variable such as taking logarithms.
+\Move Write down the corner vector $(M,\dots,M,\theta,m,\dots,m)$ with the right sum; it majorises every admissible vector
+(Section~\ref{sec:c2-box}). Apply Karamata.
+\Why The $k$-th partial sum of the corner vector, $\min\big(kM,\ s-(n-k)m\big)$, is the largest that any $k$ admissible
+entries can have.
+\Breaks The opposite extremum (minimum of a convex sum) is at the equal vector, by Jensen. A product constraint needs logarithms
+first. If $f$ changes convexity on $[m,M]$, use Pattern~\ref{pat:c2major-split}.
+\end{pattern}
+
+\begin{testbed}{Ten variables in a box}{c2major-05}
+Let $x_1,\dots,x_{10}\in[-1,2]$ with $x_1+\dots+x_{10}=10$. Find the maximum of $x_1^2+\dots+x_{10}^2$.
+\tcblower
+\textbf{Signal spotted.} A box $[-1,2]$, a fixed sum, and a convex target: the corner vector decides.
+
+\textbf{Equality case.} Push as many entries as possible to $2$, the rest to $-1$, and let one entry $\theta$ absorb the
+remainder. With $k$ entries equal to $2$: $2k+\theta-(9-k)=10$, i.e.\ $3k+\theta=19$ with $\theta\in[-1,2]$, so $k=6$, $\theta=1$.
+The candidate is $(2,2,2,2,2,2,1,-1,-1,-1)$.
+
+\textbf{The move.} By Section~\ref{sec:c2-box} this corner vector majorises every admissible vector, and $t^2$ is convex, so
+\[ \textstyle\sum x_i^2\ \le\ 6\cdot4+1+3\cdot1=28 . \]
+
+\textbf{Check.} The corner vector is admissible (sum $12+1-3=10$), so $28$ is attained, and by strict convexity only at its
+permutations.
+
+\textbf{Variations.} The minimum is at the equal vector $(1,\dots,1)$, where the sum of squares is $10$ (Jensen). For a
+concave target such as $\sum\sqrt{x_i+1}$ the corner vector gives the minimum instead. If the sum were $9$, then $3k+\theta=18$,
+$k=6$, $\theta=0$, and the maximum would be $27$.
+\end{testbed}
+
+\arch{c2major-06}\level{$\star$} Let $a,b,c,d\in[0,1]$ with $a+b+c+d=\frac52$. Prove $a^3+b^3+c^3+d^3\le\frac{17}8$ and find all
+equality cases.
+
+\arch{c2major-07}\level{$\star\star$} Let $a,b,c\in[1,3]$ with $a+b+c=6$. Prove $6\le abc\le8$ and find all equality cases.
+
+\begin{pattern}{Unequal totals: weak majorisation and a monotone \texorpdfstring{$f$}{f}}{c2major-weak}
+\Signal The partial-sum comparisons hold, but the last one is an inequality: the two vectors have different totals.
+\Move Use weak majorisation: if the sorted partial sums satisfy $X_k\ge Y_k$ for every $k$, \emph{including} $k=n$, then
+$\sum f(x_i)\ge\sum f(y_i)$ for every convex \emph{increasing} $f$ (\exref{e2-a44}).
+\Why In the Abel-summation proof of Karamata the final term $c_n(X_n-Y_n)$ no longer vanishes. It is $\ge0$ exactly when
+the chord slope $c_n$ is $\ge0$, which is what ``increasing'' guarantees.
+\Breaks For decreasing $f$ (such as $\frac1t$) or non-monotone $f$ the conclusion can fail. For concave increasing $f$ the
+partial sums must be compared from the bottom instead.
+\end{pattern}
+
+\begin{testbed}{Lower bounds on partial sums}{c2major-08}
+Let $x_1\ge x_2\ge x_3\ge x_4\ge0$ with
+\[ x_1\ge4,\quad x_1+x_2\ge7,\quad x_1+x_2+x_3\ge9,\quad x_1+x_2+x_3+x_4\ge10 . \]
+Prove $x_1^2+x_2^2+x_3^2+x_4^2\ge30$, and show that $\sum\frac1{x_i}\le\frac1{4}+\frac13+\frac12+1$ may fail.
+\tcblower
+\textbf{Signal spotted.} The bounds are the partial sums of $\mathbf y=(4,3,2,1)$, but the total is only bounded, not fixed.
+Karamata does not apply as stated.
+
+\textbf{Equality case.} $\mathbf x=\mathbf y$ gives $16+9+4+1=30$.
+
+\textbf{The move.} Let $c_i=\frac{f(x_i)-f(y_i)}{x_i-y_i}$ for $f(t)=t^2$, i.e.\ $c_i=x_i+y_i$, which decreases in $i$. Abel summation gives
+\[ \textstyle\sum\big(x_i^2-y_i^2\big)=\sum_{k=1}^{3}(c_k-c_{k+1})(X_k-Y_k)+c_4(X_4-Y_4), \]
+and every term is $\ge0$; the last one because $c_4=x_4+1>0$, which is where ``$f$ increasing'' enters.
+
+\textbf{Check.} Here $c_k-c_{k+1}\ge y_k-y_{k+1}=1>0$, so equality forces $X_k=Y_k$ for all $k$, i.e.\ $\mathbf x=(4,3,2,1)$. For the
+decreasing $\frac1t$ the conclusion fails: $\mathbf x=(5,3,2,1)$ satisfies the hypotheses, and
+$\frac15+\frac13+\frac12+1<\frac14+\frac13+\frac12+1$.
+
+\textbf{Variations.} With equal totals this is Karamata again and any convex $f$ works. With upper bounds on the partial sums
+instead, the inequality between sums of squares reverses (\aref{c2major-09}).
+\end{testbed}
+
+\arch{c2major-09}\level{$\star$} Let $x_1\ge\dots\ge x_n\ge0$ satisfy $x_1+\dots+x_k\le n+(n-1)+\dots+(n-k+1)$ for every
+$k=1,\dots,n$. Prove $\sum x_i^2\le\sum_{i=1}^n i^2$. Show that $\sum\sqrt{x_i}\le\sum\sqrt i$ can fail.
+
+\arch{c2major-10}\level{$\star\star$} For $a,b,c\ge0$ prove $e^{a^2}+e^{b^2}+e^{c^2}\ge e^{ab}+e^{bc}+e^{ca}$, by showing that
+$(a^2,b^2,c^2)$ weakly majorises $(ab,ac,bc)$ when $a\ge b\ge c$.
+
+\begin{pattern}{Convexity changes sign: smooth each region separately}{c2major-split}
+\Signal A sum $\sum f(x_i)$ with a fixed total, where $f$ is convex on part of the range and concave on the rest ($t^3$ on
+$[-1,1]$, $\sin t$ on $[0,2\pi]$).
+\Move Split the variables by region. On the convex region push them apart (the corner vector), on the concave region make
+them equal (Jensen). The extremal configuration then takes only a few values; prove the bound with a line through those
+values, or finish the reduced optimisation directly.
+\Why A Robin Hood transfer inside one region changes $\sum f$ monotonically, so at an extremum each region carries at most
+one value strictly inside it.
+\Breaks Transfers across the inflection point are not controlled by convexity, so the reduction leaves a small
+optimisation over the split that must still be done (\aref{c2major-13}).
+\end{pattern}
+
+\begin{testbed}{Cubes with zero sum}{c2major-11}
+Let $x_1,\dots,x_n\in[-1,1]$ with $x_1+\dots+x_n=0$. Prove $x_1^3+\dots+x_n^3\le\frac n4$, and find when equality holds.
+\tcblower
+\textbf{Signal spotted.} $t^3$ is concave on $[-1,0]$ and convex on $[0,1]$, and the sum is fixed.
+
+\textbf{Equality case.} Smoothing suggests: positive entries pushed up to $1$, negative entries equal. With $j$ entries equal to
+$1$ and $m$ entries equal to $-\frac jm$ the sum of cubes is $j-\frac{j^3}{m^2}$; with $m=2j$ it is $\frac{3j}4=\frac n4$. So the
+expected extremal values are $1$ and $-\frac12$.
+
+\textbf{The move.} Take the line through the two values that touches $t^3$ at $-\frac12$:
+\[ \frac{3x+1}4-x^3=\frac{(1-x)(2x+1)^2}4\ \ge\ 0\qquad(x\le1). \]
+Summing over $i$ and using $\sum x_i=0$: $\sum x_i^3\le\frac{3\cdot0+n}4=\frac n4$.
+
+\textbf{Check.} Equality iff every $x_i\in\{1,-\frac12\}$; then $\sum x_i=0$ forces twice as many $-\frac12$'s as $1$'s. So equality
+is attainable iff $3\mid n$, with $\frac n3$ entries equal to $1$ and $\frac{2n}3$ equal to $-\frac12$. Only $x_i\le1$ was used.
+
+\textbf{Variations.} When $3\nmid n$ the bound is not attained and the exact maximum needs the full smoothing argument
+(\aref{c2major-13}). On a lopsided box the tangency point moves and can reach an end of the box (\aref{c2major-12}); the
+dual problem, with $\sum x_i^3$ fixed and $\sum x_i$ bounded, is \aref{c2calculus-19}.
+\end{testbed}
+
+\arch{c2major-12}\level{$\star\star$} Let $x_1,\dots,x_n\in[-1,2]$ with $x_1+\dots+x_n=0$. Prove $x_1^3+\dots+x_n^3\le2n$
+and find when equality holds.
+
+\arch{c2major-13}\level{$\star\star\star$} Let $x,y,z,w\in[-1,1]$ with $x+y+z+w=0$. Prove $x^3+y^3+z^3+w^3\le\frac89$ and find all
+equality cases.
+
+\subsubsection*{Pattern drill}
+
+\arch{c2major-14}\level{$\star$} Let $a,b,c\ge0$ with $a+b+c=1$. Prove $1\le\sqrt a+\sqrt b+\sqrt c\le\sqrt3$ and find both
+equality cases.
+
+\arch{c2major-15}\level{$\star$} (A variation of \exref{e2-a43}.) Let $x,y,z\in[0,2]$ with $x+y+z=3$. Prove $x^4+y^4+z^4\le17$.
+
+\arch{c2major-16}\level{$\star\star$} In an acute triangle prove $\cos A+\cos B+\cos C>1$.
+
+\arch{c2major-17}\level{$\star\star$} For $x\ge1$ prove $x^4+2x\ge2x^3+1$.
+
+\arch{c2major-18}\level{$\star\star$} Let $a,b,c\in[\frac12,2]$ with $abc=1$. Prove $a+b+c\le\frac72$.
+
+\arch{c2major-19}\level{$\star\star\star$} Let $a,b,c\in[1,2]$. Prove
+\[ (a+b+c)\Big(\frac1a+\frac1b+\frac1c\Big)\ \le\ 10, \]
+and find all equality cases.

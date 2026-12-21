@@ -1,1 +1,171 @@
-% Archetypes for section c2-stolarsky: to be written
+% Archetypes for section c2-stolarsky: three-point test, clearing denominators to degree 3, the R, r, s dictionary
+% as a cubic, best constants as linear conditions.
+\subsection{Archetypes and meta-strategies}\label{sec:c2stolarsky-arch}
+Stolarsky's theorem says that the symmetric cubics in the sides form a three-dimensional space, and that three
+evaluations decide the sign. In tangent lengths every non-negative such cubic is $\alpha S+\beta T+\gamma U$ with
+$\alpha,\beta,\gamma\ge0$. Back in the sides, $U=\frac18(b+c-a)(c+a-b)(a+b-c)$, $T$ is exactly Schur's expression
+$\sum a(a-b)(a-c)$, and $2S$ is the difference of the two sides in Example~\ref{ex:stol-ex}. So every cubic triangle inequality is a non-negative
+combination of these three. The patterns below are four ways to use this. Evaluate instead of expanding
+(Pattern~\ref{pat:c2stolarsky-test}). Clear denominators until the degree is $3$ (Pattern~\ref{pat:c2stolarsky-clear}).
+Read the $R,r,s$ dictionary as a cubic (Pattern~\ref{pat:c2stolarsky-geom}). Turn each test point into a linear
+condition on unknown constants (Pattern~\ref{pat:c2stolarsky-best}). The decoys in the drill are inequalities that are
+not symmetric, or not cubic, where the three points see nothing.
+
+\begin{pattern}{Evaluate at three points instead of expanding}{c2stolarsky-test}
+\Signal A symmetric homogeneous inequality of degree $3$ for the sides of a triangle, often given in factored or $pqr$
+form, or with the triangle condition hidden (sides in $[1,2]$, or $|b-c|<a<b+c$).
+\Move Compute $F(1,1,1)$, $F(1,1,0)$, $F(2,1,1)$. If all three are $\ge0$, the inequality holds (Theorem~\ref{thm:stolarsky}).
+Read the equality cases off the decomposition $G=F(1,1,0)\,S+\tfrac12F(2,1,1)\,T+8F(1,1,1)\,U$ in tangent lengths.
+Then also compute $F(1,0,0)$, to see whether the triangle hypothesis was needed (Theorem~\ref{thm:c2b-cubic3}).
+\Why A symmetric cubic has only three coefficients. The values at the three test points are its coordinates in a basis of
+functions that are non-negative on triangles.
+\Breaks The test is valid only for symmetric cubics. Cyclic cubics have a fourth coordinate, $(a-b)(b-c)(c-a)$, which
+vanishes at every test point (\aref{c2stolarsky-14}). Higher degrees have more coordinates (Exercise~\exref{e2-b17}).
+\end{pattern}
+
+\begin{testbed}{No expansion needed}{c2stolarsky-01}
+\level{$\star$} For the sides $a,b,c$ of a triangle prove $(b+c-a)^3+(c+a-b)^3+(a+b-c)^3\ge a^3+b^3+c^3$.
+\tcblower
+\emph{Signal spotted.} Both sides are symmetric and homogeneous of degree $3$, and the hypothesis is a triangle. The
+left side is unpleasant to expand, but it is easy to evaluate.
+\par\emph{Equality case.} At $(1,1,1)$ both sides equal $3$. At the degenerate $(1,1,0)$ the three brackets are $0,0,2$,
+and at $(2,1,1)$ they are $0,2,2$.
+\par\emph{The move.} With $F=\text{LHS}-\text{RHS}$,
+\[ F(1,1,1)=3-3=0,\qquad F(1,1,0)=8-2=6,\qquad F(2,1,1)=16-10=6 . \]
+All three are $\ge0$, so $F\ge0$ for every triangle. In tangent lengths, $G=6S+3T$.
+\par\emph{Check.} $S$ and $T$ vanish together only at $x=y=z$, so equality holds iff the triangle is equilateral. (Directly:
+with $a=y+z$ and so on, $F=8\sum x^3-\sum(y+z)^3=3\big(2\sum x^3-\sym x^2y\big)$, which is Muirhead in $x,y,z$.)
+\par\emph{Variations.} $F(1,0,0)=(-1+1+1)-1=0\ge0$, so by Theorem~\ref{thm:c2b-cubic3} the inequality holds for all
+$a,b,c\ge0$, triangle or not. The hypothesis was a decoy. With the exponent $3$ replaced by $1$ the claim is an identity, and with $2$ it holds for all reals,
+since $\sum(b+c-a)^2-\sum a^2=2\big(\sum a^2-\sum ab\big)$. The test is needed only where expansion is painful.
+\end{testbed}
+
+\arch{c2stolarsky-02}\level{$\star$} For the sides of a triangle prove $4(a+b)(b+c)(c+a)>(a+b+c)^3$, and show that $4$
+cannot be replaced by a smaller constant.
+
+\arch{c2stolarsky-03}\level{$\star\star$} Let $x,y,z\in[1,2]$. Prove $2(x+y+z)(x^2+y^2+z^2)\ge3(x^3+y^3+z^3+3xyz)$, and
+find all cases of equality. (A variation of Example~\ref{ex:stol-ex}.)
+
+\begin{pattern}{Clear symmetric denominators until the degree is three}{c2stolarsky-clear}
+\Signal A symmetric triangle inequality with fractions whose denominators multiply to a cubic: $b+c$, $(a+b)(b+c)(c+a)$,
+or a degree-$0$ ratio of two symmetric cubics.
+\Move Multiply out by the symmetric common denominator (positive for triangles). If the result is a symmetric cubic,
+apply the three-point test; a quadratic can be lifted by the factor $a+b+c$.
+\Why Clearing a symmetric denominator keeps the symmetry. Degree $1$ over degree $1$, or degree $3$ over degree $3$,
+gives degree $3$ after clearing.
+\Breaks Numerators like $a^2$ over $b+c$ give degree $4$, where three points no longer suffice. Then use
+Cauchy--Schwarz or SOS. A denominator such as $a+b$ in a cyclic sum $\sum\frac a{a+b}$ destroys the symmetry.
+\end{pattern}
+
+\begin{testbed}{Both bounds from one cubic family}{c2stolarsky-04}
+\level{$\star\star$} For the sides of a triangle prove
+$\displaystyle\frac92\le(a+b+c)\Big(\frac1{a+b}+\frac1{b+c}+\frac1{c+a}\Big)<5$.
+\tcblower
+\emph{Signal spotted.} Degree $0$ and symmetric, and the denominators multiply to the cubic $(a+b)(b+c)(c+a)=pq-r$.
+\par\emph{Equality case.} $(1,1,1)$ gives $\frac92$. The degenerate $(1,1,0)$ gives $2\cdot\frac52=5$, so the upper bound can
+only be approached.
+\par\emph{The move.} Since $\sum(a+b)(a+c)=p^2+q$, the two claims are $2p(p^2+q)\ge9(pq-r)$ and $5(pq-r)>p(p^2+q)$, that is
+\[ F=2p^3-7pq+9r\ge0,\qquad H=-p^3+4pq-5r>0 . \]
+Test values: $F(1,1,1)=0$, $F(1,1,0)=2$, $F(2,1,1)=6$; and $H(1,1,1)=4$, $H(1,1,0)=0$, $H(2,1,1)=6$.
+\par\emph{Check.} For $F$ the orthant point gives $F(1,0,0)=2\ge0$, so the lower bound holds for all positive reals,
+with equality iff $a=b=c$; in fact $F=2\sum a^3-\sym a^2b$. For $H$ the decomposition is $G=3T+32U$, which is positive when
+$x,y,z>0$, so the upper bound is strict and is approached only by degenerate triangles of shape $(1,1,0)$.
+\par\emph{Variations.} Without the triangle condition the upper bound fails: $(1,\varepsilon,\varepsilon)$ makes the
+expression unbounded, and indeed $H(1,0,0)=-1<0$. The same clearing gives the range of $\frac{\sum a^3}{(a+b)(b+c)(c+a)}$
+(\aref{c2stolarsky-11}).
+\end{testbed}
+
+\arch{c2stolarsky-05}\level{$\star\star$} Find the largest $k$ such that
+$\displaystyle\frac a{b+c}+\frac b{c+a}+\frac c{a+b}+\frac{k\,abc}{(a+b)(b+c)(c+a)}\le2$ for the sides of every triangle.
+(This sharpens Exercise~\exref{e2-a30}.)
+
+\arch{c2stolarsky-06}\level{$\star\star\star$} Find the largest $k$ such that
+$\displaystyle\frac a{b+c}+\frac b{c+a}+\frac c{a+b}+\frac{k\,abc}{(a+b)(b+c)(c+a)}\ge\frac32+\frac k8$ for all $a,b,c>0$.
+Does the answer change if $a,b,c$ are required to be the sides of a triangle?
+
+\begin{pattern}{Linear in $s^2$, $r^2$, $Rr$ means cubic in the sides}{c2stolarsky-geom}
+\Signal A triangle inequality in $s,r,R$ in which every term has the form $s^2$, $r^2$ or $Rr$ (or one of these
+multiplied by $s$); for example Gerretsen's lower bound, or $ab+bc+ca$ and $a^2+b^2+c^2$ rewritten in $s,R,r$.
+\Move Multiply by $s$ and use $r^2s=(s-a)(s-b)(s-c)$ and $Rrs=\frac{abc}4$. The inequality $As^2+Br^2+CRr\ge0$
+becomes a symmetric cubic in the sides, and its three test values give the criterion
+\[ A\ge0,\qquad 16A+C\ge0,\qquad 27A+B+2C\ge0 . \]
+\Why At the degenerate $(1,1,0)$ we have $r=Rr=0$ and $s=1$. At $(2,1,1)$ we have $r=0$, $s=2$ and $Rr=\frac14$. The equilateral
+triangle has $s^2=27r^2$ and $R=2r$. These three shapes are the whole test.
+\Breaks Terms in $R^2$, $R/r$ or $s^4$ give rational functions or higher degrees in the sides. Gerretsen's
+\emph{upper} bound $s^2\le4R^2+4Rr+3r^2$ is of this kind and lies beyond the test (\aref{c2stolarsky-09}).
+\end{pattern}
+
+\begin{testbed}{The best constant behind Gerretsen}{c2stolarsky-07}
+\level{$\star\star$} Find the largest $\lambda$ such that $s^2\ge\lambda Rr-(2\lambda-27)r^2$ in every triangle.
+\tcblower
+\emph{Signal spotted.} Every term is $s^2$, $Rr$ or $r^2$; the coefficient of $r^2$ is chosen so that the equilateral
+triangle ($s^2=27r^2$, $R=2r$) gives equality for every $\lambda$.
+\par\emph{Equality case.} The equilateral triangle, for all $\lambda$. The value of $\lambda$ is decided by the
+degenerate triangles.
+\par\emph{The move.} Since $r^2=\frac{(s-a)(s-b)(s-c)}s$ and $Rr=\frac{abc}{4s}$, multiplying $As^2+Br^2+CRr$ by $s$ gives
+the symmetric cubic $F=As^3+B(s-a)(s-b)(s-c)+\frac C4abc$. Its test values are
+\[ F(1,1,1)=\tfrac{27A+B+2C}8,\qquad F(1,1,0)=A,\qquad F(2,1,1)=8A+\tfrac C2 . \]
+Here $A=1$, $B=2\lambda-27$, $C=-\lambda$: the values are $0$, $1$ and $8-\frac\lambda2$. So the inequality holds for every
+triangle iff $\lambda\le16$. The largest is $\lambda=16$, which is Gerretsen's lower bound $s^2\ge16Rr-5r^2$
+(Section~\ref{sec:c3-rrs}).
+\par\emph{Check.} For $\lambda\le16$ the theorem allows equality only for the equilateral triangle, since $F(1,1,1)=0$. At
+$\lambda=16$ the bound is also approached by flat isosceles triangles of shape $(2,1,1)$, so no larger $\lambda$ works.
+\par\emph{Variations.} Replacing $27-2\lambda$ by a smaller coefficient of $r^2$ breaks the equilateral case. A term $R^2$
+breaks the method altogether (\aref{c2stolarsky-09}).
+\end{testbed}
+
+\arch{c2stolarsky-08}\level{$\star$} Decide which of the following hold in every triangle: (a) $s^2+3r^2\ge15Rr$;
+(b) $s^2\ge17Rr-7r^2$. For a false one, give a triangle that violates it.
+
+\arch{c2stolarsky-09}\level{$\star\star$} Show that there are no real constants $\lambda,\mu$ with $s^2\le\lambda Rr+\mu r^2$
+in every triangle. What does this say about upper bounds for $s^2$?
+
+\begin{pattern}{Best constants: each test point is a linear condition}{c2stolarsky-best}
+\Signal ``Find the largest (smallest) $k$'' or ``find all $(\alpha,\beta)$'' in a symmetric cubic family, for triangles or
+for all non-negative reals.
+\Move Evaluate the family at the three test points (and at $(1,0,0)$ for the non-negative case). Each value is affine in
+the parameters, so each gives a half-plane. Intersect them, and note which point is binding.
+\Why By Theorem~\ref{thm:stolarsky} the three conditions are necessary and sufficient, so their intersection is the exact
+answer, not a bound. The binding point tells where equality is attained or approached.
+\Breaks If the family is not affine in the parameter (for example $k^2$ appears), the conditions are not half-planes
+but still decide the answer pointwise. For degree $4$ or more, extra test points are needed.
+\end{pattern}
+
+\begin{testbed}{A region of constants}{c2stolarsky-10}
+\level{$\star\star$} Find all real $(\alpha,\beta)$ such that $\alpha(a^3+b^3+c^3)+\beta\,abc\ge\sym a^2b$ for the sides of
+every triangle.
+\tcblower
+\emph{Signal spotted.} A two-parameter symmetric cubic family.
+\par\emph{Equality case.} On the boundary of the region equality is reached at a test point; we read off which.
+\par\emph{The move.} With $F=\alpha\sum a^3+\beta abc-\sym a^2b$:
+\[ F(1,1,1)=3\alpha+\beta-6,\qquad F(1,1,0)=2\alpha-2,\qquad F(2,1,1)=10\alpha+2\beta-14 . \]
+So the region is $\alpha\ge1$, $3\alpha+\beta\ge6$, $5\alpha+\beta\ge7$. For $\alpha\ge1$, $6-3\alpha\ge7-5\alpha$, so the
+third condition is implied by the first two: the region is $\{\alpha\ge1,\ \beta\ge6-3\alpha\}$.
+\par\emph{Check.} The corner $(\alpha,\beta)=(1,3)$ is Schur's inequality. On the edge $3\alpha+\beta=6$ equality holds for
+the equilateral triangle, and on the edge $\alpha=1$ it is approached at $(1,1,0)$. Since $F(1,0,0)=\alpha\ge0$ in the
+region, the same region works for all non-negative reals: here the triangle hypothesis buys nothing.
+\par\emph{Variations.} For the reverse inequality $\sym a^2b\ge\alpha\sum a^3+\beta abc$ the point $(2,1,1)$ does bind,
+and the triangle hypothesis matters: $(\alpha,\beta)=(1,2)$ is Exercise~\exref{e2-b15}, true for triangles only.
+\end{testbed}
+
+\arch{c2stolarsky-11}\level{$\star\star$} Find the range of $\dfrac{a^3+b^3+c^3}{(a+b)(b+c)(c+a)}$ over all triangles.
+
+\arch{c2stolarsky-12}\level{$\star\star\star$} Find the smallest $k$ such that
+$a^3+b^3+c^3+k\,abc\le\frac{k+3}{27}(a+b+c)^3$ (a) for the sides of every triangle; (b) for all $a,b,c\ge0$.
+
+\arch{c2stolarsky-13}\level{$\star\star$} With $p=a+b+c$, $q=ab+bc+ca$, $r=abc$, find all real $A$ such that
+$A\,pq\ge p^3+(9A-27)\,r$ for the sides of every triangle.
+
+\subsubsection*{Pattern drill}
+\arch{c2stolarsky-14}\level{$\star\star$} Decide whether $a^3+b^3+c^3+2abc\le2(a^2b+b^2c+c^2a)$ for the sides of every
+triangle.
+
+\arch{c2stolarsky-15}\level{$\star\star$} The sides of a triangle satisfy $a+b+c=3$. Decide whether
+$a^3+b^3+c^3+4abc\ge7$ always holds, or $a^3+b^3+c^3+4abc\le7$ always holds.
+
+\arch{c2stolarsky-16}\level{$\star$} For the sides of a triangle prove $(a+b+c)(ab+bc+ca)>a^3+b^3+c^3$.
+
+\arch{c2stolarsky-17}\level{$\star\star\star$} In a triangle with angles $A,B,C$ prove
+$\sin A\sin B+\sin B\sin C+\sin C\sin A\le\frac94$.
+
+\arch{c2stolarsky-18}\level{$\star$} For the sides of a triangle prove $(b+c-a)(c+a-b)(a+b-c)\le\big(\frac{a+b+c}3\big)^3$.

@@ -1,1 +1,212 @@
-% Archetypes for section c4-poly: to be written
+% Archetypes for section c4-poly: Polynomials and their roots
+\subsubsection{Archetypes and meta-strategies}\label{sec:c4poly-arch}
+
+Vieta's formulas make every symmetric inequality about real numbers a statement about coefficients, and the four
+patterns below are the four ways this is used. When the data make a mean inequality an \emph{equality}, the roots are
+forced (Pattern~\ref{pat:c4poly-pin}). When they do not, one root can be played against the others to find how far
+it can stray (Pattern~\ref{pat:c4poly-spread}). When the coefficients are non-negative and the roots real, the
+polynomial is a product of positive linear factors and every inequality can be proved factor by factor
+(Pattern~\ref{pat:c4poly-factor}). And when the question is \emph{where} the complex roots lie, one term of the
+polynomial must beat all the others (Pattern~\ref{pat:c4poly-dominant}). The habit of testing equality cases first is
+taken for granted (see the Introduction to Chapter~2).
+
+\begin{pattern}{Equality pins the roots}{c4poly-pin}
+\Signal All roots real (or positive), only two or three coefficients given, and a request for the remaining
+coefficients that looks underdetermined.
+\Move Turn the given coefficients into a mean of the roots and one more symmetric quantity, and test whether they make a
+mean inequality an equality: QM--AM for real roots, AM--GM or AM--HM for positive ones. If they do, all roots are equal.
+\Why A mean inequality is an equality only when all its entries coincide. For real roots the cleanest form is the
+identity $\sum(r_i-m)^2=\sum r_i^2-nm^2$, which turns ``equality'' into ``a sum of squares vanishes''.
+\Breaks the data sit strictly inside the inequality: then a whole family of roots fits and the question becomes
+one of range (Pattern~\ref{pat:c4poly-spread}). It also breaks when AM--GM is applied to roots that are only known to be
+real (the decoy \aref{c4poly-18}).
+\end{pattern}
+
+\begin{testbed}{Six real roots, two coefficients}{c4poly-01}
+\level{$\star\star$} Find all real $a,b,c,d$ for which $x^6-6x^5+15x^4+ax^3+bx^2+cx+d$ has six real roots (counted with
+multiplicity).
+\tcblower
+\textbf{Signal spotted.} Four unknown coefficients, only two known ones, and ``all roots real'': the known coefficients
+must already decide everything, which happens only at an equality case.
+
+\textbf{Equality case.} By Vieta, $\sum r_i=6$ and $\sum_{i<j}r_ir_j=15$, so the mean of the roots is $1$ and
+\[\sum r_i^2=6^2-2\cdot15=6=6\cdot1^2 .\]
+The quadratic mean equals the arithmetic mean exactly.
+
+\textbf{The move.} Expand the squared deviations from the mean:
+\[\sum_{i=1}^6(r_i-1)^2=\sum r_i^2-2\sum r_i+6=6-12+6=0 .\]
+A sum of squares of real numbers vanishes, so every $r_i=1$ and the polynomial is
+$(x-1)^6=x^6-6x^5+15x^4-20x^3+15x^2-6x+1$. Hence $a=-20$, $b=15$, $c=-6$, $d=1$.
+
+\textbf{Check.} $(x-1)^6$ has the two prescribed coefficients and six real roots, so the answer is attained, and it is
+the only one.
+
+\textbf{Variations.} With $16$ in place of $15$ the same sum is $-2<0$: no choice of $a,b,c,d$ gives six real roots
+(the test of Example~\ref{ex:c4-newton}). With $14$ it is $2>0$ and infinitely many polynomials qualify; the pattern
+then turns into Pattern~\ref{pat:c4poly-spread}. In degree $n$, the top coefficients
+$x^n-nx^{n-1}+\binom n2x^{n-2}$ force $(x-1)^n$ in the same way; \aref{c1symm-09} is the same pin with the
+elementary symmetric functions given openly instead of hidden in a polynomial.
+\end{testbed}
+
+\arch{c4poly-02}\level{$\star$} The polynomial $x^4+ax^3+bx^2-32x+16$ has four positive roots. Find $a$ and $b$.
+
+\arch{c4poly-03}\level{$\star\star$} Find all real $a$ for which $x^4+ax^3+6x^2-4x+1$ has four real roots (counted with
+multiplicity).
+
+\arch{c4poly-04}\level{$\star\star\star$} Find all polynomials of degree $n\ge1$ whose coefficients are all equal to $1$
+or $-1$ and whose roots are all real.
+
+\begin{pattern}{Isolate one root}{c4poly-spread}
+\Signal Real roots (or real numbers) with a known sum and a known sum of squares, that is, two known top coefficients;
+the question asks how large or small one root, or the gap between two roots, can be.
+\Move Single out the root in question, apply QM--AM to the remaining roots, and solve the resulting quadratic inequality
+for the isolated root.
+\Why The other roots use up the least of the sum of squares when they are equal, so the extreme configuration is one root
+against $n-1$ equal ones, and QM--AM encodes exactly that.
+\Breaks the roots must also be positive or lie in an interval and the extreme configuration violates this: the
+constraint becomes active and the optimum moves to the boundary (some roots at an endpoint, as in
+\aref{c4poly-06}). It also breaks for a lower
+bound on a gap, where the right tool is the product $(M-r)(r-m)\ge0$ of Section~\ref{sec:c2-box}
+(\aref{c4poly-07}).
+\end{pattern}
+
+\begin{testbed}{The largest root of a quartic}{c4poly-05}
+\level{$\star\star$} The polynomial $P(x)=x^4-4x^3+2x^2+cx+d$ has four real roots. Find the largest possible value of a
+root of $P$, and the values of $c$ and $d$ for which it is attained.
+\tcblower
+\textbf{Signal spotted.} Two top coefficients fixed, two free, and a question about one root.
+
+\textbf{Equality case.} By Vieta $\sum r_i=4$ and $\sum r_i^2=16-2\cdot2=12$. The extreme should be one root $r$ against
+three equal roots $s$, with $r+3s=4$.
+
+\textbf{The move.} QM--AM on the three roots other than $r$:
+\[12-r^2\ \ge\ \frac{(4-r)^2}{3}\iff 4r^2-8r-20\le0\iff r^2-2r-5\le0\iff 1-\sqrt6\le r\le1+\sqrt6 .\]
+
+\textbf{Check.} For $r=1+\sqrt6$ the other three roots are $s=\frac{4-r}3=1-\frac{\sqrt6}3$; indeed $r+3s=4$ and
+$r^2+3s^2=(7+2\sqrt6)+(5-2\sqrt6)=12$. So $P(x)=(x-r)(x-s)^3$, which expands to
+\[c=4-\frac{16\sqrt6}{9},\qquad d=\frac{16\sqrt6}{9}-\frac{13}{3}.\]
+The largest possible root is $1+\sqrt6$, attained only for these $c,d$. The same computation shows that no root is below
+$1-\sqrt6$.
+
+\textbf{Variations.} For $n$ roots this is Samuelson's bound (Example~\ref{ex:c4-samuelson}). Here $s>0$, so the answer is
+unchanged if the roots are required to be positive; if a constraint made $s$ inadmissible, the extreme would move to a
+boundary. Asking for the largest \emph{gap} between two roots changes the extreme shape to two roots against equal others
+(\aref{c4poly-07}).
+\end{testbed}
+
+\arch{c4poly-06}\level{$\star\star$} The polynomial $x^5-5x^4+5x^3+ax^2+bx+c$ has five non-negative roots. Find the
+largest and the smallest possible values of a root.
+
+\arch{c4poly-07}\level{$\star\star\star$} Let $n\ge2$ and let $P(x)=x^n+a_{n-2}x^{n-2}+a_{n-3}x^{n-3}+\cdots+a_0$ (no
+$x^{n-1}$ term) have $n$ real roots, with $a_{n-2}=-\frac n2$. Let $M$ and $m$ be its largest and smallest roots. Prove
+\[2\ \le\ M-m\ \le\ \sqrt{2n},\]
+and find all cases of equality in each bound.
+
+\begin{pattern}{Factor over the roots}{c4poly-factor}
+\Signal Real roots and non-negative coefficients; the statement involves a value $P(t)$ at a positive point, a product of
+values, a logarithmic derivative, or a lower bound for a coefficient.
+\Move Observe that the roots are then $\le0$ (a positive $x$ makes every term positive), write
+$P(x)=a_n\prod(x+s_i)$ with $s_i\ge0$, and apply AM--GM, Cauchy--Schwarz or H\"older factor by factor, or term by term
+to the elementary symmetric functions of the $s_i$.
+\Why The product form turns one statement about $P$ into $n$ copies of a statement about a single linear factor $x+s$,
+where the two-variable inequality is trivial; multiplying (or H\"older) reassembles the copies.
+\Breaks some roots are non-real: $P$ no longer splits into real linear factors. Sometimes the coefficients can be
+used directly instead (the Cauchy--Schwarz route of \aref{c4poly-10}); sometimes the inequality is simply false
+($x^3+x^2+x+1$ in \aref{c4poly-09}).
+\end{pattern}
+
+\begin{testbed}{Every coefficient beats the binomial one}{c4poly-08}
+\level{$\star\star$} The polynomial $P(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+1$ has non-negative coefficients and $n$ real
+roots. Prove that $a_k\ge\binom nk$ for every $k$, and hence $P(x)\ge(1+x)^n$ for all $x\ge0$. When does equality
+hold? (This strengthens Problem~\pref{p39}, which is the case $x=2$.)
+\tcblower
+\textbf{Signal spotted.} Non-negative coefficients together with ``all roots real'': factor.
+
+\textbf{Equality case.} The claimed bound is $(1+x)^n$ itself, the case where all roots equal $-1$. So the move must be
+an AM--GM that is tight when all $s_i$ are equal.
+
+\textbf{The move.} No root is $\ge0$, since $P(x)\ge1$ for $x\ge0$. Hence $P(x)=\prod_{i=1}^n(x+s_i)$ with $s_i>0$ and
+$\prod s_i=P(0)=1$, and $a_k=e_{n-k}(s_1,\dots,s_n)$. For $1\le j\le n-1$ the sum $e_j$ has $\binom nj$ terms, and
+each $s_i$ occurs in $\binom{n-1}{j-1}$ of them, so the product of all the terms is
+$\left(\prod s_i\right)^{\binom{n-1}{j-1}}=1$. AM--GM gives $e_j\ge\binom nj$, that is, $a_k\ge\binom n{n-k}=\binom nk$.
+For $x\ge0$, $P(x)=\sum a_kx^k\ge\sum\binom nkx^k=(1+x)^n$.
+
+\textbf{Check.} Equality in some $e_j$ with $1\le j\le n-1$ forces all $j$-fold products to be equal; two $j$-sets that
+differ in one element then give $s_i=s_l$, so all $s_i$ are equal to $1$. Thus equality for some coefficient, or for
+$P(x)=(1+x)^n$ at some $x>0$, holds iff $P(x)=(x+1)^n$.
+
+\textbf{Variations.} With constant term $c>0$, H\"older on the factors gives $P(x)\ge(x+c^{1/n})^n$ directly. Without
+real roots the claim fails: $x^2+1$ has $a_1=0<2$.
+\end{testbed}
+
+\arch{c4poly-09}\level{$\star$} The polynomial $P(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$ ($n\ge2$) has positive
+coefficients and $n$ real roots. Prove $a_{n-1}a_1\ge n^2a_na_0$, and find when equality holds.
+
+\arch{c4poly-10}\level{$\star$} A polynomial $P$ has non-negative coefficients, a positive leading coefficient and only
+real roots. Prove that $P(x)P(y)\ge P\big(\sqrt{xy}\big)^2$ for all $x,y>0$, and find when equality holds.
+
+\arch{c4poly-11}\level{$\star\star$} Let $P(x)=x^n+ax^{n-1}+\cdots$ have non-negative coefficients and $n$ real roots.
+Prove that
+\[(nx+a)\,P'(x)\ \ge\ n^2P(x)\qquad\text{for all }x>0,\]
+and find when equality holds.
+
+\begin{pattern}{One term dominates}{c4poly-dominant}
+\Signal A request to locate complex roots: none in a disc, none outside a disc, all in an annulus; coefficients of very
+different sizes.
+\Move On the region in question pick the term of largest modulus and show, by the triangle inequality, that it exceeds
+the sum of the moduli of all the other terms. The safe radius is where the dominant term balances the rest.
+\Why $|P(z)|\ge|\text{dominant term}|-\sum|\text{other terms}|$, which is positive on that region. Large $|z|$ favours the
+leading term and small $|z|$ the constant term.
+\Breaks no single term dominates on the whole region, typically when the coefficients have comparable sizes. A
+preliminary multiplication can create a dominant term (multiplying by $1-z$ in \aref{c4poly-15}); otherwise the real
+structure (signs, intermediate values) must be used instead.
+\end{pattern}
+
+\begin{testbed}{An annulus for the roots}{c4poly-12}
+\level{$\star\star$} Prove that every complex root $z$ of $z^4-6z+1$ satisfies $\frac17<|z|<2$.
+\tcblower
+\textbf{Signal spotted.} An annulus; the coefficient $6$ is large, so $z^4$ should dominate far out and the constant $1$
+near the origin.
+
+\textbf{Equality case.} Here the ``equality'' is the balance radius: the outer one solves $\rho^4=6\rho+1$
+($\rho\approx1.870$) and the inner one solves $1=6\rho+\rho^4$ ($\rho\approx0.1665$). Any radius on the safe side of the
+balance works, and $2$ and $\frac17$ are convenient.
+
+\textbf{The move.} If $|z|\ge2$, then $|z|^3\ge8$ and
+\[|z^4|=|z|^3|z|\ge8|z|=6|z|+2|z|\ge6|z|+4>|6z-1| ,\]
+so $z^4\ne6z-1$. If $|z|\le\frac17$, then
+\[|z^4-6z|\le|z|^4+6|z|\le\frac1{2401}+\frac67<1 ,\]
+so $z^4-6z\ne-1$. In both regions $P(z)\ne0$.
+
+\textbf{Check.} The roots are about $0.1668$ and $1.7578$ (real) and a complex pair of modulus about $1.847$: all inside the
+annulus, and inside even the balance annulus $0.1665<|z|<1.870$, which is nearly sharp at the inner end.
+
+\textbf{Variations.} For $z^4-kz+1$ with large $k$ the balance radii are close to $\frac1k$ and $k^{1/3}$. For $z^4+z+1$
+no term is much larger than the others and the method gives only $0.72<|z|<1.23$.
+\end{testbed}
+
+\arch{c4poly-13}\level{$\star$} Prove that every complex root of $z^3+2z^2+3z+10$ satisfies $1<|z|<4$. Deduce that every
+complex root of $10w^3+3w^2+2w+1$ satisfies $\frac14<|w|<1$.
+
+\arch{c4poly-14}\level{$\star\star$} Let $P(z)=z^n+a_{n-1}z^{n-1}+\cdots+a_0$ have complex coefficients, not all zero, and
+put $M=\max_{1\le k\le n}|a_{n-k}|^{1/k}$. Prove that every root of $P$ satisfies $|z|<2M$.
+
+\arch{c4poly-15}\level{$\star\star\star$} (Enestr\"om--Kakeya theorem)\index{Enestr\"om--Kakeya theorem} Let
+$a_0\ge a_1\ge\cdots\ge a_n>0$. Prove that every complex root of $a_0+a_1z+\cdots+a_nz^n$ satisfies $|z|\ge1$, and that
+the bound cannot be improved. Deduce that if $0<a_0\le a_1\le\cdots\le a_n$, every root satisfies $|z|\le1$.
+
+\paragraph{Pattern drill}
+
+\arch{c4poly-16}\level{$\star$} The polynomial $x^4-4x^3+bx^2+cx+d$ has four real roots, one of which is $3$. Prove
+$b\le\frac{10}3$, and find when equality holds.
+
+\arch{c4poly-17}\level{$\star$} Prove that $x^4+x^3+x^2+cx+d$ has a non-real root, whatever the real numbers $c$ and $d$.
+
+\arch{c4poly-18}\level{$\star\star\star$} The polynomial $x^3-6x^2+bx-8$ has three real roots (counted with
+multiplicity). Find all possible values of $b$.
+
+\arch{c4poly-19}\level{$\star\star$} Prove that for every $n\ge1$ the polynomial $1+z+\frac{z^2}{2!}+\cdots+\frac{z^n}{n!}$
+has no complex root with $|z|\le\ln2$.
+
+\arch{c4poly-20}\level{$\star\star\star$} The polynomial $x^4+ax^3+bx^2+cx+1$ has four real roots. Prove
+$(b-2)^2+(a-c)^2\ge16$, and find all cases of equality.

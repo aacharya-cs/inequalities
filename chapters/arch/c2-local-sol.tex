@@ -1,1 +1,128 @@
-% Archetypes for section c2-local (solutions): to be written
+% Archetypes for section c2-local (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c2b-local}: Isolated Fudging and Abel Summation}
+
+\asol{c2local-02} With $b=c=1$ the term is $\frac a{a+2}$, of derivative $\frac29$ at $a=1$; matching $\frac{2r}9$ gives
+$r=1$. The term bound is $\frac a{a+2\sqrt{bc}}\ge\frac a{a+b+c}$, i.e.\ $2\sqrt{bc}\le b+c$, which is AM--GM. Summing,
+the left side is at least $1$. Equality iff $b=c$, $c=a$, $a=b$: $a=b=c$.
+\Lesson{When tangency returns $r=1$, the fudge is a plain comparison of denominators, and AM--GM on the pair finishes
+it (Pattern~\ref{pat:c2local-exp}).}
+
+\asol{c2local-03} \textit{An upper bound by fudging.} With $y=z=1$ the term is $\frac x{2x+1}$, of derivative $\frac19$ at
+$x=1$, so $r=\frac12$: we want $\frac{x}{x+\sqrt{(x+y)(x+z)}}\le\frac{\sqrt x}{\sqrt x+\sqrt y+\sqrt z}$. By
+Cauchy--Schwarz, $(x+y)(z+x)\ge(\sqrt{xz}+\sqrt{yx})^2$, so
+\[ x+\sqrt{(x+y)(x+z)}\ \ge\ x+\sqrt x(\sqrt y+\sqrt z)=\sqrt x\,(\sqrt x+\sqrt y+\sqrt z), \]
+which is the term bound. Summing gives $1$. Equality in Cauchy--Schwarz needs $x^2=yz$, and the same for $y$ and $z$;
+together these force $x=y=z$.
+\Lesson{Fudging works in both directions: for an upper bound the term must lie \emph{below} $\frac{a^r}{\sum a^r}$, and
+tangency fixes $r$ in the same way.}
+
+\asol{c2local-04} \textit{Hidden signal: a product constraint hides a homogeneous problem.} Put $x=a^{-1/3}$,
+$y=b^{-1/3}$, $z=c^{-1/3}$. Since $bc=\frac1a$, $\frac{yz}{x^2}=a^{1/3}a^{2/3}=a$, so
+$\frac1{\sqrt{1+8a}}=\frac x{\sqrt{x^2+8yz}}$, and the claim becomes Example~\ref{ex:c2b-imo2001} for $x,y,z>0$. There the
+fudge $\frac x{\sqrt{x^2+8yz}}\ge\frac{x^{4/3}}{x^{4/3}+y^{4/3}+z^{4/3}}$ was proved; in the original variables it reads
+$\frac1{\sqrt{1+8a}}\ge\frac{a^{-4/9}}{a^{-4/9}+b^{-4/9}+c^{-4/9}}$. Equality iff $x=y=z$, i.e.\ $a=b=c=1$.
+\Lesson{Under $abc=1$, the substitution $a=\frac{yz}{x^2}$ turns a one-variable term into a homogeneous term of degree $0$,
+ready for isolated fudging.}
+
+\asol{c2local-06} The term depends on $a$ and $s=b+c$ only: $f(a,s)=\frac{a^3}{a^2+s^2}$, homogeneous of degree $1$. At
+$a=1$, $s=2$ it equals $\frac15$, and its partial derivatives there are $\partial_af=\frac{3\cdot5-2}{25}=\frac{13}{25}$ and
+$\partial_sf=-\frac{2\cdot2}{25}=-\frac4{25}$, so the tangent form is $\frac{13a-4s}{25}$. Clearing the denominator,
+\[ 25a^3-(13a-4s)(a^2+s^2)=12a^3+4a^2s-13as^2+4s^3=(2a-s)^2(3a+4s)\ \ge\ 0. \]
+Summing $\frac{13a-4(b+c)}{25}$ over the three terms gives $\frac{(13-8)(a+b+c)}{25}=\frac{a+b+c}5$. Equality needs $2a=b+c$,
+$2b=c+a$ and $2c=a+b$, that is, $a=b=c$.
+\Lesson{For a symmetric term $f(a,b+c)$, take the tangent plane in $a$ and $s=b+c$; Euler's relation
+$\partial_af+2\partial_sf=f$ at $(1,2)$ is a free check on the two coefficients.}
+
+\asol{c2local-07} For $f=\frac{a^4}{(a+b)^3}$: $f(1,1)=\frac18$ and $\partial_af(1,1)=\frac{4\cdot8-3\cdot4}{64}=\frac5{16}$,
+so the tangent form is $\frac{5a-3b}{16}$. Clearing denominators,
+\[ 16a^4-(5a-3b)(a+b)^3=(a-b)^2(11a^2+10ab+3b^2)\ \ge\ 0. \]
+Summing gives $\frac{2(a+b+c)}{16}$. Equality iff $a=b=c$.
+\Lesson{Raising the exponent changes the tangent coefficients but not the method; the only thing to check is the sign of
+the cofactor of $(a-b)^2$ (Pattern~\ref{pat:c2local-tan}).}
+
+\asol{c2local-08} \textit{Hidden signal: the constraint hides homogeneity.} The term $f(a,b)=\frac{a^2}{\sqrt{a^2+ab+b^2}}$ has degree $1$
+and $\sqrt3=\frac{a+b+c}{\sqrt3}$, so the claim is the homogeneous cyclic inequality $\sum f(a,b)\ge\frac{a+b+c}{\sqrt3}$. At $(1,1)$,
+$f=\frac1{\sqrt3}$ and $\partial_af=\frac{2\sqrt3-3/(2\sqrt3)}{3}=\frac{\sqrt3}2$, so the tangent form is $\frac{3a-b}{2\sqrt3}$. We claim
+$f(a,b)\ge\frac{3a-b}{2\sqrt3}$. If $b\ge3a$ the right side is $\le0<f$. If $b<3a$ both sides are positive, and squaring,
+\[ 12a^4-(3a-b)^2(a^2+ab+b^2)=(a-b)^2(3a^2+3ab-b^2), \]
+where $3a^2+3ab-b^2=3a^2+b(3a-b)>0$. Summing the three bounds gives $\frac{2(a+b+c)}{2\sqrt3}=\sqrt3$. Equality needs $a=b$ in every
+term (the case $b\ge3a$ is strict), so equality holds iff $a=b=c=1$.
+\Lesson{A tangent form may be negative on part of the domain; there the bound is free, and squaring is legal only on the part
+where both sides are positive.}
+
+\asol{c2local-10} \textit{Recognition.} Put $y=(3,2,1)$. Its partial sums are $3,5,6$, so the hypotheses say
+$y_1+\dots+y_k\ge x_1+\dots+x_k$ for $k=1,2,3$, with $x$ decreasing and non-negative. Example~\ref{ex:c2b-abel-squares}
+gives $\sum x_i^2\le\sum y_i^2=14$, with equality iff $x=(3,2,1)$.
+\Lesson{A list of partial-sum bounds is the partial-sum list of one extremal sequence; name that sequence and compare
+with it (Pattern~\ref{pat:c2local-dom}).}
+
+\asol{c2local-11} The weights $\frac1k$ decrease, so by Abel summation with $S_k\le T_k=\frac{k(k+1)}2$,
+\[ \sum_{k=1}^n\frac{x_k}k=\sum_{k<n}\Big(\frac1k-\frac1{k+1}\Big)S_k+\frac{S_n}n\ \le\ \sum_{k<n}\Big(\frac1k-\frac1{k+1}\Big)T_k+\frac{T_n}n=\sum_{k=1}^n\frac kk=n, \]
+the last equality being the same identity for $x_k=k$. All coefficients are positive, so equality iff $S_k=T_k$ for all
+$k$, i.e.\ $x_k=k$.
+\Lesson{After Abel summation, the bound is evaluated by running the identity backwards on the extremal sequence; no
+computation of $\sum(\frac1k-\frac1{k+1})T_k$ is needed.}
+
+\asol{c2local-12} \textit{Hidden signal: products of prefixes are partial sums of logarithms.} Let $L_k=\sum_{i\le k}\ln a_i\ge0$.
+Abel summation with the weights $\frac1k$ gives $\sum\frac{\ln a_k}k=\sum_{k<n}(\frac1k-\frac1{k+1})L_k+\frac{L_n}n\ge0$.
+With $H_n=\sum\frac1k$ and the weights $\frac1{kH_n}$, weighted AM--GM gives
+\[ \frac1{H_n}\sum\frac{a_k}k\ \ge\ \prod a_k^{1/(kH_n)}=\exp\Big(\frac1{H_n}\sum\frac{\ln a_k}k\Big)\ \ge\ 1. \]
+Equality needs all $a_k$ equal (AM--GM) and all $L_k=0$; so equality iff $a_1=\dots=a_n=1$.
+\Lesson{Multiplicative prefix constraints become additive ones under $\ln$; Abel then works on the logarithms, and AM--GM
+returns to the original variables.}
+
+\asol{c2local-14} Write $S_n=1-T$ with $T=\frac12-\frac13+\dots\pm\frac1n$. The numbers $\frac1{k+1}$ decrease and the
+partial sums of the signs $+1,-1,+1,\dots$ are $1$ or $0$, so Abel's inequality (Lemma~\ref{lem:c2b-abel}) gives
+$0\le T\le\frac12$; hence $\frac12\le S_n\le1$. For $n\ge3$, $T\ge\frac12-\frac13>0$ by pairing, so $S_n<1$; and $T=\frac12$
+needs $\frac13-\frac14+\cdots=0$, which happens only when that tail is empty, $n=2$.
+\Lesson{Abel's inequality gives the crude interval; pairing the first terms decides strictness and the equality cases.}
+
+\asol{c2local-15} Let $B_k=\sum_{j\le k}\sin jx$. From $2\sin\frac x2\sin jx=\cos(j-\frac12)x-\cos(j+\frac12)x$ the sum
+telescopes:
+\[ B_k=\frac{\cos\frac x2-\cos(k+\frac12)x}{2\sin\frac x2}=\frac{\sin\frac{kx}2\,\sin\frac{(k+1)x}2}{\sin\frac x2}, \]
+so $|B_k|\le\frac1{\sin(x/2)}$. The weights $\frac1k$ are positive and decreasing, so Abel's inequality gives
+$-\frac1{\sin(x/2)}\le\sum\frac{\sin kx}k\le\frac1{\sin(x/2)}$.
+\Lesson{An oscillating factor with a closed-form partial sum and a monotone factor: bound the partial sums once, and
+Abel transfers the bound to every weighted sum.}
+
+\asol{c2local-16} \textit{Signal: isolated terms, but the centre is not the minimum.} At $a=b=c$ the sum is $\frac3{\sqrt5}\approx1.342$,
+and tangency there (with $b=c=1$ the term $\frac t{\sqrt{t^2+4}}$ has derivative $\frac4{5\sqrt5}$ at $t=1$) forces $r=\frac65$ in
+Pattern~\ref{pat:c2local-exp}; but the resulting claim, a minimum of $\frac3{\sqrt5}$, is false, since $(1,0,0)$ gives $1$. Anchor
+the fudge at the corner instead, with $r=1$: since $a^2+(b+c)^2\le(a+b+c)^2$,
+\[ \frac a{\sqrt{a^2+(b+c)^2}}\ \ge\ \frac a{a+b+c}, \]
+with equality iff $a(b+c)=0$. Summing, the expression is at least $1$. If two variables are positive, say $a,b>0$, the first term
+bound is strict; so equality forces two variables to be $0$, and $(t,0,0)$ indeed gives $1$. The minimum is $1$, attained exactly
+at $(t,0,0)$ and its permutations, $t>0$.
+\Lesson{Evaluate at the centre and at the corners before fudging: when a corner is lower, the fudge must be tangent there, and
+$r=1$ usually is.}
+
+\asol{c2local-17} \textit{Signal: bounded partial sums, decreasing weights.} By Abel summation,
+$\sum\frac{x_k}k=\sum_{k<n}(\frac1k-\frac1{k+1})S_k+\frac{S_n}n$ is an average of the $S_k$ with positive weights adding up to
+$1$; since $|S_k|\le1$, the absolute value is at most $1$. Equality iff all $S_k$ equal $1$ (or all $-1$), i.e.\
+$x=(\pm1,0,\dots,0)$.
+\Lesson{Abel summation writes a weighted sum with decreasing weights as a convex combination of partial sums.}
+
+\asol{c2local-18} \textit{Signal: cyclic, each term $f(a,b)=\frac{a^3}{b(a+b)}$ of degree $1$, linear right side.} At $(1,1)$,
+$f=\frac12$ and $\partial_af=\frac{3\cdot2-1}{4}=\frac54$, so the tangent form is $\frac{5a-3b}4$, and
+\[ 4a^3-(5a-3b)(ab+b^2)=4a^3-5a^2b-2ab^2+3b^3=(a-b)^2(4a+3b)\ \ge\ 0. \]
+Summing, $\sum\frac{a^3}{b(a+b)}\ge\frac{(5-3)(a+b+c)}4=\frac{a+b+c}2$, with equality iff $a=b=c$.
+\Lesson{Write the tangent plane first; when the cofactor of $(a-b)^2$ has positive coefficients, no other idea is needed
+(Pattern~\ref{pat:c2local-tan}).}
+
+\asol{c2local-19} \textit{Decoy: the forced exponent fails.} With $b=c=1$ the term is $\frac{a^2}{(a+1)^2}$, of derivative
+$\frac14$ at $a=1$; with $K=\frac34$, $\frac{2rK}9=\frac r6=\frac14$ forces $r=\frac32$. But as $a\to0$ the term behaves like
+$a^2$ while $\frac34\cdot\frac{a^{3/2}}{a^{3/2}+2}$ behaves like $\frac38a^{3/2}$, which is larger: at $(0.01,1,1)$ the
+term is about $9.8\cdot10^{-5}$ and the fudge about $3.7\cdot10^{-4}$. Any $r<2$ fails in the same way, and $r\ne\frac32$
+violates tangency; no single exponent works. The terms must interact: with $P=(a+b)(b+c)(c+a)$,
+\[ \cyc\frac{a^2}{(a+b)(a+c)}=\frac{\sum a^2(b+c)}{P}=\frac{pq-3r}{pq-r}, \]
+and $\frac{pq-3r}{pq-r}\ge\frac34$ is $pq\ge9r$, true by AM--GM. Equality iff $a=b=c$.
+\Lesson{Test the fudge where one variable tends to $0$: if the term vanishes faster than $a^r$, isolated fudging is
+impossible and a common denominator ($pqr$) is the move.}
+
+\asol{c2local-20} \textit{Signal: prefix products and a decreasing sequence; logs plus Abel, as in \aref{c2local-12}.} Let
+$x_k=\frac{b_k}{a_k}$, so $\prod_{i\le k}x_i\ge1$ and $L_k=\sum_{i\le k}\ln x_i\ge0$. Using $x-1\ge\ln x$ (the tangent line
+of $\ln$ at $1$),
+\[ \sum b_k-\sum a_k=\sum a_k(x_k-1)\ \ge\ \sum a_k\ln x_k=\sum_{k<n}(a_k-a_{k+1})L_k+a_nL_n\ \ge\ 0. \]
+Equality needs $x_k-1=\ln x_k$ for every $k$, so $x_k=1$: equality iff $b_k=a_k$ for all $k$.
+\Lesson{A tangent line converts the target to logarithms and Abel summation handles the prefix constraint; two local tools
+chained give a global inequality.}

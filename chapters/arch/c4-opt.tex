@@ -1,1 +1,212 @@
-% Archetypes for section c4-opt: to be written
+% Archetypes for section c4-opt (Optimisation without calculus)
+\subsubsection{Archetypes and meta-strategies}\label{sec:c4opt-arch}
+
+Every optimisation in this subsection is an inequality plus an equality case, and the five patterns below differ only in
+how the equality case is engineered. AM--GM needs pieces that are equal at the optimum (Pattern~\ref{pat:c4opt-split}); a
+quadratic needs squares that vanish together (Pattern~\ref{pat:c4opt-square}); a ratio is inverted so that a sum appears
+(Pattern~\ref{pat:c4opt-recip}); a linear form on a quadric needs Cauchy--Schwarz with matched weights
+(Pattern~\ref{pat:c4opt-cs}); and when the natural equality point is outside the domain, the split is redone so that
+equality lands on the boundary (Pattern~\ref{pat:c4opt-bdry}).
+
+%------------------------------------------------------------------
+\begin{pattern}{Split so that the pieces are equal at the optimum}{c4opt-split}
+\Signal A product to maximise whose factors have a sum that \emph{can} be made constant (or a sum to minimise whose terms
+have a product that can be made constant), often after a geometric relation eliminates one variable.
+\Move Multiply or divide the factors by constants (or split terms into equal parts) so that the sum of the pieces is
+constant \emph{and} all pieces can be equal; the condition ``pieces equal'' is the optimiser.
+\Why AM--GM is tight exactly when its entries coincide; the split is chosen so that this happens inside the domain.
+\Breaks If no split makes the sum constant (for example $x(a-2x)(b-2x)$ with $a\ne b$), weights must be solved from a
+quadratic, or another tool used; if the equality point leaves the domain, see Pattern~\ref{pat:c4opt-bdry}.
+\end{pattern}
+
+\begin{testbed}{The largest cone in a sphere}{c4opt-01}
+A right circular cone is inscribed in a sphere of radius $R$ (apex and base circle on the sphere). Find its largest
+volume.
+\tcblower
+\textit{Signal spotted.} Volume is a product, and the geometry gives one relation. With height $h$ ($0<h<2R$) and base
+radius $\rho$, the intersecting chords through the base centre give $\rho^2=h(2R-h)$, so
+$V=\frac\pi3\rho^2h=\frac\pi3h^2(2R-h)$: factors $h,h,2R-h$ with no constant sum yet.
+
+\textit{Equality case.} Halving the two $h$ factors gives $\frac h2+\frac h2+(2R-h)=2R$, constant; the pieces are equal
+when $\frac h2=2R-h$, i.e.\ $h=\frac{4R}3$, inside $(0,2R)$.
+
+\textit{The move.}
+\[ h^2(2R-h)=4\cdot\frac h2\cdot\frac h2\cdot(2R-h)\ \le\ 4\Big(\frac{2R}3\Big)^3=\frac{32R^3}{27},\qquad
+V\le\frac{32\pi R^3}{81}. \]
+
+\textit{Check.} Equality iff $h=\frac{4R}3$, then $\rho^2=\frac{8R^2}9$; admissible. The largest cone fills
+$\frac{32/81}{4/3}=\frac8{27}$ of the sphere.
+
+\textit{Variations.} For a cone of fixed slant height $L$, $V=\frac\pi3h(L^2-h^2)$: square it and split
+$2h^2,\,L^2-h^2,\,L^2-h^2$ (sum $2L^2$), giving $h=\frac L{\sqrt3}$. For the cylinder in a sphere the same squaring trick
+is needed (\aref{c4opt-19}). Example~\ref{ex:box} is the same pattern with weights $4,1,1$.
+\end{testbed}
+
+\arch{c4opt-02}\level{$\star$} Find the maximum of $x^2(3-x)$ for $0<x<3$.
+
+\arch{c4opt-03}\level{$\star\star$} A closed rectangular box has volume $1$. The material for the top and the bottom costs
+twice as much per unit area as the material for the four sides. Find the dimensions of the cheapest box.
+
+\arch{c4opt-04}\level{$\star\star$} For $x,y,z>0$ with $x^2+y^2+z^2=1$ find the maximum of $xy^2z$.
+
+%------------------------------------------------------------------
+\begin{pattern}{Complete the square, one variable at a time}{c4opt-square}
+\Signal A quadratic polynomial in two or more real variables, unconstrained; or an equation of degree $2$ with ``too few''
+equations, which secretly says that a sum of squares is $0$.
+\Move Collect the terms containing $x$ and complete the square in $x$; repeat with the remaining variables. The
+minimum is the leftover constant, attained where every square vanishes.
+\Why A quadratic form is positive definite exactly when this reduction produces only positive coefficients; then the
+squares vanish together at a unique point.
+\Breaks A negative leftover coefficient means the form is indefinite and the function is unbounded below (for example
+$x^2+4xy+y^2$ along $y=-x$); a zero coefficient means a family of minimisers, or a best constant (\aref{c4opt-07}).
+\end{pattern}
+
+\begin{testbed}{A quadratic in two variables}{c4opt-05}
+Find the minimum of $f(x,y)=x^2+2xy+3y^2-4x-2y+5$ over real $x,y$.
+\tcblower
+\textit{Signal spotted.} A quadratic in two variables with no constraint.
+
+\textit{Equality case.} Unknown in advance: it will be the common zero of the squares.
+
+\textit{The move.} The terms with $x$ are $x^2+2xy-4x=(x+y-2)^2-(y-2)^2$. Hence
+\[ f=(x+y-2)^2+2y^2+2y+1=(x+y-2)^2+2\Big(y+\frac12\Big)^2+\frac12\ \ge\ \frac12. \]
+
+\textit{Check.} Both squares vanish at $y=-\frac12$, $x=2-y=\frac52$, so the minimum $\frac12$ is attained, at
+$(\frac52,-\frac12)$ only.
+
+\textit{Variations.} The coefficient $2$ of $(y+\frac12)^2$ is the determinant $1\cdot3-1^2$ of the quadratic part.
+Replacing $3y^2$ by $y^2$ makes it $0$, and $f=(x+y-2)^2+2y+1$ is then unbounded below; replacing it by $\frac12y^2$
+makes the form indefinite. The pattern survives exactly while the leftover coefficients stay positive.
+\end{testbed}
+
+\arch{c4opt-06}\level{$\star$} Find all real $x,y$ with $x^2+y^2+1=xy+x+y$.
+
+\arch{c4opt-07}\level{$\star\star\star$} Find the largest $k$ such that $a^2+b^2+c^2+d^2\ge k(ab+bc+cd)$ for all reals
+$a,b,c,d$. (Problem~\pref{p08} is the three-variable version.)
+
+%------------------------------------------------------------------
+\begin{pattern}{Maximise a ratio by minimising its reciprocal}{c4opt-recip}
+\Signal A ratio with a lower-degree numerator, such as $\frac{\text{linear}}{\text{quadratic}}$, possibly hidden in an
+angle (through $\tan$) or a volume.
+\Move Shift the variable so that the numerator is a single term $u$; invert to get $u+\frac cu+\text{const}$, and apply
+AM--GM with equality at $u=\sqrt c$.
+\Why A positive ratio is largest where its reciprocal is smallest, and the reciprocal has the constant product needed by
+AM--GM.
+\Breaks If the numerator can vanish or change sign on the domain, treat those parts separately (the ratio is then
+$\le0$); if $\sqrt c$ is outside the allowed range of $u$, combine with Pattern~\ref{pat:c4opt-bdry}.
+\end{pattern}
+
+\begin{testbed}{The best viewing distance}{c4opt-08}
+A picture of height $h$ hangs on a wall with its lower edge a height $a>0$ above the eye of an observer. At what horizontal
+distance $x>0$ from the wall is the picture seen under the largest angle?
+\tcblower
+\textit{Signal spotted.} The angle is a difference of two angles of elevation, whose tangent is a ratio. With
+$\tan\beta=\frac{a+h}x$ and $\tan\alpha=\frac ax$, the viewing angle $\theta=\beta-\alpha\in(0,\frac\pi2)$ satisfies
+\[ \tan\theta=\frac{\frac hx}{1+\frac{a(a+h)}{x^2}}=\frac{h}{x+\frac{a(a+h)}x}. \]
+
+\textit{Equality case.} The reciprocal $x+\frac{a(a+h)}x$ has constant product $a(a+h)$; AM--GM is tight at
+$x=\sqrt{a(a+h)}$, which is admissible.
+
+\textit{The move.} $x+\frac{a(a+h)}x\ge2\sqrt{a(a+h)}$, so $\tan\theta\le\frac h{2\sqrt{a(a+h)}}$; since $\tan$
+increases on $(0,\frac\pi2)$, $\theta$ is largest when $\tan\theta$ is.
+
+\textit{Check.} Equality iff $x=\sqrt{a(a+h)}$: the best distance is the geometric mean of the heights of the two edges
+above the eye.
+
+\textit{Variations.} If the observer cannot come closer than $d>\sqrt{a(a+h)}$, the optimum is $x=d$
+(Pattern~\ref{pat:c4opt-bdry}). If $a=0$ (the lower edge at eye level) the angle increases as $x\to0$ and there is no
+maximum: the AM--GM point has moved to the boundary.
+\end{testbed}
+
+\arch{c4opt-09}\level{$\star\star$} Find the maximum of $\dfrac{x-1}{x^2+3}$ over real $x$.
+
+\arch{c4opt-10}\level{$\star\star\star$} A right circular cone is circumscribed about a sphere of radius $r$ (the sphere
+touches the base and the lateral surface). Find the least possible volume of the cone.
+
+%------------------------------------------------------------------
+\begin{pattern}{Linear form on a quadric: Cauchy--Schwarz with matched weights}{c4opt-cs}
+\Signal Extremise a linear form $\sum c_ix_i$ subject to $\sum w_ix_i^2=K$ (an ellipse or ellipsoid), or the reverse,
+as in Example~\ref{ex:c4-linear}.
+\Move Write $\sum c_ix_i=\sum\frac{c_i}{\sqrt{w_i}}\cdot\sqrt{w_i}\,x_i$ and apply Cauchy--Schwarz:
+$|\sum c_ix_i|\le\sqrt{\sum\frac{c_i^2}{w_i}}\sqrt K$, with equality when $x_i\propto\frac{c_i}{w_i}$.
+\Why The weights are absorbed into the vectors so that one factor is exactly the constraint.
+\Breaks If the quadric has cross terms, first complete the square (Pattern~\ref{pat:c4opt-square}) to diagonalise it;
+if there is an extra linear constraint, first use it to shift the coefficients (\aref{c4opt-14}).
+\end{pattern}
+
+\begin{testbed}{A linear form on an ellipsoid}{c4opt-11}
+Real numbers satisfy $x^2+4y^2+9z^2=1$. Find the maximum of $x+y+z$.
+\tcblower
+\textit{Signal spotted.} Linear target, diagonal quadratic constraint with weights $1,4,9$.
+
+\textit{Equality case.} Cauchy--Schwarz with the vectors $(1,\frac12,\frac13)$ and $(x,2y,3z)$ is tight when
+$(x,2y,3z)=\lambda(1,\frac12,\frac13)$, i.e.\ $(x,y,z)=\lambda(1,\frac14,\frac19)$.
+
+\textit{The move.}
+\[ (x+y+z)^2=\Big(1\cdot x+\frac12\cdot2y+\frac13\cdot3z\Big)^2\le\Big(1+\frac14+\frac19\Big)(x^2+4y^2+9z^2)=\frac{49}{36}. \]
+So $x+y+z\le\frac76$.
+
+\textit{Check.} The constraint gives $\lambda^2\cdot\frac{49}{36}=1$, $\lambda=\frac67>0$, so the maximum $\frac76$ is
+attained at $(\frac67,\frac3{14},\frac2{21})$, and the minimum $-\frac76$ at the opposite point.
+
+\textit{Variations.} With constraint $\sum w_ix_i^2=K$ the answer is $\sqrt{K\sum c_i^2/w_i}$; the reverse problem
+(minimise the quadric on a plane) is Example~\ref{ex:c4-linear} and has the same equality condition.
+\end{testbed}
+
+\arch{c4opt-12}\level{$\star$} Real $x,y$ satisfy $4x^2+9y^2=72$. Find the maximum of $2x+3y$.
+
+\arch{c4opt-13}\level{$\star\star$} Real $x,y$ satisfy $x^2+xy+y^2=3$. Find the maximum of $x+y$.
+
+\arch{c4opt-14}\level{$\star\star$} Real $x,y,z$ satisfy $x+y+z=0$ and $x^2+y^2+z^2\le1$. Find the maximum of
+$x+2y+3z$.
+
+%------------------------------------------------------------------
+\begin{pattern}{Equality outside the domain: re-split at the boundary}{c4opt-bdry}
+\Signal A side condition (a bound on a variable, a geometric restriction) that excludes the point where the obvious
+AM--GM is tight. Problem~\pref{p06} is an instance.
+\Move Locate the boundary point $x_0$ nearest to the excluded optimum; re-split the expression so that the AM--GM pieces
+are equal at $x_0$, and check that the leftover term is monotone towards $x_0$ on the domain.
+\Why On the side of its equality point, a function such as $x+\frac cx$ is monotone, so the optimum over the restricted
+domain is the boundary; the re-split proves this without calculus.
+\Breaks If the domain is not an interval in the relevant variable (two separated pieces), compare the candidates on
+each piece.
+\end{pattern}
+
+\begin{testbed}{A can that may not be tall}{c4opt-15}
+A closed cylindrical can has volume $V$ and its height $h$ may not exceed its radius $\rho$. Minimise its surface area.
+\tcblower
+\textit{Signal spotted.} Example~\ref{ex:can} gives $S=2\pi\rho^2+\frac{2V}\rho$ with optimum $h=2\rho$, which violates
+$h\le\rho$. The condition $h=\frac V{\pi\rho^2}\le\rho$ means $\rho^3\ge\frac V\pi$.
+
+\textit{Equality case.} The excluded optimum $\rho^3=\frac V{2\pi}$ lies below the domain, so the candidate is the
+boundary $\rho_0^3=\frac V\pi$, where $h=\rho$.
+
+\textit{The move.} Re-split so that the AM--GM pieces are equal at $\rho_0$, where $\pi\rho^2=\frac V\rho$:
+\[ S=\Big(\pi\rho^2+\frac V\rho+\frac V\rho\Big)+\pi\rho^2\ \ge\ 3\sqrt[3]{\pi V^2}+\pi\rho_0^2=4\sqrt[3]{\pi V^2}, \]
+using AM--GM for the bracket and $\rho\ge\rho_0$ for the leftover term.
+
+\textit{Check.} Both steps are tight exactly at $\rho=\rho_0$, so the minimum is $4\sqrt[3]{\pi V^2}$, at $h=\rho$.
+
+\textit{Variations.} If instead $h\le3\rho$ is required, the unrestricted optimum $h=2\rho$ is allowed and nothing
+changes. If $h\ge3\rho$ is required, the boundary is on the other side and the leftover must be $\frac V\rho$-type,
+decreasing towards it.
+\end{testbed}
+
+\arch{c4opt-16}\level{$\star$} Find the minimum of $x^2+\dfrac{16}x$ for $x\ge3$.
+
+\arch{c4opt-17}\level{$\star\star$} A rectangular enclosure is built against a straight wall of length $w$, using fencing of
+total length $L$ for the other three sides, with the side parallel to the wall no longer than the wall. If $w<\frac L2$,
+find the largest area. (Compare Example~\ref{ex:c4-fence}.)
+
+%------------------------------------------------------------------
+\paragraph{Pattern drill}
+
+\arch{c4opt-18}\level{$\star$} Find the maximum of $\dfrac{x}{x^2+x+4}$ for $x>0$.
+
+\arch{c4opt-19}\level{$\star\star$} Find the largest volume of a right circular cylinder inscribed in a sphere of
+radius $R$.
+
+\arch{c4opt-20}\level{$\star\star$} Positive reals satisfy $a+2b=1$. Find the minimum of $\dfrac1a+\dfrac1b$.
+
+\arch{c4opt-21}\level{$\star\star\star$} Positive reals satisfy $a+b+c\le\frac32$. Find the minimum of
+$a+b+c+\frac1a+\frac1b+\frac1c$.

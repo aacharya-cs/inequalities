@@ -1,1 +1,173 @@
-% Archetypes for section c1-holder: to be written
+% Archetypes for section c1-holder (Hoelder, Minkowski, Young)
+\subsection{Archetypes and meta-strategies}\label{sec:c1holder-arch}
+
+H\"older's inequality is a machine for cancellation: in
+$\big(\sum u_i\big)\big(\sum v_i\big)\big(\sum w_i\big)\ge\big(\sum\sqrt[3]{u_iv_iw_i}\big)^3$ the right side improves whenever the termwise
+product $u_iv_iw_i$ is simpler than the factors. The patterns below choose the factors. Pattern~\ref{pat:c1holder-kill}
+repeats the given sum to kill a root or a denominator; Pattern~\ref{pat:c1holder-exponent} reads the number of factors and
+the partner sum from the degrees and from the equality case; Pattern~\ref{pat:c1holder-mink} reads a sum of square roots as
+a broken line (Minkowski); Pattern~\ref{pat:c1holder-young} splits a single product with unequal exponents and a prescribed
+coefficient (Young). In every case the equality condition of H\"older, \emph{proportional sequences}, is the test that the
+choice is right.
+
+\begin{pattern}{Copies of the sum to kill a denominator or a root}{c1holder-kill}
+\Signal A sum $\sum\frac{x_i^m}{D_i^{\,k}}$ or $\sum\frac{x_i}{\sqrt[k]{D_i}}$ to be bounded below, where the $D_i$ have a known
+or easily bounded sum.
+\Move Multiply the sum by copies of $\sum D_i$ (or of $\sum x_iD_i$) until the termwise product has no denominator:
+for $\sum\frac{x_i^m}{D_i^k}$ use $k$ copies of $\sum D_i$ and take $(k+1)$-th roots; for $\sum\frac{x_i}{\sqrt[k]{D_i}}$ use $k$ copies of the
+sum and one factor $\sum x_iD_i$.
+\Why The $(k+1)$-fold H\"older inequality multiplies termwise before taking the root, so a factor $D_i^k$ in the denominator
+cancels against $k$ factors $D_i$.
+\Breaks when the leftover comparison goes the wrong way (the partner sum is bounded only from below), or when equality
+in H\"older (proportional sequences) is incompatible with the equality case of the problem.
+\end{pattern}
+
+\begin{testbed}{Cubes over squared cyclic sums}{c1holder-01}
+\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^3}{(2a+b)^2}+\frac{b^3}{(2b+c)^2}+\frac{c^3}{(2c+a)^2}\ge\frac{a+b+c}9$.
+\tcblower
+\textbf{Signal spotted.} Denominators squared, numerators cubed; the denominators $2a+b,\ 2b+c,\ 2c+a$ have the known sum
+$3(a+b+c)$. The denominators are cyclic, so no ordering is available (Chebyshev and rearrangement are out), but H\"older
+needs none.\\
+\textbf{Equality case.} $a=b=c$, where each term is $\frac a9$. H\"older's equality needs $\frac{a^3}{(2a+b)^2}$ proportional to $2a+b$,
+i.e.\ $\frac a{2a+b}$ constant: consistent with $a=b=c$.\\
+\textbf{The move.} Two copies of $\sum(2a+b)$ cancel the square; three factors, so cube roots:
+\[\Big(\cyc\frac{a^3}{(2a+b)^2}\Big)\Big(\cyc(2a+b)\Big)\Big(\cyc(2a+b)\Big)\ \ge\ \Big(\cyc\sqrt[3]{a^3}\Big)^3=(a+b+c)^3.\]
+Dividing by $9(a+b+c)^2$ gives the claim.\\
+\textbf{Check.} Equality iff the three sequences are proportional, i.e.\ $a=k(2a+b)$, $b=k(2b+c)$, $c=k(2c+a)$. Adding gives $k=\frac13$, and then $3a=2a+b$ gives
+$a=b$, and likewise $b=c$. So equality iff $a=b=c$.\\
+\textbf{Variations.} $\sum\frac{a^{k+1}}{(2a+b)^k}\ge\frac{a+b+c}{3^k}$ by $k$ copies, for every $k\ge1$. For $k=1$ the move is Engel's form of
+Cauchy--Schwarz (Theorem~\ref{thm:engel}), so H\"older is the same pattern with more copies. If the numerator is $a^2$
+over $(2a+b)^2$ the degrees no longer match the copies ($a^2$ is not a cube), and a weight must be inserted: see
+Pattern~\ref{pat:c1holder-exponent}.
+\end{testbed}
+
+\arch{c1holder-02}\level{$\star$} Let $x,y>0$ with $x+y=1$. Find the minimum of $\dfrac1{x^2}+\dfrac8{y^2}$ and where it is attained.
+
+\arch{c1holder-03}\level{$\star\star$} For $a,b,c>0$ prove
+$\displaystyle\frac{a^3}{(a+b)(a+c)}+\frac{b^3}{(b+c)(b+a)}+\frac{c^3}{(c+a)(c+b)}\ge\frac{a+b+c}4$.
+
+\arch{c1holder-04}\level{$\star$} Let $x,y,z>0$ with $x^2+y^2+z^2=3$. Prove $\frac1x+\frac1y+\frac1z\ge3$.
+
+\begin{pattern}{Find the H\"older partner from degrees and the equality case}{c1holder-exponent}
+\Signal A sum of the form $\sum\frac{a}{\sqrt{Q_a}}$, with $Q_a$ a quadratic form that mixes the variables, as in
+Example~\ref{ex:imo01}; or a root of any order over a mixed expression.
+\Move Use $\big(\sum\frac a{\sqrt{Q_a}}\big)^2\big(\sum aQ_a\big)\ge\big(\sum a\big)^3$, so the problem becomes a polynomial inequality
+between $\big(\sum a\big)^3$ and $\sum aQ_a$. Fix the constant by the centre $a=b=c$, then test the boundary (one variable
+large, or two variables zero) to see whether the polynomial inequality can hold.
+\Why The weights $a$ in the partner sum are chosen so that the termwise product $\frac a{\sqrt{Q_a}}\cdot\frac a{\sqrt{Q_a}}\cdot aQ_a=a^3$ is a
+pure power; the remaining problem is a polynomial one, and Chapter~2 has the tools for those.
+\Breaks when the polynomial inequality fails at the boundary: then either the claimed constant is false, or the partner
+must carry a different weight $a^r$ (the exponent then comes from homogeneity and the equality case together).
+\end{pattern}
+
+\begin{testbed}{A threshold found at the boundary}{c1holder-05}
+\level{$\star\star\star$} Let $\lambda\ge\frac14$. For $a,b,c>0$ prove
+\[\frac a{\sqrt{b^2+\lambda bc+c^2}}+\frac b{\sqrt{c^2+\lambda ca+a^2}}+\frac c{\sqrt{a^2+\lambda ab+b^2}}\ \ge\ \frac3{\sqrt{2+\lambda}},\]
+and show that the inequality fails for every $\lambda\in[0,\frac14)$.
+\tcblower
+\textbf{Signal spotted.} Square roots of mixed quadratics, the shape of Example~\ref{ex:imo01}.\\
+\textbf{Equality case.} At $a=b=c$ each term is $\frac1{\sqrt{2+\lambda}}$. The boundary point $(1,1,0)$ gives the sum $2$, so the
+claim needs $2\ge\frac3{\sqrt{2+\lambda}}$, i.e.\ $\lambda\ge\frac14$: this is where the threshold comes from, and it shows the failure
+for $\lambda<\frac14$ (by continuity, at $(1,1,\varepsilon)$ for small $\varepsilon>0$).\\
+\textbf{The move.} Let $S$ be the sum and $Q_a=b^2+\lambda bc+c^2$. H\"older with $\frac a{\sqrt{Q_a}}$ (twice) and $aQ_a$ gives
+$S^2\sum aQ_a\ge(a+b+c)^3$, and $\sum aQ_a=\sym a^2b+3\lambda abc$. So it suffices that
+\[(2+\lambda)(a+b+c)^3-9\Big(\sym a^2b+3\lambda abc\Big)=(2+\lambda)\sum a^3+3(\lambda-1)\sym a^2b-(21\lambda-12)abc\ \ge\ 0.\]
+For $\lambda\ge1$ both $3(\lambda-1)\big(\sym a^2b-6abc\big)\ge0$ and $(2+\lambda)\big(\sum a^3-3abc\big)\ge0$ (AM--GM), and these two add up to the
+left side. For $\frac14\le\lambda<1$ the coefficient of $\sym a^2b$ is negative, so bound $\sym a^2b$ \emph{above} by Schur's
+inequality (Theorem~\ref{thm:schur}), $\sym a^2b\le\sum a^3+3abc$: the left side is at least
+$(4\lambda-1)\big(\sum a^3-3abc\big)\ge0$.\\
+\textbf{Check.} At $a=b=c$ every step is an equality; for $\lambda>\frac14$ the last step is strict otherwise. The boundary test and
+the Schur step meet at the same number $\frac14$, so the constant is sharp in $\lambda$.\\
+\textbf{Variations.} The same scheme with $a^2+\lambda bc$ under the root is Example~\ref{ex:imo01} when $\lambda=8$, and there the
+boundary point is $(1,0,0)$. With a cube root the move uses three copies of $S$ and fourth powers. When the boundary test fails,
+no choice of partner can rescue the claim, because the claim itself is false.
+\end{testbed}
+
+\arch{c1holder-06}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove
+$\displaystyle\frac a{\sqrt{a+2b}}+\frac b{\sqrt{b+2c}}+\frac c{\sqrt{c+2a}}\ge\sqrt3$.
+
+\arch{c1holder-07}\level{$\star$} For $a,b,c>0$ prove $\displaystyle\cyc\frac{a^2}{\sqrt{a^4+8b^2c^2}}\ge1$.
+
+\begin{pattern}{A sum of roots of sums of squares is a broken line}{c1holder-mink}
+\Signal A sum $\sum\sqrt{p_i^2+q_i^2}$, possibly after completing squares under the roots, to be bounded below or minimised.
+\Move Read each root as the length of a vector $(p_i,q_i)$; choose signs and the order of the coordinates so that the
+vectors add up to a \emph{fixed} vector $(P,Q)$. Then Minkowski gives $\sum\sqrt{p_i^2+q_i^2}\ge\sqrt{P^2+Q^2}$.
+\Why A broken line is at least as long as the segment joining its ends; equality iff all vectors point the same way.
+\Breaks when no choice of signs makes the sum of the vectors constant; or when the forced direction condition has no
+solution in the domain (then the bound is not attained and the true minimum is larger).
+\end{pattern}
+
+\begin{testbed}{Complete the squares, then flip a sign}{c1holder-08}
+\level{$\star\star$} Find the minimum of $f(x)=\sqrt{x^2-2x+2}+\sqrt{x^2-6x+13}$ over real $x$.
+\tcblower
+\textbf{Signal spotted.} Two square roots of quadratics with negative discriminants: each is a distance.\\
+\textbf{Equality case.} Not known in advance; it will be the point where the two vectors are parallel.\\
+\textbf{The move.} Complete the squares: $x^2-2x+2=(x-1)^2+1^2$ and $x^2-6x+13=(x-3)^2+2^2$. The vectors $(x-1,1)$ and
+$(x-3,2)$ do not add to a constant, but $(x-1,1)$ and $(3-x,2)$ do, and $(3-x)^2=(x-3)^2$. Hence
+\[f(x)=\big|(x-1,1)\big|+\big|(3-x,2)\big|\ \ge\ \big|(2,3)\big|=\sqrt{13}.\]
+\textbf{Check.} Equality iff the vectors point the same way: $\frac{x-1}1=\frac{3-x}2$, i.e.\ $x=\frac53$, where both first
+coordinates are positive. The minimum is $\sqrt{13}$, at $x=\frac53$.\\
+\textbf{Variations.} Geometrically, $f(x)$ is the distance from $(x,0)$ to $(1,1)$ plus the distance to $(3,-2)$; flipping the
+sign is reflecting one point in the line, the classical shortest-path trick. With three roots the vectors must again be
+arranged head to tail with a fixed total, and all three must be parallel at the optimum (Example~\ref{ex:c1-mink-path} has two).
+\end{testbed}
+
+\arch{c1holder-09}\level{$\star$} For real $x$ prove $\sqrt{x^2+x+1}+\sqrt{x^2-x+1}\ge2$, and show also that
+$\big|\sqrt{x^2+x+1}-\sqrt{x^2-x+1}\big|<1$.
+
+\arch{c1holder-10}\level{$\star\star$} For $a,b,c>0$ prove
+$\sqrt{a^2+ab+b^2}+\sqrt{b^2+bc+c^2}+\sqrt{c^2+ca+a^2}\ge\sqrt3\,(a+b+c)$.
+
+\arch{c1holder-11}\level{$\star\star$} For real $x,y$ prove
+\[\sqrt{x^2+y^2}+\sqrt{(1-x)^2+y^2}+\sqrt{(1-x)^2+(1-y)^2}+\sqrt{x^2+(1-y)^2}\ \ge\ 2\sqrt2,\]
+and find when equality holds.
+
+\begin{pattern}{Young with a tuning factor}{c1holder-young}
+\Signal A single product $x^\alpha y^\beta$ to be bounded by a combination $Ax^{p}+By^{q}$ of pure powers, often with one coefficient
+prescribed; or a best constant to be found in such a bound.
+\Move Choose $p,q$ so that $\frac{\alpha}{p}+\frac{\beta}{q}=1$ (from the degrees), then insert a factor $\varepsilon$:
+$x^\alpha y^\beta=(\varepsilon x^\alpha)(\varepsilon^{-1}y^\beta)\le\frac{(\varepsilon x^\alpha)^{p/\alpha}}{p/\alpha}+\frac{(\varepsilon^{-1}y^\beta)^{q/\beta}}{q/\beta}$. Fix $\varepsilon$ by the
+prescribed coefficient, or by the equality condition $x^p\propto y^q$ at the expected extremal point.
+\Why Young's inequality (Theorem~\ref{thm:c1-young}) is exact on the curve $x^p=y^q$; the factor $\varepsilon$ moves that curve to
+pass through the point where equality is wanted.
+\Breaks when the two sides are not of matching homogeneity in a way that $\varepsilon$ can absorb (then no constant works), or
+when the problem's equality case lies on the boundary $x=0$ or $y=0$.
+\end{pattern}
+
+\begin{testbed}{The best constant in a split}{c1holder-12}
+\level{$\star\star$} Find the least constant $C$ such that $xy^2\le x^3+Cy^3$ for all $x,y\ge0$.
+\tcblower
+\textbf{Signal spotted.} A product $x\cdot y^2$ against pure cubes, with the coefficient of $x^3$ prescribed as $1$.\\
+\textbf{Equality case.} By homogeneity put $y=1$: the best $C$ is $\max_{x\ge0}(x-x^3)=\frac2{3\sqrt3}$, at $x=\frac1{\sqrt3}$. So
+the split must be tight at $x=\frac{y}{\sqrt3}$.\\
+\textbf{The move.} The degrees give exponents $p=3$ for $x$ and $q=\frac32$ for $y^2$ ($\frac13+\frac23=1$). With a factor $\varepsilon>0$,
+\[xy^2=(\varepsilon x)\big(\varepsilon^{-1}y^2\big)\ \le\ \frac{\varepsilon^3x^3}{3}+\frac23\,\varepsilon^{-3/2}y^3.\]
+The coefficient of $x^3$ is $1$ when $\varepsilon^3=3$, and then the coefficient of $y^3$ is $\frac23\cdot3^{-1/2}=\frac2{3\sqrt3}$.\\
+\textbf{Check.} Young's equality needs $(\varepsilon x)^3=(\varepsilon^{-1}y^2)^{3/2}$, i.e.\ $\varepsilon^3x^3=\varepsilon^{-3/2}y^3$, i.e.\ $3x^3=3^{-1/2}y^3$,
+i.e.\ $x=\frac y{\sqrt3}$, matching the calculus. So $C=\frac2{3\sqrt3}=\frac{2\sqrt3}9$ is attained and no smaller constant works.\\
+\textbf{Variations.} For $x^\alpha y^\beta\le x^{\alpha+\beta}+Cy^{\alpha+\beta}$ the same steps give the best constant
+$C=\frac{\beta}{\alpha+\beta}\big(\frac{\alpha}{\alpha+\beta}\big)^{\alpha/\beta}$. If the two sides had different total degrees (say $xy^2\le x^3+Cy^4$), no $C$
+would work: at $x=t^{4/3}$, $y=t$ the left side is $t^{10/3}$ and the right side is $(1+C)t^4$, smaller as $t\to0$.
+\end{testbed}
+
+\arch{c1holder-13}\level{$\star$} For $x,y\ge0$ prove $x^3y\le\frac{3x^4+y^4}4$. Deduce $a^3b+b^3c+c^3a\le a^4+b^4+c^4$ for $a,b,c>0$
+(\exref{e1-54}, by a second route).
+
+\arch{c1holder-14}\level{$\star\star$} Let $x,y,z\ge0$ with $x^3+y^3+z^3=3$. Prove $x^2y+y^2z+z^2x\le3$.
+
+\arch{c1holder-15}\level{$\star\star\star$} For $a,b\ge0$ prove
+\[ab\ \le\ \big(e^b-1-b\big)+\big((1+a)\ln(1+a)-a\big),\]
+with equality iff $a=e^b-1$. Interpret both brackets as areas, as in the insight box after Theorem~\ref{thm:c1-young}.
+
+\subsubsection*{Pattern drill}
+
+\arch{c1holder-16}\level{$\star\star$} Find the minimum of $f(x)=\sqrt{x^2+4}+\sqrt{(3-x)^2+1}$ over $x\ge3$ (compare \exref{e1-60}).
+
+\arch{c1holder-17}\level{$\star\star$} For $a,b,c,d>0$ prove $(a^4+3)(b^4+3)(c^4+3)(d^4+3)\ge(a+b+c+d)^4$.
+
+\arch{c1holder-18}\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$. Prove
+$\sqrt[3]{a^2(b+c)}+\sqrt[3]{b^2(c+a)}+\sqrt[3]{c^2(a+b)}\le3\sqrt[3]2$.
+
+\arch{c1holder-19}\level{$\star$} For $a,b,c,x,y,z>0$ prove $(a+x)(b+y)(c+z)\ge\big(\sqrt[3]{abc}+\sqrt[3]{xyz}\big)^3$ (compare \exref{e1-20}).
+
+\arch{c1holder-20}\level{$\star\star$} For $a,b,c>0$ prove $(a^3+b^3+c^3)^2\ge\frac13(a^2+b^2+c^2)^3$.

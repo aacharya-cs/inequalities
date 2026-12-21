@@ -1,1 +1,187 @@
-% Archetypes for section c3-iso: to be written
+% Archetypes for section c3-iso (The Isoperimetric Theme). Checks: verify/arch/c3-iso_checks.py
+\subsection{Archetypes and meta-strategies}\label{sec:c3iso-arch}
+
+Every isoperimetric problem asks for the extremum of one size of a figure (area, perimeter) when another is fixed, and the section's
+examples already show the four moves this block drills. Write the area as a product whose factors have a fixed sum and apply AM--GM
+(Pattern~\ref{pat:c3iso-product}). Optimise in two stages, first the shape with the side lengths frozen, then the side lengths
+(Pattern~\ref{pat:c3iso-twostage}). Read a maximum-area inequality backwards to get a minimum-perimeter one, and watch the extremal set
+change (Pattern~\ref{pat:c3iso-dual}). For polygons in a circle, parametrise by central angles and use Jensen
+(Pattern~\ref{pat:c3iso-central}). The drill adds the warning that runs through the whole theme: the symmetric figure gives the
+\emph{maximum} of a concave quantity; minima live on the boundary and are often not attained.
+
+\begin{pattern}{Area as a product with a fixed sum}{c3iso-product}
+\Signal Maximise an area (or $r$, or a product of lengths) when the perimeter and perhaps one more element (a side, an angle) are given.
+\Move Write the area as a product of quantities whose sum is fixed by the data: Heron in Ravi form $\Delta^2=s\,xyz$, or $\Delta=rs$ with
+$r=(s-a)\tan\frac A2$, or $\Delta=\frac12bc\sin A$. Freeze what is given, then apply AM--GM to what is free.
+\Why AM--GM is sharp exactly when the free factors are equal, which is the isosceles or equilateral shape; the frozen factors are unaffected.
+\Breaks If the constraints exclude the equal-factor point (an angle restricted to $[90^\circ,180^\circ)$, say), the maximum moves to the
+boundary of the admissible set (\aref{c3iso-17}); and AM--GM never gives a minimum (\aref{c3iso-18}).
+\end{pattern}
+
+\begin{testbed}{Given perimeter and one angle}{c3iso-01}
+Among the triangles with perimeter $2s$ and a given angle $A$, find the largest area.
+\tcblower
+\textbf{Signal spotted.} Area with the perimeter fixed and one angle frozen.
+
+\textbf{Equality case.} The data are symmetric under swapping $b$ and $c$, so we expect $b=c$.
+
+\textbf{The move.} The tangent length from $A$ to the incircle is $s-a$, so $r=(s-a)\tan\frac A2$ and
+\[ \Delta=rs=s(s-a)\tan\tfrac A2. \]
+With $s$ and $A$ frozen, maximise $s-a$, i.e.\ minimise $a$. By the law of cosines and AM--GM on the free product $bc\le\frac{(b+c)^2}{4}$,
+\[ a^2=(b+c)^2-2bc(1+\cos A)\ \ge\ (b+c)^2\Big(1-\frac{1+\cos A}{2}\Big)=(b+c)^2\sin^2\tfrac A2. \]
+So $a\ge(2s-a)\sin\frac A2$, i.e.\ $a\ge\frac{2s\sin(A/2)}{1+\sin(A/2)}$, and
+\[ \Delta\ \le\ s^2\tan\frac A2\cdot\frac{1-\sin(A/2)}{1+\sin(A/2)}. \]
+
+\textbf{Check.} Equality iff $b=c$; the isosceles triangle with apex angle $A$ and perimeter $2s$ exists for every $A\in(0^\circ,180^\circ)$.
+At $A=60^\circ$ the bound is $s^2\cdot\frac1{\sqrt3}\cdot\frac13=\frac{s^2}{3\sqrt3}$, the isoperimetric inequality of Theorem~\ref{thm:sbounds}.
+
+\textbf{Variations.} $A=90^\circ$ gives $(3-2\sqrt2)s^2$ (\aref{c3iso-02}). If $a$ is frozen instead of $A$, the free product is
+$(s-b)(s-c)$ (Example~\ref{ex:c3-isobase}). If the area is frozen and the perimeter minimised, the same AM--GM step runs backwards
+(\aref{c3iso-10}). If only a range of angles is allowed, maximise the bound over that range (\aref{c3iso-17}).
+\end{testbed}
+
+\arch{c3iso-02}\level{$\star$} Among the right triangles with perimeter $2$, find the largest area, using AM--GM on the legs only.
+
+\arch{c3iso-03}\level{$\star\star$} The incircle of a triangle of perimeter $2s$ touches the sides at $D,E,F$. Prove
+$[DEF]\le\frac{s^2}{12\sqrt3}$, with equality only for the equilateral triangle. (This varies Example~\ref{ex:c3-contact}: the bound is in terms of the
+perimeter instead of the area.)
+
+\begin{pattern}{First the shape, then the sizes}{c3iso-twostage}
+\Signal A quadrilateral (or polygon) whose area is to be maximised with some side lengths given and others free.
+\Move Stage 1: freeze all side lengths and choose the best shape; for quadrilaterals Bretschneider's penalty vanishes, so the shape is
+cyclic and $K^2=\prod(\sigma-p)$. Stage 2: optimise the side lengths in Brahmagupta's product by AM--GM, weighted if one factor
+enters differently.
+\Why Each stage is an inequality that holds for all values of the other stage's variables, so the two bounds chain; the final answer is
+attained if the two equality cases are compatible, which they are, since a cyclic quadrilateral exists for any admissible sides.
+\Breaks For pentagons and beyond the book proves no analogue of Bretschneider, so stage 1 needs a different argument, such as reflection in
+the free side (\aref{c3iso-19}).
+\end{pattern}
+
+\begin{testbed}{Three equal sides}{c3iso-04}
+A convex quadrilateral has three sides of length $1$. Find its largest possible area.
+\tcblower
+\textbf{Signal spotted.} Three sides frozen, one side $u$ free, area to maximise: two stages.
+
+\textbf{Equality case.} Guess half of a regular hexagon, with $u=2$ the diameter (figure). It is cyclic, and its sides look ``as equal as
+possible''.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw[gray,dashed] (1,0) arc (0:180:1);
+\draw[thick] (-1,0)--(1,0)--(0.5,0.866)--(-0.5,0.866)--cycle;
+\draw[gray] (0,0)--(0.5,0.866) (0,0)--(-0.5,0.866);
+\node[below] at (0,0){$u=2$}; \node[right] at (0.78,0.45){$1$}; \node[above] at (0,0.866){$1$}; \node[left] at (-0.78,0.45){$1$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{The move.} Stage 1: by Theorem~\ref{thm:c3-bretschneider}, with $\sigma=\frac{3+u}2$,
+\[ K^2\le(\sigma-1)^3(\sigma-u)=\frac{(1+u)^3(3-u)}{16}. \]
+Stage 2: the four factors $1+u,1+u,1+u,3-u$ do not have a fixed sum, so weight the last one: $3-u=\frac13(9-3u)$ and
+\[ (1+u)^3(9-3u)\ \le\ \Big(\frac{3(1+u)+(9-3u)}{4}\Big)^4=3^4. \]
+Hence $(1+u)^3(3-u)\le27$, $K^2\le\frac{27}{16}$ and $K\le\frac{3\sqrt3}4$.
+
+\textbf{Check.} Stage 2 is sharp iff $1+u=9-3u$, i.e.\ $u=2$; stage 1 is sharp for the cyclic quadrilateral with sides $1,1,1,2$, which is
+the half hexagon in the figure, of area $3\cdot\frac{\sqrt3}{4}$. The constraint $u<3$ (a side shorter than the sum of the others) is met.
+
+\textbf{Variations.} With $n-1$ sides of length $1$ the answer is half of the regular $(2n-2)$-gon (\aref{c3iso-19}). With the three sides
+not fixed but of total $3$, a third stage of AM--GM makes them equal (\aref{c3iso-06}). With the perimeter fixed and one side fixed, the
+weights change (\aref{c3iso-07}).
+\end{testbed}
+
+\arch{c3iso-05}\level{$\star$} The sides of a convex quadrilateral are $1,2,3,4$ in some order. Find the largest possible area, and show that
+it does not depend on the order.
+
+\arch{c3iso-06}\level{$\star\star$} A farmer encloses a convex field against a long straight wall with a fence of total length $3$ made of three
+straight pieces; the fourth side of the field lies along the wall and has any length. Find the largest area that can be enclosed.
+
+\arch{c3iso-07}\level{$\star\star$} A convex quadrilateral has perimeter $2\sigma$ and one side of given length $u<\sigma$. Prove
+\[ K\ \le\ \sqrt{\Big(\frac{\sigma+u}3\Big)^3(\sigma-u)}, \]
+find when equality holds, and show that the bound is largest when $u=\frac\sigma2$.
+
+\begin{pattern}{Read the isoperimetric inequality backwards}{c3iso-dual}
+\Signal Minimise a perimeter, a sum of sides or diagonals, or a single side, when an area (or the inradius) is given.
+\Move Take the maximum-area inequality for the given family, $\text{area}\le c\cdot(\text{length})^2$, and solve it for the length. If two
+lengths are involved, bound each separately and compare the equality sets.
+\Why An inequality between area and length is one statement read in two directions; the extremal figure is the same.
+\Breaks The extremal \emph{set} can change when the length is different: the diagonal sum of a quadrilateral of given area is minimised
+by every quadrilateral with equal perpendicular diagonals, not only by the square (\aref{c3iso-08}).
+\end{pattern}
+
+\begin{testbed}{A quadrilateral of area one}{c3iso-08}
+A convex quadrilateral has area $1$, perimeter $L$ and diagonals $e,f$. Prove $L\ge4$ and $e+f\ge2\sqrt2$. Which quadrilaterals give
+equality in each?
+\tcblower
+\textbf{Signal spotted.} Area fixed, lengths minimised: the dual of \exref{e3-48}.
+
+\textbf{Equality case.} The square of side $1$ has $L=4$ and $e=f=\sqrt2$.
+
+\textbf{The move.} \exref{e3-48} says $K\le\frac{L^2}{16}$; with $K=1$ this is $L\ge4$. For the diagonals,
+$2K=ef\sin\theta\le ef\le\frac{(e+f)^2}{4}$, so $(e+f)^2\ge8$.
+
+\textbf{Check.} $L=4$ only for the square, by \exref{e3-48}. But $e+f=2\sqrt2$ holds iff $\theta=90^\circ$ and $e=f=\sqrt2$, which allows
+much more: the kite with vertices $(-0.3\sqrt2,0)$, $(0,-0.5\sqrt2)$, $(0.7\sqrt2,0)$, $(0,0.5\sqrt2)$ has area $1$ and $e+f=2\sqrt2$, but perimeter
+greater than $4$.
+
+\textbf{Variations.} For triangles, $L\ge2\cdot3^{3/4}$ (\aref{c3iso-09}). With the inradius given instead of the area, Theorem~\ref{thm:sbounds}
+gives $s\ge3\sqrt3\,r$ directly (\exref{e3-47}); for $n$-gons see \aref{c3iso-15}. The sum $e^2+f^2\ge2ef\ge4$ has the same extremal set as
+$e+f$.
+\end{testbed}
+
+\arch{c3iso-09}\level{$\star$} Prove that a triangle of area $1$ has perimeter at least $2\cdot3^{3/4}$.
+
+\arch{c3iso-10}\level{$\star\star$} Among the triangles with a given area $\Delta$ and a given angle $A$, find the smallest possible side $a$.
+
+\begin{pattern}{Polygons in a circle: central angles and Jensen}{c3iso-central}
+\Signal A polygon inscribed in a circle of radius $R$ (or in a semicircle), with its perimeter or area to be maximised.
+\Move Parametrise by the central angles $\theta_i$, with $\sum\theta_i$ fixed. The sides are $2R\sin\frac{\theta_i}2$ and the area is
+$\frac12R^2\sum\sin\theta_i$. Apply Jensen to the concave function $\sin$ on $[0,\pi]$.
+\Why The constraint is linear in the $\theta_i$, the objective is a sum of a concave function, so the equal angles (the regular polygon)
+win.
+\Breaks If some $\theta_i>\pi$ (centre outside the polygon), $\sin$ is not concave there and that term needs a separate argument; and if the
+objective is not concave in the angles (the sum of the \emph{squares} of the sides), the regular polygon can lose (\aref{c3iso-16}).
+\end{pattern}
+
+\begin{testbed}{The regular polygon wins in its circle}{c3iso-11}
+A convex $n$-gon ($n\ge3$) is inscribed in a circle of radius $R$. Prove that its perimeter is at most $2nR\sin\frac\pi n$ and its area at most
+$\frac n2R^2\sin\frac{2\pi}n$, with equality only for the regular $n$-gon.
+\tcblower
+\textbf{Signal spotted.} Polygon in a circle: central angles $\theta_1,\dots,\theta_n>0$ with $\sum\theta_i=2\pi$.
+
+\textbf{Equality case.} All $\theta_i=\frac{2\pi}n$.
+
+\textbf{The move.} Perimeter: $L=2R\sum\sin\frac{\theta_i}2$, and the $\frac{\theta_i}2$ lie in $(0,\pi)$ with sum $\pi$. As $\sin$ is concave on
+$[0,\pi]$, Jensen gives $L\le2nR\sin\frac\pi n$. Area: summing the signed areas of the triangles $OV_iV_{i+1}$ ($O$ the centre),
+$K=\frac12R^2\sum\sin\theta_i$. If every $\theta_i\le\pi$, Jensen gives $K\le\frac n2R^2\sin\frac{2\pi}n$. Otherwise exactly one
+$\theta_j>\pi$, its term is negative, and the other $n-1$ angles lie in $(0,\pi)$ with sum less than $\pi$, so
+\[ K<\tfrac12R^2\textstyle\sum_{i\ne j}\sin\theta_i\le\tfrac12R^2(n-1)\sin\frac{\pi}{n-1}\le\tfrac n2R^2\sin\frac{2\pi}n. \]
+The last step is $2<\frac{3\sqrt3}2$ for $n=3$, and $(n-1)\sin\frac\pi{n-1}<\pi<4\le n\sin\frac{2\pi}n$ for $n\ge4$.
+
+\textbf{Check.} Jensen is strict unless all angles are equal, and the second case is strict; the regular polygon attains both bounds.
+
+\textbf{Variations.} $n=3$ recovers $s\le\frac{3\sqrt3}2R$ (Theorem~\ref{thm:sbounds}) and Example~\ref{ex:c3-circlemax}. If some sides are
+fixed, only the free angles are averaged (\aref{c3iso-13}); in a semicircle the free angles sum to $\pi$ (\aref{c3iso-14}).
+\end{testbed}
+
+\arch{c3iso-12}\level{$\star$} Prove that a convex quadrilateral inscribed in a circle of radius $R$ has perimeter at most $4\sqrt2R$ and area at
+most $2R^2$.
+
+\arch{c3iso-13}\level{$\star\star$} A convex hexagon $ABCDEF$ is inscribed in a circle of radius $1$ and $AB=CD=EF=1$. Prove
+$BC+DE+FA\le3$ and $[ABCDEF]\le\frac{3\sqrt3}2$.
+
+\arch{c3iso-14}\level{$\star\star$} A convex $n$-gon is inscribed in a semicircle of radius $R$, one of its sides being the diameter. Prove that its
+area is at most $\frac{n-1}2R^2\sin\frac{\pi}{n-1}$ and its perimeter at most $2R+2(n-1)R\sin\frac{\pi}{2(n-1)}$.
+
+\subsubsection*{Pattern drill}
+
+\arch{c3iso-15}\level{$\star\star\star$} A convex $n$-gon with area $A$ and perimeter $L$ is circumscribed about a circle of radius $r$. Prove
+\[ A\ \ge\ n\,r^2\tan\frac\pi n,\qquad L^2\ \ge\ 4n\tan\frac\pi n\cdot A. \]
+
+\arch{c3iso-16}\level{$\star\star$} Prove or disprove: among the quadrilaterals inscribed in a circle of radius $R$, the square has the largest
+sum of the squares of the sides. Find the supremum of that sum.
+
+\arch{c3iso-17}\level{$\star\star$} Among the triangles with perimeter $2s$ that have an angle of at least $90^\circ$, find the largest area.
+
+\arch{c3iso-18}\level{$\star\star$} Among the triangles with perimeter $2s$, is there one of smallest area? Find the smallest area among the
+triangles with perimeter $2s$ whose sides are all at most $\frac34s$.
+
+\arch{c3iso-19}\level{$\star\star\star$} A convex pentagon has four sides of length $1$. Prove that its area is at most $1+\sqrt2$.

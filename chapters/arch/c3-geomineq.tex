@@ -1,1 +1,188 @@
-% Archetypes for section c3-geomineq: to be written
+% Archetypes for section c3-geomineq (Some Geometric Inequalities)
+\subsection{Archetypes and meta-strategies}\label{sec:c3geomineq-arch}
+
+The inequalities of this section were proved in three ways, and each way is a pattern. Weitzenb\"ock was cleared of its square root
+and reduced to an inequality in the Ravi variables (Pattern~\ref{pat:c3geomineq-ravi}); $\sum\sin A\le\frac{3\sqrt3}2$ used Jensen on the
+angles, which needs a convexity check on the range the angles actually take (Pattern~\ref{pat:c3geomineq-jensen}); and
+Theorem~\ref{thm:sbounds} chained Euler's inequality with the bounds on $s$, all sharp at the equilateral triangle
+(Pattern~\ref{pat:c3geomineq-bridge}). Hadwiger--Finsler adds a fourth idea: a sharp inequality can be strengthened by a measure of
+how far the triangle is from equilateral, and the best constant is decided by degenerate triangles (Pattern~\ref{pat:c3geomineq-hf}).
+The $R,r,s$ method with Gerretsen's bounds has its own section (Section~\ref{sec:c3-rrs}); here it appears only as a cross-check.
+
+\begin{pattern}{Clear $\Delta$, $r$, $R$ into Ravi polynomials}{c3geomineq-ravi}
+\Signal An inequality mixing sides with $\Delta$, $r$, $R$, $r_a$ or $h_a$, usually with a square root in sight (Heron) and equality at the
+equilateral triangle.
+\Move Substitute $a=y+z$, $b=z+x$, $c=x+y$, $\Delta=\sqrt{sxyz}$ with $s=x+y+z$, $r=\frac\Delta s$, $R=\frac{abc}{4\Delta}$; isolate the root,
+square, and prove the resulting polynomial inequality in $x,y,z>0$ by AM--GM, $(xy+yz+zx)^2\ge3xyz(x+y+z)$ or Schur.
+\Why Ravi removes the triangle constraint and Heron becomes a monomial under the root, so one squaring leaves an unconstrained
+symmetric polynomial inequality, the subject of Chapters~1 and~2.
+\Breaks when the squared inequality has high degree and many terms (the upper Gerretsen bound becomes degree~$6$); then a squared
+distance between centres ($IH^2\ge0$) or the $R,r,s$ method is shorter. It also breaks when the root sits on both sides with
+different radicands.
+\end{pattern}
+
+\begin{testbed}{An area bound sharper than Weitzenb\"ock}{c3geomineq-01}
+For every triangle prove
+\[ 4\sqrt3\,\Delta\ \le\ \frac{9abc}{a+b+c}, \]
+and find when equality holds.
+\tcblower
+\textbf{Signal spotted.} Area against a rational function of the sides, with $\sqrt3$: Heron's root must be cleared.
+
+\textbf{Equality case.} Equilateral of side $1$: $4\sqrt3\cdot\frac{\sqrt3}4=3=\frac93$. Equality, so each AM--GM step must be tight at $x=y=z$.
+
+\textbf{The move.} With $p=x+y+z=s$, $q=xy+yz+zx$, $\Delta=\sqrt{p\,xyz}$ and $abc=(x+y)(y+z)(z+x)$, the claim is
+$8\sqrt3\,p\sqrt{p\,xyz}\le9(x+y)(y+z)(z+x)$. Both sides are positive, so square:
+\[ 64\,p^3xyz\ \le\ 27\big((x+y)(y+z)(z+x)\big)^2. \]
+Now $(x+y)(y+z)(z+x)=pq-xyz\ge\frac89pq$ (since $xyz\le\frac{pq}9$ by AM--GM), so the right side is at least $27\cdot\frac{64}{81}p^2q^2=\frac{64}{3}p^2q^2$, and
+$\frac{64}3p^2q^2\ge64p^3xyz$ is $q^2\ge3p\,xyz$, which is $(\alpha+\beta+\gamma)^2\ge3(\alpha\beta+\beta\gamma+\gamma\alpha)$ for $\alpha=xy$, $\beta=yz$, $\gamma=zx$.
+
+\textbf{Check.} Both AM--GM steps are tight iff $x=y=z$: equilateral. No constraint was used, so the inequality holds for every triangle.
+
+\textbf{Variations.} In $R,r,s$ the claim reads $4\sqrt3\,rs\le18Rr$, that is $s\le\frac{3\sqrt3}2R$: the Ravi computation is a Jensen-free proof
+of Theorem~\ref{thm:sbounds}. And since $\frac{9abc}{a+b+c}\le3(abc)^{2/3}\le ab+bc+ca\le a^2+b^2+c^2$, it sits at the strong end of the chain that
+contains Exercises~\exref{e3-20}, \exref{e3-06} and Weitzenb\"ock.
+\end{testbed}
+
+\arch{c3geomineq-02}\level{$\star$} For every triangle prove
+\[ \frac1{(b+c-a)^2}+\frac1{(c+a-b)^2}+\frac1{(a+b-c)^2}\ \ge\ \frac1{ab}+\frac1{bc}+\frac1{ca}, \]
+and show by an example that the inequality can fail for positive $a,b,c$ that are not the sides of a triangle.
+
+\arch{c3geomineq-03}\level{$\star\star$} Prove $r_a+r_b+r_c\ge\sqrt3\,s$ for every triangle by the Ravi substitution. Since $r_a+r_b+r_c=4R+r$,
+this is the inequality of Example~\ref{ex:c3-tanhalf}; compare the two proofs.
+
+\arch{c3geomineq-04}\level{$\star\star\star$} Show that Gerretsen's lower bound $s^2\ge16Rr-5r^2$ (Theorem~\ref{thm:c3-gerretsen}) is, in Ravi
+variables, exactly Schur's inequality $p^3-4pq+9xyz\ge0$, and deduce a second proof of it with its equality case.
+
+\begin{pattern}{Jensen on the angles, inside the convexity window}{c3geomineq-jensen}
+\Signal A sum $f(A)+f(B)+f(C)$ of one function of each angle (or of half-angles), compared with $3f(\frac\pi3)$.
+\Move Determine the range the arguments really take: $(0,\pi)$ for angles, $(0,\frac\pi2)$ for half-angles, $(0,\frac\pi2)$ for angles of an
+acute triangle. Check the sign of $f''$ on that range, and apply Jensen (Theorem~\ref{thm:jensen}) with $A+B+C=\pi$.
+\Why The angles are three numbers with a fixed sum, so the equilateral triangle is their mean, and Jensen compares $\sum f$ with $f$
+at the mean whenever $f$ is convex or concave on the whole range.
+\Breaks when $f''$ changes sign on the range ($\cos$, $\sec$, $\sin^2$ on $(0,\pi)$, $\frac{\sin t}{t}$). Then restrict the class of triangles,
+rewrite through an identity, or use the tangent line at $\frac\pi3$, which needs only $f\le$ tangent, not concavity
+(Section~\ref{sec:calculus}).
+\end{pattern}
+
+\begin{testbed}{Secants of half-angles}{c3geomineq-05}
+For every triangle prove
+\[ \frac1{\cos\frac A2}+\frac1{\cos\frac B2}+\frac1{\cos\frac C2}\ \ge\ 2\sqrt3. \]
+\tcblower
+\textbf{Signal spotted.} One function, $\sec$, applied to each half-angle; the bound $2\sqrt3=3\sec\frac\pi6$ is the value at the mean.
+
+\textbf{Equality case.} Equilateral: $\frac A2=\frac\pi6$ and each term is $\frac2{\sqrt3}$. Jensen is tight exactly at equal arguments, as needed.
+
+\textbf{The move.} The half-angles satisfy $\frac A2+\frac B2+\frac C2=\frac\pi2$ and lie in $(0,\frac\pi2)$ for \emph{every} triangle. On that interval
+$\sec''t=\sec t\,(\tan^2t+\sec^2t)>0$, so $\sec$ is convex there and
+\[ \sum\sec\tfrac A2\ \ge\ 3\sec\Big(\tfrac13\cdot\tfrac\pi2\Big)=3\sec\tfrac\pi6=2\sqrt3. \]
+
+\textbf{Check.} Equality iff $A=B=C$. Obtuse and nearly degenerate triangles are covered: a half-angle tends to $\frac\pi2$ only when the left
+side tends to infinity.
+
+\textbf{Variations.} Half-angles always sit in the window $(0,\frac\pi2)$, so $\sum\csc\frac A2\ge6$ and $\sum\cos\frac A2\le\frac{3\sqrt3}2$ follow the same way.
+For the full angles the window of $\sec$ is lost: $\sum\sec A\ge6$ holds only for acute triangles (\aref{c3geomineq-18}).
+\end{testbed}
+
+\arch{c3geomineq-06}\level{$\star\star$} For every triangle prove $\sqrt a+\sqrt b+\sqrt c\le3\sqrt[4]{3}\,\sqrt R$.
+
+\arch{c3geomineq-07}\level{$\star\star\star$} For every triangle prove
+\[ \frac{\sin A}{A}+\frac{\sin B}{B}+\frac{\sin C}{C}\ \le\ \frac{9\sqrt3}{2\pi}, \]
+and show that Jensen's inequality cannot be applied directly.
+
+\arch{c3geomineq-08}\level{$\star$} Prove $\sin^2\frac A2+\sin^2\frac B2+\sin^2\frac C2\ge\frac34$ for every triangle. Is $t\mapsto\sin^2\frac t2$ convex on $(0,\pi)$?
+
+\begin{pattern}{Bridge through the equilateral chain}{c3geomineq-bridge}
+\Signal Two quantities of different kinds (a radius against a product of sides, an area against $R$, $r$ against $s$) with equality at
+the equilateral triangle.
+\Move Express the left side in $R,r,s$ or $\Delta$, then move along the chain
+\[ 2r\le R,\qquad 3\sqrt3\,r\le s\le\tfrac{3\sqrt3}{2}R,\qquad 3\sqrt3\,r^2\le\Delta\le\tfrac{s^2}{3\sqrt3}, \]
+choosing at each link the direction that the target needs.
+\Why Every link is an equality for the equilateral triangle, so any composition of links is still sharp there; the chain lets each
+factor be bounded separately.
+\Breaks when the equality case of the problem is not equilateral (a fixed angle, a right triangle): the chain is then strict and too
+weak. It also breaks when a link is needed in the missing direction: there is no lower bound for $s$ or $\Delta$ in terms of $R$ alone,
+since degenerate triangles have $s$ and $\Delta$ near $0$ with $R$ fixed.
+\end{pattern}
+
+\begin{testbed}{The product of the sides}{c3geomineq-09}
+For every triangle prove
+\[ 24\sqrt3\,r^3\ \le\ abc\ \le\ 3\sqrt3\,R^3. \]
+\tcblower
+\textbf{Signal spotted.} A degree-$3$ quantity bounded by cubes of the two radii; the product $abc$ has the dictionary entry $4Rrs$.
+
+\textbf{Equality case.} Equilateral with $r=1$: $R=2$, $a=2\sqrt3$, $abc=24\sqrt3=3\sqrt3\cdot8$. Both bounds are equalities, so the bridge may only use links
+that are sharp there.
+
+\textbf{The move.} $abc=4Rrs$, three factors, each bounded by a link of the chain. Below: $R\ge2r$ and $s\ge3\sqrt3\,r$ give
+$abc\ge4\cdot2r\cdot r\cdot3\sqrt3\,r=24\sqrt3\,r^3$. Above: $r\le\frac R2$ and $s\le\frac{3\sqrt3}2R$ give $abc\le4R\cdot\frac R2\cdot\frac{3\sqrt3}2R=3\sqrt3R^3$.
+
+\textbf{Check.} Equality in either bound iff every link used is an equality: the equilateral triangle.
+
+\textbf{Variations.} Dividing the upper bound by $8R^3$ gives $\sin A\sin B\sin C\le\frac{3\sqrt3}8$ (Exercise~\exref{e1-67}). The mixed bound ``$abc\ge kR^3$'' is
+impossible for every $k>0$: in the triangle with sides $1,1,\varepsilon$ we have $R\to\frac12$ while $abc\to0$. The chain has no link in that direction.
+\end{testbed}
+
+\arch{c3geomineq-10}\level{$\star$} For every triangle prove $4r^2\le\dfrac{abc}{a+b+c}\le R^2$.
+
+\arch{c3geomineq-11}\level{$\star\star$} For every triangle prove
+\[ \frac{a^2}{h_bh_c}+\frac{b^2}{h_ch_a}+\frac{c^2}{h_ah_b}\ \ge\ 4. \]
+
+\arch{c3geomineq-12}\level{$\star\star$} In a triangle the angle $A$ is fixed. Prove
+\[ \frac Rr\ \ge\ \frac{1}{2\sin\frac A2\,\big(1-\sin\frac A2\big)}, \]
+with equality iff $b=c$, and explain why the chain of Pattern~\ref{pat:c3geomineq-bridge} gives only $\frac Rr\ge2$. (Exercise~\exref{e3-21} is the case
+$A=90^\circ$.)
+
+\begin{pattern}{Strengthen by a measure of non-equilaterality}{c3geomineq-hf}
+\Signal A sharp inequality $F\ge G$ with equality only for the equilateral triangle, which is needed in a stronger form, or whose gap
+$F-G$ looks like a sum of squares.
+\Move Prove $F-G\ge k\sum(a-b)^2$ (or $F/G\ge Q$ with a symmetric $Q\ge1$). Find the best $k$ by testing degenerate triangles, above all
+$(1,1,\varepsilon)$ and $(2,1,1)$, then prove the inequality with that $k$, often as an identity plus a known non-negative term.
+\Why Both $F-G$ and $\sum(a-b)^2$ vanish at the equilateral triangle, so the equality case says nothing about $k$; the constraint comes from
+the boundary of the space of triangles, where the gap is smallest relative to the asymmetry.
+\Breaks when the gap vanishes to higher order than $\sum(a-b)^2$ near some non-equilateral triangle; then no positive $k$ works, and the
+right correction is a different expression (for instance a power of $\sum(a-b)^2$, or a product of differences).
+\end{pattern}
+
+\begin{testbed}{The best constant in Hadwiger--Finsler}{c3geomineq-13}\index{Hadwiger--Finsler inequality!best constant}
+Find the largest constant $k$ such that for every triangle
+\[ a^2+b^2+c^2\ \ge\ 4\sqrt3\,\Delta+k\big((a-b)^2+(b-c)^2+(c-a)^2\big). \]
+\tcblower
+\textbf{Signal spotted.} A strengthened Weitzenb\"ock with a correction term: a best-constant question.
+
+\textbf{Equality case.} For the equilateral triangle both sides vanish after subtracting $4\sqrt3\Delta$, whatever $k$ is. So the equilateral triangle
+gives no information, and we must look at the boundary.
+
+\textbf{The move.} Test the degenerate isosceles triangle $a=b=1$, $c=\varepsilon\to0$: the left side tends to $2$, $\Delta\to0$, and the bracket tends
+to $2$. So $2\ge2k$, that is $k\le1$. (The other degenerate shape, $(2,1,1)$, gives $6\ge2k$, a weaker constraint.) And $k=1$ works: it is
+the Hadwiger--Finsler inequality, Theorem~\ref{thm:weitz}.
+
+\textbf{Check.} For $k=1$ equality holds iff the triangle is equilateral; for $k>1$ the inequality fails for $(1,1,\varepsilon)$ with $\varepsilon$ small. The
+largest constant is $k=1$, and it is approached, not attained, by non-equilateral triangles.
+
+\textbf{Variations.} The same test fixes the best constant in related strengthenings: for $ab+bc+ca\ge4\sqrt3\Delta+k\sum(a-b)^2$ it is $k=\frac12$ (the
+theorem gives $2\sum ab-\sum a^2\ge4\sqrt3\Delta$, and $\sum a^2-\sum ab=\frac12\sum(a-b)^2$); for the perimeter, see \aref{c3geomineq-15}; for Euler,
+\aref{c3geomineq-16}.
+\end{testbed}
+
+\arch{c3geomineq-14}\level{$\star$} Prove $\cot A+\cot B+\cot C\ge\sqrt3+\dfrac{(a-b)^2+(b-c)^2+(c-a)^2}{4\Delta}$ for every triangle, and deduce that
+$\cot A+\cot B+\cot C=\sqrt3$ only for the equilateral triangle.
+
+\arch{c3geomineq-15}\level{$\star\star$} For every triangle prove
+\[ (a+b+c)^2\ \ge\ 12\sqrt3\,\Delta+2\big((a-b)^2+(b-c)^2+(c-a)^2\big), \]
+and show that the constant $2$ cannot be increased.
+
+\arch{c3geomineq-16}\level{$\star\star\star$} Prove that $8\,OI^2=(a-b)^2+(b-c)^2+(c-a)^2+2\,IH^2$, and deduce the strengthened Euler inequality
+\[ R-2r\ \ge\ \frac{(a-b)^2+(b-c)^2+(c-a)^2}{8R}. \]
+Show that $\frac18$ is the best constant.
+
+\subsubsection*{Pattern drill}
+
+\arch{c3geomineq-17}\level{$\star\star$} Is $r_a\ge h_a$ for every triangle? Prove that $r_a+r_b+r_c\ge h_a+h_b+h_c$ for every triangle.
+
+\arch{c3geomineq-18}\level{$\star\star$} The secant is convex, so Jensen seems to give $\sec A+\sec B+\sec C\ge6$ for every non-right triangle.
+Prove or disprove, and state the correct result.
+
+\arch{c3geomineq-19}\level{$\star\star\star$} For every triangle prove
+\[ \frac{R}{2r}\ \ge\ \frac{a^2+b^2+c^2}{ab+bc+ca}. \]
+
+\arch{c3geomineq-20}\level{$\star$} For every triangle prove $\Delta\le\dfrac{3\sqrt3}{4}R^2$.

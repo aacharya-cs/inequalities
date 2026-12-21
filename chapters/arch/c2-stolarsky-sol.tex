@@ -1,1 +1,119 @@
-% Archetypes for section c2-stolarsky (solutions): to be written
+% Archetypes for section c2-stolarsky (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c2b-stolarsky}: Stolarsky's Theorem}
+
+\asol{c2stolarsky-02} Let $F=4(a+b)(b+c)(c+a)-(a+b+c)^3$. Then $F(1,1,1)=32-27=5$, $F(1,1,0)=8-8=0$,
+$F(2,1,1)=72-64=8$, so $F\ge0$. In tangent lengths $G=4T+40U$, which is positive when $x,y,z>0$, so the inequality is
+strict for every genuine triangle. For $k<4$, the degenerate value $k\cdot2-8<0$ shows that triangles close to $(1,1,0)$
+violate $k(a+b)(b+c)(c+a)\ge(a+b+c)^3$. The hypothesis is needed: $F(1,0,0)=-1$.
+\Lesson{A zero at $(1,1,0)$ means the bound is sharp but attained only in the degenerate limit; the coefficient of $U$
+decides strictness (Pattern~\ref{pat:c2stolarsky-test}).}
+
+\asol{c2stolarsky-03} \emph{Hidden triangle.} If $1\le x\le y\le z\le2$, then $x+y\ge2\ge z$, so $(x,y,z)$ is a closed
+(possibly degenerate) triangle and its tangent lengths $\frac{y+z-x}2$ and so on are $\ge0$. For
+$F=2(x+y+z)(x^2+y^2+z^2)-3(x^3+y^3+z^3+3xyz)$ we have $F(1,1,1)=0$, $F(1,1,0)=2$, $F(2,1,1)=0$, so in tangent lengths $u,v,w$
+\[ G=2S=2\cyc u(u-v)(u-w)\ \ge\ 0 \]
+by Schur, valid for $u,v,w\ge0$. Equality iff $u=v=w$, or two of $u,v,w$ are equal and the third is $0$; in the sides, $x=y=z$ or
+$(x,y,z)$ is proportional to a permutation of $(2,1,1)$. In the box the second case means $(x,y,z)$ is a permutation of $(2,1,1)$
+itself. So equality iff $x=y=z$ or $\{x,y,z\}=\{2,1,1\}$.
+\Lesson{Any three numbers in $[m,2m]$ form a closed triangle; the box contains the degenerate test point $(2,1,1)$, so an
+equality case that is only approached for triangles can be attained in the box.}
+
+\asol{c2stolarsky-05} Clear the symmetric denominator $(a+b)(b+c)(c+a)=\sym a^2b+2abc$. Since
+$\sum a(a+b)(a+c)=\sum a^3+\sym a^2b+3abc$, the claim becomes
+\[ F_k=\textstyle\sym a^2b-\sum a^3+(1-k)\,abc\ \ge\ 0 . \]
+Test values: $F_k(1,1,1)=4-k$, $F_k(1,1,0)=0$, $F_k(2,1,1)=6-2k$. All are $\ge0$ iff $k\le3$, so $k=3$. Then
+$F_3=\sym a^2b-\sum a^3-2abc=(b+c-a)(c+a-b)(a+b-c)>0$ for every genuine triangle, so the inequality is strict and the
+bound $2$ is approached only by degenerate triangles.
+\Lesson{After clearing, compare the cubic with the three atoms; here it is exactly the triangle product, so the best
+constant is the one that leaves nothing but $U$ (Pattern~\ref{pat:c2stolarsky-clear}).}
+
+\asol{c2stolarsky-06} Clearing $(a+b)(b+c)(c+a)$ as in \aref{c2stolarsky-05} turns the claim into
+\[ F_k=\textstyle\sum a^3-\big(\frac12+\frac k8\big)\sym a^2b+\frac{3k}4\,abc\ \ge\ 0 . \]
+For all $a,b,c\ge0$ (Theorem~\ref{thm:c2b-cubic3}) the test values are $F_k(1,1,1)=0$, $F_k(1,1,0)=1-\frac k4$,
+$F_k(1,0,0)=1$, so the condition is $k\le4$. Indeed $F_k=S'+\big(\frac12-\frac k8\big)T'$ with $S'=\sum a(a-b)(a-c)$ and
+$T'=\sym a^2b-6abc$. The largest value $k=4$ gives Schur:
+\[ \frac a{b+c}+\frac b{c+a}+\frac c{a+b}+\frac{4abc}{(a+b)(b+c)(c+a)}\ \ge\ 2, \]
+with equality for positive $a,b,c$ iff $a=b=c$ (the other Schur case $(t,t,0)$ is excluded). For triangles the point
+$(2,1,1)$ gives $3-\frac k4\ge0$, i.e.\ $k\le12$, but $(1,1,0)$ is still a limit of triangles and still binds. The answer is
+again $k=4$.
+\Lesson{When the triangle test and the orthant test bind at the same point $(1,1,0)$, the triangle hypothesis cannot
+improve the constant.}
+
+\asol{c2stolarsky-08} Use the criterion of Pattern~\ref{pat:c2stolarsky-geom}. (a) $A=1$, $B=3$, $C=-15$: $16-15=1\ge0$
+and $27+3-30=0$, so it holds, with equality only for the equilateral triangle. (It lies between $ab+bc+ca\ge18Rr$, which
+is $s^2+r^2\ge14Rr$, Example~\ref{ex:c3-18Rr}, and Gerretsen's $s^2+5r^2\ge16Rr$.) (b) $A=1$, $B=7$, $C=-17$: $16A+C=-1<0$, so it fails for flat
+isosceles triangles near $(2,1,1)$. For the triangle with sides $1.8,1,1$ we get $s^2-17Rr+7r^2\approx-0.118$.
+\Lesson{In the $R,r,s$ language the three shapes are equilateral, flat isosceles $(2,1,1)$ and needle-like $(1,1,0)$; the
+middle one controls the coefficient of $Rr$.}
+
+\asol{c2stolarsky-09} Take the triangles $(1,1,\varepsilon)$ with $\varepsilon\to0$. Then $s\to1$, $r=\frac\Delta s\to0$,
+and $Rr=\frac{abc}{4s}\to0$, so the right side tends to $0$ while $s^2\to1$. (In the criterion,
+$-s^2+\lambda Rr+\mu r^2$ has $A=-1<0$.) Hence every upper bound for $s^2$ must involve $R^2$, as in $s\le\frac{3\sqrt3}2R$
+(Theorem~\ref{thm:sbounds}) or Gerretsen's $s^2\le4R^2+4Rr+3r^2$. Such bounds are not cubic in the sides, and the
+three-point test cannot prove them.
+\Lesson{A test point can refute a whole family at once: if $A<0$, no choice of the other coefficients helps.}
+
+\asol{c2stolarsky-11} Let $F_k=a^3+b^3+c^3-k(a+b)(b+c)(c+a)$. Then $F_k(1,1,1)=3-8k$, $F_k(1,1,0)=2-2k$,
+$F_k(2,1,1)=10-18k$. All are $\ge0$ iff $k\le\frac38$, and all are $\le0$ iff $k\ge1$. So
+$\frac38\le\frac{\sum a^3}{(a+b)(b+c)(c+a)}$, with equality for the equilateral triangle, and
+$H=(a+b)(b+c)(c+a)-\sum a^3$ has test values $5,0,8$, so $G=4T+40U>0$ and the ratio is $<1$. The ratio tends to $1$ for
+$(1,1,\varepsilon)$, so the range is $[\frac38,1)$.
+\Lesson{For a ratio of two symmetric cubics, the range on triangles is the interval between the smallest and largest of
+the three test ratios (Pattern~\ref{pat:c2stolarsky-best}).}
+
+\asol{c2stolarsky-12} Let $F_k=\frac{k+3}{27}(a+b+c)^3-\sum a^3-k\,abc$. Since $\frac{(a+b+c)^3}{27}-abc\ge0$, $F_k$
+increases with $k$, so the admissible $k$ form a half-line. Test values: $F_k(1,1,1)=0$,
+$F_k(1,1,0)=\frac{8(k+3)}{27}-2$, $F_k(2,1,1)=\frac{64(k+3)}{27}-10-2k=\frac{10k-78}{27}$, $F_k(1,0,0)=\frac{k+3}{27}-1$.
+(a) For triangles we need $k\ge\frac{15}4$ and $k\ge\frac{39}5$, so the answer is $k=\frac{39}5$. Then in tangent lengths
+$G=\frac65S$, so equality holds for the equilateral triangle and is approached at $(2,1,1)$. (b) For all $a,b,c\ge0$ we also
+need $k\ge24$, so the answer is $k=24$. Then $F_{24}=3\big(\sym a^2b-6abc\big)$, zero iff $a=b=c$ or two of the variables
+vanish.
+\Lesson{The orthant test differs from the triangle test only through $(1,0,0)$ versus $(2,1,1)$; when they give different
+answers, the triangle hypothesis is worth exactly that difference.}
+
+\asol{c2stolarsky-13} At $(1,1,1)$: $p=3$, $q=3$, $r=1$, and the difference is $9A-27-9A+27=0$ for every $A$. At $(1,1,0)$:
+$p=2$, $q=1$, $r=0$, giving $2A-8\ge0$. At $(2,1,1)$: $p=4$, $q=5$, $r=2$, giving $20A-64-18A+54=2A-10\ge0$. So the
+inequality holds for all triangles iff $A\ge5$. The case $A=5$ is Example~\ref{ex:stol-ex}, sharp at both the equilateral
+and the $(2,1,1)$ shape. No $A$ works for all non-negative reals, since $(1,0,0)$ gives $-1$.
+\Lesson{In $pqr$ form the test points are three numerical triples, $(3,3,1)$, $(2,1,0)$ and $(4,5,2)$; no expansion into
+monomials is ever needed.}
+
+\asol{c2stolarsky-14} \emph{Decoy.} The tempting test passes at every permutation of the test points: $5\le6$ at
+$(1,1,1)$, $2\le2$ at each permutation of $(1,1,0)$, and $14\le14$ at each permutation of $(2,1,1)$. But the
+inequality is cyclic, not symmetric, so Theorem~\ref{thm:stolarsky} does not apply. Indeed, with
+$D=\sum a^2b-\sum ab^2=-(a-b)(b-c)(c-a)$,
+\[ 2(a^2b+b^2c+c^2a)-\textstyle\sum a^3-2abc=(b+c-a)(c+a-b)(a+b-c)+D, \]
+and $D$ vanishes whenever two sides are equal, so it is invisible at every test point. Near the degenerate $(1,2,3)$ the
+product is close to $0$ while $D(1,2,3)=-2$. Concretely, the triangle $(1,2,2.9)$ gives
+$2(a^2b+b^2c+c^2a)-\sum a^3-2abc=-0.969<0$. \emph{The answer is no.} What is true is the symmetric
+average of the claim and its mirror image, $\sum a^3+2abc\le\sym a^2b$ (Exercise~\exref{e2-b15}).
+\Lesson{Before testing, check symmetry: a cyclic cubic has the extra coordinate $(a-b)(b-c)(c-a)$, and no test point with
+two equal sides can detect it.}
+
+\asol{c2stolarsky-15} \emph{Signal:} a normalised statement. Homogenise first:
+$F=a^3+b^3+c^3+4abc-\frac7{27}(a+b+c)^3$. Then $F(1,1,1)=0$, $F(1,1,0)=2-\frac{56}{27}<0$ and $F(2,1,1)=18-\frac{448}{27}>0$.
+The test values have both signs, so neither inequality holds for all triangles. Concretely, with $a+b+c=3$, the triangle
+$(1.45,1.45,0.1)$ gives $6.93925<7$ and $(1.4,0.8,0.8)$ gives $7.352>7$.
+\Lesson{The three-point test also refutes: test values of opposite signs mean that the equality point is a saddle, and
+neither direction is true.}
+
+\asol{c2stolarsky-16} \emph{Signal:} a symmetric cubic in the sides; test it. $F=(a+b+c)(ab+bc+ca)-\sum a^3$ has $F(1,1,1)=6$, $F(1,1,0)=0$, $F(2,1,1)=10$, so in tangent lengths
+$G=5T+48U>0$ for genuine triangles, and the inequality is strict. It needs the triangle: $F(1,0,0)=-1$.
+\Lesson{A positive value at $(1,1,1)$ makes the inequality strict for genuine triangles; equality can then only be
+approached at a degenerate shape.}
+
+\asol{c2stolarsky-17} \emph{Signal:} angles. Converting with $\sin A=\frac a{2R}$ gives $ab+bc+ca\le9R^2$, which contains
+$R^2=\frac{a^2b^2c^2}{16\Delta^2}$. This is not a cubic in the sides, so the three-point test does not apply. Stay with
+the angles: since $xy+yz+zx\le\frac13(x+y+z)^2$,
+\[ \sin A\sin B+\sin B\sin C+\sin C\sin A\ \le\ \tfrac13(\sin A+\sin B+\sin C)^2\ \le\ \tfrac13\Big(\tfrac{3\sqrt3}2\Big)^2=\tfrac94, \]
+using $\sin A+\sin B+\sin C=\frac sR\le\frac{3\sqrt3}2$ (Theorem~\ref{thm:sbounds}). Equality iff the triangle is
+equilateral.
+\Lesson{If the translation into sides produces $R^2$, the problem has left Stolarsky's territory; prefer a bound in the
+original variables.}
+
+\asol{c2stolarsky-18} \emph{Signal:} a symmetric cubic, here already in Ravi form. $F=\big(\frac{a+b+c}3\big)^3-(b+c-a)(c+a-b)(a+b-c)$ has $F(1,1,1)=0$, $F(1,1,0)=\frac8{27}$,
+$F(2,1,1)=\frac{64}{27}$, so $F\ge0$, and $G=\frac8{27}S+\frac{32}{27}T$ vanishes only at $x=y=z$. Equality iff the triangle is
+equilateral. (Directly: with $x=s-a$ and so on, the claim is $8xyz\le\frac{8(x+y+z)^3}{27}$, AM--GM.) It is a weak
+link in the chain $(b+c-a)(c+a-b)(a+b-c)\le abc\le\big(\frac{a+b+c}3\big)^3$.
+\Lesson{When Ravi turns an inequality into AM--GM, the test and the substitution agree; prefer whichever needs less
+writing.}

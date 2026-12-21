@@ -1,1 +1,202 @@
-% Archetypes for section c3-inscribed: to be written
+% Archetypes for section c3-inscribed: two triangles, one inscribed in the other
+\subsection{Archetypes and meta-strategies}\label{sec:c3inscribed-arch}
+
+An inscribed triangle is described either by a \emph{path} (its perimeter) or by \emph{positions} (three ratios $u,v,w$, or one point $P$ whose
+pedal triangle it is). The four patterns below follow these descriptions. Perimeters are minimised by reflecting until the closed path is an
+open path between fixed points (Pattern~\ref{pat:c3inscribed-reflect}). Pedal triangles are translated into distances from $P$ to the vertices
+(Pattern~\ref{pat:c3inscribed-pedal}). Areas are polynomials in $u,v,w$, and Ceva's theorem turns concurrency into the equation that AM--GM needs
+(Pattern~\ref{pat:c3inscribed-ceva}). Finally, these area polynomials are affine in each ratio separately, and squared lengths are convex in each,
+so their extremes over a range of positions sit at the ends of that range (Pattern~\ref{pat:c3inscribed-ends}).
+
+\begin{pattern}{Reflect to straighten a broken path}{c3inscribed-reflect}
+\Signal A sum of lengths $PQ+QR+\dots$ in which the intermediate points are free to move on given lines (sides, arms of an angle, the edges
+of a rectangle).
+\Move Reflect the fixed endpoint (or the whole figure) in each line in turn, so that the path becomes a broken line between two \emph{fixed}
+points; compare it with the straight segment, and compute that segment.
+\Why Reflection in a line preserves the distance to any point of the line, so the length is unchanged, and a straight segment is the
+shortest path between its ends. Equality is the law of reflection at each line.
+\Breaks when the straight segment misses the lines on which the points must lie, which happens when an angle is $90^\circ$ or more
+(\aref{c3inscribed-18}); then the minimum is not attained and the infimum is a degenerate path.
+\end{pattern}
+
+\begin{testbed}{A triangle inscribed in an angle}{c3inscribed-01}
+An angle $XOY$ measures $\theta<90^\circ$, and $P$ is a point inside it with $OP=d$. Points $Q$ and $R$ move on the rays $OX$ and $OY$. Prove that
+$PQ+QR+RP\ge2d\sin\theta$, and find when equality holds.
+\tcblower
+\textbf{Signal spotted.} The perimeter of triangle $PQR$ is a closed path with two vertices sliding on lines: Fej\'er's step in the proof of
+Theorem~\ref{thm:fagnano}, isolated.
+
+\textbf{Equality case.} The answer should be a light ray: $Q$ and $R$ placed so that the path $P\to Q\to R\to P$ reflects at each arm.
+
+\textbf{The move.} Reflect $P$ in $OX$ to $P_1$ and in $OY$ to $P_2$. Then $PQ=P_1Q$ and $RP=RP_2$, so
+\[ PQ+QR+RP=P_1Q+QR+RP_2\ \ge\ P_1P_2. \]
+Since $OP_1=OP_2=d$ and $\angle P_1OP_2=2\angle XOP+2\angle POY=2\theta$, the isosceles triangle $OP_1P_2$ gives $P_1P_2=2d\sin\theta$.
+
+\textbf{Check.} The rays $OP_1,OX,OP,OY,OP_2$ follow each other inside an angle of $2\theta<180^\circ$, so the segment $P_1P_2$ crosses $OX$ and $OY$
+at points $Q_0,R_0$ of the rays. Equality holds iff $Q,R$ lie on $P_1P_2$ in the order $P_1,Q,R,P_2$, that is iff $(Q,R)=(Q_0,R_0)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\coordinate (O) at (0,0); \coordinate (X) at (4.6,0); \coordinate (Y) at (2.957,3.524);
+\coordinate (P) at (2.819,1.026); \coordinate (P1) at (2.819,-1.026); \coordinate (P2) at (0.521,2.954);
+\coordinate (Q) at (2.227,0); \coordinate (R) at (1.319,1.572);
+\draw[thick] (X)--(O)--(Y);
+\draw[gray,dashed] (P)--(P1) (P)--(P2) (O)--(P1) (O)--(P2);
+\draw[NavyBlue,thick] (P1)--(P2);
+\draw[BrickRed,thick] (P)--(Q)--(R)--cycle;
+\foreach \Z in {P,P1,P2,Q,R} \fill (\Z) circle (1.5pt);
+\node[below left] at (O){$O$}; \node[right] at (X){$X$}; \node[above right] at (Y){$Y$};
+\node[right] at (P){$P$}; \node[right] at (P1){$P_1$}; \node[left] at (P2){$P_2$};
+\node[below] at (Q){$Q_0$}; \node[above left] at (R){$R_0$};
+\end{tikzpicture}
+
+\small The perimeter of $PQR$ equals the broken line $P_1QRP_2$; it is least when that line is straight.
+\end{center}
+
+\textbf{Variations.} With $\theta\ge90^\circ$ the segment $P_1P_2$ no longer meets both rays, and the bound becomes $2d$, approached as $Q,R\to O$ but
+not attained (the argument of \aref{c3inscribed-18}). Taking $P=D$ on side $BC$ and the angle at $A$ gives the inner step of Fagnano's theorem,
+$DE+EF+FD\ge2AD\sin A$.
+\end{testbed}
+
+\arch{c3inscribed-02}\level{$\star\star$} A rectangle has sides $p$ and $q$. A quadrilateral $KLMN$ has one vertex on each side of the rectangle, in
+order. Prove that its perimeter is at least $2\sqrt{p^2+q^2}$, and describe all quadrilaterals for which equality holds.
+
+\arch{c3inscribed-03}\level{$\star$} Prove that $\sqrt{x^2+1}+\sqrt{(x-3)^2+4}\ge3\sqrt2$ for every real $x$, and find when equality holds.
+
+\begin{pattern}{Pedal triangles: trade sides for vertex distances}{c3inscribed-pedal}
+\Signal Feet of perpendiculars from a point $P$ to the sides (the contact triangle is the pedal triangle of $I$, the medial triangle that of $O$,
+the orthic triangle that of $H$).
+\Move Replace each pedal side by $EF=PA\sin A=\frac{a\cdot PA}{2R}$, or, when the distances to the sides are wanted, by
+$EF^2=p_b^2+p_c^2+2p_bp_c\cos A$. Then apply the inequality that controls the resulting function of $P$ (Lagrange's lemma for sums of squares,
+Jensen for angles, the Erd\H{o}s--Mordell lemma for distances).
+\Why $E$ and $F$ lie on the circle with diameter $AP$, so the pedal triangle is built from three chords whose lengths are explicit; every pedal
+question becomes a question about $PA,PB,PC$ or about $p_a,p_b,p_c$.
+\Breaks when $P$ is outside the triangle and the angle $\angle EPF$ is $A$ rather than $180^\circ-A$; the first formula survives, the
+second changes sign in the cross term.
+\end{pattern}
+
+\begin{testbed}{The pedal triangle with least sum of squares}{c3inscribed-04}
+For a point $P$ with pedal triangle $DEF$ prove
+\[ EF^2+FD^2+DE^2\ \ge\ \frac{12\Delta^2}{a^2+b^2+c^2}, \]
+with equality iff $P$ is the point $K$ with barycentric coordinates $(a^2:b^2:c^2)$, the symmedian (Lemoine) point.\index{symmedian point}
+\tcblower
+\textbf{Signal spotted.} A symmetric function of the sides of a pedal triangle: translate to $PA,PB,PC$.
+
+\textbf{Equality case.} Not the centroid, as one might guess: the weights produced by the translation decide the centre.
+
+\textbf{The move.} $EF^2=\frac{a^2PA^2}{4R^2}$, so $\sum EF^2=\frac1{4R^2}\big(a^2PA^2+b^2PB^2+c^2PC^2\big)$. Apply Theorem~\ref{thm:c3-lagrange} with
+$\lambda=\frac{(a^2,b^2,c^2)}{W}$, $W=a^2+b^2+c^2$, whose centre is $K$:
+\[ \sum a^2PA^2=W\Big(PK^2+\frac{b^2c^2\cdot a^2+c^2a^2\cdot b^2+a^2b^2\cdot c^2}{W^2}\Big)=W\,PK^2+\frac{3a^2b^2c^2}{W}. \]
+With $abc=4R\Delta$ this gives $\sum EF^2=\frac{W\,PK^2}{4R^2}+\frac{12\Delta^2}{W}$.
+
+\textbf{Check.} The bound is attained iff $PK=0$. The weights are positive, so $K$ lies inside the triangle; in an equilateral triangle $K=G$ and
+the minimiser is the medial triangle.
+
+\textbf{Variations.} The perimeter $\sum PA\sin A=\frac1{2R}\sum a\,PA$ is a weighted Fermat problem instead (Exercise~\exref{e3-37}); the area is
+Euler's $\frac{|R^2-OP^2|}{4R^2}\Delta$, maximal at $O$. One translation, three different optimal points.
+\end{testbed}
+
+\arch{c3inscribed-05}\level{$\star\star$} The incircle touches $BC,CA,AB$ at $D,E,F$. Prove that $EF=2r\cos\frac A2$, and deduce
+$DE+EF+FD\le3\sqrt3\,r\le s$.
+
+\arch{c3inscribed-06}\level{$\star\star$} $P$ is inside triangle $ABC$ with distances $p_a,p_b,p_c$ to the sides and pedal triangle $DEF$. Prove
+$EF\ge(p_b+p_c)\cos\frac A2$, and deduce
+\[ PA\ \ge\ \frac{p_b+p_c}{2\sin\frac A2}. \]
+
+\begin{pattern}{Ceva supplies the constraint for AM--GM}{c3inscribed-ceva}
+\Signal Points on the sides given by ratios, an area to bound, and a concurrency condition (cevians through one point, through $I$, $H$, the
+Gergonne or Nagel point).
+\Move Write $u=\frac{BD}{BC}$, $v=\frac{CE}{CA}$, $w=\frac{AF}{AB}$ and $\frac{[DEF]}\Delta=uvw+(1-u)(1-v)(1-w)$ (Exercise~\exref{e3-35}). Translate
+concurrency by Ceva: $uvw=(1-u)(1-v)(1-w)$. Then bound $uvw$ by AM--GM on the three factors $u(1-u)\le\frac14$.
+\Why Ceva makes the two terms of the area formula equal, so the area is $2uvw$, and the product $\big(uvw\big)^2=\prod u(1-u)$ splits into three
+independent factors, each bounded by its midpoint value.
+\Breaks without concurrency the two terms are unequal and the bound $\frac14$ fails (corners can be tiny and $[DEF]$ close to $\Delta$); then use
+the ratios directly (\aref{c3inscribed-10}) or Pattern~\ref{pat:c3inscribed-ends}.
+\end{pattern}
+
+\begin{testbed}{Cevian triangles are at most a quarter}{c3inscribed-07}
+The cevians $AD,BE,CF$ of triangle $ABC$ pass through a common point $P$ inside it. Prove that $[DEF]\le\frac14\Delta$, with equality iff $P$ is
+the centroid.
+\tcblower
+\textbf{Signal spotted.} Inscribed triangle, an area, and concurrency: Ceva.
+
+\textbf{Equality case.} The medial triangle ($P=G$) has area $\frac14\Delta$, so the extremal configuration is $u=v=w=\frac12$.
+
+\textbf{The move.} Ceva's theorem gives $\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB}=1$, i.e.\ $uvw=(1-u)(1-v)(1-w)$. The area formula becomes
+$\frac{[DEF]}\Delta=2uvw$, and
+\[ (uvw)^2=uvw\cdot(1-u)(1-v)(1-w)=u(1-u)\cdot v(1-v)\cdot w(1-w)\le\Big(\frac14\Big)^3, \]
+so $uvw\le\frac18$ and $[DEF]\le\frac14\Delta$.
+
+\textbf{Check.} Equality forces $u=v=w=\frac12$: $D,E,F$ are midpoints and $P=G$.
+
+\textbf{Variations.} Every named centre gives a corollary: for the orthocentre of an acute triangle it is Exercise~\exref{e3-36}; for $I$ it is
+\aref{c3inscribed-09}; for the Nagel point \aref{c3inscribed-16}. The concurrency is what is used: for $u=v=w$ not $\frac12$ the cevians are not
+concurrent and indeed $[DEF]>\frac14\Delta$ (Exercise~\exref{e3-08}).
+\end{testbed}
+
+\arch{c3inscribed-08}\level{$\star$} Show that equality holds in the inequality $[DEF]^2\Delta\ge4[AFE][BDF][CED]$ of Exercise~\exref{e3-35} iff
+$AD,BE,CF$ are concurrent.
+
+\arch{c3inscribed-09}\level{$\star\star$} The internal bisectors of triangle $ABC$ meet the opposite sides at $D,E,F$. Prove
+$[DEF]=\dfrac{2abc}{(a+b)(b+c)(c+a)}\,\Delta\le\dfrac\Delta4$.
+
+\arch{c3inscribed-10}\level{$\star$} With the notation of the section, suppose $u+v+w=1$. Prove that $[DEF]\le\frac13\Delta$ and find when equality
+holds. (Compare Exercise~\exref{e3-34}.)
+
+\begin{pattern}{Affine or convex in each position: push to the ends}{c3inscribed-ends}
+\Signal An area or a squared length of an inscribed figure, with each point allowed to move in a given interval of its side (or $P$ allowed to
+move in a region).
+\Move Check how the target depends on \emph{one} position with the others fixed. If it is affine (areas) or convex (squared lengths, sums of
+distances), its maximum over an interval, and for areas also its minimum, is at an end. Reduce to the finitely many corner configurations, then
+compare their values.
+\Why An affine function of one variable is monotone, and a convex one lies below its chord; repeating this coordinate by coordinate moves an
+optimal configuration to a vertex of the box without changing the optimal value.
+\Breaks for the minimum of a convex target, which is usually inside (\aref{c3inscribed-17}); and the corners may be degenerate triangles, so
+the maximum need not be attained by a genuine triangle (\aref{c3inscribed-13}).
+\end{pattern}
+
+\begin{testbed}{Points in the middle thirds}{c3inscribed-11}
+Each of $D,E,F$ lies in the middle third of its side ($u,v,w\in[\frac13,\frac23]$). Prove $\frac29\Delta\le[DEF]\le\frac13\Delta$ and find all equality
+cases.
+\tcblower
+\textbf{Signal spotted.} An area with each point confined to an interval: the area $f=1-(u+v+w)+(uv+vw+wu)$ is affine in each of $u,v,w$.
+
+\textbf{Equality case.} By the pattern, both extremes occur at corners of the cube $[\frac13,\frac23]^3$. There $f(\frac13,\frac13,\frac13)=f(\frac23,\frac23,\frac23)=\frac13$
+and $f=\frac29$ at the six other corners. The proof must also find the non-corner equality cases, since an affine function can be constant along
+an edge.
+
+\textbf{The move.} Write $u=\frac{1+p}3$, $v=\frac{1+q}3$, $w=\frac{1+r}3$ with $p,q,r\in[0,1]$. Expanding,
+\[ f-\frac29=\frac{(1-p)(1-q)(1-r)+pqr}{9},\qquad \frac13-f=\frac{p(1-q)+q(1-r)+r(1-p)}{9}. \]
+Both numerators are sums of non-negative terms.
+
+\textbf{Check.} $f=\frac29$ iff $(1-p)(1-q)(1-r)=0=pqr$: one point is at the $\frac23$ mark and another at the $\frac13$ mark of its side, the third
+anywhere in its middle third. $f=\frac13$ iff $p(1-q)=q(1-r)=r(1-p)=0$, which forces $p=q=r\in\{0,1\}$.
+
+\textbf{Variations.} The same substitution works for any interval $[\alpha,1-\alpha]$ (\aref{c3inscribed-12}). For a squared length instead of an
+area the dependence is convex, and only the maximum goes to the corners (\aref{c3inscribed-13}).
+\end{testbed}
+
+\arch{c3inscribed-12}\level{$\star\star$} Let $0\le\alpha<\frac12$ and $u,v,w\in[\alpha,1-\alpha]$. Prove
+$\alpha(1-\alpha)\,\Delta\le[DEF]\le(1-3\alpha+3\alpha^2)\,\Delta$, and check that the two bounds meet as $\alpha\to\frac12$.
+
+\arch{c3inscribed-13}\level{$\star\star\star$} The points $D,E,F$ lie on the closed sides $BC,CA,AB$. Prove that
+\[ DE^2+EF^2+FD^2\ \le\ \max\big(a^2+b^2+c^2,\ 2a^2,\ 2b^2,\ 2c^2\big), \]
+and find all configurations attaining the maximum. When is the maximum attained by a non-degenerate triangle?
+
+\subsubsection*{Pattern drill}
+
+\arch{c3inscribed-14}\level{$\star$} In an equilateral triangle of side $1$, prove that every inscribed triangle has perimeter at least $\frac32$,
+and find when equality holds.
+
+\arch{c3inscribed-15}\level{$\star\star$} For $P$ in the closed triangle $ABC$, let $D,E,F$ be the feet of the perpendiculars from $P$ to the
+lines $BC,CA,AB$. Prove that $DE+EF+FD\le2\max(h_a,h_b,h_c)$, with equality iff $P$ is a vertex from which the altitude is longest.
+
+\arch{c3inscribed-16}\level{$\star\star$} The excircles touch $BC,CA,AB$ at $D,E,F$ (the excircle opposite $A$ touches $BC$, and so on). Prove that
+$[DEF]=\frac{r}{2R}\Delta\le\frac14\Delta$, the same area as the contact triangle (Example~\ref{ex:c3-contact}).
+
+\arch{c3inscribed-17}\level{$\star\star$} Points divide the sides in the same ratio: $u=v=w=t\in[0,1]$. Prove
+\[ DE^2+EF^2+FD^2=(1-3t+3t^2)(a^2+b^2+c^2)\ \ge\ \tfrac14\,(a^2+b^2+c^2), \]
+and find when equality holds.
+
+\arch{c3inscribed-18}\level{$\star\star\star$} In a triangle with $A>90^\circ$, is the orthic triangle the inscribed triangle of least perimeter?
+Find the infimum of the perimeter of $DEF$ over all $D,E,F$ in the interiors of the sides $BC,CA,AB$, and decide whether it is attained.

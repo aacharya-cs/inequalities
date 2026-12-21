@@ -1,1 +1,116 @@
-% Archetypes for section c1-jensen (solutions): to be written
+% Archetypes for section c1-jensen (solutions)
+\subsection*{Archetypes of Section~\ref{sec:jensen}: Convex and Concave Functions; Jensen's Inequality}
+
+\asol{c1jensen-02} Write $f(x)=\frac{1+x}{1-x}=-1+\frac{2}{1-x}$; then $f''(x)=\frac{4}{(1-x)^3}>0$ on $(0,1)$, which contains every
+$x_i$. Jensen gives $\sum f(x_i)\ge nf\big(\frac1n\big)=n\cdot\frac{(n+1)/n}{(n-1)/n}=\frac{n(n+1)}{n-1}$. Equality iff all $x_i=\frac1n$.
+\Lesson{Before differentiating, split the term into a constant plus a standard convex piece; the sign of $f''$ is then visible at a glance (Pattern~\ref{pat:c1jensen-separate}).}
+
+\asol{c1jensen-03} A product of identical factors: take logarithms. Let $f(x)=\ln\big(x+\frac1x\big)=\ln(1+x^2)-\ln x$. Then
+\[ f''(x)=\frac{2(1-x^2)}{(1+x^2)^2}+\frac1{x^2}>0\qquad(0<x<1), \]
+since both terms are positive there. Jensen gives $\sum f(a)\ge3f\big(\frac13\big)=3\ln\frac{10}3$, i.e.\ the product is at least
+$\big(\frac{10}3\big)^3=\frac{1000}{27}$. Equality iff $a=b=c=\frac13$. (On all of $x>0$, $f''>0$ only for $x^2<2+\sqrt5$; with
+$a+b+c=3$ the reach $(0,3)$ crosses that point, but then the weaker bound $8$ follows from $x+\frac1x\ge2$ termwise.)
+\Lesson{A product of identical positive factors under a linear constraint is a Jensen problem for $\ln$ of the factor; split the logarithm into simple pieces before taking $f''$.}
+
+\asol{c1jensen-05} The coefficients $1,2,3$ of the sum are those of the constraint, so use the weights $\frac16,\frac26,\frac36$:
+the weighted mean of $x,y,z$ is $\frac{x+2y+3z}6=1$. For the convex $f(t)=\frac1{1+t}$,
+\[ \tfrac16f(x)+\tfrac26f(y)+\tfrac36f(z)\ \ge\ f(1)=\tfrac12, \]
+and multiplying by $6$ gives the claim. Equality iff $x=y=z=1$.
+\Lesson{Coefficients in the sum that copy the coefficients of the linear constraint are Jensen weights in disguise (Pattern~\ref{pat:c1jensen-weights}).}
+
+\asol{c1jensen-06} The weights $a,b,c$ are positive with sum $1$. Let $g(t)=(1-t)^{-k}$, so $g''(t)=k(k+1)(1-t)^{-k-2}>0$ on $(0,1)$
+and $g$ is increasing. Since $b+c=1-a$, weighted Jensen at the points $a,b,c$ gives
+\[ \sum a\,g(a)\ \ge\ g\big(a\cdot a+b\cdot b+c\cdot c\big)=\big(1-(a^2+b^2+c^2)\big)^{-k}. \]
+The weighted mean $a^2+b^2+c^2$ is not fixed, but it is at least $\frac13$ (QM--AM), and $g$ is increasing, so the right side is at
+least $(1-\frac13)^{-k}=(\frac32)^k$. Equality needs $a=b=c$ (strict convexity with positive weights), and $a=b=c=\frac13$
+gives equality.
+\Lesson{When the variables sum to $1$ they can serve as weights; the price is a second inequality for the weighted mean, whose direction is fixed by the monotonicity of $g$.}
+
+\asol{c1jensen-07} Both sides are homogeneous of degree $2$; normalise $a+b+c=1$ and use the weights $a,b,c$ with the concave,
+increasing $g(t)=\sqrt t$ at the points $a^2+\lambda bc$, etc.:
+\[ \sum a\sqrt{a^2+\lambda bc}=\sum a\,g(a^2+\lambda bc)\ \le\ g\Big(\sum a(a^2+\lambda bc)\Big)=\sqrt{a^3+b^3+c^3+3\lambda abc}. \]
+As $g$ is increasing it suffices that $9\big(\sum a^3+3\lambda abc\big)\le(1+\lambda)(a+b+c)^3$. With
+$(a+b+c)^3=\sum a^3+3\sym a^2b+6abc$ this is
+\[ (\lambda-8)\sum a^3+3(1+\lambda)\sym a^2b-(21\lambda-6)\,abc\ \ge\ 0. \]
+By AM--GM, $\sum a^3\ge3abc$ and $\sym a^2b\ge6abc$; as $\lambda-8\ge0$, the left side is at least
+$\big(3(\lambda-8)+18(1+\lambda)-21\lambda+6\big)abc=0$. Equality needs equality in $\sym a^2b\ge6abc$, so $a=b=c$; and $a=b=c$
+gives equality. \emph{Failure for $\lambda<8$:} at $(1,\varepsilon,\varepsilon)$ the left side tends to $1$ and the right side to
+$\sqrt{(1+\lambda)/9}<1$. The same weights with the convex $t^{-1/2}$ give the reciprocal family
+$\sum\frac a{\sqrt{a^2+\lambda bc}}\ge\frac3{\sqrt{1+\lambda}}$ from the same polynomial inequality.
+\Lesson{Weighted Jensen with the variables as weights turns a radical sum into a polynomial inequality; the parameter range is exactly the range in which that polynomial inequality survives, and the convex and concave twins share it.}
+
+\asol{c1jensen-09} $\csc x=\frac1{\sin x}$ has $(\csc x)''=\csc x\,(\csc^2x+\cot^2x)>0$ on $(0,\pi)$, so Jensen gives
+$\sum\csc A\ge3\csc\frac\pi3=3\cdot\frac2{\sqrt3}=2\sqrt3$. Equality iff the triangle is equilateral.
+\Lesson{A function that blows up at both ends of $(0,\pi)$ is usually convex there, so Jensen bounds its sum over the angles from below (Pattern~\ref{pat:c1jensen-angles}).}
+
+\asol{c1jensen-10} By Theorem~\ref{thm:trigsub}, $x=\tan\frac A2$, $y=\tan\frac B2$, $z=\tan\frac C2$ for a triangle $ABC$. Then
+$\sqrt{1+\frac1{x^2}}=\sqrt{1+\cot^2\frac A2}=\csc\frac A2$. The half-angles lie in $(0,\frac\pi2)$ with sum $\frac\pi2$, and $\csc$ is
+convex there (\aref{c1jensen-09}), so the sum is at least $3\csc\frac\pi6=6$. Equality iff $A=B=C$, i.e.\ $x=y=z=\frac1{\sqrt3}$.
+\Lesson{A constraint such as $xy+yz+zx=1$ is a linear constraint on angles in disguise; substitute first, then test convexity in the angle.}
+
+\asol{c1jensen-11} In an acute triangle all angles lie in $(0,\frac\pi2)$, where $\sec x$ has $(\sec x)''=\sec x\,(\tan^2x+\sec^2x)>0$.
+Jensen gives $\sum\sec A\ge3\sec\frac\pi3=6$, with equality iff the triangle is equilateral. For $(A,B,C)=(\frac\pi8,\frac\pi8,\frac{3\pi}4)$,
+\[ \frac{2}{\cos\frac\pi8}-\sqrt2\approx2.165-1.414<6. \]
+In fact no bound survives: as $C\to\frac\pi2^+$ the term $\sec C\to-\infty$.
+\Lesson{The hypothesis ``acute'' in a triangle inequality is often exactly the statement that the angles stay in the interval where the function is convex.}
+
+\asol{c1jensen-13} $f(x)=\frac1{1+x^2}$ has $f''(x)=\frac{6x^2-2}{(1+x^2)^3}$, which is non-negative for $x\ge\frac1{\sqrt3}$. As
+$\big(\frac35\big)^2=\frac9{25}>\frac13$, the lower bound puts every variable in the convex region (the reach is
+$[\frac35,\frac95]$). Jensen gives $\sum f(a)\ge3f(1)=\frac32$, with equality iff $a=b=c=1$. With the bound $\frac12$ instead of
+$\frac35$ Jensen no longer applies, although the inequality stays true.
+\Lesson{A lower bound in the hypotheses is often there to keep the variables inside the convex region; compare it with the inflection point first (Pattern~\ref{pat:c1jensen-reach}).}
+
+\asol{c1jensen-14} Take logarithms: $f(x)=\ln(1+x^2)$ has $f''(x)=\frac{2(1-x^2)}{(1+x^2)^2}$, positive on $(0,1)$, which is the reach
+of each variable. Jensen gives $\sum f(a)\ge3\ln\frac{10}9$, so the product is at least $\big(\frac{10}9\big)^3=\frac{1000}{729}$.
+Equality iff $a=b=c=\frac13$. With $a+b+c=3$ the mean $1$ is the inflection point and Jensen is lost on both sides.
+\Lesson{An inflection point just outside the reachable interval is harmless; locate it before abandoning Jensen.}
+
+\asol{c1jensen-15} The inequality is homogeneous of degree $k-1$; normalise $a+b+c=3$, so $b+c-a=3-2a$. The triangle inequality
+$a<b+c$ says $a<\frac32$: the reach is $(0,\frac32)$, where $3-2x>0$. On it, $f(x)=x^k\cdot\frac1{3-2x}$ is a product of two
+positive, increasing, convex functions $u=x^k$ ($k\ge1$) and $v=\frac{1}{3-2x}$, so
+\[ f''=u''v+2u'v'+uv''>0. \]
+Jensen gives $\sum f(a)\ge3f(1)=3$, and undoing the normalisation multiplies by $\big(\frac{a+b+c}3\big)^{k-1}$. Equality iff $a=b=c$.
+Without the triangle condition a denominator can vanish: the condition \emph{is} the reach.
+\Lesson{A product of positive, increasing, convex functions is convex; with a triangle hypothesis the reach of each side is $(0,\frac s2)$.}
+
+\asol{c1jensen-17} By Theorem~\ref{thm:trigsub}, $x=\tan\frac A2$, etc., for a triangle $ABC$. Then
+$\sin A=\frac{2x}{1+x^2}$, $\cos A=\frac{1-x^2}{1+x^2}$, so
+\[ \frac{x(1-x^2)}{(1+x^2)^2}=\frac12\sin A\cos A=\frac14\sin2A, \]
+and the claim is $\sum\sin2A\le\frac{3\sqrt3}2$, which is \aref{c1jensen-16}. Equality iff $A=B=C$, i.e.\ $x=y=z=\frac1{\sqrt3}$.
+Note that a term is negative when $x>1$ (an obtuse angle); in the variable $x$ no convexity argument is in sight.
+\Lesson{When a disguised problem is hard in its own variables, translate it to angles first; the partial-Jensen scheme then applies to the angle function.}
+
+\asol{c1jensen-18} \textit{Signal:} a product of identical factors under a linear constraint, so the reflex is Jensen for
+$g(x)=\ln\frac{1-x^2}{x}$. But
+\[ g''(x)=\frac{1-4x^2-x^4}{x^2(1-x^2)^2}, \]
+which is negative for $x>\sqrt{\sqrt5-2}\approx0.486$, a region two of the variables can enter: Jensen is not justified. For two
+variables its conclusion is even false: if $x+y=1$, then $1-x=y$ and $1-y=x$, so
+\[ \Big(\frac1x-x\Big)\Big(\frac1y-y\Big)=\frac{(1-x)(1+x)(1-y)(1+y)}{xy}=(1+x)(1+y)=2+xy\ \le\ \frac94, \]
+with equality only at $x=y=\frac12$: the inequality is reversed. \textit{The proof for three variables} factors instead of logging.
+Here $\frac1x-x=\frac{(y+z)(1+x)}{x}$ and $1+x=(x+y)+(x+z)\ge2\sqrt{(x+y)(x+z)}$, so
+\[ \prod\Big(\frac1x-x\Big)\ \ge\ \frac{8\big((x+y)(y+z)(z+x)\big)^2}{xyz}. \]
+With $p=1$, $(x+y)(y+z)(z+x)=q-r\ge\frac89q$ (from $q\ge9r$) and $q^2\ge3r$, so the right side is at least
+$8\cdot\frac{64}{81}\cdot\frac{q^2}{r}\ge8\cdot\frac{64}{27}=\big(\frac83\big)^3$. Equality iff $x=y=z=\frac13$.
+\Lesson{Logging a product is legal only after $f''$ has been checked on the whole reach; when it fails, the number of variables can even reverse the inequality, so factor and use AM--GM or $pqr$ instead.}
+
+\asol{c1jensen-19} \textit{Signal:} after normalising $a+b+c=1$ the sum is $\sum f(a)$ with $f(x)=\sqrt{\frac{x}{1-x}}$. \textit{The
+tempting route} gives $\sum f(a)\ge3f(\frac13)=\frac3{\sqrt2}\approx2.121$. It is false: at $(a,b,c)=(1,1,\frac1{100})$ the sum is
+$2\sqrt{\frac{100}{101}}+\sqrt{\frac1{200}}\approx2.061$. The reason is
+\[ f''(x)=\frac{(4x-1)\,f(x)}{4x^2(1-x)^2}, \]
+so $f$ is concave on $(0,\frac14)$, a region that two variables can enter. \textit{The proof:} by AM--GM,
+$\sqrt{a(b+c)}\le\frac{a+b+c}2$, so
+\[ \sqrt{\frac a{b+c}}=\frac{a}{\sqrt{a(b+c)}}\ge\frac{2a}{a+b+c}, \]
+and summing gives $\ge2$. Equality would need $a=b+c$, $b=c+a$ and $c=a+b$, whose sum gives $a+b+c=0$; so the inequality is strict.
+At $(1,1,\varepsilon)$ the sum tends to $2$ as $\varepsilon\to0$, so $2$ is best (Pattern~\ref{pat:c2intro-limit}).
+\Lesson{Before trusting the value at the centre, test the boundary: if it is smaller, Jensen must fail somewhere, and the extremum is a limit at the edge.}
+
+\asol{c1jensen-20} \textit{Signal:} one function, a linear constraint. $f(x)=x^x=e^{x\ln x}$ has
+$f''(x)=x^x\big((1+\ln x)^2+\frac1x\big)>0$, so $\sum a^a\ge3\cdot1^1=3$. Equality iff $a=b=c=1$. (Compare \exref{e1-27},
+the product $a^ab^bc^c\ge1$, where the logarithm leads to the convex $x\ln x$.)
+\Lesson{An unfamiliar function under a linear constraint still needs only a second derivative: write it as $e^{\phi(x)}$, for which $f''=e^\phi(\phi'^2+\phi'')$.}
+
+\asol{c1jensen-21} \textit{Signal:} terms $a\ln\frac{a}{\beta}$ with $\beta=\frac{b+c}2$, and the $\beta$'s have the same sum as the
+$a$'s. This is the log-sum inequality (\aref{c1jensen-04}) with $b_1=\frac{b+c}2$, $b_2=\frac{c+a}2$, $b_3=\frac{a+b}2$, so
+$A=B=a+b+c$ and the sum is at least $A\ln\frac AB=0$. Equality iff $\frac{2a}{b+c}=\frac{2b}{c+a}=\frac{2c}{a+b}=t$; adding
+$2a=t(b+c)$ and its cyclic versions gives $t=1$, then $2a=b+c$ and $2b=c+a$ give $a=b$, and so $a=b=c$.
+\Lesson{If the denominators inside a logarithm sum to the same total as the numerators, the log-sum inequality gives $0$ at once (Pattern~\ref{pat:c1jensen-weights}).}

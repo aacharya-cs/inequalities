@@ -1,1 +1,111 @@
-% Archetypes for section c3-beyond (solutions): to be written
+% Archetypes for section c3-beyond (solutions). Checks: verify/arch/c3-beyond_checks.py
+\subsection*{Archetypes of Section~\ref{sec:c3-beyond}: Beyond the Triangle}
+
+\asol{c3beyond-02} The eight vertices form four pairs of opposite vertices, joined by the four space diagonals of length $\sqrt3$. For each pair
+$PX+PY\ge XY=\sqrt3$, so the sum is at least $4\sqrt3$. Equality needs $P$ on all four diagonals, whose only common point is the centre; there
+every distance is $\frac{\sqrt3}2$ and the sum is $4\sqrt3$.
+\Lesson{Pattern~\ref{pat:c3beyond-pair} works in space exactly when the pairing segments are concurrent; central symmetry guarantees it.}
+
+\asol{c3beyond-03} The four roots are the distances from $P=(x,y)$ to $A=(0,0)$, $B=(5,0)$, $C=(6,8)$, $D=(0,12)$. The diagonals $AC$ and $BD$ of
+the convex quadrilateral $ABCD$ have lengths $10$ and $13$ and cross at $X=(\frac{45}{14},\frac{30}{7})$ (it is the point $\frac{15}{28}C$ of $AC$ and
+the point $B+\frac5{14}(D-B)$ of $BD$). By the triangle inequality $PA+PC\ge10$ and $PB+PD\ge13$, so the expression is at least $23$, with equality
+iff $P$ lies on both diagonals, i.e.\ $(x,y)=(\frac{45}{14},\frac{30}{7})$.
+\Lesson{Square roots of quadratics are distances to named points; when the points form a convex quadrilateral, the minimum of the sum is the
+sum of the diagonals, at their intersection.}
+
+\asol{c3beyond-05} In the convex quadrilateral $ABCD$ the diagonals $AC,BD$ cross, so by Pattern~\ref{pat:c3beyond-uncross},
+$AB+CD<AC+BD$. Adding the hypothesis $AB+BD\le AC+CD$ gives $2AB+BD+CD<2AC+BD+CD$, i.e.\ $AB<AC$.
+\Lesson{A hypothesis that mixes sides and diagonals of a convex quadrilateral is usually one half of a pair; the other half is the
+uncrossing inequality, and adding them cancels the unwanted terms.}
+
+\asol{c3beyond-06} Take a shortest closed path, which exists because there are finitely many. Two adjacent edges share an endpoint and, with no
+three points collinear, cannot cross. Suppose two non-adjacent edges $AB$ and $CD$ cross at $X$, the path running
+$A\to B\to\dots\to C\to D\to\dots\to A$. Replace these edges by $AC$ and $BD$ and traverse the part from $B$ to $C$ backwards: the result
+$A\to C\to\dots\to B\to D\to\dots\to A$ is again one closed path through all the points, and
+\[ AC+BD<(AX+XC)+(BX+XD)=AB+CD, \]
+so it is shorter, a contradiction. Hence the shortest path does not cross itself.
+\Lesson{When uncrossing a cycle, of the two reconnections only one keeps the cycle in one piece; the triangle inequality at the crossing
+point shortens both, so the argument always goes through.}
+
+\asol{c3beyond-08} Cut the cube into eight closed cubes of side $\frac12$. Two of the nine points lie in the same small cube, and two points of a
+cube of side $\frac12$ are at most its space diagonal $\frac{\sqrt3}2$ apart. (The bound is sharp: the eight vertices and the centre have all
+mutual distances at least $\frac{\sqrt3}2$.)
+\Lesson{Pigeonhole in space uses the same cover, cubes for squares; the piece diameter is the space diagonal.}
+
+\asol{c3beyond-09} Cut the square into four closed squares of side $\frac12$. Some small square contains at least $\lceil\frac94\rceil=3$ of the points,
+which form a genuine triangle since no three are collinear. By \exref{e3-54} a triangle in a unit square has area at most $\frac12$; scaling by
+$\frac12$ multiplies areas by $\frac14$, so a triangle in a square of side $\frac12$ has area at most $\frac18$.
+\Lesson{For ``three points'' statements the count is $N>2k$ for $k$ pieces, and the piece property is the extremal problem one level down
+(here \exref{e3-54}), not a diameter.}
+
+\asol{c3beyond-10} Cut the square into $25$ closed squares of side $\frac15$. Since $51>2\cdot25$, some small square contains three of the points.
+That square lies in its circumscribed disc, of radius $\frac{\sqrt2}{10}\approx0.1414$, which is less than $\frac17\approx0.1429$; so the three points
+lie in the concentric disc of radius $\frac17$.
+\Lesson{When the target shape is a disc, cover by pieces that fit in that disc; squares are convenient, and the numbers are chosen so that
+their circumradius just fits.}
+
+\asol{c3beyond-12} Put $O$ at the origin and $A=(a,0,0)$, $B=(0,b,0)$, $C=(0,0,c)$, so $V=\frac{abc}6$. The cross product
+$\overrightarrow{AB}\times\overrightarrow{AC}=(bc,ca,ab)$ gives $[ABC]=\frac12\sqrt{a^2b^2+b^2c^2+c^2a^2}$ (de Gua's theorem:
+$[ABC]^2=[OAB]^2+[OBC]^2+[OCA]^2$). AM--GM on the three squares gives
+\[ [ABC]\ \ge\ \tfrac12\sqrt{3\,(abc)^{4/3}}=\tfrac{\sqrt3}2\,(abc)^{2/3}=\tfrac{\sqrt3}{2}\,(6V)^{2/3}, \]
+with equality iff $a=b=c$.
+\Lesson{A right corner in space turns every face area and edge into a symmetric function of three edges, and AM--GM with three terms finishes
+(Pattern~\ref{pat:c3beyond-space}).}
+
+\asol{c3beyond-13} The edges satisfy $a+b+c=5$ and $ab+bc+ca=7$, and $V=abc$. So $a,b,c$ are the roots of $t^3-5t^2+7t-V$, i.e.\ the solutions
+of $g(t)=V$ with $g(t)=t^3-5t^2+7t$. Since $g'(t)=(t-1)(3t-7)$, $g$ has a local maximum $g(1)=3$ and a local minimum $g(\frac73)=\frac{49}{27}$. The
+horizontal line at height $V$ meets the graph three times (counted with multiplicity) iff $\frac{49}{27}\le V\le3$. All these roots are
+positive, because $g(t)=t(t^2-5t+7)\le0<V$ for $t\le0$. Hence every box has $\frac{49}{27}\le V\le3$, and both values occur: $V=3$ for the
+$1\times1\times3$ box, $V=\frac{49}{27}$ for the $\frac73\times\frac73\times\frac13$ box. (The cube is impossible: it would need
+$a=\frac53$ and $3a^2=\frac{25}3\ne7$.)
+\Lesson{With two symmetric functions of three edges fixed, the third ranges between its values at the two ``two edges equal'' boxes, which
+are the double roots of the cubic.}
+
+\asol{c3beyond-14} \emph{Signal}: a sum of distances to vertices (Pattern~\ref{pat:c3beyond-pair}). The pairing is valid but not sharp: equality
+would need $P$ on both $AB$ and $CD$, and opposite edges of a tetrahedron are skew (here at distance $\frac1{\sqrt2}$). The true minimum comes
+from projection. Let $O$ be the centre, so $OA=OB=OC=OD=\rho=\frac{\sqrt6}4$, and let $\mathbf u_X=\overrightarrow{OX}/\rho$; these four unit vectors
+add up to $\mathbf 0$ because $O$ is the centroid. Then
+\[ PX\ \ge\ \overrightarrow{PX}\cdot\mathbf u_X=\rho-\overrightarrow{OP}\cdot\mathbf u_X,\qquad\text{so}\qquad \sum PX\ \ge\ 4\rho=\sqrt6. \]
+Equality needs each $\overrightarrow{PX}$ to be a non-negative multiple of $\mathbf u_X$, i.e.\ $P$ on each of the four lines $OX$, whose only common
+point is $O$; and $P=O$ gives equality. The minimum is $\sqrt6\approx2.449>2$, at the centre.
+\Lesson{When the pairing segments do not meet, the pairing bound is not the minimum; project onto unit vectors from the expected minimiser
+instead, which works whenever those vectors sum to zero.}
+
+\asol{c3beyond-15} \emph{Signal}: segments of extremal total length, so uncrossing; but for a \emph{maximum} the swap argument needs the
+reverse inequality, which can fail. Take $A=(-10,0)$, $B=(10,0)$, $C=(0,1)$, $D=(0,\frac12)$ (no three collinear). The three matchings have
+lengths $AB+CD=20.5$ and $AC+BD=AD+BC=\sqrt{101}+\sqrt{100.25}\approx20.06$, so the longest one is $\{AB,CD\}$, and these segments are disjoint.
+So the answer is no.
+
+For points in convex position it is yes. Let $AB$ and $CD$ be two segments of a longest matching, and suppose they do not cross. The four points
+are in convex position, and two disjoint segments joining them in pairs are two opposite sides of the convex quadrilateral they form (two
+adjacent sides would share a vertex, and the diagonals cross). By Pattern~\ref{pat:c3beyond-uncross} the two diagonals of that quadrilateral
+are together longer than $AB+CD$, so swapping to them gives a longer matching, a contradiction.
+\Lesson{An extremal argument proves ``no crossings'' for minima unconditionally, but ``all crossings'' for maxima only when disjoint segments
+are forced to be opposite sides, i.e.\ in convex position.}
+
+\asol{c3beyond-16} \emph{Signal}: an area bounded by lengths in a quadrilateral, so diagonals. $K=\frac12ef\sin\theta\le\frac12\cdot1\cdot1$. Equality iff
+$e=f=1$ and $\theta=90^\circ$, and this does not force a square: the kite with vertices $(-0.3,0)$, $(0,-0.5)$, $(0.7,0)$, $(0,0.5)$ has
+perpendicular diagonals of length $1$, sides $\sqrt{0.34}$ and $\sqrt{0.74}$ (all less than $1$), and area $\frac12$. For triangles the analogue is
+rigid: with sides at most $1$ the smallest angle $A\le60^\circ$ gives $\Delta=\frac12bc\sin A\le\frac{\sqrt3}4$, with equality only for the
+equilateral triangle.
+\Lesson{``The regular figure is the unique optimum'' is a triangle habit; for quadrilaterals list the equality conditions of each step,
+since they may leave a whole family of optimal shapes.}
+
+\asol{c3beyond-17} \emph{Signal}: points in a region and a distance (Pattern~\ref{pat:c3beyond-pigeon}). The three midlines cut the triangle into four
+closed equilateral triangles of side $\frac12$; two of the five points lie in one of them, hence at distance at most $\frac12$. The three
+vertices together with the midpoints of two sides have all mutual distances at least $\frac12$, so $\frac12$ cannot be lowered.
+\Lesson{The sharp configuration (one point per piece, at the piece's extreme points) both proves optimality and suggests the cover.}
+
+\asol{c3beyond-18} \emph{Signal}: a right corner in space and an edge sum (Pattern~\ref{pat:c3beyond-space}). With $OA=a$, $OB=b$, $OC=c$ and
+$g=(abc)^{1/3}$,
+\[ L=a+b+c+\sqrt{a^2+b^2}+\sqrt{b^2+c^2}+\sqrt{c^2+a^2}\ \ge\ 3g+\sqrt2\big(\sqrt{ab}+\sqrt{bc}+\sqrt{ca}\big)\ \ge\ 3g+3\sqrt2\,g, \]
+using $\sqrt{a^2+b^2}\ge\sqrt{2ab}$ and AM--GM twice. So $abc\le\frac{L^3}{27(1+\sqrt2)^3}$ and $V=\frac{abc}6\le\frac{L^3}{162(1+\sqrt2)^3}$. Every
+step is sharp iff $a=b=c$.
+\Lesson{Bound every edge, including the hypotenuses, below by a geometric mean of the three legs; the chain is sharp because all its
+steps share the equality case $a=b=c$.}
+
+\asol{c3beyond-19} \emph{Signal}: distances to an even number of vertices (Pattern~\ref{pat:c3beyond-pair}). Pair opposite vertices:
+$PA+PD\ge AD$, $PB+PE\ge BE$, $PC+PF\ge CF$, and add. Equality needs $P$ on all three main diagonals, so a point giving equality exists iff
+$AD$, $BE$, $CF$ are concurrent, and then it is their common point.
+\Lesson{The pairing bound holds for every convex polygon with an even number of vertices, but it is the minimum only when the paired
+diagonals are concurrent.}

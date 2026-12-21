@@ -1,1 +1,207 @@
-% Archetypes for section c4-prob: to be written
+% Archetypes for section c4-prob (Expectation and Jensen's inequality)
+\subsubsection{Archetypes and meta-strategies}\label{sec:c4prob-arch}
+
+Theorem~\ref{thm:c4-jensenprob} turns every weighted mean into an expectation, and the four patterns below are the four
+ways this pays off. A sum with weights adding to $1$ is an expectation, and Jensen applies to it
+(Pattern~\ref{pat:c4prob-asexp}). The special case $f(x)=x^2$, variance $\ge0$, has its own toolkit: shifting the centre,
+and bounding the variance of a bounded variable (Pattern~\ref{pat:c4prob-var}). Counting how many terms are large is a
+tail bound, which is an expectation of an indicator compared with a function that dominates it
+(Pattern~\ref{pat:c4prob-tail}). Finally, ``some outcome is at least the average'' proves the existence of good
+configurations without constructing them (Pattern~\ref{pat:c4prob-method}). Jensen on part of a range, and the chord as
+the reverse of Jensen, appear in the drill.
+
+\begin{pattern}{A weighted sum is an expectation}{c4prob-asexp}
+\Signal Weights $p_i>0$ with $\sum p_i=1$ (probabilities, normalised masses, $2^{-\ell_i}$), multiplying $f(x_i)$; or a
+logarithm of a weighted product.
+\Move Define $X$ to take the value $x_i$ with probability $p_i$, choosing $x_i$ so that $\mathbb EX$ is known (often
+$x_i=\frac{q_i}{p_i}$, so that $\mathbb EX=\sum q_i$), and apply $\mathbb Ef(X)\ge f(\mathbb EX)$ for convex $f$ (reversed
+for concave $f$).
+\Why Weighted Jensen is Theorem~\ref{thm:c4-jensenprob}; the gain is in the choice of $X$, which makes $\mathbb EX$ a sum
+that telescopes or is given.
+\Breaks when the weights do not sum to $1$ and cannot be normalised without changing the inequality, or when $f$ is
+convex on only part of the range of $X$ (\aref{c4prob-17}).
+\end{pattern}
+
+\begin{testbed}{Entropy is at most $\ln n$}{c4prob-01}
+\level{$\star$} Let $p_1,\dots,p_n>0$ with $\sum p_i=1$. Prove that the entropy $H=\sum_ip_i\ln\frac1{p_i}$ satisfies
+$H\le\ln n$, with equality iff $p_i=\frac1n$ for all $i$.
+\tcblower
+\emph{Signal spotted.} A sum $\sum p_i\,g_i$ with probability weights: an expectation. The logarithm is concave.
+
+\emph{Equality case.} By symmetry the extreme should be the uniform distribution, where $H=\ln n$ exactly; Jensen is tight
+only when the random variable is constant.
+
+\emph{The move.} Choose an index $I$ with $\mathbb P(I=i)=p_i$ and let $X=\frac1{p_I}$. Then $\mathbb EX=\sum p_i\cdot\frac1{p_i}=n$,
+and $H=\mathbb E\ln X$. By Theorem~\ref{thm:c4-jensenprob} for the concave $\ln$,
+\[H=\mathbb E\ln X\le\ln\mathbb EX=\ln n.\]
+
+\emph{Check.} Equality iff $X$ is constant, i.e.\ all $\frac1{p_i}$ are equal, i.e.\ $p_i=\frac1n$; then $H=n\cdot\frac1n\ln n$.
+
+\emph{Variations.} With $X=\frac{q_I}{p_I}$ for a second distribution $q$, the same move gives Gibbs' inequality
+(\aref{c4prob-02}). With $X=p_I$ instead, $\mathbb EX=\sum p_i^2$ is the collision probability of
+Example~\ref{ex:c4-collision}, and the move compares entropy with it (\aref{c4prob-03}). If some $p_i=0$, the terms with
+$p_i=0$ are taken as $0$ and $n$ is replaced by the number of non-zero $p_i$.
+\end{testbed}
+
+\arch{c4prob-02}\level{$\star\star$} (Gibbs' inequality) Let $p_1,\dots,p_n>0$ and $q_1,\dots,q_n>0$ with
+$\sum p_i=\sum q_i=1$. Prove $\sum_ip_i\ln\frac{p_i}{q_i}\ge0$, with equality iff $p_i=q_i$ for all $i$.
+
+\arch{c4prob-03}\level{$\star\star$} Let $p_1,\dots,p_n>0$ with $\sum p_i=1$. Prove
+$\sum_ip_i\ln\frac1{p_i}\ge-\ln\sum_ip_i^2$, and find when equality holds.
+
+\arch{c4prob-04}\level{$\star\star\star$} Positive integers $\ell_1,\dots,\ell_n$ satisfy $\sum_i2^{-\ell_i}\le1$ (this holds,
+for example, for the word lengths of a binary prefix code). Prove that for every probability vector $p_1,\dots,p_n>0$,
+\[\sum_ip_i\ell_i\ \ge\ \sum_ip_i\log_2\frac1{p_i},\]
+with equality iff $p_i=2^{-\ell_i}$ for every $i$.
+
+\begin{pattern}{Variance is non-negative, and small for bounded variables}{c4prob-var}
+\Signal $n\sum x_i^2-(\sum x_i)^2$, $\sum_{i<j}(x_i-x_j)^2$, or given values of $\sum x_i$ and $\sum x_i^2$ together with bounds
+on the $x_i$.
+\Move Read the data as the mean and variance of a uniformly chosen $x_I$. Use
+$\operatorname{Var}X=\mathbb E(X-c)^2-(\mathbb EX-c)^2\le\mathbb E(X-c)^2$ for a cleverly chosen centre $c$; if $a\le X\le b$, use
+$(X-a)(b-X)\ge0$, which gives $\operatorname{Var}X\le(b-\mathbb EX)(\mathbb EX-a)\le\frac{(b-a)^2}4$.
+\Why The identity $\sum_{i<j}(x_i-x_j)^2=n\sum x_i^2-(\sum x_i)^2=n^2\operatorname{Var}X$ turns pairwise sums into one variance;
+the centre $c$ is free, so it can be placed where a pointwise bound is available.
+\Breaks when the extremal values are not attainable: the bound $\frac{(b-a)^2}4$ needs half of the mass at each end, which
+for $n$ equally weighted values requires $n$ even (\aref{c4prob-07}).
+\end{pattern}
+
+\begin{testbed}{The spread of normalised data}{c4prob-05}
+\level{$\star\star$} Real numbers $x_1,\dots,x_n$ ($n\ge2$) satisfy $\sum x_i=0$ and $\sum x_i^2=1$. Prove
+$\max_ix_i-\min_ix_i\ge\frac2{\sqrt n}$, and find when equality holds.
+\tcblower
+\emph{Signal spotted.} Given mean $0$ and second moment $\frac1n$ of a uniformly chosen $x_I$: its variance is $\frac1n$.
+A bound on the range is a bound on how spread a variable with that variance must be.
+
+\emph{Equality case.} A variable confined to an interval has the largest variance when its mass sits at the two ends in
+equal parts. So expect equality for half the $x_i$ equal to $\frac1{\sqrt n}$ and half equal to $-\frac1{\sqrt n}$.
+
+\emph{The move.} Let $M=\max x_i$, $m=\min x_i$ and centre $c=\frac{M+m}2$. Every $x_i$ satisfies $|x_i-c|\le\frac{M-m}2$, so
+\[1\le1+nc^2=\sum_i(x_i-c)^2\le n\Bigl(\frac{M-m}2\Bigr)^2,\]
+where the middle identity uses $\sum x_i=0$. Hence $M-m\ge\frac2{\sqrt n}$.
+
+\emph{Check.} Equality needs $c=0$ and $|x_i|=\frac{M-m}2$ for all $i$, so every $x_i=\pm\frac1{\sqrt n}$, and $\sum x_i=0$ forces
+equally many of each sign. This is possible iff $n$ is even; for odd $n$ the inequality is strict.
+
+\emph{Variations.} The same centring gives Popoviciu's bound $\operatorname{Var}X\le\frac{(b-a)^2}4$ for $a\le X\le b$, of which
+\pref{p30} is the case $[0,1]$. Averaging the pointwise bound $(X-a)(b-X)\ge0$ instead of centring gives the sharper
+$\operatorname{Var}X\le(b-\mathbb EX)(\mathbb EX-a)$ (\aref{c4prob-06}). For the largest single value instead of the range, see
+Example~\ref{ex:c4-samuelson}.
+\end{testbed}
+
+\arch{c4prob-06}\level{$\star$} Real numbers $x_1,\dots,x_n\in[-1,2]$ satisfy $\sum x_i=0$. Prove $\sum x_i^2\le2n$, and find when
+equality holds. (Compare \pref{p30}.)
+
+\arch{c4prob-07}\level{$\star\star$} Numbers $x_1,\dots,x_n$ lie in $[0,1]$. Prove
+$\displaystyle\sum_{1\le i<j\le n}(x_i-x_j)^2\le\left\lfloor\frac{n^2}4\right\rfloor$, and find when equality holds. (Compare \pref{p43},
+where absolute values replace the squares.)
+
+\arch{c4prob-08}\level{$\star\star$} For real numbers $x_1,\dots,x_n$ and $y_1,\dots,y_n$ prove
+\[\Bigl(n\sum x_iy_i-\sum x_i\sum y_i\Bigr)^2\le\Bigl(n\sum x_i^2-\bigl(\sum x_i\bigr)^2\Bigr)\Bigl(n\sum y_i^2-\bigl(\sum y_i\bigr)^2\Bigr),\]
+and find when equality holds.
+
+\begin{pattern}{Counting large terms is a tail bound}{c4prob-tail}
+\Signal ``At most how many (what fraction) of the numbers exceed $t$'', given a sum, or a sum of squares, of the numbers.
+\Move Bound the indicator pointwise by a function whose average is known: $\mathbf 1\{X\ge t\}\le\frac Xt$ for $X\ge0$
+(Markov), $\mathbf 1\{|X-\mu|\ge t\}\le\frac{(X-\mu)^2}{t^2}$ (Chebyshev), or $\mathbf 1\{X-\mu\ge t\}\le\frac{(X-\mu+s)^2}{(t+s)^2}$ with
+a free shift $s$; then take averages.
+\Why The fraction of terms with a property is the expectation of an indicator, and a pointwise inequality between
+functions survives averaging. The bound is tight exactly when the dominating function equals the indicator on the support.
+\Breaks when the dominating function is not $\ge0$ where the indicator is $0$ (Markov needs $X\ge0$), or when a better
+dominating function is available: an upper bound on $X$ gives a second, independent Markov bound
+(\aref{c4prob-10}).
+\end{pattern}
+
+\begin{testbed}{Few numbers far from the mean}{c4prob-09}
+\level{$\star\star$} Real numbers $x_1,\dots,x_n$ have mean $\mu$ and satisfy $\frac1n\sum(x_i-\mu)^2=\sigma^2>0$. Prove that at
+most $\frac n4$ of them satisfy $|x_i-\mu|\ge2\sigma$, and show that $\frac n4$ is attained when $8\mid n$.
+\tcblower
+\emph{Signal spotted.} ``At most how many are far from the mean'' given the second moment: a Chebyshev tail bound.
+
+\emph{Equality case.} The pointwise bound $\mathbf 1\{|x-\mu|\ge2\sigma\}\le\frac{(x-\mu)^2}{4\sigma^2}$ is an equality at $x=\mu$
+and at $x=\mu\pm2\sigma$. So the extremal data take only these three values.
+
+\emph{The move.} If $k$ of the numbers satisfy $|x_i-\mu|\ge2\sigma$, then, dropping the other terms,
+\[n\sigma^2=\sum_i(x_i-\mu)^2\ge k\cdot4\sigma^2,\qquad\text{so}\qquad k\le\frac n4.\]
+
+\emph{Check.} For $8\mid n$ take $\frac n8$ numbers equal to $\mu+2\sigma$, $\frac n8$ equal to $\mu-2\sigma$, and the rest equal to $\mu$:
+the mean is $\mu$, the variance is $\frac14\cdot4\sigma^2=\sigma^2$, and exactly $\frac n4$ numbers are at distance $2\sigma$.
+
+\emph{Variations.} With $t\sigma$ in place of $2\sigma$ the bound is $\frac n{t^2}$ (Chebyshev's inequality in probability).
+With a one-sided question (``at least $t$ above the mean'') the shift trick gives the better $\frac{\sigma^2}{\sigma^2+t^2}$
+(\aref{c4prob-11}). With only $\sum x_i$ known and $x_i\ge0$, the first moment gives Markov's bound.
+\end{testbed}
+
+\arch{c4prob-10}\level{$\star$} In a test scored from $0$ to $100$ the average score is $60$. Prove that at most
+$\frac34$ of the candidates scored $80$ or more, and at most $\frac12$ scored $20$ or less. Show that each bound can be
+attained.
+
+\arch{c4prob-11}\level{$\star\star\star$} (Cantelli's inequality) A random variable $X$ takes finitely many values, with mean
+$\mu$ and variance $\sigma^2$. Prove that for every $t>0$,
+\[\mathbb P(X-\mu\ge t)\le\frac{\sigma^2}{\sigma^2+t^2},\]
+and show that equality is possible.
+
+\begin{pattern}{Some outcome is at least the average}{c4prob-method}
+\Signal ``Prove that there exists'' a colouring, partition, ordering or subset with \emph{at least} (or \emph{at most}) a
+given number of good features, with no visible construction.
+\Move Choose the object at random, write the number of good features as a sum of indicators, compute its expectation
+by linearity, and conclude that some outcome is at least (or at most) the expectation. If the count is an integer, round
+in the favourable direction.
+\Why A random variable cannot be below its mean with probability $1$. Linearity of expectation needs no independence,
+so the expectation of a complicated count is a sum of simple probabilities.
+\Breaks when the expectation is far from the truth (a better random model is needed: condition on balance, or alter the
+random object afterwards), or when ``some outcome'' must also satisfy a second constraint that the averaging ignores.
+\end{pattern}
+
+\begin{testbed}{A large bipartite subgraph}{c4prob-12}
+\level{$\star$} Prove that every graph with $e$ edges has a bipartite subgraph with at least $\frac e2$ edges.
+\tcblower
+\emph{Signal spotted.} ``There exists a bipartite subgraph with many edges'': an existence statement, with the edges as
+the good features.
+
+\emph{Equality case.} The bound is not sharp in general, but nothing better than $\frac e2$ can hold with a constant
+independent of the graph: for $K_n$ the best cut has $\lfloor\frac{n^2}4\rfloor$ of the $\binom n2$ edges, and the ratio tends
+to $\frac12$.
+
+\emph{The move.} Colour each vertex red or blue independently with probability $\frac12$, and keep the edges whose ends get
+different colours; these form a bipartite subgraph. Each edge is kept with probability $\frac12$, so by linearity the
+expected number of kept edges is $\frac e2$. Some colouring keeps at least $\frac e2$ edges.
+
+\emph{Check.} The kept edges always form a bipartite graph (red to blue), so only the count needed proof. Brute force over
+all graphs on at most $6$ vertices confirms the bound.
+
+\emph{Variations.} With $k$ colours the same argument gives a $k$-partite subgraph with at least $(1-\frac1k)e$ edges. For
+even $n$, choosing a uniformly random \emph{balanced} colouring makes each edge cut with probability $\frac{n^2/4}{\binom n2}=\frac n{2(n-1)}$,
+which gives $\frac{en}{2(n-1)}$ and is exact for $K_n$: conditioning the random object can sharpen the bound.
+\end{testbed}
+
+\arch{c4prob-13}\level{$\star\star\star$} (Caro--Wei) A graph has $n$ vertices, $e$ edges and degrees $d(v)$. Prove that it has
+an independent set (no two members adjacent) of size at least $\sum_v\frac1{d(v)+1}$, and deduce that it has one of size at
+least $\frac{n^2}{n+2e}$. Show that a disjoint union of equal complete graphs attains both bounds.
+
+\arch{c4prob-14}\level{$\star\star$} A \emph{Hamiltonian path} in a tournament is an ordering $v_1,\dots,v_n$ of the players
+in which $v_i$ beats $v_{i+1}$ for every $i$. Prove that for every $n\ge2$ there is a tournament on $n$ players with at least
+$\frac{n!}{2^{n-1}}$ Hamiltonian paths.
+
+\arch{c4prob-15}\level{$\star\star\star$} A set of integers is \emph{sum-free} if it contains no $a,b,c$ (not necessarily
+distinct) with $a+b=c$. Prove that every set of $n$ non-zero integers contains a sum-free subset with more than
+$\frac n3$ elements.
+
+\paragraph{Pattern drill}
+The problems below are not labelled. Each needs one of the four patterns; one is a decoy.
+
+\arch{c4prob-16}\level{$\star\star$} A random variable $X$ takes finitely many values in $[1,3]$ and has $\mathbb EX=2$. Prove
+$\frac12\le\mathbb E\frac1X\le\frac23$, and find when each bound is attained.
+
+\arch{c4prob-17}\level{$\star\star$} A random variable $X$ takes finitely many real values, all at least $-2$, and has
+$\mathbb EX=1$. Prove $\mathbb EX^3\ge1$, and show that the hypothesis $X\ge-2$ cannot be weakened to $X\ge-c$ for any
+$c>2$.
+
+\arch{c4prob-18}\level{$\star\star\star$} A random variable $X$ takes finitely many values in $[-1,1]$ and has $\mathbb EX=0$.
+Prove that $\mathbb Ee^{tX}\le\cosh t\le e^{t^2/2}$ for every real $t$, and find when the first inequality is an equality.
+
+\arch{c4prob-19}\level{$\star$} A random variable $X$ takes finitely many non-negative values, with $\mathbb EX=2$ and
+$\mathbb EX^2=5$. Prove $\mathbb P(X>0)\ge\frac45$, and show that $\frac45$ cannot be improved.
+
+\arch{c4prob-20}\level{$\star\star$} Prove that for every $n\ge4$ the edges of $K_n$ can be coloured red and blue so that at most
+$\bigl\lfloor\binom n4/32\bigr\rfloor$ sets of four vertices span a monochromatic $K_4$.

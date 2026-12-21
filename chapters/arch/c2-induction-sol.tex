@@ -1,1 +1,170 @@
-% Archetypes for section c2-induction (solutions): to be written
+% Archetypes for section c2-induction (solutions)
+\subsection*{Archetypes: Use of Induction}
+
+\asol{c2induction-02} Let $P_n$ be the product. A factor $1+2^{-k}$ suggests a geometric slack, so we prove
+$P_n\le3\left(1-2^{-n}\right)$. For $n=1$ this is the equality $\frac32=\frac32$. If it holds for $n$, put
+$u=2^{-n-1}$. Then
+\[ P_{n+1}\le3(1-2u)(1+u)=3(1-u-2u^2)<3(1-u)=3\left(1-2^{-(n+1)}\right). \]
+Hence $P_n\le3(1-2^{-n})<3$ for every $n$, and the bound $3$ is never attained (the limit is about
+$2.384$). The strengthened bound is an equality only at $n=1$.
+\Lesson{For a product, the slack is multiplicative: choose $g$ so that $(C-g(n))(1+t_{n+1})\le C-g(n+1)$, and let the
+shape of the factors (here geometric) suggest the shape of $g$.}
+
+\asol{c2induction-03} Increasing $n$ changes the innermost radical, so a direct induction on $n$ has
+nothing to hold on to. For fixed $n$ and $2\le m\le n$ define
+\[ R_n=\sqrt n,\qquad R_m=\sqrt{m\,R_{m+1}}\quad(m<n), \]
+so that the expression is $R_2$. We prove $R_m<m+1$ by \emph{downward} induction on $m$. For $m=n$:
+$\sqrt n<n+1$. If $R_{m+1}<m+2$, then $R_m<\sqrt{m(m+2)}<m+1$. Hence $R_2<3$. All inequalities are
+strict, so there is no equality case; the values increase with $n$ to about $2.761$.
+\Lesson{When a constant bound must hold for an object that grows from the inside, strengthen it to a
+statement about every tail ($R_m<m+1$), whose shape is chosen so that $\sqrt{m\cdot\text{bound}}$ is again a
+bound of the same shape.}
+
+\asol{c2induction-05} Let $f(x)=\frac12\left(x+\frac2x\right)$. By AM--GM, $f(x)\ge\sqrt2$ for $x>0$, with
+equality iff $x=\sqrt2$. Since every $a_n$ is rational, $a_n>\sqrt2$ for $n\ge2$. For the error
+$e_n=a_n-\sqrt2$,
+\[ e_{n+1}=\frac{a_n^2+2-2\sqrt2\,a_n}{2a_n}=\frac{e_n^2}{2a_n}<\frac{e_n^2}{2\sqrt2}<e_n^2\qquad(n\ge2). \]
+Now $e_2=\frac32-\sqrt2<0.086<10^{-1}$, and if $e_n\le10^{-2^{n-2}}$ then $e_{n+1}<e_n^2\le10^{-2^{n-1}}$. Every step
+is strict, so the bound is never attained (for instance $a_4=\frac{577}{408}$ has $e_4<3\cdot10^{-6}$).
+\Lesson{Carry the \emph{error} rather than the value: when the map sends $e$ to at most $e^2$, the bound
+$10^{-2^n}$ induces itself, and this precision doubling is invisible to a bound on $a_n$ alone.}
+
+\asol{c2induction-06} The map $h(x)=\frac1{1+x}$ is decreasing, so a one-sided bound would flip at each
+step. We carry an interval. If $x_n\in[\frac12,1]$ then $x_{n+1}\in[\frac12,\frac23]\subset[\frac12,1]$, and $x_1=1$;
+so every $x_n$ lies in $[\frac12,1]$. The fixed point is $g$ ($g^2+g=1$), and $g\in[\frac12,1]$. Then
+\[ |x_{n+1}-g|=\left|\frac1{1+x_n}-\frac1{1+g}\right|=\frac{|x_n-g|}{(1+x_n)(1+g)}\le\frac{|x_n-g|}{\frac32\cdot\frac32}=\frac49|x_n-g|, \]
+and $|x_1-g|=\frac{3-\sqrt5}2<\frac12$. Induction gives $|x_n-g|\le\frac12\left(\frac49\right)^{n-1}$, strictly for every
+$n$ because the base is strict.
+\Lesson{For a decreasing map, propagate an interval and measure the distance to the fixed point; the
+contraction factor is the bound on $|h'|$ over the invariant interval.}
+
+\asol{c2induction-08} Write $J(n)$ for the claim with $n$ points. $J(1)$ is trivial and $J(2)$ is the
+hypothesis. \emph{Forward:} if $J(n)$ holds, take $2n$ points with means $m_1$ of the first half and
+$m_2$ of the second; then the mean of all is $\frac{m_1+m_2}2$, and
+\[ f\Big(\frac{m_1+m_2}2\Big)\le\frac{f(m_1)+f(m_2)}2\le\frac12\Big(\frac1n\sum_{i\le n}f(x_i)+\frac1n\sum_{i>n}f(x_i)\Big), \]
+which is $J(2n)$. So $J(2^k)$ holds for every $k$. \emph{Backward:} if $J(n)$ holds and $x_1,\dots,x_{n-1}\in I$
+have mean $m\in I$, apply $J(n)$ to $x_1,\dots,x_{n-1},m$, whose mean is again $m$:
+$f(m)\le\frac1n\big(\sum_{i<n}f(x_i)+f(m)\big)$, so $f(m)\le\frac1{n-1}\sum_{i<n}f(x_i)$. Every $n$ lies below a power of
+$2$, so $J(n)$ holds for all $n$. Equality holds when all $x_i$ are equal (and for all points if $f$ is affine).
+\Lesson{Forward--backward is the induction behind Jensen: the two-point case plus a mean that reproduces
+itself gives every $n$, with no continuity needed for equal weights.}
+
+\asol{c2induction-09} \emph{Two variables.} Let $s=x+y\le1$ and $p=xy$. The claim
+$\frac{\sqrt{xy}}{(x+y)/2}\le\frac{\sqrt{(1-x)(1-y)}}{(2-x-y)/2}$ squares to $p(2-s)^2\le(1-s+p)s^2$, and
+\[ (1-s+p)s^2-p(2-s)^2=(1-s)(s^2-4p)=(1-s)(x-y)^2\ge0. \]
+\emph{Forward.} Split $2n$ numbers into halves with means $A_1,A_2\le\frac12$, geometric means $G_1,G_2$, and
+primed means $A_i'=1-A_i$, $G_i'$ for the $1-x_j$. By the $n$-case, $\frac{G_i}{A_i}\le\frac{G_i'}{1-A_i}$, and by the
+two-variable case applied to $A_1,A_2$,
+\[ \frac{G}{A}=\sqrt{\frac{G_1}{A_1}\cdot\frac{G_2}{A_2}}\cdot\frac{\sqrt{A_1A_2}}{(A_1+A_2)/2}
+\le\sqrt{\frac{G_1'}{1-A_1}\cdot\frac{G_2'}{1-A_2}}\cdot\frac{\sqrt{(1-A_1)(1-A_2)}}{1-\frac{A_1+A_2}2}=\frac{G'}{A'}. \]
+\emph{Backward.} Given $n-1$ numbers with means $A,G$ and $G'$ (of the $1-x_j$, whose mean is $1-A$),
+append $x_n=A\in(0,\frac12]$. The new means are $A$, $(G^{n-1}A)^{1/n}$, $1-A$ and $(G'^{\,n-1}(1-A))^{1/n}$, and the
+$n$-case reads $\left(\frac{G}{A}\right)^{\frac{n-1}n}\le\left(\frac{G'}{1-A}\right)^{\frac{n-1}n}$, which is the $(n-1)$-case.
+\emph{Equality.} Taking logarithms, the inequality is Jensen's inequality for $\phi(x)=\ln\frac{x}{1-x}$, and
+$\phi''(x)=\frac{2x-1}{x^2(1-x)^2}<0$ on $(0,\frac12)$. So $\phi$ is strictly concave on $(0,\frac12]$, and equality holds
+iff all $x_i$ are equal.
+\Lesson{A ratio of means is a mean-type statement too: the forward step needs only the two-variable
+lemma applied to the half-means, provided the domain $(0,\frac12]$ is closed under taking means.}
+
+\asol{c2induction-11} Let $S_n$, $P_n$ be the sum and the product and $D_n=S_n-P_n$. With $a=a_{n+1}$,
+\[ D_{n+1}=S_n+a-P_na=D_n+a+P_n(1-a)\le(n-1)+a+(1-a)=n, \]
+using $D_n\le n-1$, $P_n\le1$ and $1-a\ge0$. The base $D_1=0$ holds with equality. \emph{Equality.} By
+induction, $D_n=n-1$ iff at least $n-1$ of $a_1,\dots,a_n$ equal $1$. For $n=1$ both sides of this ``iff'' are
+always true. In the step, $D_{n+1}=n$ iff $D_n=n-1$ and $P_n(1-a)=1-a$, that is, iff $D_n=n-1$ and
+($a=1$ or $P_n=1$). If $a=1$ this means at least $n-1$ of the first $n$ equal $1$. If $P_n=1$, all of them
+equal $1$. Either way at least $n$ of the $n+1$ equal $1$, and conversely each such configuration falls under one
+of the two cases.
+\Lesson{The step used only two crude facts about the aggregate, $P_n\le1$ and $1-a\ge0$: list exactly what the
+step consumes, and the equality analysis follows the same list.}
+
+\asol{c2induction-12} Let $P_n$ be the product, $u=1+a_1+\cdots+a_n\ge n+1$ and $v=1+a_{n+1}\ge2$. If
+$P_n\ge\frac{2^n}{n+1}u$, then $P_{n+1}\ge\frac{2^n}{n+1}uv$, and it suffices that $\frac{2^n}{n+1}uv\ge\frac{2^{n+1}}{n+2}(u+v-1)$, that is,
+$F(u,v)=(n+2)uv-2(n+1)(u+v-1)\ge0$. Expanding $F$ around the corner $(n+1,2)$,
+\[ F(u,v)=(n+2)(u-n-1)(v-2)+2(u-n-1)+n(n+1)(v-2)\ \ge0. \]
+The base $n=1$ is $1+a_1\ge1+a_1$. \emph{Equality} (for $n\ge2$): $F=0$ iff $u=n+1$ and $v=2$, so by induction
+equality holds iff all $a_i=1$.
+\Lesson{When the step reduces to $F(\text{aggregate},\text{new})\ge0$ and $F$ vanishes at the extreme admissible point,
+expand $F$ around that corner; non-negative coefficients finish the proof and show the equality case at once.}
+
+\asol{c2induction-13} Let $\Pi_n=\prod_{i\le n}(1-x_i)$ and let $e_1,e_2$ refer to $x_1,\dots,x_n$. We prove together
+$L_n$: $\Pi_n\ge1-e_1$ (Example~\ref{ex:c2-weierstrass}) and $U_n$: $\Pi_n\le1-e_1+e_2$. Both hold for $n=1$. With
+$x=x_{n+1}$, the new elementary sums are $e_1'=e_1+x$ and $e_2'=e_2+xe_1$, and
+\[ \Pi_{n+1}=\Pi_n-x\,\Pi_n\le(1-e_1+e_2)-x(1-e_1)=1-e_1'+e_2', \]
+using $U_n$ for the first term and $L_n$, multiplied by $x\ge0$, for the subtracted one. The slack
+$\sigma_n=1-e_1+e_2-\Pi_n$ therefore satisfies $\sigma_{n+1}=\sigma_n+x(\Pi_n-1+e_1)\ge\sigma_n$. \emph{Equality.} If at most
+two $x_i$ are non-zero, say $x,y$, then $\Pi=(1-x)(1-y)=1-e_1+e_2$ exactly. If three are non-zero, order them
+first (the statement is symmetric). Then $\sigma_2=0$ and $\sigma_3=x_3(\Pi_2-1+x_1+x_2)=x_1x_2x_3>0$, and $\sigma$ never
+decreases afterwards.
+\Lesson{When the step subtracts a multiple of the quantity being bounded, an upper bound needs a lower bound:
+prove both together, and the next bounds ($-e_3$, $+e_4$, \dots) continue the alternation.}
+
+\asol{c2induction-15} The denominator factors as $(k+1)\sqrt k+k\sqrt{k+1}=\sqrt k\sqrt{k+1}\,(\sqrt{k+1}+\sqrt k)$, so
+\[ \frac1{(k+1)\sqrt k+k\sqrt{k+1}}=\frac{\sqrt{k+1}-\sqrt k}{\sqrt k\sqrt{k+1}}=\frac1{\sqrt k}-\frac1{\sqrt{k+1}}. \]
+The sum telescopes to $1-\frac1{\sqrt{100}}=\frac9{10}$, an exact value.
+\Lesson{Factor the denominator into the product of two neighbouring quantities times their sum; rationalising
+then turns the term into a difference of reciprocals.}
+
+\asol{c2induction-16} The function $g(x)=x^{-1/4}$ is strictly decreasing, so \eqref{eq:c2-intcomp} gives, strictly,
+\[ \tfrac43\left((N+1)^{3/4}-1\right)<S<1+\tfrac43\left(N^{3/4}-1\right). \]
+For $N=10^4$, $N^{3/4}=1000$, so $S<1+\frac43\cdot999=1333$ and $S>\frac43(1000-1)=1332$. Hence $\lfloor S\rfloor=1332$
+($S\approx1332.57$). For \exref{e2-a05}, with $g=x^{-1/3}$ and $N=10^6$, the same bounds are about $14998.51$ and
+$14999.5$, and the integer $14999$ lies between them; the integer part is not determined. In general the
+gap between the bounds is $g(1)-g(N)$ plus a small correction, just under $1$. So these bounds decide the
+integer part exactly when no integer falls into a window of width just under $1$; when one does, the chord refinement
+of the hint is needed.
+\Lesson{Before refining an estimate, compute where the integers fall: the plain integral bounds always have a gap
+just under $g(1)$, and they succeed or fail by the position of that gap, not by its size.}
+
+\asol{c2induction-17} On $[k-1,k]$ the function $\ln$ is strictly concave, so its chord lies below its graph:
+$\frac{\ln(k-1)+\ln k}2<\int_{k-1}^k\ln x\,dx$ for $k\ge2$. Summing over $2\le k\le n$, and using $\ln1=0$,
+\[ \ln n!-\tfrac12\ln n<\int_1^n\ln x\,dx=n\ln n-n+1\qquad(n\ge2), \]
+that is, $n!<e\sqrt n\left(\frac ne\right)^n$. For $n=1$ both sides equal $1$. So equality holds only for $n=1$.
+Stirling's formula $n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n$ shows the factor $\sqrt n$ is the right order, with
+$e$ in place of $\sqrt{2\pi}\approx2.507$.
+\Lesson{For a concave or convex term the trapezoid error has a fixed sign, and the chord gains a factor $\sqrt n$ over
+the rectangles: refine an integral comparison by the chord before keeping extra terms.}
+
+\asol{c2induction-18} \emph{Signal:} a product of $n$ factors against a sum, built one factor at a time
+(Pattern~\ref{pat:c2induction-merge}). The tempting step copies \exref{e2-a01}:
+$P_{n+1}\ge(1+S_n)(1+x)=1+S_{n+1}+S_nx$, and the last term need not be $\ge0$. Indeed the claim is false:
+$x_1=-1$, $x_2=3$ give $0\ge3$. \emph{A correct version:} if all $x_i\ge-1$ have the same sign, then the
+product is at least $1+\sum x_i$. Proof by induction: $1+x\ge0$ lets us multiply the hypothesis, and
+$S_nx\ge0$ because all terms share a sign. \emph{Equality} holds iff at most one $x_i$ is non-zero. If
+$1+x>0$, the step is an equality iff $S_nx=0$ and the hypothesis is an equality. If $x=-1$, then
+$P_{n+1}=0$ and the right side is $S_n\le0$, with equality iff $S_n=0$, that is, iff the earlier terms vanish. The
+case $x_i\in[-1,0]$ contains Bernoulli with $x\le0$, and Example~\ref{ex:c2-weierstrass} with $x_i=-a_i$.
+\Lesson{Before multiplying an inductive hypothesis, list the sign conditions the step uses; a counterexample lives
+exactly where one of them fails.}
+
+\asol{c2induction-19} \emph{Signal:} a recursion and a sum of reciprocals with a constant bound, so we look for a
+telescope (Pattern~\ref{pat:c2induction-tele}). By induction $x_n>1$, since $x>1$ gives $x^2-x+1>1$. The recursion
+gives $x_{k+1}-1=x_k(x_k-1)$, so
+\[ \frac1{x_{k+1}-1}=\frac1{x_k-1}-\frac1{x_k},\qquad\text{i.e.}\qquad\frac1{x_k}=\frac1{x_k-1}-\frac1{x_{k+1}-1}. \]
+Summing, $\sum_{k=1}^n\frac1{x_k}=\frac1{x_1-1}-\frac1{x_{n+1}-1}=1-\frac1{x_{n+1}-1}<1$. The bound is strict for every $n$.
+\Lesson{A recursion of the form $x_{k+1}-c=x_k(x_k-c)$ makes $\frac1{x_k}$ a difference of $\frac1{x_k-c}$'s; look for the
+quantity whose reciprocal telescopes.}
+
+\asol{c2induction-20} \emph{Signal:} a recursion of order two, so the step uses two predecessors. A bound $r^{n-1}$
+inducts iff $r^n+r^{n-1}\le r^{n+1}$, that is, $r^2\ge r+1$. For $r=\frac32$, $\frac94<\frac52$, so the step fails. The
+claim is false, though only from $n=6$ on: $F_1,\dots,F_5=1,1,2,3,5$ are below $1,\frac32,\frac94,\frac{27}8,\frac{81}{16}$, but
+$F_6=8>\left(\frac32\right)^5=\frac{243}{32}$. \emph{Correct bound:} $\varphi^2=\varphi+1$, so if $F_n\le\varphi^{n-1}$ and
+$F_{n+1}\le\varphi^n$, then $F_{n+2}\le\varphi^{n-1}(1+\varphi)=\varphi^{n+1}$. The two base cases are $F_1=1=\varphi^0$ and $F_2=1<\varphi$.
+Equality holds only for $n=1$, since every later step inherits the strict inequality at $n=2$.
+\Lesson{For a recursion of order two the step needs two base cases, and the ratio of a geometric bound must satisfy
+the characteristic inequality ($r^2\ge r+1$); a failing step may hide for several values of $n$.}
+
+\asol{c2induction-21} \emph{Signal:} the summand is $\frac{S_k-S_{k-1}}{S_k^2}$ with $S_0=1$, a discrete version of
+$\int\frac{dS}{S^2}$, so we telescope against $-\frac1S$. Since $S_{k-1}<S_k$,
+\[ \frac{a_k}{S_k^2}<\frac{S_k-S_{k-1}}{S_{k-1}S_k}=\frac1{S_{k-1}}-\frac1{S_k}, \]
+and summing gives $\sum_{k=1}^n\frac{a_k}{S_k^2}<1-\frac1{S_n}<1$, strictly for every choice of the $a_k$.
+\Lesson{When a summand is (increment of an aggregate)/(aggregate)$^2$, replace one factor by the previous aggregate:
+it becomes a difference of reciprocals.}
+
+\asol{c2induction-22} \emph{Signal:} a lower bound by an increasing target, built one term at a time, which is the
+slack pattern turned around: the target's increments must stay below the new terms. For $n=1$: $1=\frac33$.
+The step needs
+\[ \frac1{(n+1)^2}\ge\frac{3(n+1)}{2n+3}-\frac{3n}{2n+1}=\frac{3}{(2n+1)(2n+3)}, \]
+that is, $(2n+1)(2n+3)\ge3(n+1)^2$, or $n^2+2n\ge0$, which is strict for $n\ge1$. So equality holds iff $n=1$. As $n\to\infty$ the bound tends to $\frac32$, well below
+the limit $\frac{\pi^2}6$.
+\Lesson{For a lower bound $\sum_{k\le n}t_k\ge G(n)$ the inductive step is exactly $G(n+1)-G(n)\le t_{n+1}$: choose $G$ with
+increments that the terms dominate.}

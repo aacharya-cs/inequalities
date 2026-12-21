@@ -1,1 +1,106 @@
-% Archetypes for section c2-muirhead (solutions): to be written
+% Archetypes for section c2-muirhead (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c2b-muirhead}: Muirhead's Theorem}
+
+\asol{c2muirhead-02} Every exponent vector of degree $6$ is majorised by $(6,0,0)$, so only the total weights matter. The product
+on the left expands into $3\cdot3\cdot3=27$ monomials with coefficient $1$, so in brackets it is $\sum_\beta w_\beta[\beta]$ with
+$\sum w_\beta=27$; the right side is $27[6,0,0]$. Pairing every bracket with $[6,0,0]$ gives the claim. Equality iff $a=b=c$.
+\Lesson{When the larger side is the top bracket $[n,0,0]$ alone, Muirhead reduces to counting: compare the total weights,
+i.e.\ the values at $a=b=c=1$.}
+
+\asol{c2muirhead-03} Both denominators $abc$ and $(a+b)(b+c)(c+a)$ are symmetric and positive. Over their product the numerator of
+the difference is
+\[ 6\big([4,2,0]-[4,1,1]\big)+6\big([3,3,0]-[2,2,2]\big), \]
+and both brackets of each pair are ordered: $(4,2,0)\succ(4,1,1)$ and $(3,3,0)\succ(2,2,2)$. The other pairing fails, because
+$(3,3,0)$ and $(4,1,1)$ are incomparable (\exref{e2-b02}). Equality iff $a=b=c$.
+\Lesson{The pairing is part of the proof: when one bracket on the smaller side is incomparable with one on the larger side,
+route it to another partner, as the up-set test of Pattern~\ref{pat:c2muirhead-pair} predicts.}
+
+\asol{c2muirhead-04} In four variables a type with $m$ distinct monomials contributes $m[\alpha]$ per unit coefficient. Counting:
+$e_2^2=\sum a^2b^2+2\sum a^2bc+6abcd=6[2,2,0,0]+24[2,1,1,0]+6[1,1,1,1]$ and $e_1e_3=\sum a^2bc+4abcd=12[2,1,1,0]+4[1,1,1,1]$.
+Hence
+\[ 4e_2^2-9e_1e_3=24[2,2,0,0]-12[2,1,1,0]-12[1,1,1,1]\ \ge\ 0, \]
+since $(2,2,0,0)\succ(2,1,1,0)$ and $(2,2,0,0)\succ(1,1,1,1)$. Equality iff $a=b=c=d$.
+\Lesson{In $n$ variables the bookkeeping is the same but the counts change; count the distinct monomials of each type before
+pairing.}
+
+\asol{c2muirhead-06} Homogenise the right side with $\frac{a+b+c}3=1$: the claim is $3\sum a^4\ge(a+b+c)\sum a^3=\sum a^4+\sym a^3b$,
+i.e.\ $6[4,0,0]\ge6[3,1,0]$, true by $(4,0,0)\succ(3,1,0)$. Equality iff $a=b=c=1$.
+\Lesson{A sum constraint homogenises by multiplying the lower-degree side by $\frac{a+b+c}3$; if the result has a single
+bracket on each side, Muirhead finishes at once.}
+
+\asol{c2muirhead-07} \emph{Signal:} the two sides differ in degree by $2$, the degree of the constraint, so homogenise with
+$\frac{ab+bc+ca}3=1$. Since $(a^2+b^2+c^2)(ab+bc+ca)=\sum_{\mathrm{sym}}a^3b+abc(a+b+c)$,
+\[ 3(a^4+b^4+c^4)\ \ge\ (a^2+b^2+c^2)(ab+bc+ca)\iff 9[4,0,0]\ \ge\ 6[3,1,0]+3[2,1,1], \]
+true since $(4,0,0)$ majorises both $(3,1,0)$ and $(2,1,1)$. Equality iff $a=b=c$, that is, $a=b=c=1$.
+\Lesson{Any symmetric constraint of degree $d$ can serve as the homogeniser; its expansion may add several brackets to
+the smaller side, and each must find a partner.}
+
+\asol{c2muirhead-10} \emph{Signal:} homogenise with $\frac{a+b+c}3=1$. The claim becomes $3\sum a^3+9abc\ge2(a+b+c)(ab+bc+ca)$, i.e.
+\[ 9[3,0,0]+3[1,1,1]\ \ge\ 12[2,1,0]. \]
+The bottom bracket $[1,1,1]$ is on the larger side, so split off Schur:
+\[ 9[3,0,0]+3[1,1,1]-12[2,1,0]=\big(3[3,0,0]-6[2,1,0]+3[1,1,1]\big)+6\big([3,0,0]-[2,1,0]\big)\ \ge\ 0, \]
+the first bracket being $\cyc a(a-b)(a-c)\ge0$. The Muirhead part vanishes only at $a=b=c$, so equality iff $a=b=c=1$.
+\Lesson{The constraint can hide the signal: homogenise first, then look for the bottom bracket on the larger side.}
+
+\asol{c2muirhead-11} In brackets the difference is $3[3,0,0]+k[1,1,1]-(k+3)[2,1,0]$. At $(1,1,0)$ it equals $\frac{3-k}3$, so $k\le3$ is
+necessary. Conversely:
+\begin{itemize}
+\item for $0\le k\le3$: $\ \frac k3\big(3[3,0,0]-6[2,1,0]+3[1,1,1]\big)+(3-k)\big([3,0,0]-[2,1,0]\big)\ge0$ (Schur plus Muirhead);
+\item for $k\le0$: $\ 3\big([3,0,0]-[2,1,0]\big)+(-k)\big([2,1,0]-[1,1,1]\big)\ge0$ (Muirhead alone).
+\end{itemize}
+So the inequality holds iff $k\le3$. For $k<3$ equality holds iff $a=b=c$; for $k=3$ it is Schur, with equality also at
+permutations of $(t,t,0)$. Muirhead alone suffices iff $k\le0$: for $k>0$ the bottom bracket $[1,1,1]$ has a positive
+coefficient on the larger side.
+\Lesson{Along a one-parameter family the proof changes type at the sign change of the bottom bracket's coefficient:
+Muirhead below it, Schur plus Muirhead above it, and the Schur fingerprint at the extreme constant.}
+
+\asol{c2muirhead-13} For $s\in\{0,2\}$ the left sum is $\sym a^4b^2$, and $(4,2,0)\succ(3,3,0)$, so the inequality holds. For $0<s<2$
+the sorted vector is $(4,m,2-m)$ with $m=\max(s,2-s)<2$. On the ray $(t,t,1)$ the left bracket grows like $t^{4+m}$ and the right
+like $t^6$, so for large $t$ the inequality fails. (The reverse inequality also fails, on the ray $(t,1,1)$, where the degrees are $4$
+and $3$.) The answer is $s\in\{0,2\}$.
+\Lesson{The ray $(t,\dots,t,1,\dots,1)$ with $k$ entries $t$ tests the $k$-th partial sum; a failed partial sum is a
+counterexample, not merely a failed proof.}
+
+\asol{c2muirhead-14} \emph{Signal:} cyclic, so Muirhead does not apply directly. Write $(3,1,1)$ as a convex combination of the
+cyclic shifts $(4,1,0)$, $(0,4,1)$, $(1,0,4)$ of the exponents of $a^4b$, $b^4c$, $c^4a$: solving $4x+z=3$, $x+4y=1$, $y+4z=1$ gives the
+weights $\frac9{13}$, $\frac1{13}$, $\frac3{13}$. By weighted AM--GM,
+\[ a^3bc=(a^4b)^{9/13}(b^4c)^{1/13}(c^4a)^{3/13}\ \le\ \tfrac9{13}a^4b+\tfrac1{13}b^4c+\tfrac3{13}c^4a . \]
+Summing the three cyclic versions gives $abc(a^2+b^2+c^2)\le a^4b+b^4c+c^4a$. Equality needs $a^4b=b^4c=c^4a$; taking logarithms gives
+two independent linear equations whose only solutions have $\ln a=\ln b=\ln c$. Equality iff $a=b=c$.
+\Lesson{For a cyclic sum, replace the hexagon of permutations by the triangle of cyclic shifts; if the target exponent lies in
+it, weighted AM--GM with those weights is the proof.}
+
+\asol{c2muirhead-15} \emph{Signal:} symmetric denominators; multiply by $abc>0$. The claim becomes
+$a^3+b^3+c^3\ge\frac12\sym a^2b$, i.e.\ $3[3,0,0]\ge3[2,1,0]$, which is Muirhead. Equality iff $a=b=c$.
+\Lesson{A common monomial denominator is cleared by one multiplication, and the bracket form appears at once.}
+
+\asol{c2muirhead-16} \emph{Signal (tempting):} homogenise and use Muirhead. With $\frac{a+b+c}3=1$ the claim is
+$(a+b+c)^5\ge81abc(a^2+b^2+c^2)$, i.e.
+\[ 3[5,0,0]+30[4,1,0]+60[3,2,0]+60[3,1,1]+90[2,2,1]\ \ge\ 243[3,1,1]. \]
+Term-wise pairing fails: $(2,2,1)\prec(3,1,1)$, and indeed $[2,2,1]<[3,1,1]$ at $(2,1,1)$ ($\frac{10}3<4$). The up-set test confirms that no
+Muirhead pairing exists: after cancelling, $183[3,1,1]$ remains on the smaller side, while the up-set
+$\{(5,0,0),(4,1,0),(3,2,0),(3,1,1)\}$ carries only $3+30+60=93$ units on the larger side. Use $p,q,r$ instead: with $p=3$,
+$q^2\ge3pr=9r$ and $a^2+b^2+c^2=9-2q$, so by AM--GM
+\[ abc\,(a^2+b^2+c^2)\ \le\ \frac{q^2(9-2q)}9=\frac{q\cdot q\cdot(9-2q)}9\ \le\ \frac19\Big(\frac{q+q+9-2q}3\Big)^3=3 . \]
+Equality needs $q=9-2q$, i.e.\ $q=3$, so $a=b=c=1$.
+\Lesson{Before pairing, run the up-set test; a deficit means Muirhead cannot work, and a $pqr$ argument (here AM--GM on
+$q,q,p^2-2q$) is the replacement.}
+
+\asol{c2muirhead-17} \emph{Signal:} negative exponents. As brackets the claim is $[2,0,-1]\ge[1,0,0]$, and Muirhead was stated for
+non-negative exponents. Shift by $(1,1,1)$, i.e.\ multiply by $abc>0$: the left side becomes $\sym a^3b=6[3,1,0]$ and the right
+side $2abc(a+b+c)=6[2,1,1]$, and $(3,1,0)\succ(2,1,1)$. Equality iff $a=b=c$.
+\Lesson{Negative exponents are removed by multiplying by a power of $abc$, which needs the variables to be positive; the
+majorisation is unchanged by the shift.}
+
+\asol{c2muirhead-18} \emph{Signal:} a symmetric denominator, the product of the three $b^2+bc+c^2$, all positive. Clearing it, the
+numerator of the difference is
+\[ 3[6,0,0]+6[5,1,0]-3[3,3,0]-6[3,2,1]=3\big([6,0,0]-[3,3,0]\big)+6\big([5,1,0]-[3,2,1]\big)\ \ge\ 0, \]
+since $(6,0,0)\succ(3,3,0)$ and $(5,1,0)\succ(3,2,1)$. Equality iff $a=b=c$.
+\Lesson{However long the expansion, Muirhead closes the argument once the denominator is symmetric and the
+numerator's up-set test passes.}
+
+\asol{c2muirhead-19} \emph{Signal:} a square root; square first, then homogenise with $abc=1$. The claim is
+$(a^2+b^2+c^2)^2\ge3(a+b+c)\,abc$, i.e.\ $3[4,0,0]+6[2,2,0]\ge9[2,1,1]$, true since $(4,0,0)$ and $(2,2,0)$ both majorise $(2,1,1)$.
+Equality iff $a=b=c=1$.
+\Lesson{Remove radicals by raising both (positive) sides to a power before homogenising; the constraint then supplies
+whole powers of $abc$.}

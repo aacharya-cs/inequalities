@@ -1,1 +1,131 @@
-% Archetypes for section c2-intro (solutions): to be written
+% Archetypes for section c2-intro (solutions)
+\subsection*{Archetypes of the Introduction to Chapter~2}
+
+\asol{c2intro-02} The hunt: the centre $(\frac12,\frac12,\frac12)$ gives $\frac34$, while the vertices $(1,0,0)$ and $(1,1,0)$ give
+$1$; the box suggests looking at the boundary. Expanding $(1-a)(1-b)(1-c)$,
+\[ a+b+c-(ab+bc+ca)=1-abc-(1-a)(1-b)(1-c)\ \le\ 1, \]
+because $abc\ge0$ and $(1-a)(1-b)(1-c)\ge0$. Equality iff $abc=0$ and $(1-a)(1-b)(1-c)=0$: one variable is $0$ and another is
+$1$, the third being arbitrary in $[0,1]$. The equality set is six whole edges of the cube, not a few points.
+\Lesson{On a box, hunt on the boundary first; an expression that is linear in each variable takes its extremes at vertices, and its equality set can be a whole edge (Pattern~\ref{pat:c2intro-hunt}).}
+
+\asol{c2intro-03} \textit{The hunt.} At the centre $a=b=c=\sqrt{2/3}$ the value is $\sqrt6-\frac23\sqrt{\frac23}\approx1.905<2$: not
+tight. At $(1,1,0)$ it is $2$. So the proof must be built around $(1,1,0)$, where the term $abc$ vanishes and the coefficient
+$1-bc$ of $a$ is $1$ or $0$. \textit{The proof.} Write the left side as a dot product and use Cauchy--Schwarz:
+\[ a(1-bc)+(b+c)\cdot1\ \le\ \sqrt{a^2+(b+c)^2}\,\sqrt{(1-bc)^2+1}. \]
+With $t=bc$, $a^2+(b+c)^2=2+2t$ and $(2+2t)(2-2t+t^2)=4+2t^2(t-1)$. As $|t|\le\frac{b^2+c^2}2\le1$, this is at most $4$, so
+$a+b+c-abc\le2$. \textit{Equality} needs $t^2(t-1)=0$ and $(a,b+c)=\lambda(1-t,1)$ with $\lambda>0$. If $t=0$, say $c=0$, then
+$a=b=\lambda$ and $a^2+b^2=2$, so $(1,1,0)$; $b=0$ gives $(1,0,1)$ likewise. If $t=1$, then $b^2+c^2\ge2bc=2$ forces $a=0$ and
+$b=c=\pm1$, and $b+c>0$ gives $(0,1,1)$. So equality holds exactly at the permutations of $(1,1,0)$.
+\Lesson{When the hunt finds equality only off the centre, design the steps so that their equality conditions hold at that point; here the grouping $a(1-bc)+(b+c)$ was chosen so that Cauchy--Schwarz is tight at $(1,1,0)$.}
+
+\asol{c2intro-05} \textit{Signal:} a termwise target $\sum f(a)\le3f(1)$, $f(x)=\frac{x+1}{x^2+1}$. A termwise bound $f\le\alpha+\beta x$
+tight at $1$ must have the slope $f'(1)=-\frac12$, so the only candidate is $T(x)=\frac{3-x}2$. But
+\[ T(x)-f(x)=-\frac{(x-1)^3}{2(x^2+1)} \]
+changes sign at $x=1$: the contact is of odd order, so the centre is not a local maximum. Indeed $(a,b,c)=(1.2,0.9,0.9)$ gives
+\[ \frac{2.2}{2.44}+2\cdot\frac{1.9}{1.81}=\frac{55}{61}+\frac{380}{181}=\frac{33135}{11041}>3. \]
+The inequality is false; there is no equality case to name.
+\Lesson{Equality at the centre shows only a critical point; if the forced tangent step touches to odd order, perturb the centre before trying to prove anything (Pattern~\ref{pat:c2intro-tight}).}
+
+\asol{c2intro-06} \textit{The trap.} The step is tight at $a=1$, but the reduced inequality is false: $f(x)=\frac1{x+2}$ is convex,
+so $\sum\frac1{a+2}\ge1$ by Jensen, and at $(3,0,0)$ it equals $\frac15+\frac12+\frac12=\frac65$. A step that is tight at the
+equality point still loses too much at the boundary. \textit{The proof.} The forced tangent line of $f(x)=\frac1{x^2-x+3}$ at $1$
+is $T(x)=\frac{4-x}9$ ($f(1)=\frac13$, $f'(1)=-\frac19$), and
+\[ T(x)-f(x)=\frac{(x-1)^2(3-x)}{9(x^2-x+3)}\ \ge0\qquad(0\le x\le3). \]
+Summing, $\sum f(a)\le\frac{12-3}9=1$. Equality needs every variable in $\{1,3\}$ with sum $3$; as $(3,0,0)$ is excluded
+($0\notin\{1,3\}$), equality holds iff $a=b=c=1$.
+\Lesson{After a tight step, test the reduced inequality at a second point (the boundary) before investing in it.}
+
+\asol{c2intro-08} The degrees are $3$ and $2$ and there is no constraint, so scale: $x=y=\frac12$ gives $\frac14<\frac12$. With
+$x+y=2$ homogenise the right side as $\frac{(x+y)(x^2+y^2)}2$:
+\[ 2(x^3+y^3)-(x+y)(x^2+y^2)=x^3+y^3-x^2y-xy^2=(x+y)(x-y)^2\ \ge0. \]
+Equality iff $x=y=1$.
+\Lesson{With mixed degrees, the scaling test is the first thing to run; a constraint then fixes the scale and supplies the homogeniser (Pattern~\ref{pat:c2intro-homog}).}
+
+\asol{c2intro-09} The degrees are $2$ and $1$, and the constraint has degree $2$, so the constraint must supply the missing
+half degree: homogenised, the claim is $ab+bc+ca\le(a+b+c)\sqrt{\frac{a^2+b^2+c^2}3}$. With $p=a+b+c$, the constraint gives
+$q=ab+bc+ca=\frac{p^2-3}2$, so the claim is $p^2-2p-3\le0$, i.e.\ $(p-3)(p+1)\le0$, i.e.\ $p\le3$. That is QM--AM:
+$p\le\sqrt{3(a^2+b^2+c^2)}=3$. Equality iff $p=3$, i.e.\ $a=b=c=1$.
+\Lesson{With a constraint of degree two, rewrite every other degree-two quantity through it; the target becomes a statement about a single symmetric function, and the degree count says which power mean settles it (Pattern~\ref{pat:c2intro-homog}).}
+
+\asol{c2intro-11} On the line $a=b=t$, $c=3-2t$ ($0\le t\le\frac32$), the sum is $3t^3-9t^2+9t$, whose derivative $9(t-1)^2\ge0$ shows
+it increases to $\frac{27}8$ at $t=\frac32$. The lines $b=c$ and $c=a$ are cyclic shifts of this one and give the same values. But
+the boundary $c=0$, $a+b=3$ gives $a^2b$, which is $4$ at $(2,1,0)$. \textit{The maximum is $4$.} Rotate the variables cyclically so
+that $b$ lies between $a$ and $c$ (the middle position takes each variable once among the three shifts). Then
+\[ b(a+c)^2-(a^2b+b^2c+c^2a+abc)=c(a-b)(b-c)\ \ge0, \]
+and AM--GM gives $b(a+c)^2=4\cdot b\cdot\frac{a+c}2\cdot\frac{a+c}2\le4\big(\frac{a+b+c}3\big)^3=4$. Hence
+$a^2b+b^2c+c^2a\le4-abc\le4$ (the argument of \exref{e2-32}). Equality needs $abc=0$, $c(a-b)(b-c)=0$ and $b=\frac{a+c}2$; the
+only solution with $b$ in the middle is $(a,b,c)=(2,1,0)$. In the original labels the maximum is attained at $(2,1,0)$, $(0,2,1)$
+and $(1,0,2)$, and at no point with two equal variables.
+\Lesson{For a cyclic expression the two-equal line is not a reduction; always test the boundary with unequal values (Pattern~\ref{pat:c2intro-symm}).}
+
+\asol{c2intro-12} The expression $D=(a-b)(b-c)(c-a)$ is antisymmetric: a transposition changes its sign, a cyclic shift does not.
+Let $m=\min(a,b,c)$. If $m=\frac13$ all variables are equal and $D=0$. Otherwise $x\mapsto\frac{x-m}{1-3m}$ maps the triple to a
+non-negative triple with sum $1$ and a zero entry, and multiplies $D$ by $(1-3m)^{-3}\ge1$; so if $D>0$ it does not decrease.
+Hence the maximum is attained with a zero variable, and by cyclic invariance we may take $c=0$: $D=ab(b-a)$ with $a+b=1$.
+Put $a=\frac12-s$, $b=\frac12+s$ ($0<s\le\frac12$): $D=2s\big(\frac14-s^2\big)$, and
+\[ \frac{\sqrt3}{18}-2s\Big(\frac14-s^2\Big)=2\Big(s-\frac1{2\sqrt3}\Big)^2\Big(s+\frac1{\sqrt3}\Big)\ \ge0. \]
+So $\max D=\frac{\sqrt3}{18}$, attained iff $m=0$ and $s=\frac1{2\sqrt3}$: at $(\alpha,\beta,0)$, $(0,\alpha,\beta)$ and
+$(\beta,0,\alpha)$ with $\alpha=\frac{3-\sqrt3}6$, $\beta=\frac{3+\sqrt3}6$.
+\Lesson{For an antisymmetric target, fix the sign by choosing the orientation, then translate all variables down until one vanishes; the problem becomes one-variable.}
+
+\asol{c2intro-14} Put $x=\frac a{b+c}$. Since $a<b+c$, $0<x<1$, so $x^2<x$; and $x<\frac{2a}{a+b+c}$, because this is equivalent to
+$a+b+c<2(b+c)$, i.e.\ to $a<b+c$ again. Hence each term is less than $\frac{2a}{a+b+c}$, and the sum is less than $2$. For the
+degenerate limit $(1,1,\varepsilon)$ the sum is $\frac2{(1+\varepsilon)^2}+\frac{\varepsilon^2}4\to2$, so no smaller constant works,
+and the bound is approached, never attained. Both steps are strict in the domain but tight in the limit: the loss $x-x^2$
+vanishes because the terms tend to $1$, $1$ and $0$, and $\frac{2a}{a+b+c}-x$ vanishes because the triangle degenerates.
+(The first power, $\sum\frac a{b+c}<2$, is \exref{e2-a30}.)
+\Lesson{For triangle inequalities the edge of the domain is the degenerate triangle; a best constant that is not attained is found there, and every step of the proof must become an equality in that limit (Pattern~\ref{pat:c2intro-limit}).}
+
+\asol{c2intro-15} Any positive $x,y,z$ with $xyz=1$ can be written $x=\frac ab$, $y=\frac bc$, $z=\frac ca$ (take $a=1$, $b=\frac1x$,
+$c=\frac1{xy}$). Then $\frac1{1+x}=\frac b{a+b}$, and the sum is $\frac b{a+b}+\frac c{b+c}+\frac a{c+a}$, the reflected sum of
+\aref{c2intro-13}, so it lies strictly between $1$ and $2$. Along $(t,t,t^{-2})$ the sum tends to $1$ as $t\to\infty$ and to $2$ as
+$t\to0$, so both bounds are best.
+\Lesson{A product constraint $xyz=1$ is often a ratio substitution in disguise; translated, the limiting configurations become the familiar geometric progressions.}
+
+\asol{c2intro-16} \textit{Signal:} degrees $2$ and $1$, no constraint. The inequality is not homogeneous, so the normalisation
+$a+b+c=3$ is not ``without loss of generality''; the scaling test $a=b=c=\frac12$ gives $\frac34<\frac32$, so the claim is false.
+\textit{The correct statement:} if $s=a+b+c\ge3$, then $a^2+b^2+c^2\ge\frac{s^2}3\ge s$, because $s\ge3$. Equality iff $a=b=c=1$.
+\Lesson{Normalise only after checking homogeneity; for a non-homogeneous inequality the constraint decides which side wins (Pattern~\ref{pat:c2intro-homog}).}
+
+\asol{c2intro-17} \textit{The decoy:} the centre gives $3-1=2$, but the boundary point $(\sqrt{3/2},\sqrt{3/2},0)$ gives $\sqrt6>2$, so
+$a+b+c\le abc+2$ is false. \textit{The bound $\sqrt6$:} let $a$ be the largest, so $a^2\ge1$, $b^2+c^2\le2$ and $t=bc\in[0,1]$. As in
+\aref{c2intro-03},
+\[ \big(a(1-t)+(b+c)\big)^2\le\big(a^2+(b+c)^2\big)\big((1-t)^2+1\big)=(3+2t)(2-2t+t^2)=6-t\,(2+t-2t^2). \]
+On $[0,1]$ the concave function $2+t-2t^2$ is at least $\min(2,1)=1>0$, so the right side is at most $6$, with equality iff $t=0$.
+Then Cauchy--Schwarz equality needs $a=b+c$; with $bc=0$, say $c=0$, $a=b=\sqrt{3/2}$. Equality iff $(a,b,c)$ is a permutation of
+$(\sqrt{3/2},\sqrt{3/2},0)$.
+\Lesson{If the boundary beats the centre, the extremum has moved to the boundary; rebuild the proof around the new equality point.}
+
+\asol{c2intro-18} \textit{Hunt.} The centre gives $\frac1n$, which is $\frac14$ for $n=4$ and less for $n\ge5$; the boundary point
+$(\frac12,\frac12,0,\dots,0)$ gives $\frac14$ for every $n$. So the bound lives on the boundary, and for $n=4$ also at the centre.
+\textit{Even $n$.} Let $A$ be the sum of the $x_i$ with odd index and $B$ the sum with even index. Every cyclically adjacent pair
+has one index of each parity, so the expansion of $AB$ contains every term of the cyclic sum, and other non-negative terms.
+Hence the sum is at most $AB\le\big(\frac{A+B}2\big)^2=\frac14$. \textit{Odd $n\ge5$.} Let $x_k$ be the smallest variable and merge it
+into its neighbour, replacing $x_k,x_{k+1}$ by the single number $x_k+x_{k+1}$ (indices mod $n$). The cyclic sum changes by
+\[ x_{k-1}x_{k+1}+x_kx_{k+2}-x_kx_{k+1}=x_{k+1}(x_{k-1}-x_k)+x_kx_{k+2}\ \ge\ 0, \]
+so it does not decrease, and we have $n-1\ge4$ non-negative numbers with sum $1$, an even case. \textit{Equality for $n=4$.} The
+cyclic sum is exactly $(x_1+x_3)(x_2+x_4)$, so equality holds iff $x_1+x_3=x_2+x_4=\frac12$: a two-parameter family containing the
+centre and $(\frac12,\frac12,0,0)$. \textit{For $n=3$} the sum is $q\le\frac{p^2}3=\frac13$, larger than $\frac14$, with equality only
+at the centre. So the equality set moves from the centre ($n=3$), to a whole family ($n=4$), to the boundary ($n\ge5$).
+\Lesson{Rerun the equality hunt when the number of variables changes: the extremal configuration of a cyclic sum can jump from the centre to the boundary, and merging the smallest variable into a neighbour reduces $n$.}
+
+\asol{c2intro-19} \textit{Hunt.} At the centre both sides vanish for every $k$. On the two-equal line $a=b=t$,
+$c=\frac{3-t^2}{2t}$ ($0<t\le\sqrt3$), a direct computation gives
+\[ 2t\,\big(a+b+c-3-k(1-abc)\big)=(t-1)^2\big(3-k\,t(t+2)\big). \]
+Near the centre ($t\to1$) this asks only $k\le1$; the binding point is the boundary end $t=\sqrt3$, i.e.\ $(\sqrt3,\sqrt3,0)$, which
+asks $k\le\frac3{\sqrt3(\sqrt3+2)}=2\sqrt3-3$. On the boundary $c=0$ we have $ab=3$, $abc=0$ and $a+b\ge2\sqrt{ab}=2\sqrt3$, so the
+claim reads $a+b-3\ge k$, true for $k\le2\sqrt3-3$. \textit{Sufficiency.} For fixed $p=a+b+c$ (and $q=3$) the expression
+$p-3-k+k\,abc$ is increasing in $r=abc$, so by Theorem~\ref{thm:uvw} it suffices to check $a=b$ and $c=0$, both done: with
+$k=2\sqrt3-3$, $3-k\,t(t+2)\ge3-k\sqrt3(\sqrt3+2)=0$ for $t\le\sqrt3$. So the largest constant is $k=2\sqrt3-3$. \textit{Equality}
+holds at $(1,1,1)$ and at the permutations of $(\sqrt3,\sqrt3,0)$; no other triple, because an equality triple must have the
+smallest $r$ for its $p$ and $q$, and $p,q,r$ determine the triple.
+\Lesson{The centre bounds a constant only through second-order behaviour; the best constant is usually decided at the far end of the two-equal line, on the boundary (Patterns~\ref{pat:c2intro-hunt} and~\ref{pat:c2intro-limit}).}
+
+\asol{c2intro-20} \textit{Hunt.} The centre gives $\frac3{81}=\frac1{27}<\frac1{16}$; the boundary point $(\frac12,\frac12,0)$ gives
+$\frac1{16}$. So the extremum is on the boundary, and the proof should push the smallest variable to $0$. Let $z=\min(x,y,z)$
+and $u=xy$, $v=\frac{(x+y)z}2+\frac{z^2}4$. Then
+\[ \Big(x+\frac z2\Big)^2\Big(y+\frac z2\Big)^2=(u+v)^2\ \ge\ u^2+2uv\ \ge\ x^2y^2+xyz(x+y)\ \ge\ x^2y^2+x^2z^2+y^2z^2, \]
+using $x\ge z$ and $y\ge z$ in the last step. The two factors on the left have sum $x+y+z=1$, so their product is at most $\frac14$
+and the left side at most $\frac1{16}$. Equality needs $v=0$, so $z=0$, and then $x=y=\frac12$. Equality iff $(x,y,z)$ is a
+permutation of $(\frac12,\frac12,0)$.
+\Lesson{When the hunt puts the maximum on the boundary, move the smallest variable onto the others in a way that can only increase the expression, then optimise the two that remain.}

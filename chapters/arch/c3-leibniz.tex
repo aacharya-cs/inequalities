@@ -1,1 +1,201 @@
-% Archetypes for section c3-leibniz: to be written
+% Archetypes for section c3-leibniz (Medians, Bisectors and Leibniz's Formula)
+\subsection{Archetypes and meta-strategies}\label{sec:c3leibniz-arch}
+
+This section has two tools, and each splits into two patterns. Lagrange's lemma turns a weighted sum of squared distances into a
+squared distance to the weighted centre plus a constant: with fixed weights it locates a minimum (Pattern~\ref{pat:c3leibniz-centre}),
+and with weights chosen to produce a known centre it turns ``a squared distance is $\ge0$'' into a triangle inequality
+(Pattern~\ref{pat:c3leibniz-weights}). The length formulas turn cevians into sides: medians through $m_a^2=\frac{2b^2+2c^2-a^2}4$ and the
+triangle the medians form (Pattern~\ref{pat:c3leibniz-median}), bisectors through $w_a^2=bc\big(1-\frac{a^2}{(b+c)^2}\big)$, kept exact or traded for
+$\sqrt{s(s-a)}$ (Pattern~\ref{pat:c3leibniz-bisector}). The drill ends with the most common misuse of Leibniz: applying it to distances that are
+not squared.
+
+\begin{pattern}{A weighted sum of squared distances: go to the weighted centre}{c3leibniz-centre}
+\Signal $\sum\lambda_i\,PA_i^2$ with fixed positive weights, to be minimised over a point $P$ that is free, or confined to a line or a circle.
+\Move Normalise the weights to sum $1$, locate $X=\sum\lambda_iA_i$, and write $\sum\lambda_iPA_i^2=PX^2+\sum_{i<j}\lambda_i\lambda_jA_iA_j^2$
+(Theorem~\ref{thm:c3-lagrange}). The problem becomes: minimise (or maximise) the distance from $X$ to the allowed set.
+\Why The cross terms $-2\vec P\cdot\sum\lambda_i\vec A_i$ vanish when the origin is at $X$, so the whole dependence on $P$ is one squared distance;
+this is the parallel axis theorem.
+\Breaks when the weights sum to $0$ (the sum is then linear in $P$, with no extremum) or to a negative number (a maximum replaces the
+minimum), and above all when the distances are not squared: $\sum PA_i$ is not minimised at the centroid (\aref{c3leibniz-17}).
+\end{pattern}
+
+\begin{testbed}{Unequal weights}{c3leibniz-01}
+For a point $P$ in the plane of triangle $ABC$, find the minimum of $2PA^2+PB^2+PC^2$ and the point where it is attained.
+\tcblower
+\textbf{Signal spotted.} A weighted sum of squared distances with positive weights $2,1,1$ and a free point.
+
+\textbf{Equality case.} The minimiser is the weighted centre $X=\frac{2A+B+C}{4}=\frac{A+M_a}{2}$, the midpoint of the median $AM_a$; there is no
+inequality to make tight, only a centre to locate.
+
+\textbf{The move.} Normalise: $\lambda=(\frac12,\frac14,\frac14)$. Theorem~\ref{thm:c3-lagrange} gives
+\[ \tfrac12PA^2+\tfrac14PB^2+\tfrac14PC^2=PX^2+\tfrac18c^2+\tfrac18b^2+\tfrac1{16}a^2. \]
+Multiplying by $4$, $2PA^2+PB^2+PC^2=4PX^2+\frac{b^2+c^2}{2}+\frac{a^2}4$. With $\frac{b^2+c^2}2=m_a^2+\frac{a^2}4$ the minimum is
+\[ m_a^2+\frac{a^2}{2}, \]
+attained exactly at $X$.
+
+\textbf{Check.} At $X$: $XA=\frac{m_a}2$, and $XB^2+XC^2=2XM_a^2+\frac{a^2}2=\frac{m_a^2}2+\frac{a^2}2$ (parallelogram law in triangle $XBC$), so
+$2XA^2+XB^2+XC^2=m_a^2+\frac{a^2}2$, as claimed. The minimiser is unique because $4PX^2$ vanishes only at $P=X$.
+
+\textbf{Variations.} Weights $(1,1,-1)$ still sum to $1$: $X=A+B-C$, the fourth vertex of the parallelogram $ACBX$, and
+$PA^2+PB^2-PC^2=PX^2+c^2-a^2-b^2$, minimal at $X$, with minimum $c^2-a^2-b^2$ (negative when the angle at $C$ is acute). Weights $(1,-1)$ sum to $0$:
+$PA^2-PB^2$ is linear in $P$ and unbounded. Confining $P$ to a line or a circle is \aref{c3leibniz-02} and \aref{c3leibniz-03}.
+\end{testbed}
+
+\arch{c3leibniz-02}\level{$\star$} The point $P$ moves on the line $BC$. Find the minimum of $PA^2+PB^2+PC^2$.
+
+\arch{c3leibniz-03}\level{$\star\star$} The point $P$ moves on the circumcircle of $ABC$. Prove
+\[ 6R\,(R-OG)\ \le\ PA^2+PB^2+PC^2\ \le\ 6R\,(R+OG), \]
+and deduce that the sum is constant on the circumcircle iff the triangle is equilateral.
+
+\arch{c3leibniz-04}\level{$\star\star$} Let $A_1,\dots,A_n$ be points in a closed disc of radius $R$. Prove $\sum_{i<j}A_iA_j^2\le n^2R^2$, and find when equality holds.
+(Example~\ref{ex:leibniz} is the case $n=3$ on the circle.)
+
+\begin{pattern}{Medians: translate, or pass to the median triangle}{c3leibniz-median}
+\Signal Medians in a symmetric statement, products or sums of medians (square roots that will not combine), or a condition on medians
+such as two of them being perpendicular.
+\Move For squares, use $m_a^2=\frac{2b^2+2c^2-a^2}{4}$. For anything else, use the triangle $T_m$ whose sides are $m_a,m_b,m_c$: its area is $\frac34\Delta$
+and its medians are $\frac34a,\frac34b,\frac34c$; apply a known inequality for all triangles to $T_m$.
+\Why The vectors $\overrightarrow{AM_a}$, $\overrightarrow{BM_b}$, $\overrightarrow{CM_c}$ add to zero, so they close up into a triangle, and the median map applied
+twice returns the original triangle scaled by $\frac34$; inequalities therefore transfer in both directions without any square root.
+\Breaks when the statement mixes medians with quantities that do not transfer simply (the inradius or circumradius of $T_m$ are not
+simple functions of $R,r,s$); then translate to sides or use the centroid $G$ directly.
+\end{pattern}
+
+\begin{testbed}{Products of medians}{c3leibniz-05}\index{median triangle}
+For every triangle prove
+\[ m_am_b+m_bm_c+m_cm_a\ \ge\ 3\sqrt3\,\Delta. \]
+\tcblower
+\textbf{Signal spotted.} Products of medians: each is a square root, and $m_am_b$ does not simplify. A symmetric inequality of
+Weitzenb\"ock type for the medians suggests the median triangle.
+
+\textbf{Equality case.} Equilateral of side $1$: $m_a=\frac{\sqrt3}2$, the left side is $\frac94$, and $3\sqrt3\cdot\frac{\sqrt3}4=\frac94$. Equality, so the inequality we transfer
+must be sharp at the equilateral triangle.
+
+\textbf{The move.} With $A$ at the origin, $\vec u=\overrightarrow{AM_a}=\frac{\vec B+\vec C}2$ and $\vec v=\overrightarrow{BM_b}=\frac{\vec C}2-\vec B$, and the three median vectors sum
+to zero. So $m_a,m_b,m_c$ are the sides of a triangle $T_m$, of area
+\[ \tfrac12|\vec u\times\vec v|=\tfrac12\Big|\tfrac14\vec B\times\vec C+\tfrac12\vec B\times\vec C\Big|=\tfrac34\cdot\tfrac12|\vec B\times\vec C|=\tfrac34\Delta. \]
+Exercise~\exref{e3-06} says $ab+bc+ca\ge4\sqrt3\,\Delta$ for \emph{every} triangle; applied to $T_m$,
+$m_am_b+m_bm_c+m_cm_a\ge4\sqrt3\cdot\frac34\Delta=3\sqrt3\,\Delta$.
+
+\textbf{Check.} Equality iff $T_m$ is equilateral, iff $m_a=m_b=m_c$, iff $a=b=c$ (since $m_b^2-m_a^2=\frac34(a^2-b^2)$). No radical was ever expanded.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4);
+\coordinate (Ma) at (4,2); \coordinate (Mb) at (1,2); \coordinate (Mc) at (3,0);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[NavyBlue,thick] (A)--(Ma) (B)--(Mb) (C)--(Mc);
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
+\coordinate (P0) at (8,0); \coordinate (P1) at (12,2); \coordinate (P2) at (7,4);
+\draw[NavyBlue,thick,->] (P0)--(P1); \draw[NavyBlue,thick,->] (P1)--(P2); \draw[NavyBlue,thick,->] (P2)--(P0);
+\node[below right] at (10,1){$m_a$}; \node[above right] at (9.5,3){$m_b$}; \node[left] at (7.5,2){$m_c$};
+\node at (9.1,2){\small $T_m$};
+\end{tikzpicture}
+
+\small The three median vectors, placed head to tail, close up into the median triangle $T_m$ of area $\frac34\Delta$.
+\end{center}
+
+\textbf{Variations.} The median formula shows that the medians of $T_m$ are $\frac34a,\frac34b,\frac34c$; so Exercise~\exref{e3-25} applied to $T_m$ turns its
+upper bound $\sum m_a<2s$ into the lower bound $\sum m_a>\frac32s$ and back. Weitzenb\"ock on $T_m$ gives $\sum m_a^2\ge3\sqrt3\Delta$, which the
+median formula also gives directly; Hadwiger--Finsler on $T_m$ gives a sharper form.
+\end{testbed}
+
+\arch{c3leibniz-06}\level{$\star$} Prove that $m_a<m_b$ iff $a>b$. Deduce that in a triangle with $a\ge b\ge c$ we have $m_a\le m_b\le m_c$.
+
+\arch{c3leibniz-07}\level{$\star\star$} In triangle $ABC$ the medians from $B$ and $C$ are perpendicular. Prove $\cot B+\cot C\ge\frac23$, and find when equality holds.
+
+\arch{c3leibniz-08}\level{$\star\star\star$} In a triangle with no obtuse angle, prove $m_a+m_b+m_c\le4R+r$, and compare with Example~\ref{ex:c3-medsum}.
+Where does the argument fail for an obtuse triangle?
+
+\begin{pattern}{Bisectors: exact formula to compare, bound to sum}{c3leibniz-bisector}
+\Signal An angle bisector length $w_a$, alone or in sums and products, or two bisectors to be compared.
+\Move To \emph{compare} two bisectors, keep $w_a^2=bc\Big(1-\frac{a^2}{(b+c)^2}\Big)$ exact and compare the two factors separately. To \emph{sum} or
+multiply, trade $w_a$ for $\sqrt{s(s-a)}$ (the chain of Example~\ref{ex:c3-chain}) or use $\frac1{w_a}=\frac{1}{2\cos(A/2)}\big(\frac1b+\frac1c\big)$.
+\Why $w_a^2$ is a product of a monotone factor $bc$ and a factor depending only on the ratio $\frac{a}{b+c}$, so a comparison splits into two
+easy ones; and $w_a\le\sqrt{s(s-a)}=\sqrt{sx}$ replaces an awkward radical by a Ravi monomial.
+\Breaks when the bound $w_a\le\sqrt{s(s-a)}$ is used in a problem whose extremal triangle is not isosceles at every vertex, or when a
+lower bound for $w_a$ is needed: then the bound points the wrong way, and the exact formula (or $w_a\ge h_a$) is required.
+\end{pattern}
+
+\begin{testbed}{The longer side has the shorter bisector}{c3leibniz-09}
+In triangle $ABC$ let $b>c$. Prove $w_b<w_c$, and deduce the Steiner--Lehmus theorem\index{Steiner--Lehmus theorem}: a triangle with two equal angle bisectors is isosceles.
+\tcblower
+\textbf{Signal spotted.} Two bisectors to be compared: keep the exact formula.
+
+\textbf{Equality case.} If $b=c$ the triangle is symmetric and $w_b=w_c$. The claim is that this is the only way to get equality.
+
+\textbf{The move.} By the bisector formula,
+\[ w_b^2=ca\Big(1-\frac{b^2}{(c+a)^2}\Big),\qquad w_c^2=ab\Big(1-\frac{c^2}{(a+b)^2}\Big). \]
+Compare factor by factor. First, $ca<ab$. Second, $\frac{b}{c+a}>\frac{c}{a+b}$, because $b(a+b)-c(c+a)=a(b-c)+(b-c)(b+c)>0$; both ratios are less than $1$
+by the triangle inequality, so $0<1-\frac{b^2}{(c+a)^2}<1-\frac{c^2}{(a+b)^2}$. Multiplying two inequalities between positive numbers, $w_b^2<w_c^2$.
+
+\textbf{Check.} If $w_b=w_c$ then neither $b>c$ nor $c>b$ is possible, so $b=c$: this is Steiner--Lehmus. The argument holds for every triangle,
+obtuse ones included.
+
+\textbf{Variations.} The same rule ``longer side, shorter cevian'' holds for altitudes ($h_b=\frac{2\Delta}b$) and medians (\aref{c3leibniz-06}), each by its
+own formula. Comparing a bisector with a cevian of another kind, $w_b$ with $m_c$ say, has no such rule; the comparisons that do hold are
+those at one vertex, $h_a\le w_a\le m_a$.
+\end{testbed}
+
+\arch{c3leibniz-10}\level{$\star$} For every triangle prove $w_aw_b+w_bw_c+w_cw_a\le s^2$.
+
+\arch{c3leibniz-11}\level{$\star\star$} The side $a$ and the angle $A$ of a triangle are fixed. Prove $w_a\le\frac a2\cot\frac A2$, with equality iff $b=c$.
+
+\arch{c3leibniz-12}\level{$\star\star\star$} For every triangle prove
+\[ \frac1{w_a}+\frac1{w_b}+\frac1{w_c}\ \ge\ \frac2{\sqrt3}\Big(\frac1a+\frac1b+\frac1c\Big). \]
+
+\begin{pattern}{Choose the weights that make a centre}{c3leibniz-weights}
+\Signal A weighted sum $\sum\lambda_iPA_i^2$ with weights $a,b,c$ or $a^2,b^2,c^2$ (or $-a,b,c$), a distance from $O$ to a named centre, or a point
+moving on a circle about a centre.
+\Move Recognise the weights as barycentric coordinates of a centre: $G\,(1:1:1)$, $I\,(a:b:c)$, the symmedian point $K\,(a^2:b^2:c^2)$, the
+excentre $I_a\,(-a:b:c)$. Apply Lagrange's lemma with that centre as $X$, and take $P=O$ (where every $PA_i=R$) or $P$ on a circle about $X$.
+\Why With $P=O$ the left side of Lagrange's lemma is $R^2$, so $OX^2=R^2-\sum_{i<j}\lambda_i\lambda_jA_iA_j^2$; since $OX^2\ge0$, every centre gives an
+inequality, with equality iff $X=O$.
+\Breaks when the weights do not sum to a non-zero number (normalisation is impossible), or when the resulting constant
+$\sum\lambda_i\lambda_jA_iA_j^2$ has no clean expression; then compute the distance by coordinates or by the $R,r,s$ identities.
+\end{pattern}
+
+\begin{testbed}{Weitzenb\"ock as a squared distance}{c3leibniz-13}
+For every point $P$ prove
+\[ a^2\,PA^2+b^2\,PB^2+c^2\,PC^2\ \ge\ \frac{3a^2b^2c^2}{a^2+b^2+c^2}, \]
+with equality at exactly one point $K$. Taking $P=O$, deduce Weitzenb\"ock's inequality.
+\tcblower
+\textbf{Signal spotted.} Squared distances with weights $a^2,b^2,c^2$: the barycentric weights of the symmedian point.
+
+\textbf{Equality case.} At the weighted centre $K=\frac{a^2A+b^2B+c^2C}{a^2+b^2+c^2}$ the squared-distance term vanishes; this is the only equality point.
+
+\textbf{The move.} Let $S=a^2+b^2+c^2$ and $\lambda=(\frac{a^2}S,\frac{b^2}S,\frac{c^2}S)$. Each pair contributes the same amount, for instance
+$\lambda_A\lambda_B\,c^2=\frac{a^2b^2c^2}{S^2}$, so Lagrange's lemma gives
+\[ \frac1S\sum a^2PA^2=PK^2+\frac{3a^2b^2c^2}{S^2}, \]
+which is the claim after multiplication by $S$. Now take $P=O$: every $PA=R$, so $R^2=OK^2+\frac{3a^2b^2c^2}{S^2}\ge\frac{3a^2b^2c^2}{S^2}$. With $abc=4R\Delta$
+this is $S^2\ge48\Delta^2$, that is $a^2+b^2+c^2\ge4\sqrt3\,\Delta$.
+
+\textbf{Check.} The first inequality is an equality iff $P=K$. Weitzenb\"ock is an equality iff $O=K$, which by Theorem~\ref{thm:weitz} happens only
+for the equilateral triangle.
+
+\textbf{Variations.} The same recipe with weights $a,b,c$ gives Exercise~\exref{e3-27} for every $P$, and Euler's formula at $P=O$ (the insight after
+Theorem~\ref{thm:c3-lagrange}); with weights $1,1,1$ and $P=O$ it gives $\sum a^2\le9R^2$ (Example~\ref{ex:leibniz}). Negative weights give the
+excentres (\aref{c3leibniz-14}). Weitzenb\"ock is thus ``$OK^2\ge0$'', just as Euler is ``$OI^2\ge0$''. Since the pedal triangle of $P$ has sides $PA\sin A=\frac{a\,PA}{2R}$, the first
+inequality divided by $4R^2$ is \aref{c3inscribed-04}.
+\end{testbed}
+
+\arch{c3leibniz-14}\level{$\star\star$} Prove that $OI_a^2=R^2+2Rr_a$, and deduce $OI^2+OI_a^2+OI_b^2+OI_c^2=12R^2$ and $11R^2<OI_a^2+OI_b^2+OI_c^2\le12R^2$.
+
+\arch{c3leibniz-15}\level{$\star\star$} For every point $P$ prove
+\[ \frac{PA^2}{a}+\frac{PB^2}{b}+\frac{PC^2}{c}\ \ge\ \frac{a^3+b^3+c^3}{ab+bc+ca}\ \ge\ \frac{a+b+c}{3}. \]
+(Compare Exercise~\exref{e3-27}.)
+
+\arch{c3leibniz-16}\level{$\star\star$} Prove that $a\,PA^2+b\,PB^2+c\,PC^2$ takes the same value $abc+2sr^2$ for every point $P$ of the incircle.
+
+\subsubsection*{Pattern drill}
+
+\arch{c3leibniz-17}\level{$\star\star$} By Leibniz the centroid minimises $PA^2+PB^2+PC^2$. Prove or disprove: $PA+PB+PC\ge GA+GB+GC$ for every point $P$.
+
+\arch{c3leibniz-18}\level{$\star\star$} Prove that in every triangle the incentre is at most twice as far from the orthocentre as from the
+circumcentre, $IH\le2\,OI$, and that the constant $2$ cannot be decreased.
+
+\arch{c3leibniz-19}\level{$\star$} $ABCD$ is a rectangle with sides $p$ and $q$. Find the minimum of $PA^2+PB^2+PC^2+PD^2$ over all points $P$ of the plane.
+
+\arch{c3leibniz-20}\level{$\star\star\star$} For every point $P$ prove
+\[ PA\cdot GA+PB\cdot GB+PC\cdot GC\ \ge\ \frac{a^2+b^2+c^2}{3}, \]
+with equality iff $P=G$.

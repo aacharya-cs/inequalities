@@ -1,1 +1,184 @@
-% Archetypes for section c2-quad: to be written
+% Archetypes for section c2-quad (Properties of Quadratic Polynomials)
+\subsection{Archetypes and meta-strategies}\label{sec:c2quad-arch}
+The discriminant criterion is used in two directions, and the four patterns of this section are its four uses.
+Read forwards (``non-negative for all $t$, so $\Delta\le0$''), it proves an inequality that is quadratic in one chosen
+variable (Pattern~\ref{pat:c2quad-onevar}) and tests whether a quadratic form with a parameter is non-negative
+(Pattern~\ref{pat:c2quad-form}). Read backwards (``a real root exists, so $\Delta\ge0$''), it gives the range of a
+variable or of a value (Pattern~\ref{pat:c2quad-range}), and it turns sign information at a few points into
+information about the coefficients (Pattern~\ref{pat:c2quad-values}). Each pattern has the same weak spot: the
+leading coefficient, which must be checked for sign and for vanishing before any discriminant is read.
+
+\begin{pattern}{Quadratic in one chosen variable}{c2quad-onevar}
+\Signal A polynomial inequality of high total degree in which one variable appears only to degree $2$; or an
+expression in $\cos\alpha,\cos\beta$ that is quadratic in one auxiliary quantity.
+\Move Collect powers of that variable: $A(y)x^2+B(y)x+C(y)\ge0$. Check $A>0$, then prove $B^2-4AC\le0$; the
+discriminant is usually minus a square, or a smaller inequality that the same move finishes.
+\Why For $A>0$ the minimum over $x$ is $C-\frac{B^2}{4A}$, so the discriminant measures the worst case over $x$, and the
+problem loses a variable. Equality needs $\Delta=0$ and $x=-\frac{B}{2A}$, which pins down the equality case.
+\Breaks when every variable appears to degree $3$ or more, or when $A$ can vanish or change sign (then the
+expression is not a quadratic everywhere; see \aref{c2quad-16}).
+\end{pattern}
+
+\begin{testbed}{A quartic that is quadratic in $x$}{c2quad-01}
+Prove that for all real $x,y$
+\[ (x^2+1)(y^2+1)\ \ge\ (x+y)(xy+1), \]
+and find when equality holds.
+\tcblower
+\textbf{Signal spotted.} Total degree $4$, but each variable appears only to degree $2$.
+
+\textbf{Equality case.} $x=y=1$ gives $4\ge4$. Testing $x=y=t$ gives $(t^2+1)^2-2t(t^2+1)=(t^2+1)(t-1)^2$, so $(1,1)$ is a double zero.
+
+\textbf{The move.} As a quadratic in $x$, left minus right is
+\[ (y^2-y+1)\,x^2-(y^2+1)\,x+(y^2-y+1). \]
+The leading coefficient $y^2-y+1=\left(y-\frac12\right)^2+\frac34$ is positive, and
+\[ \Delta=(y^2+1)^2-4(y^2-y+1)^2=(-y^2+2y-1)(3y^2-2y+3)=-(y-1)^2(3y^2-2y+3)\le0, \]
+since $3y^2-2y+3>0$. So the quadratic is non-negative for every $x$.
+
+\textbf{Check.} Equality needs $\Delta=0$, so $y=1$, and then $x=\frac{y^2+1}{2(y^2-y+1)}=1$. Equality iff $x=y=1$.
+
+\textbf{Variations.} Replacing $y$ by $-y$ gives $(x^2+1)(y^2+1)\ge(x-y)(1-xy)$ with equality at $(1,-1)$. With
+$x=\tan\alpha$, $y=\tan\beta$ the claim reads $\sin(\alpha+\beta)\cos(\alpha-\beta)\le1$, i.e.\ $\frac12(\sin2\alpha+\sin2\beta)\le1$:
+the trigonometric reading of Pattern~\ref{pat:c2trig-sec} proves the same inequality in one line.
+\end{testbed}
+
+\arch{c2quad-02}\level{$\star$} Prove $x^2-xy+y^2\ge x+y-1$ for all real $x,y$, with equality iff $x=y=1$.
+
+\arch{c2quad-03}\level{$\star\star$} Prove that for all real $\alpha,\beta$
+\[ \cos\alpha+\cos\beta-\cos(\alpha+\beta)\le\frac32, \]
+and find when equality holds. Deduce Lemma~\ref{lem:cos32}.
+
+\arch{c2quad-04}\level{$\star\star\star$} Let $A,B,C$ be the angles of a triangle. Prove that for all real $x,y,z$
+\[ x^2+y^2+z^2\ \ge\ 2yz\cos A+2zx\cos B+2xy\cos C, \]
+with equality iff $x:y:z=\sin A:\sin B:\sin C$.
+
+\begin{pattern}{A real root exists, so the discriminant is non-negative}{c2quad-range}
+\Signal ``Find the range of'' one variable (or of a value $k=f(x)$) under symmetric constraints, typically a fixed
+sum and a fixed sum of squares or of products.
+\Move Freeze the variable in question. The others then have a known sum $s$ and product $p$ (or the value $k$ makes
+an equation quadratic in $x$). Real solutions exist iff $s^2\ge4p$ (or $\Delta\ge0$); solve that inequality.
+\Why ``There exist real $u,v$ with $u+v=s$, $uv=p$'' is the same as ``$t^2-st+p$ has real roots''. The endpoints of
+the range are double roots, so the extremes occur when the frozen-out variables are \emph{equal}.
+\Breaks when the variables carry sign restrictions (positive reals): real roots are not enough, both must also be
+positive, and the range can shrink. With more than two remaining variables, use Cauchy--Schwarz
+$(\sum u_i)^2\le m\sum u_i^2$ instead, which is the same idea.
+\end{pattern}
+
+\begin{testbed}{From the range of $c$ to the range of $abc$}{c2quad-05}
+Real $a,b,c$ satisfy $a+b+c=2$ and $ab+bc+ca=1$. Find the range of $c$ and then the range of $abc$.
+\tcblower
+\textbf{Signal spotted.} Two symmetric constraints, three unknowns: freezing $c$ leaves a sum and a product for $a,b$.
+
+\textbf{Equality case.} The ends of the range of $c$ will be where $a=b$.
+
+\textbf{The move.} $a+b=2-c$ and $ab=1-c(a+b)=1-2c+c^2=(c-1)^2$. Real $a,b$ require
+\[ (2-c)^2\ge4(c-1)^2\iff(2-c-2c+2)(2-c+2c-2)\ge0\iff c(4-3c)\ge0\iff0\le c\le\tfrac43. \]
+Now $abc=c(c-1)^2=:g(c)$ on $[0,\frac43]$, with $g'(c)=(c-1)(3c-1)$. The candidates are $g(0)=g(1)=0$ and
+$g(\frac13)=g(\frac43)=\frac4{27}$. So $abc\in\left[0,\frac4{27}\right]$.
+
+\textbf{Check.} $c=\frac43$ gives $a=b=\frac13$; $c=\frac13$ gives $\{a,b\}=\{\frac13,\frac43\}$: the same triple. The value $0$ comes
+from $(1,1,0)$. All triples are real and satisfy both constraints.
+
+\textbf{Variations.} The extremes of $abc$ occur at triples with two equal entries, which is the general rule for
+fixed $a+b+c$ and $ab+bc+ca$. Changing the constraint to $a^2+b^2+c^2=k$ changes only $ab$; with weights, as in
+$x+y+2z=4$, the two remaining variables are still symmetric and the move survives (\aref{c2quad-07}).
+\end{testbed}
+
+\arch{c2quad-06}\level{$\star$} Real $a,b,c$ satisfy $a+b+c=0$ and $a^2+b^2+c^2=6$. Prove $|a|\le2$, and find when $a=2$.
+
+\arch{c2quad-07}\level{$\star\star$} Real $x,y,z$ satisfy $x+y+2z=4$ and $x^2+y^2+z^2=4$. Find the range of $z$.
+
+\arch{c2quad-08}\level{$\star\star$} Real $a,b,c$ satisfy $a+b+c=7$ and $ab+bc+ca=15$. Find the range of $a^4+b^4+c^4$,
+with all triples attaining the extremes.
+
+\begin{pattern}{Is a quadratic form non-negative? Peel off squares}{c2quad-form}
+\Signal ``Find all $k$'' (or ``the largest $k$'') such that a quadratic form in several real variables is
+non-negative for all values.
+\Move Complete the square in one variable (Pattern~\ref{pat:c2quad-onevar}); the remainder is a form in one variable
+fewer. Repeat. The form is non-negative iff every pivot (the coefficient that appears in front of each new square)
+is non-negative, and a zero pivot must kill the remaining terms.
+\Why Each step writes the form as $\pi_1(x_1-\dots)^2+(\text{form in }x_2,\dots,x_n)$, and the bracket can be made $0$
+for any values of the rest. So non-negativity of the whole is equivalent to $\pi_1>0$ and non-negativity of the remainder.
+\Breaks when the variables are restricted to be non-negative (\emph{copositivity}): then a positive cross term
+can never hurt, and the discriminant condition is sufficient but not necessary (\aref{c2quad-17}).
+\end{pattern}
+
+\begin{testbed}{A path of three variables}{c2quad-09}
+Find all real $k$ such that $x^2+y^2+z^2\ge k(xy+yz)$ for all real $x,y,z$.
+\tcblower
+\textbf{Signal spotted.} A quadratic form with a parameter, and the middle variable $y$ is the only one tied to the others.
+
+\textbf{Equality case.} Guess the extremal direction from symmetry: $x=z$. With $(1,y,1)$ the claim is $y^2-2ky+2\ge0$,
+so already $k^2\le2$ is necessary, with the critical vector $(1,\sqrt2,1)$ when $k=\sqrt2$.
+
+\textbf{The move.} Treat the form as a quadratic in $y$: $y^2-k(x+z)y+(x^2+z^2)\ge0$ for all $y$ iff
+$k^2(x+z)^2\le4(x^2+z^2)$ for all $x,z$, i.e.
+\[ (4-k^2)x^2-2k^2xz+(4-k^2)z^2\ \ge\ 0\quad\text{for all }x,z. \]
+This needs $4-k^2\ge0$ and $k^4\le(4-k^2)^2$; as both bases are non-negative, the latter is $k^2\le4-k^2$, i.e.\ $k^2\le2$.
+Conversely $|k|\le\sqrt2$ makes both conditions hold. Answer: $-\sqrt2\le k\le\sqrt2$.
+
+\textbf{Check.} For $k=\sqrt2$, $x^2+y^2+z^2-\sqrt2(xy+yz)=\left(y-\frac{x+z}{\sqrt2}\right)^2+\frac{(x-z)^2}{2}$, zero at $(1,\sqrt2,1)$;
+for $k=-\sqrt2$ at $(1,-\sqrt2,1)$.
+
+\textbf{Variations.} For the path $x_1x_2+x_2x_3+\dots+x_{n-1}x_n$ the best constant is $k=\frac{1}{\cos(\pi/(n+1))}$:
+$2$ for $n=2$, $\sqrt2$ for $n=3$, $\sqrt5-1$ for $n=4$ (\aref{c1intro-03}). Unequal weights $a\,xy+b\,yz$ give the condition
+$a^2+b^2\le4$, and a third term $c\,zx$ leads to \aref{c2quad-11}.
+\end{testbed}
+
+\arch{c2quad-10}\level{$\star$} Find all real $m$ such that $mx^2-4xy+my^2\ge0$ for all real $x,y$. Does the answer change
+if only $x,y\ge0$ are allowed? What if $-4xy$ is replaced by $+4xy$?
+
+\arch{c2quad-11}\level{$\star\star\star$} Find all real triples $(a,b,c)$ such that
+\[ x^2+y^2+z^2\ \ge\ a\,xy+b\,yz+c\,zx\qquad\text{for all real }x,y,z. \]
+
+\begin{pattern}{Evaluate at a well-chosen point}{c2quad-values}
+\Signal Hypotheses or targets built from combinations such as $a+b+c$, $a-b+c$, $4a+2b+c$ or $c$, together with the
+coefficients of $f(x)=ax^2+bx+c$; or a bound on $|f|$ on an interval.
+\Move Rename the combinations as values: $f(1)$, $f(-1)$, $f(2)$, $f(0)$. A sign change of $f$ gives a real root, so
+$b^2>4ac$; conversely, values at three points determine $a,b,c$ by interpolation.
+\Why A quadratic is fixed by three values, and its leading coefficient decides its sign far away. So ``$af(t)<0$ for
+some $t$'' means that $f$ has opposite signs at $t$ and at infinity, which is exactly two distinct real roots.
+\Breaks when the information is only $af(t)\le0$: then a double root is possible and the conclusion weakens to
+$b^2\ge4ac$. When no point carries sign information, an antiderivative may (\aref{c2quad-14}).
+\end{pattern}
+
+\begin{testbed}{A sign at $x=1$ forces real roots}{c2quad-12}
+Real numbers $a,b,c$ satisfy $a(a+b+c)<0$. Prove $b^2>4ac$.
+\tcblower
+\textbf{Signal spotted.} $a+b+c$ is $f(1)$ for $f(x)=ax^2+bx+c$, and the target is the discriminant of $f$.
+
+\textbf{Equality case.} None: the hypothesis is strict, and we expect a strict conclusion.
+
+\textbf{The move.} The hypothesis forces $a\ne0$ and says $af(1)<0$. Write
+\[ af(x)=\Big(ax+\frac b2\Big)^2-\frac{b^2-4ac}{4}. \]
+If $b^2\le4ac$, the right side is $\ge0$ for every $x$, contradicting $af(1)<0$. So $b^2>4ac$.
+
+\textbf{Check.} The example $f(x)=x^2-2$ ($a=1$, $a+b+c=-1$) has $b^2-4ac=8>0$, as predicted. The proof also shows that
+$f$ has one root on each side of $1$.
+
+\textbf{Variations.} The same argument gives $b^2>4ac$ from $c(a+b+c)<0$ (now $f(0)f(1)<0$), from $(a+b+c)(a-b+c)<0$,
+or from $a(4a+2b+c)<0$. The weak form $a(a+b+c)\le0$ allows $f(x)=(x-1)^2$ and only gives $b^2\ge4ac$.
+\end{testbed}
+
+\arch{c2quad-13}\level{$\star$} For real $a\le b\le c$ consider $f(x)=(x-a)(x-b)+(x-b)(x-c)+(x-c)(x-a)$. Evaluate $f(b)$ and
+deduce $(a+b+c)^2\ge3(ab+bc+ca)$, with equality iff $a=b=c$.
+
+\arch{c2quad-14}\level{$\star\star$} Real $a,b,c$ with $a\ne0$ satisfy $2a+3b+6c=0$. Prove that $ax^2+bx+c$ has a root in $(0,1)$,
+and that in fact $b^2>4ac$.
+
+\arch{c2quad-15}\level{$\star\star\star$} Let $f(x)=ax^2+bx+c$ satisfy $|f(x)|\le1$ for all $x\in[-1,1]$. Prove
+$|a|+|b|+|c|\le3$, and find all such $f$ with $|a|+|b|+|c|=3$.
+
+\subsubsection*{Pattern drill}
+\arch{c2quad-16}\level{$\star$} Find all real $m$ such that $(m-2)x^2+2(m-2)x+4>0$ for every real $x$.
+
+\arch{c2quad-17}\level{$\star\star$} Find all real $p$ such that $x^4+px^2y^2+y^4\ge0$ for all real $x,y$.
+
+\arch{c2quad-18}\level{$\star\star$} Real $x,y$ satisfy $x^2+xy+y^2=3$. Find the range of $x^2-xy+y^2$. (The same constraint
+with a linear objective is \aref{c1cs-06} and \aref{c4opt-13}; here the objective is quadratic and symmetric.)
+
+\arch{c2quad-19}\level{$\star$} Find the minimum of $x^2+5y^2-4xy+2x-6y+3$ over real $x,y$.
+
+\arch{c2quad-20}\level{$\star\star$} Find the range of $\dfrac{x+y}{x^2+y^2+1}$ over real $x,y$.
+
+\arch{c2quad-21}\level{$\star\star\star$} Real $x,y,z$ satisfy $x+y+z=0$. Prove $(x^2+y^2+z^2)^3\ge6(x^3+y^3+z^3)^2$, and find
+when equality holds.

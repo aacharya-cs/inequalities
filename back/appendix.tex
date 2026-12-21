@@ -65,8 +65,11 @@ Counterexamples (\exref{e2-25}, the triangle condition in Stolarsky's example) w
 Each chapter has its own script in \texttt{verify/} (\texttt{ch1\_checks.py}, \texttt{ch2a\_checks.py},
 \texttt{ch2b\_checks.py}, \texttt{ch3\_checks.py}, \texttt{ch4\_checks.py}), alongside \texttt{numeric.py} (the
 original sampling checks and every row of the summary sheet in Appendix~A) and \texttt{check\_ids.py} (the original
-symbolic identities). Together they run more than 1500 checks, covering every inequality, identity, extremum, equality
-case and counterexample in the theorems, examples, exercises and problems, and every script reports no failures.
+symbolic identities). The archetype layer has one more script per section in \texttt{verify/arch/}, which checks every
+archetype and test bed: the inequality over its whole domain, its equality case, every identity used, every claimed
+extremum and every decoy counterexample. Together the scripts run more than 4500 checks, covering every inequality,
+identity, extremum, equality case and counterexample in the theorems, examples, exercises, problems and archetypes,
+and every script reports no failures.
 Statements about integers and sequences were checked by exact computation over a range, and triangle and point
 inequalities by sampling random triangles (through the Ravi substitution) and random interior points.
 
@@ -94,3 +97,9 @@ for a $\star\star\star$ problem), reading the hint before the solution.\\
 \bottomrule
 \end{tabular}
 \end{center}
+
+With the archetype layer the plan stretches to twelve weeks. In weeks 1--8, read each section's pattern boxes and
+test beds together with its theory, and attempt two or three archetypes per pattern. Weeks 9--12 are a second pass
+devoted to recognition: one Part per week, the pattern drills of every section under timed conditions (about ten
+minutes per problem), naming the signal and the pattern before writing anything, and then checking the choice against
+the solution's pattern lesson and the Pattern Atlas (Appendix~C).

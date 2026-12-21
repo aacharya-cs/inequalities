@@ -1,1 +1,180 @@
-% Archetypes for section c3-rrs: to be written
+% Archetypes for section c3-rrs: The R, r, s method
+\subsection{Archetypes and meta-strategies}\label{sec:c3rrs-arch}
+
+The method of this section is a translation followed by a squeeze. After Theorem~\ref{thm:Rrs} a symmetric inequality is a statement about
+one point $(R,r,s)$, and Gerretsen's inequalities say where $s^2$ may lie once $R$ and $r$ are fixed. Every decision in the method is
+therefore a decision about \emph{how the target depends on $u=s^2$}. If it is monotone, one end of the Gerretsen interval suffices, and the
+sign of $u$ says which end (Pattern~\ref{pat:c3rrs-side}). If it is a ratio of two linear functions of $u$, it is still monotone
+(Pattern~\ref{pat:c3rrs-mobius}). If it is quadratic in $u$, the vertex must be located first (Pattern~\ref{pat:c3rrs-vertex}). And if the
+needed end lies strictly inside the Gerretsen interval, Blundon's exact boundary, which consists of isosceles triangles, must replace it
+(Pattern~\ref{pat:c3rrs-blundon}). In every case the last step is a polynomial in $t=R/r\ge2$ with the factor $t-2$, and that factor is Euler's
+inequality.
+
+\begin{pattern}{Read the sign of $s^2$, pick the Gerretsen side}{c3rrs-side}
+\Signal A symmetric expression in sides, altitudes, exradii or angles is to be compared with a function of $R$ and $r$ alone.
+\Move Translate into $R,r,s$. Isolate $u=s^2$: if the target increases with $u$, replace $u$ by $4R^2+4Rr+3r^2$ for an upper bound and by
+$16Rr-5r^2$ for a lower bound; if it decreases with $u$, swap the two. Divide by a power of $r$, put $t=\frac Rr$ and factor out $t-2$.
+\Why The target is a monotone function of one variable on an interval, so its extreme values are at the ends; Gerretsen supplies ends that
+are polynomial in $R,r$, and both ends meet at $t=2$, so the final polynomial vanishes at $t=2$.
+\Breaks when the coefficient of $u$ is not of fixed sign (Pattern~\ref{pat:c3rrs-vertex}), or when the inequality is sharp at a
+non-equilateral triangle (Pattern~\ref{pat:c3rrs-blundon}).
+\end{pattern}
+
+\begin{testbed}{Altitudes against $R$ and $r$}{c3rrs-01}
+Prove that in every triangle $h_a+h_b+h_c\le2R+5r$.
+\tcblower
+\textbf{Signal spotted.} A symmetric sum of altitudes against a linear function of $R,r$: translate.
+\textbf{Equality case.} Equilateral: $h_a=3r$ and $R=2r$, so both sides are $9r$. Any bound used must be sharp there, and both Gerretsen bounds are.
+
+\textbf{The move.} Since $h_a=\frac{2\Delta}{a}=\frac{bc}{2R}$,
+\[ h_a+h_b+h_c=\frac{ab+bc+ca}{2R}=\frac{s^2+r^2+4Rr}{2R}. \]
+The coefficient of $s^2$ is positive, so for an upper bound we use $s^2\le4R^2+4Rr+3r^2$:
+\[ h_a+h_b+h_c\le\frac{4R^2+8Rr+4r^2}{2R}=2R+4r+\frac{2r^2}{R}\le2R+5r, \]
+the last step being $\frac{2r^2}R\le r$, that is $R\ge2r$.
+
+\textbf{Check.} Equality needs equality in Gerretsen and in Euler, so the triangle is equilateral, and there it holds.
+
+\textbf{Variations.} The other side of Gerretsen gives the lower bound $h_a+h_b+h_c\ge\frac{20Rr-4r^2}{2R}=10r-\frac{2r^2}{R}\ge9r$, a refinement of
+$\sum h_a\ge9r$ (which also follows from $\sum\frac1{h_a}=\frac1r$). The same squeeze works for every quantity that is linear in $ab+bc+ca$.
+\end{testbed}
+
+\arch{c3rrs-02}\level{$\star$} Prove that in every triangle $r_a^2+r_b^2+r_c^2\ge8R^2-5r^2$, and deduce $r_a^2+r_b^2+r_c^2\ge27r^2$.
+
+\arch{c3rrs-03}\level{$\star$} Prove that in every triangle
+\[ 5-\frac{4r}{R}\ \le\ \frac{a^2}{bc}+\frac{b^2}{ca}+\frac{c^2}{ab}\ \le\ \frac{2R}{r}-1. \]
+
+\arch{c3rrs-04}\level{$\star\star$} Prove that in every triangle
+\[ 6\ \le\ 7-\frac{2r}{R}\ \le\ \frac{\sin B+\sin C}{\sin A}+\frac{\sin C+\sin A}{\sin B}+\frac{\sin A+\sin B}{\sin C}\ \le\ \frac{2R}{r}+1+\frac{2r}{R}. \]
+
+\begin{pattern}{Fractions in $s^2$ are still monotone}{c3rrs-mobius}
+\Signal After translation the target is a quotient $\dfrac{\alpha u+\beta}{\gamma u+\delta}$ with $u=s^2$ and $\alpha,\beta,\gamma,\delta$ depending
+on $R,r$ only (typical sources: $\sum\frac a{b+c}$, $\frac{\sum a^2}{\sum ab}$, ratios of two symmetric sums).
+\Move Decide the direction of monotonicity from the sign of $\alpha\delta-\beta\gamma$, then substitute the appropriate Gerretsen end and finish
+in $t=\frac Rr$.
+\Why $\frac{d}{du}\frac{\alpha u+\beta}{\gamma u+\delta}=\frac{\alpha\delta-\beta\gamma}{(\gamma u+\delta)^2}$ has a fixed sign, so a M\"obius function of
+$u$ is monotone on any interval avoiding its pole.
+\Breaks when the denominator can vanish on the Gerretsen interval, or when the quotient involves $s$ to an odd power (then work with $s$, not
+$s^2$, and square only after isolating).
+\end{pattern}
+
+\begin{testbed}{Nesbitt inside a triangle}{c3rrs-05}
+For the sides of a triangle prove
+\[ \frac32\ \le\ \frac{15R-6r}{9R-2r}\ \le\ \frac{a}{b+c}+\frac{b}{c+a}+\frac{c}{a+b}\ \le\ 2-\frac{r(3R+2r)}{2R^2+3Rr+2r^2}\ <\ 2. \]
+\tcblower
+\textbf{Signal spotted.} Nesbitt's sum is symmetric, and for sides of a triangle the classical bounds $\frac32$ and $2$ should be refinable in
+terms of $R,r$. The sum is a ratio of symmetric polynomials.
+
+\textbf{Equality case.} Equilateral, where $R=2r$ and all four expressions on the left equal $\frac32$.
+
+\textbf{The move.} With $\prod(b+c)=2s(s^2+r^2+2Rr)$ and $\sum a(a+b)(a+c)=\sum a^3+2s\sum ab=4s(s^2-r^2-Rr)$ (both from
+Theorem~\ref{thm:Rrs} and $\sum a^3=2s(s^2-3r^2-6Rr)$),
+\[ \sum\frac a{b+c}=\frac{2(u-r^2-Rr)}{u+r^2+2Rr},\qquad u=s^2. \]
+Here $\alpha\delta-\beta\gamma=2(r^2+2Rr)+2(r^2+Rr)>0$, so the sum increases with $u$. The lower Gerretsen end gives
+$\frac{2(15Rr-6r^2)}{18Rr-4r^2}=\frac{15R-6r}{9R-2r}$, and the upper end gives $\frac{2(4R^2+3Rr+2r^2)}{2(2R^2+3Rr+2r^2)}$, which is the stated upper bound.
+Finally $\frac{15t-6}{9t-2}\ge\frac32\iff30t-12\ge27t-6\iff t\ge2$.
+
+\textbf{Check.} All equalities hold at $t=2$, $u=27r^2$, the equilateral triangle; the last inequality is strict since $r>0$.
+
+\textbf{Variations.} Any quotient of two symmetric sums of the same degree behaves the same way; Exercise~\exref{e3-06} and
+\aref{c3rrs-06} are two more. For non-triangle positive $a,b,c$ the bound $2$ fails (take $b=c=1$ and $a$ large): the triangle constraint enters
+only through $u\le4R^2+4Rr+3r^2$.
+\end{testbed}
+
+\arch{c3rrs-06}\level{$\star\star$} Prove that in every triangle
+$\dfrac{a^2+b^2+c^2}{ab+bc+ca}\le\dfrac{2R^2+r^2}{(R+r)^2}$, and find the corresponding lower bound.
+
+\arch{c3rrs-07}\level{$\star\star$} Prove that in every triangle
+\[ \frac{r_a+r_b+r_c}{h_a+h_b+h_c}\ \ge\ \frac{R(4R+r)}{2(R+r)^2}\ \ge\ 1. \]
+
+\begin{pattern}{Quadratic in $s^2$: locate the vertex first}{c3rrs-vertex}
+\Signal The translation produces $s^4$: products of two symmetric sums, $\sum a^2b^2$, $\sum a^4$, $\sum h_a^2$, $(\sum ab)^2$.
+\Move Write the target as $F(u)=\lambda u^2+\mu u+\nu$ with $u=s^2$. Compare the vertex $-\frac{\mu}{2\lambda}$ with the Gerretsen interval: if
+the interval lies on one side of it, $F$ is monotone there and Pattern~\ref{pat:c3rrs-side} applies; if not, use $F\ge F(\text{vertex})$ or
+change the method.
+\Why A quadratic is monotone on each side of its vertex, and the vertex usually sits far below $16Rr-5r^2$, because $s^2$ is the largest of the
+three building blocks $s^2$, $Rr$, $r^2$.
+\Breaks when the vertex falls inside $[16Rr-5r^2,\,4R^2+4Rr+3r^2]$: then the minimum over the interval is at the vertex, and the bound $F(\text{vertex})$ need not be attained
+by any triangle.
+\end{pattern}
+
+\begin{testbed}{Products of pairs of sides}{c3rrs-08}
+Prove that in every triangle $a^2b^2+b^2c^2+c^2a^2\ge16r^2(9R^2-5Rr+r^2)$.
+\tcblower
+\textbf{Signal spotted.} $\sum a^2b^2=(\sum ab)^2-2abc\sum a$ is quadratic in $s^2$.
+
+\textbf{Equality case.} Equilateral with side $2\sqrt3r$: both sides equal $432r^4$.
+
+\textbf{The move.} With $\sum ab=u+r^2+4Rr$ and $abc\sum a=8Rrs^2$,
+\[ F(u)=\sum a^2b^2=(u+r^2+4Rr)^2-16Rru=u^2-2(4Rr-r^2)\,u+(r^2+4Rr)^2. \]
+The vertex is at $u=4Rr-r^2$, and $16Rr-5r^2-(4Rr-r^2)=4r(3R-r)>0$, so $F$ increases on the whole Gerretsen interval and
+$F(u)\ge F(16Rr-5r^2)$. Expanding, $F(16Rr-5r^2)=(16Rr-5r^2)(8Rr-3r^2)+(4Rr+r^2)^2=16r^2(9R^2-5Rr+r^2)$.
+
+\textbf{Check.} Equality needs $u=16Rr-5r^2$, the equilateral triangle, where the bound is $16r^2(36-10+1)r^2=432r^4$.
+
+\textbf{Variations.} Dividing by $4R^2$ gives the altitudes (\aref{c3rrs-09}); for $\sum a^4$ the vertex is again below the interval, but the
+sign of $u$ in the target is reversed, so the upper end is used (\aref{c3rrs-10}).
+\end{testbed}
+
+\arch{c3rrs-09}\level{$\star\star$} Prove that in every triangle
+\[ h_a^2+h_b^2+h_c^2\ \ge\ 36r^2-\frac{20r^3}{R}+\frac{4r^4}{R^2}\ \ge\ 27r^2. \]
+
+\arch{c3rrs-10}\level{$\star\star\star$} Prove that in every triangle $a^4+b^4+c^4\le32R^4-32Rr^3-16r^4$. Deduce that the constant $32$ in
+$a^4+b^4+c^4<kR^4$ is the least possible, so that the bound $27R^4$ suggested by the equilateral triangle is false.
+
+\begin{pattern}{When Gerretsen is too weak, use Blundon's isosceles boundary}{c3rrs-blundon}
+\Signal The one-variable polynomial left by Gerretsen is negative somewhere on $t>2$, yet the inequality survives every numerical test; or the
+target is a known sharpening of Gerretsen.
+\Move Replace Gerretsen by Blundon's bounds (Theorem~\ref{thm:c3-blundon}). Isolate the square root $\sqrt{R(R-2r)}$ on one side, check that the
+other side is positive, and square. Equivalently, since the extreme values of $s$ for fixed $R,r$ are attained by isosceles triangles, check
+the inequality on the one-parameter family $b=c$.
+\Why Blundon's bounds are exact: for each $(R,r)$ every value of $s$ between them occurs. So an inequality monotone in $s^2$ is true iff it holds
+at the boundary, which is the isosceles family.
+\Breaks when the inequality is not monotone in $s^2$ for fixed $R,r$; then the interior of the region matters and one returns to Ravi
+variables.
+\end{pattern}
+
+\begin{testbed}{A bound that Gerretsen cannot reach}{c3rrs-11}
+Prove that in every triangle
+\[ s^2\ \le\ \frac{R\,(4R+r)^2}{2(2R-r)}, \]
+and show that Gerretsen's upper bound does not imply it.
+\tcblower
+\textbf{Signal spotted.} An upper bound for $s^2$ in $R,r$ alone. The first attempt is Gerretsen, but
+\[ 4R^2+4Rr+3r^2-\frac{R(4R+r)^2}{2(2R-r)}=\frac{3r^2(R-2r)}{2(2R-r)}\ \ge\ 0, \]
+so the target is \emph{smaller} than Gerretsen's bound for every non-equilateral triangle: Gerretsen is too weak.
+
+\textbf{Equality case.} Equilateral ($R=2r$, $s^2=27r^2$); for $R>2r$ we shall see the inequality is strict.
+
+\textbf{The move.} Blundon gives $s^2\le2R^2+10Rr-r^2+2(R-2r)\sqrt{R(R-2r)}$, and a direct computation gives
+\[ \frac{R(4R+r)^2}{2(2R-r)}-(2R^2+10Rr-r^2)=\frac{(R-2r)(8R^2-12Rr+r^2)}{2(2R-r)}. \]
+So for $R>2r$ it suffices to prove $4(2R-r)\sqrt{R(R-2r)}\le8R^2-12Rr+r^2$. The right side is positive ($8R^2-12Rr=4R(2R-3r)>0$), so we may square:
+\[ (8R^2-12Rr+r^2)^2-16(2R-r)^2R(R-2r)=r^2(4R+r)^2>0. \]
+
+\textbf{Check.} For $R=2r$ both sides equal $27r^2$; for $R>2r$ the last display is strict, so equality holds only for the equilateral triangle.
+
+\textbf{Variations.} The same isolation of the root sharpens the lower bound (\aref{c3rrs-12}). The isosceles family that realises Blundon's
+bounds can be written down explicitly (\aref{c3rrs-13}), which turns any such problem into a one-variable rational inequality.
+\end{testbed}
+
+\arch{c3rrs-12}\level{$\star\star$} Prove that in every triangle $s^2\ge16Rr-5r^2+\dfrac{r^2(R-2r)}{R-r}$ (for the equilateral triangle read the
+last term as $0$), and show that this improves Gerretsen's lower bound whenever $R>2r$.
+
+\arch{c3rrs-13}\level{$\star\star\star$} Let $b=c$ and write the Ravi variables as $x=k$, $y=z=1$ ($k>0$). Prove
+\[ \frac Rr=\frac{(k+1)^2}{2k},\qquad \frac{s^2}{r^2}=\frac{(k+2)^3}{k},\qquad s^2-(16Rr-5r^2)=(k-1)^2r^2. \]
+Deduce that for each $t=\frac Rr>2$ the two isosceles triangles with this ratio realise exactly the two bounds of Theorem~\ref{thm:c3-blundon},
+and that the lower bound belongs to the one whose base is longer than its legs.
+
+\subsubsection*{Pattern drill}
+
+\arch{c3rrs-14}\level{$\star$} Prove that in every triangle $(s-a)^2+(s-b)^2+(s-c)^2\le(2R-r)^2$.
+
+\arch{c3rrs-15}\level{$\star\star$} Prove that in every triangle $s\le2R+(3\sqrt3-4)\,r$, and that $3\sqrt3-4$ is the least constant $k$ for which
+$s\le2R+kr$ holds in every triangle.
+
+\arch{c3rrs-16}\level{$\star\star$} Prove that in every triangle
+$\cos A\cos B+\cos B\cos C+\cos C\cos A\le\dfrac{r(R+r)}{R^2}\le\dfrac34$.
+
+\arch{c3rrs-17}\level{$\star\star$} Prove that in every triangle $r_a^3+r_b^3+r_c^3\ge16R^3-24Rr^2+r^3\ge81r^3$.
+
+\arch{c3rrs-18}\level{$\star$} Prove that in every triangle $(r_a+r_b)(r_b+r_c)(r_c+r_a)\le27R^3$.
+
+\arch{c3rrs-19}\level{$\star\star\star$} Is $s^2\ge2R^2+8Rr+3r^2$ true in every triangle? Prove it for right triangles.

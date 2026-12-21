@@ -1,1 +1,213 @@
-% Archetypes for section c3-ptolemy: to be written
+% Archetypes for section c3-ptolemy (Ptolemy's Inequality). Checks: verify/arch/c3-ptolemy_checks.py
+\subsection{Archetypes and meta-strategies}\label{sec:c3ptolemy-arch}
+
+Ptolemy's inequality is a triangle inequality for the products $(a-b)(c-d)$ of differences, and every pattern below exploits one face of
+that fact. When two of the products share an equal factor, it cancels and a \emph{linear} inequality between distances remains
+(Pattern~\ref{pat:c3ptolemy-linear}). When the products come from an algebraic identity with more terms, the same modulus argument runs
+on the larger identity (Pattern~\ref{pat:c3ptolemy-identity}). When only three points are given, a fourth point on the circumcircle turns the
+inequality into an \emph{equation} that measures a length (Pattern~\ref{pat:c3ptolemy-complete}). And since the area of a quadrilateral is
+half the product of its diagonals times a sine, Ptolemy bounds areas by side products (Pattern~\ref{pat:c3ptolemy-area}). In every case the
+equality condition is the same question: can the four points be put on a circle \emph{in the order the inequality needs}?
+
+\begin{pattern}{Equal sides at a vertex make Ptolemy linear}{c3ptolemy-linear}
+\Signal A linear inequality between distances from a point $P$ to three vertices $B,A,D$ of a figure with $AB=AD$: an equilateral
+triangle, a square, a regular polygon, an isosceles corner. The coefficient in front of $PA$ is the ratio $BD/AB$.
+\Move Write Ptolemy for the four points $A,B,P,D$, ordered so that $PA$ is paired with $BD$ (the two ``diagonals''). Divide by $AB=AD$.
+\Why $AB\cdot PD+AD\cdot PB\ge AP\cdot BD$; the equal factor $AB=AD$ comes out of both products on the left, leaving
+$PB+PD\ge\frac{BD}{AB}\,PA$. Equality iff $P$ lies on the arc $BD$ of the circle $ABD$ that does not contain $A$.
+\Breaks If $AB\ne AD$, the coefficients survive and the result is weighted (\exref{e3-43}). If the constant wanted is larger than
+$BD/AB$, Ptolemy cannot give it: the inequality is sharp exactly on the arc, so no better constant exists.
+\end{pattern}
+
+\begin{testbed}{The isosceles corner}{c3ptolemy-01}
+Let $AB=AD$ with $\angle BAD=\alpha\in(0^\circ,180^\circ)$, and let $P$ be any point of the plane. Prove
+\[ PB+PD\ \ge\ 2\sin\frac\alpha2\cdot PA, \]
+and find all $P$ for which equality holds.
+\tcblower
+\textbf{Signal spotted.} Distances from a free point to three vertices, two of the vertices at equal distance from the third: the shape of
+Pompeiu's theorem (Example~\ref{ex:c3-pompeiu}), with a general apex angle.
+
+\textbf{Equality case.} Ptolemy is an equality exactly when the four points are concyclic in the right order, so the candidates are the points
+of the circle through $A,B,D$. On that circle the order must be $A,B,P,D$: $P$ on the arc $BD$ away from $A$.
+
+\textbf{The move.} Ptolemy for $A,B,P,D$ (diagonals $AP$ and $BD$):
+\[ AB\cdot PD+AD\cdot BP\ \ge\ AP\cdot BD. \]
+The isosceles triangle $ABD$ has $BD=2AB\sin\frac\alpha2$. Divide by $AB=AD$: $PB+PD\ge2\sin\frac\alpha2\, PA$.
+
+\textbf{Check.} Equality iff $A,B,P,D$ are concyclic in this order, i.e.\ $P$ is on the closed arc $BD$ of the circumcircle of $ABD$ not containing
+$A$ (the endpoints $P=B$ and $P=D$ included). The figure shows such a point $P$ and a point $Q$ off the circle, where the inequality is strict.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (D) at (-0.521,2.954);
+\coordinate (O) at (1.5,1.788); \coordinate (P) at (2.667,3.809); \coordinate (Q) at (1.2,3.1);
+\draw[gray,dashed] (O) circle (2.334);
+\draw[thick] (B)--(A)--(D); \draw[NavyBlue] (B)--(D);
+\draw[BrickRed] (P)--(A) (P)--(B) (P)--(D);
+\draw[gray] (Q)--(A) (Q)--(B) (Q)--(D);
+\foreach \X in {A,B,D,P,Q} \fill (\X) circle (1.5pt);
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[left] at (D){$D$};
+\node[above right] at (P){$P$}; \node[above left] at (Q){$Q$};
+\node at (0.45,0.3){\small$\alpha$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Variations.} $\alpha=60^\circ$ is Pompeiu ($PB+PD\ge PA$); $\alpha=90^\circ$ is \exref{e3-44} (coefficient $\sqrt2$); $\alpha=120^\circ$ gives
+$\sqrt3$; $\alpha=108^\circ$, the angle of a regular pentagon, gives $2\sin54^\circ=\frac{1+\sqrt5}{2}$, the golden ratio of \exref{e3-42}. As
+$\alpha\to180^\circ$, $A$ becomes the midpoint of $BD$ and the bound becomes $PB+PD\ge2PA$, the median inequality: the pattern survives even
+in the degenerate quadrilateral.
+\end{testbed}
+
+\arch{c3ptolemy-02}\level{$\star$} $ABC$ is an equilateral triangle of unknown size and $P$ is a point with $PA=3$ and $PB=4$. Find the
+largest possible value of $PC$, and the side of the triangle for which it occurs.
+
+\arch{c3ptolemy-03}\level{$\star\star$} $ABCD$ is a convex quadrilateral with $\angle BAC=\angle BCA=30^\circ$. Prove
+$AD+CD\ge\sqrt3\,BD$, and find when equality holds.
+
+\arch{c3ptolemy-04}\level{$\star\star\star$} (IMO 1995) $ABCDEF$ is a convex hexagon with $AB=BC=CD$, $DE=EF=FA$ and
+$\angle BCD=\angle EFA=60^\circ$. Points $G$ and $H$ inside the hexagon satisfy $\angle AGB=\angle DHE=120^\circ$. Prove
+\[ AG+GB+GH+DH+HE\ \ge\ CF. \]
+
+\begin{pattern}{Products of differences: write the identity, then take moduli}{c3ptolemy-identity}
+\Signal Products of distances $PX\cdot PY$, or products $|z-u|\,|w-v|$ of complex numbers, with no circle in sight; often more than four
+points, or a point $P$ against all vertices of a regular polygon.
+\Move Find an exact polynomial identity among the differences (Ptolemy's three-term identity, or Lagrange interpolation
+$\sum_k\prod_{j\ne k}\frac{z-a_j}{a_k-a_j}=1$), and apply $|w_1+\dots+w_m|\le|w_1|+\dots+|w_m|$.
+\Why The identity loses nothing; the only loss is in the triangle inequality for complex numbers. So equality holds iff all terms point in the
+same direction, which is a concrete geometric condition to solve.
+\Breaks In space there are no complex numbers; Ptolemy itself survives (by the inversion proof of the section), but identity-based
+generalisations need another argument. And when the terms can never be aligned, the bound is true but not sharp.
+\end{pattern}
+
+\begin{testbed}{Three products against the triangle}{c3ptolemy-05}
+\index{Hayashi's inequality}
+Let $ABC$ be a triangle and $P$ any point of its plane. Prove
+\[ a\cdot PB\cdot PC+b\cdot PC\cdot PA+c\cdot PA\cdot PB\ \ge\ abc. \]
+Show that equality holds when $P$ is a vertex, and when $ABC$ is acute and $P$ is its orthocentre $H$.
+\tcblower
+\textbf{Signal spotted.} Products of two distances from $P$, weighted by sides, against the product of the sides: degree $3$ on both sides,
+and three points plus $P$. Divided by $abc$, the left side is $\sum\frac{PB\cdot PC}{AB\cdot AC}$, which is the modulus of a Lagrange basis
+polynomial.
+
+\textbf{Equality case.} At $P=A$ only the first term survives and equals $abc$. That vertices are equality cases tells us the identity must
+be exact at every vertex: interpolation.
+
+\textbf{The move.} Let $A,B,C,P$ have affixes $u,v,w,z$. The quadratic polynomial
+\[ \frac{(z-v)(z-w)}{(u-v)(u-w)}+\frac{(z-w)(z-u)}{(v-w)(v-u)}+\frac{(z-u)(z-v)}{(w-u)(w-v)} \]
+takes the value $1$ at $z=u,v,w$, so it is identically $1$. Taking moduli, $\sum\frac{PB\cdot PC}{AB\cdot AC}\ge1$; multiply by $abc$.
+
+\textbf{Check.} Equality iff the three terms are non-negative reals. In an acute triangle $HA=2R\cos A$, $HB=2R\cos B$, $HC=2R\cos C$, and
+\[ \sum a\cdot HB\cdot HC=8R^3\sum\sin A\cos B\cos C=8R^3\sin A\sin B\sin C=abc, \]
+using $\sin A=\sin B\cos C+\cos B\sin C$ and expanding. Since the moduli of the terms add up to the modulus of their sum, the terms are
+aligned and equality holds. If $A>90^\circ$, then $HA=-2R\cos A$, the two terms of the identity containing $\cos A$ change sign in the modulus sum, and the inequality at
+$H$ is strict.
+
+\textbf{Variations.} With four points the same identity gives a cubic inequality for every $P$; for a regular polygon it becomes symmetric
+(\aref{c3ptolemy-08}). With $P$ on the circumcircle the pattern meets Pattern~\ref{pat:c3ptolemy-complete}. Replacing
+$a\cdot PB\cdot PC$ by $a\cdot PA$ gives a degree-one inequality, and the right identity there is Ptolemy's own (\exref{e3-43}).
+\end{testbed}
+
+\arch{c3ptolemy-06}\level{$\star$} Prove that for all complex numbers $z,w$,
+\[ |z|\,|1-w|+|w|\,|1-z|\ \ge\ |z-w|, \]
+and describe the equality case geometrically.
+
+\arch{c3ptolemy-07}\level{$\star\star$} $ABCD$ is a rectangle and $P$ any point of its plane. Prove $PA\cdot PC+PB\cdot PD\ge AB\cdot BC$. For
+which $P$ does equality hold when $ABCD$ is a square?
+
+\arch{c3ptolemy-08}\level{$\star\star\star$} $A_1A_2\dots A_n$ ($n\ge3$) is a regular $n$-gon inscribed in a circle of radius $1$ and $P$ is any point of
+its plane. Prove
+\[ \sum_{k=1}^{n}\ \prod_{j\ne k}PA_j\ \ge\ n, \]
+with equality iff $P$ is the centre or a vertex.
+
+\begin{pattern}{Complete three points to a cyclic quadrilateral}{c3ptolemy-complete}
+\Signal A triangle together with a point on its circumcircle, an angle bisector or median extended to the circumcircle, or a sum such as
+$b+c$ that wants to be compared with one length.
+\Move Add the fourth point on the circumcircle (the second end of the cevian, the midpoint of an arc). Ptolemy is now an \emph{equation};
+solve it for the length that matters, then bound that length.
+\Why On a circle, Ptolemy's theorem holds with equality, so no information is lost in the first step: all the inequality is in the last,
+usually trivial, bound (a chord is at most a diameter, a cosine is at most $1$).
+\Breaks If the extended cevian is not a bisector, the two sides from the fourth point are unequal and do not combine; for the median the
+right tool is the power of the point ($AM\cdot MA'=\frac{a^2}4$), not Ptolemy.
+\end{pattern}
+
+\begin{testbed}{Bisectors extended to the circle}{c3ptolemy-09}
+The bisectors of the angles $A,B,C$ of a triangle meet the circumcircle again at $A_1,B_1,C_1$. Prove
+\[ AA_1=\frac{b+c}{2\cos\frac A2}\qquad\text{and}\qquad AA_1+BB_1+CC_1\ >\ a+b+c. \]
+\tcblower
+\textbf{Signal spotted.} A cevian extended to the circumcircle: $A,B,A_1,C$ are concyclic in this order, so Ptolemy is an equation.
+
+\textbf{Equality case.} None is expected in the final inequality: the loss will be $\cos\frac A2<1$. The first formula is an identity.
+
+\textbf{The move.} $A_1$ is the midpoint of the arc $BC$, so $A_1B=A_1C$; in the isosceles triangle $BA_1C$ the base angles are
+$\angle A_1BC=\angle A_1AC=\frac A2$, so $A_1B=\frac{a}{2\cos(A/2)}$. Ptolemy's theorem for $ABA_1C$:
+\[ AA_1\cdot BC=AB\cdot A_1C+AC\cdot A_1B=(b+c)\,A_1B,\qquad AA_1=\frac{(b+c)\,A_1B}{a}=\frac{b+c}{2\cos\frac A2}. \]
+Hence $AA_1>\frac{b+c}2$; adding the three such bounds gives $\sum AA_1>\sum\frac{b+c}2=a+b+c$.
+
+\textbf{Check.} Each bound is strict because $0<\frac A2<90^\circ$. The constant $1$ is not sharp: numerical evidence suggests
+$\sum AA_1\ge\frac2{\sqrt3}(a+b+c)$, with equality for the equilateral triangle, but the term-wise bound cannot give it, and a proof is
+beyond this section.
+
+\textbf{Variations.} The formula also gives $AA_1=2R\cos\frac{B-C}{2}$, so $AA_1\le2R$ with equality iff $b=c$ (\aref{c3ptolemy-10}). With
+the external bisector, $A_1$ becomes the other arc midpoint and $b+c$ is replaced by $|b-c|$.
+\end{testbed}
+
+\arch{c3ptolemy-10}\level{$\star$} Prove $b+c\le4R\cos\frac A2$ in every triangle, with equality iff $b=c$.
+
+\arch{c3ptolemy-11}\level{$\star\star$} In triangle $ABC$ the side $BC$ is the shortest. $P$ is a point of the arc $BC$ of the circumcircle not
+containing $A$, $P\ne B,C$. Prove $PA\ge PB+PC$, with equality iff the triangle is equilateral. Show by an example that the hypothesis on
+$BC$ cannot be dropped.
+
+\begin{pattern}{Area through the diagonals}{c3ptolemy-area}
+\Signal The area of a quadrilateral bounded by products of its sides, or by products of distances from a point.
+\Move Write $2[ABCD]=AC\cdot BD\sin\theta\le AC\cdot BD$, then bound the diagonal product by Ptolemy, $AC\cdot BD\le pt+qu$ (sides
+$p,q,t,u$ in order, as in Example~\ref{ex:c3-quadarea}).
+\Why The two losses are independent: the sine loses unless the diagonals are perpendicular, Ptolemy loses unless the quadrilateral is
+cyclic. When both can happen at once, the bound $\frac12(pt+qu)$ is the exact maximum.
+\Breaks A cyclic quadrilateral has perpendicular diagonals iff $p^2+t^2=q^2+u^2$. For other side lengths the bound is not attained, and
+the exact maximum comes from Brahmagupta's formula (Theorem~\ref{thm:c3-bretschneider}).
+\end{pattern}
+
+\begin{testbed}{When the diagonal bound is exact}{c3ptolemy-12}
+A convex quadrilateral has sides $AB=1$, $BC=4$, $CD=8$, $DA=7$. Prove that its area is at most $18$, and that $18$ is attained.
+\tcblower
+\textbf{Signal spotted.} Area against side lengths in a quadrilateral: diagonals first.
+
+\textbf{Equality case.} Both losses must vanish: perpendicular diagonals and a cyclic quadrilateral. The numbers are chosen so that
+$1^2+8^2=4^2+7^2=65$, the test for perpendicular diagonals.
+
+\textbf{The move.} $2[ABCD]=AC\cdot BD\sin\theta\le AC\cdot BD\le AB\cdot CD+BC\cdot DA=8+28=36$, so $[ABCD]\le18$.
+
+\textbf{Check.} Take the cyclic quadrilateral with these sides (it exists, as for any four lengths each less than the sum of the other three).
+In any quadrilateral the diagonals are perpendicular iff $AB^2+CD^2=BC^2+DA^2$, which holds here. Both steps are then equalities, and the
+area is $18$. Brahmagupta's formula agrees: $\sigma=10$ and $\sqrt{9\cdot6\cdot2\cdot3}=18$.
+
+\textbf{Variations.} For sides $2,3,4,5$ the diagonal route gives $\frac12(8+15)=11.5$, but $4+16\ne9+25$, so the bound is not attained; the
+true maximum is Brahmagupta's $\sqrt{5\cdot4\cdot3\cdot2}=\sqrt{120}\approx10.95$. The pattern gives the right answer exactly when its two equality
+conditions are compatible.
+\end{testbed}
+
+\arch{c3ptolemy-13}\level{$\star$} Prove that a convex quadrilateral with sides $p,q,t,u$ has area at most $\frac14(p^2+q^2+t^2+u^2)$, with
+equality only for the square.
+
+\arch{c3ptolemy-14}\level{$\star\star$} $ABCD$ is a convex quadrilateral and $P$ any point of its plane. Prove
+\[ 2\,[ABCD]\ \le\ (PA+PC)(PB+PD), \]
+with equality iff the diagonals are perpendicular and $P$ is their intersection.
+
+\subsubsection*{Pattern drill}
+
+\arch{c3ptolemy-15}\level{$\star\star$} $P$ moves on the circumcircle of a unit square $ABCD$. Find the largest and the smallest value of
+$PA+PB+PC+PD$.
+
+\arch{c3ptolemy-16}\level{$\star$} Prove that for all real $x,y$,
+\[ \sqrt{x^2+y^2}\ \le\ \sqrt{(x-1)^2+y^2}+\sqrt{\big(x-\tfrac12\big)^2+\big(y-\tfrac{\sqrt3}{2}\big)^2}, \]
+and find all $(x,y)$ for which equality holds.
+
+\arch{c3ptolemy-17}\level{$\star\star$} Prove that every convex quadrilateral $ABCD$ satisfies $AB\cdot CD+AC\cdot BD>AD\cdot BC$. Is the inequality
+attained by some cyclic quadrilateral? Is $AC\cdot BD\ge AB\cdot CD$ true in every convex quadrilateral?
+
+\arch{c3ptolemy-18}\level{$\star\star\star$} $ABCD$ is a cyclic quadrilateral. Prove
+\[ |AB-CD|+|AD-BC|\ \ge\ 2\,|AC-BD|, \]
+and find when equality holds.
+
+\arch{c3ptolemy-19}\level{$\star\star$} The bisector of angle $A$ of triangle $ABC$ meets the circumcircle again at $M$, and $I$ is the incentre.
+Prove that $AI\ge MI$ if and only if $b+c\ge2a$.

@@ -1,1 +1,115 @@
-% Archetypes for section c1-cheb (solutions): to be written
+% Archetypes for section c1-cheb (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c1-cheb}: Chebyshev's Inequality}
+
+\asol{c1cheb-02} Write $\frac{a^3}{b+c}=a^2\cdot\frac a{b+c}$. With $a\ge b\ge c$ (the sum is symmetric) both $(a^2,b^2,c^2)$ and
+$\big(\frac a{b+c},\frac b{c+a},\frac c{a+b}\big)$ are decreasing, since $\frac a{b+c}=\frac a{s-a}$ increases with $a$
+($s=a+b+c$). Chebyshev and Nesbitt give
+\[\cyc\frac{a^3}{b+c}\ \ge\ \frac13\Big(\cyc a^2\Big)\Big(\cyc\frac a{b+c}\Big)\ \ge\ \frac13\Big(\cyc a^2\Big)\cdot\frac32.\]
+Equality iff $a=b=c$ (Nesbitt's equality case).
+\Lesson{When one factor of each term is already a known sum (here Nesbitt's), uncouple so that the known inequality
+becomes one of the two factors (Pattern~\ref{pat:c1cheb-uncouple}).}
+
+\asol{c1cheb-03} The constraint gives $b^2+c^2=3-a^2$, so each term is $a^3\cdot\frac1{3-a^2}$, two factors increasing in $a$ on
+$(0,\sqrt3)$. By Chebyshev and $\HM\le\AM$ for the numbers $3-a^2$ (sum $6$),
+\[\cyc\frac{a^3}{b^2+c^2}\ \ge\ \frac13\Big(\cyc a^3\Big)\Big(\cyc\frac1{3-a^2}\Big)\ \ge\ \frac13\Big(\cyc a^3\Big)\cdot\frac96=\frac12\cyc a^3.\]
+Finally the power-mean inequality gives $\big(\frac{\sum a^3}3\big)^{1/3}\ge\big(\frac{\sum a^2}3\big)^{1/2}=1$, so $\sum a^3\ge3$. Equality iff $a=b=c=1$.
+\Lesson{Uncouple only when the factor that survives (here $\sum a^3$) is bounded \emph{below} by the constraint; compare
+\aref{c1cheb-17}, where the surviving factor $\sum a$ is bounded only above.}
+
+\asol{c1cheb-04} \emph{The hidden order.} Let $a\ge b\ge c$ and write $D_a=b^2+bc+c^2$, $D_b=c^2+ca+a^2$, $D_c=a^2+ab+b^2$. Then
+\[D_b-D_a=(a-b)(a+b+c)\ge0,\qquad D_c-D_b=(b-c)(a+b+c)\ge0,\]
+so $D_a\le D_b\le D_c$ and $\big(\frac1{D_a},\frac1{D_b},\frac1{D_c}\big)$ is ordered like $(a^3,b^3,c^3)$. \emph{Uncouple.} By Chebyshev and
+$\HM\le\AM$, with $\sum D=2\sum a^2+\sum ab$,
+\[\cyc\frac{a^3}{D_a}\ \ge\ \frac13\Big(\cyc a^3\Big)\cyc\frac1{D_a}\ \ge\ \frac{3\sum a^3}{2\sum a^2+\sum ab}.\]
+\emph{Finish.} It remains to show $9\sum a^3\ge(a+b+c)\big(2\sum a^2+\sum ab\big)=2\sum a^3+3\sym a^2b+3abc$, i.e.\
+$7\sum a^3\ge3\sym a^2b+3abc$. This follows from $\sym a^2b\le2\sum a^3$ (\aref{c1rearr-06}) and $3abc\le\sum a^3$ (AM--GM).
+Equality iff $a=b=c$.
+\Lesson{When a denominator mixes the other two variables, compute the differences $D_b-D_a$ directly; a factor such
+as $(a-b)(a+b+c)$ settles the order at once.}
+
+\asol{c1cheb-06} From $(a-b)^2+(b-c)^2+(c-a)^2\ge0$, $a^2+b^2+c^2\ge ab+bc+ca=3$. The lists $(a)$ and $(a^2)$ are similarly
+ordered, so $3\sum a^3\ge\big(\sum a\big)\big(\sum a^2\big)\ge3\sum a$. Equality iff $a=b=c=1$.
+\Lesson{The ladder needs only a lower bound for the leftover power sum; any constraint that supplies one will do
+(Pattern~\ref{pat:c1cheb-ladder}).}
+
+\asol{c1cheb-07} By $\HM\le\AM$, $\frac{a+b+c}3\ge\frac{3}{1/a+1/b+1/c}=1$, so $a+b+c\ge3$. Chebyshev with the list $(a)$ against
+itself gives $3\sum a^2\ge\big(\sum a\big)^2\ge3\sum a$. Equality iff $a=b=c=1$.
+\Lesson{A constraint on $\sum\frac1a$ is a constraint on $\sum a$ in disguise: turn it into the base rung of the ladder.}
+
+\asol{c1cheb-08} \textit{Signal:} a linear constraint on exponents is a product constraint in disguise. Put $x=e^u$,
+$y=e^v$, $z=e^w$; then $x,y,z>0$ and $xyz=e^{u+v+w}=1$. The first claim is $x^3+y^3+z^3\ge x+y+z$, which is
+Test bed~\aref{c1cheb-05} with $r=3$, $s=1$:
+\[3\sum x^3=3\sum x\cdot x^2\ \ge\ \Big(\sum x\Big)\Big(\sum x^2\Big)\ \ge\ 3\sum x,\]
+since $\sum x^2\ge3\sqrt[3]{x^2y^2z^2}=3$. Equality iff $x=y=z=1$, that is, $u=v=w=0$. The second claim compares exponents $1$ and
+$-1$, which straddle $0$, and it is false: $(u,v,w)=(-2\ln2,\ln2,\ln2)$ gives $(x,y,z)=(\frac14,2,2)$ and
+$\sum x=4.25<5=\sum\frac1x$.
+\Lesson{Exponentials of numbers with a fixed sum are positive numbers with a fixed product; translate first, then check that
+both exponents of the ladder lie on the same side of $0$ (Pattern~\ref{pat:c1cheb-ladder}).}
+
+\asol{c1cheb-10} The lists $(x_i^3)$ and $(\frac1{x_i})$ are oppositely ordered, so
+$\sum x_i^2=\sum x_i^3\cdot\frac1{x_i}\le\frac1n\big(\sum x_i^3\big)\big(\sum\frac1{x_i}\big)$. Equality iff all $x_i$ are equal.
+\Lesson{Read backwards, the reversed Chebyshev inequality bounds a product of sums below by $n$ times the sum of the
+termwise products (Pattern~\ref{pat:c1cheb-reverse}).}
+
+\asol{c1cheb-11} Larger side, larger angle: $(A,B,C)$ is ordered like $(a,b,c)$, hence oppositely to
+$\big(\frac1a,\frac1b,\frac1c\big)$. The reversed Chebyshev inequality gives
+$\sum\frac Aa\le\frac13(A+B+C)\sum\frac1a=\frac\pi3\sum\frac1a$. Equality iff one list is constant, i.e.\ for the
+equilateral triangle.
+\Lesson{In a triangle, every function that increases with the side (angle, $\sin$ of the angle, the side itself) is
+ordered like the sides; every decreasing one ($\cos$, $\frac1a$, the altitude) is ordered oppositely.}
+
+\asol{c1cheb-13} \emph{Signal:} a positional weight $k$, increasing, against the decreasing $a_k$ (Patterns~\ref{pat:c1cheb-reverse}
+and~\ref{pat:c1cheb-weights}). The reversed inequality gives $n\sum ka_k\le\big(\sum k\big)\big(\sum a_k\big)=\frac{n(n+1)}2\sum a_k$.
+For $n\ge2$ equality iff all $a_k$ are equal (the list $(k)$ is not constant).
+\Lesson{An index is a list too; ``the average position, weighted by a decreasing sequence, is at most the middle'' is
+Chebyshev with $b_k=k$.}
+
+\asol{c1cheb-14} The lists $(x_i)$ and $(x_i^2)$ are similarly ordered ($x_i\ge0$), so the weighted Chebyshev inequality with
+weights $p_i$ (total $1$) gives $\sum p_ix_i\cdot x_i^2\ge\big(\sum p_ix_i\big)\big(\sum p_ix_i^2\big)$; the defect is
+$\frac12\sum_{i,j}p_ip_j(x_i-x_j)(x_i^2-x_j^2)\ge0$. Applying the same inequality to $(x_i)$ against itself, $\sum p_ix_i^2\ge\big(\sum p_ix_i\big)^2$,
+which gives the second inequality. Equality holds iff all $x_i$ with $p_i>0$ are equal.
+\Lesson{Probabilities are weights: $E[X^3]\ge E[X]\,E[X^2]$ for $X\ge0$ is Chebyshev with the distribution of $X$ as the weight
+(Pattern~\ref{pat:c1cheb-weights}).}
+
+\asol{c1cheb-15} The weights $\frac1k$ decrease, like the $a_k$, so Chebyshev gives
+$n\sum\frac{a_k}k\ge\big(\sum\frac1k\big)\big(\sum a_k\big)=H_n\sum a_k$. For $n\ge2$ the list $(\frac1k)$ is not constant, so equality holds iff all
+$a_k$ are equal.
+\Lesson{Any decreasing positional weight, $\frac1k$ or $\frac1{\sqrt k}$ or $q^k$ with $0<q<1$, is similarly ordered with a
+decreasing sequence; the right side is always the average weight times the sum.}
+
+\asol{c1cheb-16} \emph{Signal:} the constraint turns $b+c$ into $3-a$, a decreasing function of $a$, against the increasing
+$a^3$ (Pattern~\ref{pat:c1cheb-reverse}). So
+\[\cyc a^3(3-a)\ \le\ \frac13\Big(\cyc a^3\Big)\Big(\cyc(3-a)\Big)=\frac13\Big(\cyc a^3\Big)\cdot6=2\cyc a^3.\]
+Equality iff $a=b=c=1$. (Homogenised, the claim is $2\sum a^4\ge\sym a^3b$.)
+\Lesson{A sum constraint converts ``the other variables'' into a decreasing function of the variable at hand; that is the
+signal for the reversed inequality.}
+
+\asol{c1cheb-17} \emph{Decoy.} The signal of Pattern~\ref{pat:c1cheb-uncouple} is present: $b^2+c^2=3-a^2$, and $a$ and
+$\frac1{3-a^2}$ both increase. Chebyshev is valid and gives
+\[\cyc\frac a{b^2+c^2}\ \ge\ \frac13\Big(\cyc a\Big)\Big(\cyc\frac1{3-a^2}\Big)\ \ge\ \frac13\Big(\cyc a\Big)\cdot\frac32=\frac{a+b+c}2,\]
+but now the surviving factor points the wrong way: $a+b+c\le\sqrt{3(a^2+b^2+c^2)}=3$. The reduced claim $a+b+c\ge3$ is false, for
+example at $a=b=\sqrt{1.5}$, $c\to0$, where $a+b+c\to2.449\ldots$ and the bound is about $1.22<\frac32$, while the original sum there
+is about $1.63$.
+
+\emph{Proof.} Work term by term with the tangent line at the equality point: for $0<a<\sqrt3$,
+\[\frac a{3-a^2}\ \ge\ \frac{a^2}2\iff a(3-a^2)\le2\iff(a-1)^2(a+2)\ge0.\]
+Adding, the sum is at least $\frac{a^2+b^2+c^2}2=\frac32$. Equality iff $a=b=c=1$.
+\Lesson{A valid Chebyshev step can still lose the problem; before uncoupling, check that the factor left over is bounded
+in the direction needed, and otherwise switch to a termwise bound in terms of the constrained quantity.}
+
+\asol{c1cheb-18} \emph{Signal:} with $s$ the semi-perimeter, $b+c-a=2(s-a)$, so each term is $a\cdot\frac a{2(s-a)}$, two factors
+increasing with $a$ (Pattern~\ref{pat:c1cheb-uncouple}, twice). First, $(a)$ and $\big(\frac1{s-a}\big)$ are similarly
+ordered and the numbers $s-a$ sum to $s$, so
+\[\cyc\frac a{b+c-a}\ \ge\ \frac13(2s)\cdot\frac12\cyc\frac1{s-a}\ \ge\ \frac s3\cdot\frac9s=3.\]
+Next, $(a)$ and $\big(\frac a{b+c-a}\big)$ are similarly ordered, so
+$\sum\frac{a^2}{b+c-a}\ge\frac13(2s)\sum\frac a{b+c-a}\ge2s=a+b+c$. Equality iff the triangle is equilateral.
+\Lesson{The triangle condition only makes $s-a>0$; once the denominators are positive functions of $a$ alone, the
+triangle disappears and the pattern can be applied as often as needed.}
+
+\asol{c1cheb-19} \emph{Signal:} an upper bound, with the angle increasing and its cosine decreasing (Pattern~\ref{pat:c1cheb-reverse}).
+The reversed inequality and $\sum\cos A\le\frac32$ (proved in \aref{c1cheb-09}) give
+\[A\cos A+B\cos B+C\cos C\ \le\ \frac13(A+B+C)(\cos A+\cos B+\cos C)\ \le\ \frac\pi3\cdot\frac32=\frac\pi2.\]
+Equality iff the triangle is equilateral.
+\Lesson{Once a symmetric bound such as $\sum\cos A\le\frac32$ is known, the reversed inequality transfers it to any weighted
+sum whose weights are ordered against the cosines.}
+

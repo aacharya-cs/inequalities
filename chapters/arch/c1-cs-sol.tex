@@ -1,1 +1,116 @@
-% Archetypes for section c1-cs (solutions): to be written
+% Archetypes for section c1-cs (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c1-cs}: The Cauchy--Schwarz Inequality}
+
+\asol{c1cs-02} The numerators are already the squares $1^2$, so Engel applies at once:
+\[\frac{1^2}{a+b}+\frac{1^2}{b+c}+\frac{1^2}{c+a}\ \ge\ \frac{(1+1+1)^2}{2(a+b+c)}=\frac9{2(a+b+c)} .\]
+Equality iff $a+b=b+c=c+a$, that is $a=b=c$.
+\Lesson{Reciprocals of sums are Engel fractions with numerator $1^2$; the bound is the harmonic--arithmetic mean
+inequality in disguise.}
+
+\asol{c1cs-03} The square to put on top is the Nesbitt fraction itself: $\frac a{(b+c)^2}=\frac{(a/(b+c))^2}{a}$. Engel and
+then Nesbitt (Example~\ref{ex:nesbitt}):
+\[\sum\frac{(a/(b+c))^2}{a}\ \ge\ \frac{\big(\sum\frac a{b+c}\big)^2}{a+b+c}\ \ge\ \frac{(3/2)^2}{a+b+c}=\frac9{4(a+b+c)} .\]
+Equality needs $\frac{a/(b+c)}{a}=\frac1{b+c}$ constant and equality in Nesbitt, so $a=b=c$.
+\Lesson{The numerator to square need not be a variable; any quantity with a known lower bound for its sum will do
+(Pattern~\ref{pat:c1cs-engel}).}
+
+\asol{c1cs-05} Put the coefficients into the vectors: $a+b+c=1\cdot a+\frac1{\sqrt2}(\sqrt2b)+\frac1{\sqrt3}(\sqrt3c)$, so
+\[1=(a+b+c)^2\ \le\ \Big(1+\frac12+\frac13\Big)(a^2+2b^2+3c^2)=\frac{11}6\,(a^2+2b^2+3c^2).\]
+The minimum is $\frac6{11}$, attained iff $(a,\sqrt2b,\sqrt3c)\propto(1,\frac1{\sqrt2},\frac1{\sqrt3})$, i.e.\ $a=2b=3c$, which
+with $a+b+c=1$ gives $(a,b,c)=\big(\frac6{11},\frac3{11},\frac2{11}\big)$.
+\Lesson{The weighted minimum of a quadratic under a linear constraint is the dual of \aref{c1cs-04}: the same weights,
+read in the other direction.}
+
+\asol{c1cs-06} The constraint is not a sum of squares, so first complete the square (Pattern~\ref{pat:c1intro-complete}):
+$x^2+xy+y^2=u^2+v^2$ with $u=x+\frac y2$, $v=\frac{\sqrt3}{2}y$. Then $x+2y=u+\frac32y=u+\sqrt3\,v$, and Cauchy--Schwarz gives
+\[|u+\sqrt3\,v|\le\sqrt{1+3}\,\sqrt{u^2+v^2}=2\sqrt3 .\]
+Equality iff $(u,v)=\pm t(1,\sqrt3)$ with $4t^2=3$; then $y=\frac{2v}{\sqrt3}=\pm\sqrt3$ and $x=u-\frac y2=0$. The maximum is
+$2\sqrt3$ at $(0,\sqrt3)$ and the minimum is $-2\sqrt3$ at $(0,-\sqrt3)$.
+The same constraint returns in \aref{c2quad-18}, where the target $x^2-xy+y^2$ is quadratic and the discriminant decides, and in
+\aref{c4opt-13}, where $x+y$ is the symmetric linear target.
+\Lesson{Cauchy--Schwarz needs the constraint as a sum of squares; complete the square first, then weight.}
+
+\asol{c1cs-08} The two radicands have the known sum $(x-1)+(5-x)=4$, so
+\[\big(3\sqrt{x-1}+4\sqrt{5-x}\big)^2\le(3^2+4^2)\big((x-1)+(5-x)\big)=100 .\]
+Equality iff $\frac{\sqrt{x-1}}3=\frac{\sqrt{5-x}}4$, i.e.\ $16(x-1)=9(5-x)$, $x=\frac{61}{25}$, which lies in $[1,5]$. The
+maximum is $10$.
+\Lesson{A weighted sum of roots whose radicands add to a constant is bounded by the norm of the weights times the root of
+that constant.}
+
+\asol{c1cs-09} Split each radicand as $\sqrt x\cdot\sqrt{yz}$ and $\sqrt{1-x}\cdot\sqrt{(1-y)(1-z)}$; the first factors have the
+known sum $x+(1-x)=1$:
+\[\sqrt{xyz}+\sqrt{(1-x)(1-y)(1-z)}\le\sqrt{x+(1-x)}\,\sqrt{yz+(1-y)(1-z)} .\]
+Moreover $yz+(1-y)(1-z)=1-y(1-z)-z(1-y)\le1$. So the sum is at most $1$. Equality needs $y(1-z)=z(1-y)=0$, hence
+$y=z=0$ or $y=z=1$, and then proportionality forces $x=0$ or $x=1$ respectively. Equality iff $x=y=z=0$ or $x=y=z=1$.
+\Lesson{When no sum of radicands is fixed, pair the factors so that one pair adds up to a constant and bound the other
+sum separately (Pattern~\ref{pat:c1cs-roots}).}
+
+\asol{c1cs-11} Cauchy--Schwarz with $(1,1,1)$, read as an identity: $3(x^2+y^2+z^2)-(x+y+z)^2=(x-y)^2+(y-z)^2+(z-x)^2$.
+Here the left side is $9-9=0$, so $x=y=z$, and then $x=y=z=1$. The only solution is $(1,1,1)$.
+\Lesson{If the data make Cauchy--Schwarz an equality, the equality case solves the system
+(Pattern~\ref{pat:c1cs-reverse}).}
+
+\asol{c1cs-12} Let the edges be $a,b,c>0$. Then $4(a+b+c)=24$ and $2(ab+bc+ca)=22$, so $a+b+c=6$ and
+$a^2+b^2+c^2=36-22=14$. Trap $c$: $a+b=6-c$ and $a^2+b^2=14-c^2$, and $(a+b)^2\le2(a^2+b^2)$ gives
+\[(6-c)^2\le2(14-c^2)\iff3c^2-12c+8\le0\iff c\le2+\frac2{\sqrt3}.\]
+At $c=2+\frac2{\sqrt3}$, $a=b=2-\frac1{\sqrt3}>0$, and the edge sum and area are $24$ and $22$. The longest possible edge is
+$2+\frac{2\sqrt3}3$.
+\Lesson{A geometric problem with fixed perimeter-type and area-type data is a ``fixed $e_1,e_2$'' problem; check at the end
+that the other variables stay in the domain.}
+
+\asol{c1cs-14} Split each denominator into two pieces and use $\frac1{x+y}\le\frac14\big(\frac1x+\frac1y\big)$ (Engel with two
+terms):
+\[\frac{ab}{(a+c)+(b+c)}\le\frac14\Big(\frac{ab}{a+c}+\frac{ab}{b+c}\Big),\]
+and cyclically. Collect the six pieces by denominator: those over $a+c$ are $\frac{ab+bc}{a+c}=b$, those over $b+c$ are
+$\frac{ab+ca}{b+c}=a$, and those over $a+b$ are $\frac{bc+ca}{a+b}=c$. So the sum is at most $\frac{a+b+c}4$. Equality iff
+$a+c=b+c$, $b+a=c+a$, $c+b=a+b$, that is $a=b=c$.
+\Lesson{Split a denominator into pieces that also occur in the other terms; the pieces then regroup and the sum telescopes
+(Pattern~\ref{pat:c1cs-upper}).}
+
+\asol{c1cs-15} Bound the denominator below by Cauchy--Schwarz, pairing so that $\sqrt x$ appears in both products:
+$(x+y)(z+x)\ge(\sqrt{xz}+\sqrt{yx})^2$. Hence
+\[\frac x{x+\sqrt{(x+y)(x+z)}}\le\frac{x}{x+\sqrt{xy}+\sqrt{xz}}=\frac{\sqrt x}{\sqrt x+\sqrt y+\sqrt z},\]
+and the three bounds add up to exactly $1$. Equality in the Cauchy--Schwarz step needs $\frac{x}{z}=\frac{y}{x}$, i.e.\
+$x^2=yz$, and cyclically $y^2=zx$, $z^2=xy$; for positive numbers this forces $x=y=z$, where each term is $\frac13$.
+Equality iff $x=y=z$.
+\Lesson{Pair the factors under a root so that a common factor can be cancelled; that choice, not the inequality, is the
+idea.}
+
+\asol{c1cs-16} \emph{Signal:} Engel with a linear constraint, but the denominators must match the constraint.
+\emph{The tempting move fails.} $\frac{(\sqrt2)^2}x+\frac{1^2}y\ge\frac{(1+\sqrt2)^2}{x+y}>(1+\sqrt2)^2\approx5.83$, because
+$x+y<x+2y=1$. The bound is true but never attained: its equality would need $x+y=1$. \emph{What works.} Rewrite the
+second term with denominator $2y$, as the constraint demands:
+\[\frac2x+\frac1y=\frac{(\sqrt2)^2}{x}+\frac{(\sqrt2)^2}{2y}\ \ge\ \frac{(2\sqrt2)^2}{x+2y}=8 .\]
+Equality iff $\frac{\sqrt2}{x}=\frac{\sqrt2}{2y}$, i.e.\ $x=2y$, so $(x,y)=\big(\frac12,\frac14\big)$, where the value is $4+4=8$.
+The minimum is $8$.
+\Lesson{In Engel's form the denominators must add up to the constraint itself, not to something it merely bounds;
+rescale numerator and denominator until they do.}
+
+\asol{c1cs-17} \emph{Signal:} numerators that are perfect squares, $1,1,2^2,4^2$, so Engel:
+$\frac1a+\frac1b+\frac4c+\frac{16}d\ge\frac{(1+1+2+4)^2}{a+b+c+d}=\frac{64}{a+b+c+d}$. Equality iff
+$\frac1a=\frac1b=\frac2c=\frac4d$, that is $a:b:c:d=1:1:2:4$.
+\Lesson{The square roots of the numerators are the equality ratios (Example~\ref{ex:c1-cs-weights}).}
+
+\asol{c1cs-18} \emph{Signal:} a sum of squares bounded below, so read Cauchy--Schwarz backwards
+(Pattern~\ref{pat:c1cs-reverse}): with $t_a=\frac a{b+c}$ etc., $t_a^2+t_b^2+t_c^2\ge\frac{(t_a+t_b+t_c)^2}{3}\ge\frac{(3/2)^2}{3}=\frac34$,
+by Nesbitt. Equality iff $a=b=c$.
+\Lesson{A sum of squares of quantities with a known bound for their sum is settled by $\sum t_i^2\ge\frac1n(\sum t_i)^2$.}
+
+\asol{c1cs-19} \emph{Signal:} $b$ occurs in both products, so factor it out and apply Cauchy--Schwarz to the rest:
+\[ab+2bc=b(a+2c)\le|b|\sqrt{1^2+2^2}\sqrt{a^2+c^2}\le\sqrt5\cdot\frac{b^2+(a^2+c^2)}{2},\]
+the last step by AM--GM. Hence $a^2+b^2+c^2\ge\frac2{\sqrt5}(ab+2bc)$. Equality needs $(a,c)\propto(1,2)$ and
+$b^2=a^2+c^2$, e.g.\ $(a,b,c)=(1,\sqrt5,2)$, where both sides equal $10$. So no larger $k$ works: $k=\frac2{\sqrt5}$.
+\Lesson{For a best constant against a sum of products, factor out the shared variable, weight the rest
+(Pattern~\ref{pat:c1cs-weight}), and balance the two halves with AM--GM.}
+
+\asol{c1cs-20} \emph{Signal:} a dot product, a product of lengths, and the product of the two coordinate sums, which are
+projections onto $(1,1,1)$. Let $\mathbf u=(a,b,c)$, $\mathbf v=(x,y,z)$ and $\mathbf e=\frac1{\sqrt3}(1,1,1)$, so the right side is
+$2(\mathbf u\cdot\mathbf e)(\mathbf v\cdot\mathbf e)$. Reflect $\mathbf v$ in the line of $\mathbf e$:
+$\mathbf w=2(\mathbf v\cdot\mathbf e)\mathbf e-\mathbf v=\big(\tfrac23S-x,\tfrac23S-y,\tfrac23S-z\big)$ with $S=x+y+z$. A reflection
+keeps lengths, so $|\mathbf w|=|\mathbf v|$, and $\mathbf u\cdot\mathbf w=2(\mathbf u\cdot\mathbf e)(\mathbf v\cdot\mathbf e)-\mathbf u\cdot\mathbf v$.
+Cauchy--Schwarz for $\mathbf u,\mathbf w$ gives
+\[2(\mathbf u\cdot\mathbf e)(\mathbf v\cdot\mathbf e)-\mathbf u\cdot\mathbf v\ \le\ |\mathbf u|\,|\mathbf w|=|\mathbf u|\,|\mathbf v|,\]
+which is the claim. Equality iff $\mathbf u\cdot\mathbf w=|\mathbf u||\mathbf w|$, that is, $(x,y,z)=0$, or
+$(a,b,c)=\lambda\big(\tfrac23S-x,\tfrac23S-y,\tfrac23S-z\big)$ for some $\lambda\ge0$.
+\Lesson{When Cauchy--Schwarz in its plain form points the wrong way, apply it to a transformed vector of the same length
+(here a reflection) that turns the unwanted term into the wanted one.}

@@ -1,1 +1,137 @@
-% Archetypes for section c2-known (solutions): to be written
+% Archetypes for section c2-known (solutions)
+\subsection*{Archetypes: Application of Known Inequalities}
+
+\asol{c2known-02} The denominator $yz$ asks for the missing terms $y$ and $z$. At $x=y=z$ the three terms
+$\frac{x^3}{yz}$, $y$, $z$ are equal, and AM--GM gives
+\[ \frac{x^3}{yz}+y+z\ \ge\ 3\sqrt[3]{x^3}=3x. \]
+Adding the cyclic versions, $\cyc\frac{x^3}{yz}\ge3(x+y+z)-2(x+y+z)=x+y+z$. Equality needs $\frac{x^3}{yz}=y=z$ in
+each version, that is, $x=y=z$; and then it holds.
+\Lesson{The factors of the denominator, added once each, are the missing terms: they cancel the
+denominator in the product and are equal to the term at the equality point.}
+
+\asol{c2known-03} At $a=b=c=1$ the term is $\frac12$, while $b=1$ and $c+1=2$. The two factors of the denominator have
+different values there, so they get different coefficients: $\frac b2=\frac12$ and $\frac{c+1}4=\frac12$. By AM--GM,
+\[ \frac{a^3}{b(c+1)}+\frac b2+\frac{c+1}4\ \ge\ 3\sqrt[3]{\frac{a^3}{8}}=\frac{3a}2. \]
+Adding, with $p=a+b+c$,
+\[ \cyc\frac{a^3}{b(c+1)}\ \ge\ \frac{3p}2-\frac p2-\frac{p+3}4=\frac{3p-3}4\ \ge\ \frac{3\cdot3-3}4=\frac32, \]
+since $p\ge3\sqrt[3]{abc}=3$. Equality needs $p=3$, which forces $a=b=c=1$, and at that point every AM--GM is an equality. So
+equality holds iff $a=b=c=1$.
+\Lesson{Each factor of a denominator gets its own added term, and each coefficient is read from that factor's value at the
+equality point; then the leftover is finished by an inequality sharp at the same point (Pattern~\ref{pat:c2known-same}).}
+
+\asol{c2known-05} The coefficients $2$ and $1$ differ, so equality is not at $a=b$. Multiplying by $a+b=1$,
+\[ \frac2a+\frac1b=\Big(\frac2a+\frac1b\Big)(a+b)=3+\frac{2b}a+\frac ab\ \ge\ 3+2\sqrt2, \]
+by AM--GM, with equality iff $\frac{2b}a=\frac ab$, that is, $a=\sqrt2\,b$. With $a+b=1$ this gives
+$b=\sqrt2-1$ and $a=2-\sqrt2$. The minimum is $3+2\sqrt2$.
+\Lesson{With unequal coefficients the equality case is a ratio, here $a:b=\sqrt2:1$, read from the step that has to be
+tight; the constraint then fixes the scale.}
+
+\asol{c2known-06} No AM--GM is visible: the move is an undetermined split. Write
+$10x^2=\alpha x^2+(10-\alpha)x^2$, and similarly for $y$, and use $2st\le s^2+t^2$ (valid for all reals):
+\[ \alpha x^2+\alpha y^2\ge2\alpha xy,\qquad(10-\alpha)x^2+\tfrac12z^2\ge2\sqrt{\tfrac{10-\alpha}2}\,xz, \]
+and the same with $y$ in place of $x$. To produce $xy+yz+zx$ the coefficients must agree:
+$2\alpha=2\sqrt{\frac{10-\alpha}2}$, so $2\alpha^2+\alpha-10=0$ and $\alpha=2$. The three inequalities
+$2x^2+2y^2\ge4xy$, $8x^2+\frac12z^2\ge4xz$ and $8y^2+\frac12z^2\ge4yz$ add up to
+$10x^2+10y^2+z^2\ge4(xy+yz+zx)=4$. Equality needs $x=y$ and $z=4x=4y$. Then $xy+yz+zx=9x^2=1$, so
+equality holds exactly at $(x,y,z)=\pm\left(\frac13,\frac13,\frac43\right)$, where the value is $\frac{10+10+16}9=4$.
+\Lesson{To bound a quadratic form below by the constraint's form, split each square with unknown parts and choose
+them so that every pair produces the constraint's monomials with one common coefficient.}
+
+\asol{c2known-08} Expanding, $(1+a)(1+b)(1+c)=1+p+q+abc$ with $p=a+b+c$ and $q=ab+bc+ca$. So the claim is
+$a^2+b^2+c^2+abc+2\ge p+q$, with equality at $(1,1,1)$ and a lone cubic term: the sign trick. Say
+$(a-1)(b-1)\ge0$; since $c\ge0$, $abc\ge ac+bc-c$. Then
+\begin{align*}
+a^2+b^2+c^2+abc+2-p-q\ &\ge\ a^2+b^2+c^2-ab-a-b-2c+2\\
+&=(c-1)^2+\tfrac12\big[(a-b)^2+(a-1)^2+(b-1)^2\big]\ \ge0.
+\end{align*}
+Equality needs $c=1$ and $a=b=1$, so it holds iff $a=b=c=1$.
+\Lesson{Expand first: the expansion shows the lone $abc$ term and the centre $1$, which is the signal for the sign trick.}
+
+\asol{c2known-09} Say $(x-1)(y-1)\ge0$. Multiplying by $z>0$ and using $xyz=1$ gives $z(x+y)\le1+z$, so
+$2(xy+yz+zx)\le2xy+2+2z$. It suffices to prove
+\[ x^2+y^2+z^2+x+y+z-2xy-2-2z=(x-y)^2+(x+y)+z^2-z-2\ \ge0. \]
+By AM--GM and the constraint again, $x+y\ge2\sqrt{xy}=\frac2{\sqrt z}$. With $t=\sqrt z>0$,
+\[ \frac2t+t^4-t^2-2=\frac{t^5-t^3-2t+2}t=\frac{(t-1)^2(t^3+2t^2+2t+2)}t\ \ge0. \]
+Equality needs $x=y$, $t=1$ and $x+y=2$, so it holds iff $x=y=z=1$.
+\Lesson{Under a product constraint the sign trick uses the constraint twice, once to turn $xyz$ into $1$ and once in
+the AM--GM that removes the remaining variable; both uses are sharp at $(1,1,1)$.}
+
+\asol{c2known-11} The tempting bound $a+\frac1a\ge2$ is sharp at $a=1$, which the constraint forbids, and it gives
+only $6$. At the equality point $a=b=c=\frac12$ we have $\frac1a=2=4a$, so we split
+$\frac1a=\frac1{4a}+\frac3{4a}$. Then $a+\frac1{4a}\ge1$ is sharp at $a=\frac12$, and
+\[ \cyc\Big(a+\frac1{4a}\Big)+\frac34\cyc\frac1a\ \ge\ 3+\frac34\cdot\frac9{a+b+c}\ \ge\ 3+\frac34\cdot6=\frac{15}2, \]
+using the AM--HM inequality and $a+b+c\le\frac32$. All three steps are sharp at $a=b=c=\frac12$, and the AM--HM step
+forces $a=b=c$, so equality holds iff $a=b=c=\frac12$.
+\Lesson{When the natural AM--GM is sharp at a point the constraint excludes, split the term so that the AM--GM is sharp at
+the true equality point, and hand the remainder to an inequality that the constraint controls.}
+
+\asol{c2known-12} Since $1-a^2=b^2+c^2>0$, write $\frac a{1-a^2}=\frac{a^2}{a(1-a^2)}$ and bound $a(1-a^2)$ above. AM--GM must be
+sharp at $a^2=\frac13$, where $1-a^2=2a^2$; so we use the three numbers $2a^2$, $1-a^2$, $1-a^2$, which are equal there:
+\[ 2a^2(1-a^2)^2\le\Big(\frac{2a^2+2(1-a^2)}3\Big)^3=\frac8{27},\qquad\text{so}\qquad a(1-a^2)\le\frac2{3\sqrt3}. \]
+Hence $\frac a{1-a^2}\ge\frac{3\sqrt3}2a^2$, and summing, $\cyc\frac a{1-a^2}\ge\frac{3\sqrt3}2(a^2+b^2+c^2)=\frac{3\sqrt3}2$. Equality holds iff
+$a^2=b^2=c^2=\frac13$, that is, $a=b=c=\frac1{\sqrt3}$. Without the factor $2$, the numbers $a^2,1-a^2,1-a^2$ have the non-constant sum $2-a^2$,
+and AM--GM gives no constant bound at all.
+\Lesson{Put the weight inside the AM--GM (here $2a^2$) so that its terms are equal at the problem's equality point; the
+weight is read off from that point.}
+
+\asol{c2known-14} \emph{The subtraction fails.} It gives $\frac1{1+2a^2}=1-\frac{2a^2}{1+2a^2}\ge1-\frac{2a^2}{2\sqrt2\,a}=1-\frac a{\sqrt2}$,
+so the sum is at least $3-\frac3{\sqrt2}\approx0.88<1$. The AM--GM $1+2a^2\ge2\sqrt2\,a$ is tight at $a=\frac1{\sqrt2}$, not at the
+equality point $a=1$; and no bound $1+2a^2\ge ka$ can be tight at $a=1$, since that would need $k=3$, while $1+2a^2-3a=(2a-1)(a-1)$
+is negative for $\frac12<a<1$. \emph{Proof.} Use the tangent line at $a=1$ (Example~\ref{ex:tlt1}): the term has value
+$\frac13$ and slope $-\frac49$ there, and
+\[ \frac1{1+2a^2}-\frac{7-4a}9=\frac{2(a-1)^2(4a+1)}{9(1+2a^2)}\ \ge\ 0\qquad(a>0). \]
+Summing, $\cyc\frac1{1+2a^2}\ge\frac{21-4\cdot3}9=1$, with equality iff $a=b=c=1$.
+\Lesson{Subtracting first reproduces the tangent line only when the denominator's AM--GM is tight at the equality point; when
+it is not, take the tangent line directly (Pattern~\ref{pat:c2known-reverse}).}
+
+\asol{c2known-15} Subtract first, then use AM--GM twice:
+\[ \frac a{1+bc}=a-\frac{abc}{1+bc}\ \ge\ a-\frac{abc}{2\sqrt{bc}}=a-\frac{a\sqrt{bc}}2\ \ge\ a-\frac{a(b+c)}4. \]
+Summing, $\cyc\frac a{1+bc}\ge3-\frac{2(ab+bc+ca)}4\ge3-\frac{2\cdot3}4=\frac32$, using $ab+bc+ca\le3$. Every step is sharp at
+$a=b=c=1$ (where $bc=1$ and $b=c$), and the last one forces $a=b=c$. So equality holds iff $a=b=c=1$.
+\Lesson{After the subtraction, each further AM--GM must be sharp at the same point: here $1+bc\ge2\sqrt{bc}$ ($bc=1$) and
+$\sqrt{bc}\le\frac{b+c}2$ ($b=c$) are both equalities at $(1,1,1)$.}
+
+\asol{c2known-16} \emph{Signal:} a sum $t+\frac1t$ with $t=\frac{x^2+1}x=x+\frac1x$. AM--GM gives $t+\frac1t\ge2$, but equality would
+need $t=1$, while $t\ge2$ for every $x>0$; the bound $2$ is never attained, so it is not the minimum
+(Pattern~\ref{pat:c2known-same}). Rebalance at $t=2$:
+\[ t+\frac1t=\Big(\frac t4+\frac1t\Big)+\frac{3t}4\ \ge\ 1+\frac32=\frac52, \]
+where both steps are sharp at $t=2$, that is, at $x=1$. The minimum is $\frac52$, attained only at $x=1$.
+\Lesson{Check that the equality point of each AM--GM is reachable; if it is not, split the term so that equality falls on
+the boundary of the reachable range.}
+
+\asol{c2known-17} \emph{Signal:} squares over linear forms, so either the Engel form or the missing term
+(Pattern~\ref{pat:c2known-missing}). At $a=b=c$, $b+2c=3a$ and the term is $\frac a3=\frac{b+2c}9$, so
+\[ \frac{a^2}{b+2c}+\frac{b+2c}9\ \ge\ \frac{2a}3,\qquad\text{and summing,}\qquad\cyc\frac{a^2}{b+2c}\ge\frac23(a+b+c)-\frac{3(a+b+c)}9=\frac{a+b+c}3. \]
+Equality needs $b+2c=3a$, $c+2a=3b$ and $a+2b=3c$; this linear system has only the solutions $a=b=c$. Engel's form gives
+the same: $\cyc\frac{a^2}{b+2c}\ge\frac{(a+b+c)^2}{3(a+b+c)}$.
+\Lesson{For a square over a linear form, the missing term is the linear form times the Engel weight: the two methods are
+the same calculation.}
+
+\asol{c2known-18} \emph{Signal:} the target $y(x+z)$ is not symmetric in $y$, so the weights come from the equality case
+(Pattern~\ref{pat:c2known-weights}). By symmetry in $x,z$ we expect $x=z$, and then
+$y\cdot2x$ under $2x^2+y^2=1$ is largest at $y=\sqrt2\,x$. So we split $y^2$ evenly and use
+\[ \sqrt2\,xy\le x^2+\frac{y^2}2,\qquad\sqrt2\,yz\le\frac{y^2}2+z^2, \]
+which are $(x-\frac y{\sqrt2})^2\ge0$ and $(z-\frac y{\sqrt2})^2\ge0$. Adding, $\sqrt2(xy+yz)\le1$, so $xy+yz\le\frac{\sqrt2}2$. Equality
+holds iff $x=z=\frac y{\sqrt2}$, and then $2y^2=1$. The maximum $\frac{\sqrt2}2$ is attained exactly at
+$\pm\left(\frac12,\frac{\sqrt2}2,\frac12\right)$.
+\Lesson{Guess the equality point by symmetry and a one-variable check, then choose the split of each square so that
+every step is an equality there.}
+
+\asol{c2known-19} \emph{Signal:} a lower bound with a denominator $a+2b^2$ that AM--GM would bound the wrong way; this is the
+reverse AM--GM (Pattern~\ref{pat:c2known-reverse}). Subtract first, then apply AM--GM to $a+b^2+b^2\ge3\sqrt[3]{ab^4}$:
+\[ \frac{a^2}{a+2b^2}=a-\frac{2ab^2}{a+2b^2}\ \ge\ a-\frac{2ab^2}{3a^{1/3}b^{4/3}}=a-\frac23(ab)^{2/3}. \]
+The leftover needs an upper bound sharp at $ab=1$: $(ab)^{2/3}=\sqrt[3]{ab\cdot ab\cdot1}\le\frac{2ab+1}3$. Summing,
+\[ \cyc\frac{a^2}{a+2b^2}\ \ge\ 3-\frac23\cdot\frac{2(ab+bc+ca)+3}3\ \ge\ 3-\frac23\cdot3=1, \]
+using $ab+bc+ca\le3$. Every step is an equality at $a=b=c=1$ ($a=b^2$, $ab=1$), and the last forces $a=b=c$. So equality
+holds iff $a=b=c=1$.
+\Lesson{After the reverse step the leftover carries a fractional power; bound it by an AM--GM that includes copies of $1$, so
+that it is sharp at the same point and returns to the symmetric functions.}
+
+\asol{c2known-20} \emph{Signal:} a cube over a linear form, a missing-term situation (Pattern~\ref{pat:c2known-missing}). At
+$a=b=c=1$ the term is $\frac13$ and $b+2c=3$, so we add $\frac{a(b+2c)}9$, which equals $\frac13$ there:
+\[ \frac{a^3}{b+2c}+\frac{a(b+2c)}9\ \ge\ 2\sqrt{\frac{a^4}9}=\frac{2a^2}3. \]
+Since $\cyc a(b+2c)=3(ab+bc+ca)$, summing gives $\cyc\frac{a^3}{b+2c}\ge\frac23\cdot3-\frac{ab+bc+ca}3\ge2-1=1$, using
+$ab+bc+ca\le a^2+b^2+c^2=3$. Both steps are sharp at $a=b=c=1$, and the second forces $a=b=c$. So equality holds iff
+$a=b=c=1$.
+\Lesson{Choose the missing term so that the product cancels the denominator and the leftover is a symmetric function
+that the constraint bounds sharply ($q\le\sum a^2$).}

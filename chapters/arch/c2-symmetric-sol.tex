@@ -1,1 +1,162 @@
-% Archetypes for section c2-symmetric (solutions): to be written
+% Archetypes for section c2-symmetric (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c2b-symmetric}: Methods for Symmetric Inequalities}
+
+\asol{c2symmetric-02} With $p=a+b+c$, Nesbitt's excess is $\sum\frac{(a-b)^2}{2(a+c)(b+c)}$ and
+$a^2+b^2+c^2-ab-bc-ca=\frac12\sum(a-b)^2$. So the difference of the two sides is $\sum S_c(a-b)^2$ with
+\[ S_c=\frac1{2(a+c)(b+c)}-\frac1{2p^2}>0,\qquad\text{since}\quad p^2-(a+c)(b+c)=p(a+b)-ab>0. \]
+All three coefficients are positive: criterion (1). Equality iff $a=b=c$.
+\Lesson{When every $S$ is a difference ``small denominator minus large denominator'', criterion (1) is free; the price is a
+weak constant, here $1$ where $2$ is true (\aref{c2symmetric-21}).}
+
+\asol{c2symmetric-03} By the text's identities, the right side minus the left side is
+\[ \cyc(a-b)^2\Big[\frac1{2q}-\frac1{2(a+c)(b+c)}\Big]=\cyc\frac{c^2(a-b)^2}{2q(a+c)(b+c)}\ \ge\ 0, \]
+using $(a+c)(b+c)-q=c^2$. Criterion (1) applies directly. Equality needs $c^2(a-b)^2=a^2(b-c)^2=b^2(c-a)^2=0$, which for
+positive variables means $a=b=c$.
+\Lesson{Before choosing a criterion, compute $S_c$ in one line; a common factor such as $(a+c)(b+c)-q=c^2$ often settles the
+sign at once (Pattern~\ref{pat:c2symmetric-sos}).}
+
+\asol{c2symmetric-04} Write $q=ab+bc+ca$. Then $(a+b+c)(\frac1a+\frac1b+\frac1c)-9=\sum\frac{(a-b)^2}{ab}$ and
+$\frac{4(a^2+b^2+c^2)}q-4=\sum\frac{2(a-b)^2}q$, so the claim is $\sum S_c(a-b)^2\ge0$ with
+$S_c=\frac{q-2ab}{abq}$. Let $a\ge b\ge c$. Then $q-2bc=ab-bc+ca>0$ and $q-2ca=a(b-c)+bc>0$, so $S_a,S_b>0$, while $S_c$
+may be negative. Further
+\[ S_b+S_c=\frac{q(b+c)-4abc}{abcq}>0,\qquad\text{as}\quad q(b+c)\ge a(b+c)^2\ge4abc. \]
+Criterion (2) holds; since $S_a+S_b>0$ and $S_b+S_c>0$, equality forces $a=b=c$. For the constant: at $(t,1,1)$ the
+inequality with $k$ in place of $4$ reads $\frac{2(t-1)^2}t\ge\frac{k(t-1)^2}{2t+1}$, i.e.\ $k\le\frac{2(2t+1)}t$, and this
+tends to $4$ as $t\to\infty$. So $4$ is best, approached but not attained.
+\Lesson{The negative coefficient sits on the short gap $(a-b)^2$; pair it with $S_b$, never with $S_a$, and the best constant
+is read off the configuration where that pairing becomes tight.}
+
+\asol{c2symmetric-06} With $p=a+b+c$, $q=3$ and $r=abc$, the left side is $p^2-6+3r$. For fixed $p$ (and $q=3$) it
+increases with $r$, so by Theorem~\ref{thm:uvw} the worst case is the smallest $r$: one variable zero or two equal.
+If $c=0$, then $ab=3$ and $a^2+b^2\ge2ab=6$, with equality iff $a=b=\sqrt3$. If $a=b=t$, then $c=\frac{3-t^2}{2t}$ with
+$0<t\le\sqrt3$, $p=\frac{3(t^2+1)}{2t}$, $r=\frac{t(3-t^2)}2$, and
+\[ 4t^2\big(p^2+3r-12\big)=9(t^2+1)^2+6t^3(3-t^2)-48t^2=3(t-1)^2(2t+1)(3-t^2)\ \ge\ 0. \]
+Equality holds iff $(a,b,c)=(1,1,1)$ or a permutation of $(\sqrt3,\sqrt3,0)$; the second point is the trace of the zero
+endpoint (it is also $t=\sqrt3$ in the two-equal family).
+\Lesson{When $r$ enters with a positive sign in a lower bound, the bad endpoint is $r$ small, and the zero configuration must
+be checked; a second equality case on the face $abc=0$ is the typical outcome (Pattern~\ref{pat:c2symmetric-uvw}).}
+
+\asol{c2symmetric-07} With $p=3$, the left side is $F=\frac qr+r$. It is not linear in $r$, so monotonicity must be checked:
+$\frac{\partial F}{\partial r}=1-\frac q{r^2}$. By AM--GM $q\ge3r^{2/3}$, and $r\le1$ gives $r^{2/3}\ge r^2$, so $q\ge3r^2>r^2$
+and $F$ decreases in $r$. The bad direction is $r$ large, so by Theorem~\ref{thm:uvw} it suffices to take $a=b=t$,
+$c=3-2t$, $0<t<\frac32$ (the zero endpoint is excluded and harmless, since $F\to\infty$ there). Then $q=3t(2-t)$,
+$r=t^2(3-2t)$ and
+\[ F-4=\frac{3(2-t)}{t(3-2t)}+t^2(3-2t)-4=\frac{(t-1)^2\,(4t^3-4t^2-3t+6)}{t(3-2t)}. \]
+On $[0,\frac32]$, $4t^3-4t^2-3t+6\ge4t^3-4t^2-3t+6-4t(t-1)^2=4t^2-7t+6>0$ (discriminant $49-96<0$). So $F\ge4$, with
+equality iff $t=1$, that is $a=b=c=1$.
+\Lesson{A non-linear expression in $r$ still yields to the $uvw$ principle once its derivative in $r$ has a sign on the
+admissible range; prove that sign first, then check only the endpoint that the sign selects.}
+
+\asol{c2symmetric-08} \textit{Signal.} $a^2+b^2+c^2=p^2-2q=3$ fixes $q$ once $p$ is fixed, so the constraint is of the
+$uvw$ type. The target $q-r$ decreases in $r$, so the worst case is the smallest $r$: a zero or two equal variables.
+If $c=0$: $q-r=ab\le\frac{a^2+b^2}2=\frac32<2$. If $a=b=t$, $c=s=\sqrt{3-2t^2}$ with $0\le t\le\sqrt{3/2}$, the claim is
+$ts(2-t)\le2-t^2$. Both sides are non-negative, and
+\[ (2-t^2)^2-t^2(3-2t^2)(2-t)^2=2(t-1)^2\big((t^2-t)^2+2+4t-3t^2\big). \]
+For $t\le\sqrt{3/2}$, $2+4t-3t^2>0$ (it is concave, positive at $t=0$ and at $t=\sqrt{3/2}$). Hence the claim, with
+equality iff $t=1$: $a=b=c=1$.
+\Lesson{A constraint on $\sum a^2$ is a constraint on $p$ and $q$; the $uvw$ principle applies to any constraint built from
+$p$ and $q$ alone.}
+
+\asol{c2symmetric-10} Let $c$ be the smallest variable and $t=\frac{a+b}2$, so $1\le t\le\frac32$. With
+$f=a^2b^2+c^2(a^2+b^2)$,
+\[ f(t,t,c)-f(a,b,c)=\frac{(a-b)^2}4\,\big(t^2+ab-2c^2\big)\ \ge\ 0, \]
+since $ab\ge c^2$ and $t^2\ge c^2$. So $f\le g(t)=f(t,t,3-2t)=9t^4-24t^3+18t^2$, and
+\[ \frac{81}{16}-g(t)=\frac3{16}(3-2t)\big(24t^2(t-1)+9+6t-4t^2\big)\ge0, \]
+because $9+6t-4t^2>0$ on $[1,\frac32]$. Equality iff $t=\frac32$ and $a=b$: $(\frac32,\frac32,0)$ and its permutations,
+not $a=b=c$, where the value is $3$. (Also by $uvw$: $q^2-6r$ decreases in $r$.)
+\Lesson{Mixing towards the mean does not force the extremum to the centre; the one-variable function can run to the end
+of its interval, and the boundary is the answer.}
+
+\asol{c2symmetric-11} \textit{Signal.} At $a=b=c$ the value is $(\frac49)^3$, tiny; at $(1,1,0)$ it is $1$. The extremum
+is on the boundary, so instead of mixing we push the smallest variable to $0$. Let $c$ be the smallest. Then
+$b^2-bc+c^2\le b^2$ and $c^2-ca+a^2\le a^2$, so with $s=a+b\le2$ and $x=ab$ the product is at most
+\[ x^2(s^2-3x)\le x^2(4-3x)=\frac49\cdot\frac{3x}2\cdot\frac{3x}2\,(4-3x)\le\frac49\Big(\frac43\Big)^3=\frac{256}{243}, \]
+by AM--GM ($4-3x\ge0$ since $x\le\frac{s^2}4\le1$). Equality needs $c=0$, $s=2$ and $\frac{3x}2=4-3x$, i.e.\ $x=\frac89$:
+$\{a,b\}=\{\frac43,\frac23\}$. The maximum is $\frac{256}{243}$, at $(\frac43,\frac23,0)$ and its permutations; it is not at
+$(1,1,0)$.
+\Lesson{When the extremum has a zero and two unequal variables, the move is ``smallest to zero'' followed by a split
+AM--GM; mixing towards equality would destroy it (Pattern~\ref{pat:c2symmetric-mix}).}
+
+\asol{c2symmetric-13} From $x=-(y+z)$, $x^2\le2(y^2+z^2)=2(6-x^2)$, so $x\le2$; likewise for $y,z$. The polynomial with
+a double root at $-1$ and a root at $2$ is $(x+1)^2(x-2)=x^3-3x-2\le0$ for $x\le2$. Summing, $\sum x^3\le3\sum x+6=6$.
+Since $x+y+z=0$, $\sum x^3=3xyz$, so $xyz\le2$. Equality iff each variable is $-1$ or $2$ with sum $0$: $(-1,-1,2)$ and
+permutations.
+\Lesson{The predicted values $(-1,-1,2)$ dictate the certificate $(x+1)^2(x-2)$; the range $x\le2$ comes from the same
+constraints (Pattern~\ref{pat:c2symmetric-ev}).}
+
+\asol{c2symmetric-14} \textit{Hidden signal: the constraints are not centred.} Put $x_i=a_i-\frac32$. Then $\sum x_i=0$
+and $\sum x_i^2=12-18+9=3$, and $\sum a_i^3=\sum x_i^3+\frac92\sum x_i^2+\frac{27}4\sum x_i+\frac{27}2=\sum x_i^3+27$.
+Scaling \aref{c2symmetric-12} (with $n=4$) by $\sqrt3$ gives $|\sum x_i^3|\le\frac{2}{\sqrt{12}}\,3\sqrt3=3$. So
+$24\le\sum a_i^3\le30$. The maximum needs $x=(-\frac12,-\frac12,-\frac12,\frac32)$, i.e.\ $(a,b,c,d)=(1,1,1,3)$; the
+minimum the negative, $(2,2,2,0)$; both up to permutation.
+\Lesson{Shift the variables so that the linear constraint becomes $\sum x_i=0$; the $n-1$ equal configuration then has
+the clean form $(-v,\dots,-v,(n-1)v)$.}
+
+\asol{c2symmetric-15} \textit{Predict.} The box has the edge $-1$, so a value may sit there. Two values $-1$ and $w$, with $k$
+copies of $-1$: $k=(n-k)w$ and $k+(n-k)w^2=n$ force $k(1+w)=n$ and $w=\frac k{n-k}$, hence $k=\frac n2$ and $w=1$. The
+predicted extremum is half the variables at $-1$ and half at $1$, with $\sum x_i^3=0$.
+\textit{Certify.} The cubic with a double root at the interior value $1$ and a simple root at the edge $-1$ is
+\[ (x-1)^2(x+1)=x^3-x^2-x+1\ \ge\ 0\qquad(x\ge-1). \]
+Summing, $\sum x_i^3\ge\sum x_i^2+\sum x_i-n=n+0-n=0$. Equality iff every $x_i\in\{-1,1\}$; then $\sum x_i=0$ needs equally
+many of each, so equality is possible iff $n$ is even, with $\frac n2$ values $-1$ and $\frac n2$ values $1$. (For odd $n$ the
+constraints are still satisfiable, for example by $(-1,\frac{1+\sqrt3}2,\frac{1-\sqrt3}2)$ when $n=3$, but $0$ is not attained.)
+\textit{The hypothesis is needed.} For $n=3$ the triple $(-\sqrt2,\frac1{\sqrt2},\frac1{\sqrt2})$ has sum $0$ and sum of squares
+$3$, yet $\sum x_i^3=-2\sqrt2+\frac1{\sqrt2}=-\frac3{\sqrt2}<0$; here $-\sqrt2<-1$, exactly where the certificate is negative.
+\Lesson{The extremal configuration may have two values each repeated, provided one of them is an edge of the box: put the
+simple root of the certificate on the edge and the double root at the interior value (Pattern~\ref{pat:c2symmetric-ev}).}
+
+\asol{c2symmetric-16} \textit{Signal: two power sums fixed, one variable singled out; the other $n-1$ should be equal.}
+Then $a+b+c=4-d$ and $a^2+b^2+c^2=7-d^2$, and Cauchy--Schwarz gives $(a+b+c)^2\le3(a^2+b^2+c^2)$:
+\[ (4-d)^2\le3(7-d^2)\iff 4d^2-8d-5\le0\iff(2d-5)(2d+1)\le0 . \]
+So $-\frac12\le d\le\frac52$. Both ends are attained, with $a=b=c$: $d=\frac52$ at $a=b=c=\frac12$, and $d=-\frac12$ at
+$a=b=c=\frac32$.
+\Lesson{To bound one variable under fixed $\sum x_i$ and $\sum x_i^2$, make the other $n-1$ equal; Cauchy--Schwarz on them
+is the certificate, and the quadratic it produces gives both ends at once.}
+
+\asol{c2symmetric-17} \textit{Signal: two standard pieces, SOS.} The left side is $\frac12(a+b+c)\sum(a-b)^2$ and the
+bracket is $\sum c(a-b)^2$, so the difference is $\sum S_c(a-b)^2$ with $S_c=\frac{a+b+c}2-kc$. At $(1,1,0)$ both sides
+are $2$ and $2k$, so $k\le1$. For $k=1$, $S_c=\frac{a+b-c}2$: the Schur coefficients, and criterion (2) applies as in
+Example~\ref{ex:c2b-sos-schur}. The largest $k$ is $1$; for $k=1$ equality holds at $a=b=c$ and at $(t,t,0)$, and the
+inequality is Schur's.
+\Lesson{A best-constant question in SOS form is decided by one test point where the competing coefficient first turns
+negative.}
+
+\asol{c2symmetric-18} \textit{Signal: symmetric, $p$ fixed, products of pairs.} Expanding,
+$(1+ab)(1+bc)(1+ca)=1+q+pr+r^2=1+q+3r+r^2$. This has an $r^2$ with positive coefficient, the warning sign in
+Pattern~\ref{pat:c2symmetric-uvw}; but it is convex \emph{and increasing} for $r\ge0$, so monotonicity survives. The bad
+direction is $r$ large, so by Theorem~\ref{thm:uvw} it suffices to take $a=b=t$, $c=3-2t$, $0\le t\le\frac32$; on the face $c=0$ the product is $1+ab\le1+\frac94<8$ anyway. Then
+\[ 8-(1+t^2)\big(1+3t-2t^2\big)^2=(t-1)^2\big(7+8t+3t^2+4t^3-4t^4\big), \]
+and $4t^4\le6t^3=4t^3+2t^3\le4t^3+3t^2$ for $t\le\frac32$, so the bracket exceeds $7+8t>0$. Equality iff $t=1$, i.e.\
+$a=b=c=1$.
+\Lesson{A convex term in $r$ is harmless when the expression is still monotone on $r\ge0$; check the derivative before
+abandoning the $uvw$ principle.}
+
+\asol{c2symmetric-19} \textit{Decoy: SOS around $a=b=c$.} By the computation of \aref{c2symmetric-03},
+\[ \cyc\frac a{b+c}-\frac{a^2+b^2+c^2}{q}=\frac12-\cyc\frac{c^2(a-b)^2}{2q(a+c)(b+c)}, \]
+so every SOS coefficient of the difference is negative. The SOS frame fails because the inequality is not tight at
+$a=b=c$ (the slack there is $\frac12$); it is tight on the face $abc=0$, e.g.\ at $(2,1,0)$ both sides are $\frac52$. The
+right frame is term by term against the common denominator $q$:
+\[ \frac a{b+c}-\frac{a^2}q=\frac{a\,(q-ab-ac)}{(b+c)q}=\frac{abc}{(b+c)q}, \qquad\text{so}\qquad
+\text{LHS}-\text{RHS}=\frac{abc}q\cyc\frac1{b+c}\ \ge\ 0. \]
+Equality iff $abc=0$, i.e.\ exactly one variable is zero.
+\Lesson{SOS needs equality at $a=b=c$; when the equality set is a face such as $abc=0$, look for a factor $abc$ instead.}
+
+\asol{c2symmetric-20} \textit{Decoy: the guess $a=b=c$.} At $(1,1,1)$ the value is $8$, but at $(\frac12,\frac12,2)$ it
+is $\frac{25}{16}\cdot5=\frac{125}{16}<8$. So the symmetric point is not the minimum. Let $a\le b\le c$, so $a+b\le2$.
+With $s=a+b$ and $x=ab$, $(1+a^2)(1+b^2)=1+s^2-2x+x^2$ decreases in $x$ on $x\le1$, and replacing $a,b$ by
+$t=\frac s2$ raises $x$ to $t^2\le1$. Hence the product is at least $g(t)=(1+t^2)^2\big(1+(3-2t)^2\big)$, $0\le t\le1$, and
+\[ g(t)-\frac{125}{16}=\frac{(2t-1)^2}{16}\big(16t^2(t-1)^2+20t^2-52t+35\big)\ \ge\ 0, \]
+the last quadratic having negative discriminant. The minimum is $\frac{125}{16}$, at $(\frac12,\frac12,2)$ and its
+permutations. ($uvw$ also works: the product equals $(1-q)^2+(p-r)^2$, which decreases in $r$ because $r\le1<p$.)
+\Lesson{Symmetry of the statement does not put the extremum at the centre; test the two-equal family before trusting
+$a=b=c$.}
+
+\asol{c2symmetric-21} \textit{Signal: Nesbitt is a rational function of $r$.} The inequality is homogeneous; take $p=1$.
+Then $\sum\frac a{b+c}=\frac{1-2q+3r}{q-r}$, increasing in $r$, and the right side $\frac72-6q$ depends only on $q$. So
+the worst case is the smallest $r$: one variable zero or two equal. If $c=0$ then $q=ab\le\frac14$ and
+\[ \frac{1-2q}q-\Big(\frac72-6q\Big)=\frac{(4q-1)(3q-2)}{2q}\ \ge\ 0. \]
+If $a=b=t$, $c=1-2t$ with $0<t\le\frac12$, the difference is $\frac{(2t-1)^2(3t-1)^2}{2t(1-t)}\ge0$. Equality at
+$a=b=c$ and at $(t,t,0)$ and its permutations. A constant $k>2$ fails at $(1,1,0)$, where the left side minus $\frac32$ is
+$\frac12$ and $\frac{a^2+b^2+c^2-ab-bc-ca}{(a+b+c)^2}=\frac14$.
+\Lesson{SOS with criterion (1) gives a constant quickly (\aref{c2symmetric-02}); $uvw$ finds the best one, because it
+sees both equality cases at once.}

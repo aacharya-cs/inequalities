@@ -1,1 +1,122 @@
-% Archetypes for section c2-quad (solutions): to be written
+% Archetypes for section c2-quad (solutions)
+\subsection*{Archetypes: Properties of Quadratic Polynomials}
+
+\asol{c2quad-02} As a quadratic in $x$, left minus right is $x^2-(y+1)x+(y^2-y+1)$, with leading coefficient $1$ and
+\[ \Delta=(y+1)^2-4(y^2-y+1)=-3y^2+6y-3=-3(y-1)^2\le0. \]
+So it is non-negative. Equality needs $\Delta=0$, i.e.\ $y=1$, and $x=\frac{y+1}{2}=1$.
+\Lesson{When the discriminant in one variable is minus a square, the equality case is read off in two steps: the square vanishes, then $x$ is the vertex.}
+
+\asol{c2quad-03} Put $u=\cos\frac{\alpha+\beta}2$ and $d=\cos\frac{\alpha-\beta}2$. Then $\cos\alpha+\cos\beta=2ud$ and $\cos(\alpha+\beta)=2u^2-1$, so
+\[ \frac32-\bigl(\cos\alpha+\cos\beta-\cos(\alpha+\beta)\bigr)=2u^2-2ud+\frac12=2\Big(u-\frac d2\Big)^2+\frac{1-d^2}{2}\ \ge\ 0. \]
+This is Pattern~\ref{pat:c2quad-onevar} in the auxiliary variable $u$: the discriminant $4d^2-4$ is $\le0$ because $|d|\le1$.
+Equality needs $d^2=1$, i.e.\ $\alpha\equiv\beta\pmod{2\pi}$, and $u=\frac d2$, which then reads $\cos\beta=\frac12$. So equality iff
+$\alpha\equiv\beta\equiv\pm\frac\pi3\pmod{2\pi}$. For a triangle, $\cos C=-\cos(A+B)$, so $\cos A+\cos B+\cos C\le\frac32$ with
+equality iff $A=B=\frac\pi3$: Lemma~\ref{lem:cos32}.
+\Lesson{A trigonometric expression that is quadratic in one product-to-sum quantity is a quadratic inequality whose discriminant is $\cos^2-1\le0$.}
+
+\asol{c2quad-04} As a quadratic in $x$, the difference is $x^2-2x(z\cos B+y\cos C)+(y^2+z^2-2yz\cos A)$. Completing the square,
+it equals $(x-z\cos B-y\cos C)^2+E$ with
+\[ E=y^2+z^2-2yz\cos A-(z\cos B+y\cos C)^2=z^2\sin^2B+y^2\sin^2C-2yz(\cos A+\cos B\cos C). \]
+Since $\cos A=-\cos(B+C)=\sin B\sin C-\cos B\cos C$, the bracket is $\sin B\sin C$ and $E=(z\sin B-y\sin C)^2\ge0$.
+Equality iff $z\sin B=y\sin C$ and $x=z\cos B+y\cos C$. As $\sin B,\sin C>0$, the first means $(y,z)=\lambda(\sin B,\sin C)$, and then
+$x=\lambda(\sin C\cos B+\sin B\cos C)=\lambda\sin A$. So equality iff $x:y:z=\sin A:\sin B:\sin C$ (i.e.\ $a:b:c$).
+Putting $x=y=z$ recovers Lemma~\ref{lem:cos32}.
+\Lesson{A quadratic form whose coefficients are trigonometric is handled like any other: one square, and the discriminant collapses to a square by the angle-sum identity.}
+
+\asol{c2quad-06} $b+c=-a$ and $bc=\frac{(b+c)^2-(b^2+c^2)}{2}=\frac{a^2-(6-a^2)}{2}=a^2-3$. Real $b,c$ need $(b+c)^2\ge4bc$:
+$a^2\ge4a^2-12$, i.e.\ $a^2\le4$. For $a=2$: $b+c=-2$, $bc=1$, so $b=c=-1$; this is the only triple with $a=2$.
+\Lesson{Two symmetric constraints confine each variable to an interval whose ends are the triples with the other two equal (Pattern~\ref{pat:c2quad-range}).}
+
+\asol{c2quad-07} Freeze $z$: $x+y=4-2z$ and $x^2+y^2=4-z^2$. Real $x,y$ with sum $s$ and sum of squares $Q$ exist iff $2xy=s^2-Q\le\frac{s^2}2$,
+i.e.\ $s^2\le2Q$. Here
+\[ (4-2z)^2\le2(4-z^2)\iff6z^2-16z+8\le0\iff(3z-2)(z-2)\le0\iff\tfrac23\le z\le2. \]
+The ends are attained with $x=y$: $(x,y,z)=(0,0,2)$ and $(\frac43,\frac43,\frac23)$. Geometrically, the plane meets the sphere in a circle,
+and $z$ ranges between its lowest and highest points.
+\Lesson{Weights on the constraint do not matter as long as the frozen-out variables enter it symmetrically; with unequal weights use Cauchy--Schwarz instead.}
+
+\asol{c2quad-08} Freeze $c$: $a+b=7-c$ and $ab=15-c(7-c)=c^2-7c+15$. Real $a,b$ need
+$(7-c)^2\ge4(c^2-7c+15)$, i.e.\ $3c^2-14c+11\le0$, i.e.\ $(c-1)(3c-11)\le0$: $1\le c\le\frac{11}3$. Then
+$abc=c^3-7c^2+15c=:r(c)$, with $r'(c)=(c-3)(3c-5)$; the candidates are $r(1)=r(3)=9$ and $r(\frac53)=r(\frac{11}3)=\frac{275}{27}$, so
+$9\le abc\le\frac{275}{27}$. Every power sum is now a function of $r=abc$ alone: $a^2+b^2+c^2=49-30=19$,
+$a^2b^2+b^2c^2+c^2a^2=(ab+bc+ca)^2-2abc(a+b+c)=225-14r$, and
+\[ a^4+b^4+c^4=19^2-2(225-14r)=28r-89,\qquad\text{so}\qquad 163\le a^4+b^4+c^4\le\frac{5297}{27}. \]
+The minimum ($r=9$, $c=1$ or $c=3$) is attained exactly at the permutations of $(3,3,1)$, and the maximum ($r=\frac{275}{27}$) at
+those of $(\frac53,\frac53,\frac{11}3)$. Both extremes have two equal entries, as the discriminant predicts: the ends of the range of
+$c$ are where $a=b$.
+\Lesson{To bound any symmetric function under fixed $p$ and $q$, express it through $r=abc$ and get the range of $r$ from the range of one variable.}
+
+\asol{c2quad-10} For all real $x,y$: $m=0$ fails ($-4xy<0$ at $x=y=1$) and $m<0$ fails at $y=0$. For $m>0$ the form is $\ge0$ iff
+$16\le4m^2$, i.e.\ $m\ge2$. For $x,y\ge0$ the test point $x=y=1$ gives $2m-4\ge0$, so again exactly $m\ge2$. With $+4xy$, the
+answer for all reals is unchanged ($y\mapsto-y$), but for $x,y\ge0$ every $m\ge0$ works (all three terms are $\ge0$) and $m<0$ fails at $(1,0)$.
+So the domain matters only when the cross term is positive.
+\Lesson{A discriminant condition characterises non-negativity on all of $\R^2$; on the positive quadrant only a negative cross term needs it.}
+
+\asol{c2quad-11} Peel off $x$ (Pattern~\ref{pat:c2quad-form}): $x^2-x(ay+cz)+(y^2+z^2-byz)\ge0$ for all $x$ iff $(ay+cz)^2\le4(y^2+z^2-byz)$
+for all $y,z$, i.e.
+\[ (4-a^2)\,y^2-2(2b+ac)\,yz+(4-c^2)\,z^2\ \ge\ 0\qquad\text{for all }y,z. \]
+A binary form $Ay^2+2Byz+Cz^2$ is non-negative iff $A\ge0$, $C\ge0$ and $B^2\le AC$ (this includes the cases $A=0$ or $C=0$, where it forces $B=0$).
+So the conditions are $|a|\le2$, $|c|\le2$ and $(2b+ac)^2\le(4-a^2)(4-c^2)$, which expands to
+\[ a^2+b^2+c^2+abc\ \le\ 4. \]
+These imply $|b|\le2$: $b$ lies between the roots of $t^2+act+(a^2+c^2-4)$, so $|b|\le\frac12\bigl(|ac|+\sqrt{(4-a^2)(4-c^2)}\bigr)\le2$ by
+Cauchy--Schwarz. Hence the answer is the symmetric set
+\[ |a|,|b|,|c|\le2\quad\text{and}\quad a^2+b^2+c^2+abc\le4. \]
+The bounds $|a|\le2$ are not redundant: $(a,b,c)=(3,\sqrt5,-\sqrt5)$ satisfies $a^2+b^2+c^2+abc=4$, yet $x=y=1$, $z=0$ gives $2<3$.
+On the boundary $a^2+b^2+c^2+abc=4$ lie the triples $a=2\cos C$, $b=2\cos A$, $c=2\cos B$ of a triangle: this is \aref{c2quad-04}, and the
+constraint is the one read trigonometrically in \aref{c2trig-02}.
+\Lesson{Peeling one variable off a three-variable form leaves a binary form, whose three conditions are the whole answer; a surface such as $a^2+b^2+c^2+abc=4$ in the answer signals a hidden triangle.}
+
+\asol{c2quad-13} Here $f(b)=(b-c)(b-a)\le0$, as $b-c\le0\le b-a$. Expanding, $f(x)=3x^2-2px+q$ with $p=a+b+c$, $q=ab+bc+ca$, so
+$3f(x)=(3x-p)^2-(p^2-3q)$. If $p^2<3q$, then $f>0$ everywhere, contradicting $f(b)\le0$; hence $p^2\ge3q$. If $p^2=3q$, then $f(b)\le0$
+forces $f(b)=0$, so $3b=p$ and $(b-a)(b-c)=0$; with $b=a$ (or $b=c$) and $3b=a+b+c$ this gives $a=b=c$.
+\Lesson{To prove a discriminant is non-negative, exhibit one point where the quadratic has the sign opposite to its leading coefficient (Pattern~\ref{pat:c2quad-values}).}
+
+\asol{c2quad-14} Let $F(x)=\frac a3x^3+\frac b2x^2+cx$. Then $F(0)=0$ and $F(1)=\frac{2a+3b+6c}{6}=0$, so by Rolle's theorem $F'(\xi)=a\xi^2+b\xi+c=0$
+for some $\xi\in(0,1)$. A real root gives $b^2\ge4ac$. For strictness, substitute $c=-\frac{2a+3b}{6}$:
+\[ b^2-4ac=b^2+\tfrac23a(2a+3b)=(a+b)^2+\tfrac{a^2}3>0\qquad(a\ne0). \]
+\Lesson{A linear condition on $a,b,c$ that is no single value $f(t)$ may be a value of the antiderivative; Rolle turns it into a root.}
+
+\asol{c2quad-15} Interpolate: $c=f(0)$, $a+b=f(1)-f(0)$, $a-b=f(-1)-f(0)$. Hence
+\[ |a|+|b|=\max(|a+b|,|a-b|)\le|f(\pm1)|+|f(0)|\le2,\qquad |c|\le1, \]
+so $|a|+|b|+|c|\le3$. For equality, $|c|=1$; replacing $f$ by $-f$ we may take $c=f(0)=-1$. Then $0$ is an interior minimum of $f$ on $[-1,1]$
+(no value is below $-1$), so $f'(0)=b=0$; then $|a|=2$, and $f(1)=a-1\le1$ forces $a=2$. So equality holds exactly for
+$f(x)=\pm(2x^2-1)$, which do satisfy $|f|\le1$ on $[-1,1]$.
+\Lesson{Bounds on $|f|$ at three nodes control all coefficients through interpolation; the extremal quadratic is the Chebyshev polynomial $2x^2-1$.}
+
+\asol{c2quad-16} \emph{Signal:} ``positive for all $x$'' (Pattern~\ref{pat:c2quad-form}), with a leading coefficient that can vanish.
+The tempting answer from ``$m-2>0$ and $\Delta<0$'' is: $\frac\Delta4=(m-2)^2-4(m-2)=(m-2)(m-6)<0$, so $2<m<6$. It misses $m=2$, where the
+expression is the constant $4>0$. For $m<2$ the leading coefficient is negative and the expression is negative for large $|x|$; for
+$m=6$ it is $4(x+1)^2$, which vanishes at $x=-1$. So the answer is $2\le m<6$.
+\Lesson{Before reading a discriminant, ask whether the leading coefficient can be $0$: there the ``quadratic'' is linear or constant and must be checked separately.}
+
+\asol{c2quad-17} \emph{Signal:} a quadratic form in $u=x^2$, $v=y^2$. The tempting discriminant test gives $p^2\le4$, but it would require
+$u^2+puv+v^2\ge0$ for \emph{all} real $u,v$, whereas here $u,v\ge0$. Indeed $p=3$ works although $9>4$. Correctly: if $p\ge-2$ then
+$u^2+puv+v^2\ge2uv+puv=(p+2)uv\ge0$; if $p<-2$ then $x=y=1$ gives $2+p<0$. So the answer is $p\ge-2$. Equality: for $p=-2$ iff
+$x^2=y^2$; for $p>-2$ only at $x=y=0$.
+\Lesson{Squares are non-negative variables: on them the discriminant condition is sufficient but not necessary, and a positive cross term is harmless.}
+
+\asol{c2quad-18} \emph{Signal:} a range question for a symmetric pair. Put $\sigma=x+y$, $\pi=xy$. The constraint is $\sigma^2-\pi=3$, the target is
+$\sigma^2-3\pi=3-2\pi$. Real $x,y$ exist iff $\sigma^2\ge4\pi$ and $\sigma^2\ge0$, i.e.\ $3+\pi\ge4\pi$ and $3+\pi\ge0$: $-3\le\pi\le1$. So
+\[ 1\le x^2-xy+y^2\le9, \]
+the minimum at $x=y=\pm1$ ($\pi=1$) and the maximum at $(x,y)=\pm(\sqrt3,-\sqrt3)$ ($\pi=-3$).
+The linear objectives of \aref{c1cs-06} and \aref{c4opt-13} on the same ellipse are handled by completing the square (with
+Cauchy--Schwarz for $x+2y$); a symmetric quadratic objective reduces to $\pi$ alone.
+\Lesson{For symmetric two-variable problems, pass to $x+y$ and $xy$; reality of $x,y$ is the single condition $(x+y)^2\ge4xy$.}
+
+\asol{c2quad-19} \emph{Signal:} quadratic in $x$ with coefficient $1$. Completing the square in $x$, then in $y$,
+\[ x^2+5y^2-4xy+2x-6y+3=(x-2y+1)^2+(y-1)^2+1\ \ge\ 1, \]
+with equality iff $y=1$ and $x=2y-1=1$. The minimum is $1$.
+\Lesson{Pattern~\ref{pat:c2quad-onevar} applied twice is completing the square twice; a positive constant left over makes the inequality strict.}
+
+\asol{c2quad-20} \emph{Signal:} a value $k$ is attained iff an equation in $x$ has a real root (Pattern~\ref{pat:c2quad-range}). The value $0$ is
+attained at the origin. For $k\ne0$ the equation $kx^2-x+(ky^2-y+k)=0$ has a real root $x$ iff $1\ge4k(ky^2-y+k)$, i.e.
+$4k^2y^2-4ky+4k^2-1\le0$ for some $y$. The minimum of the left side over $y$ (at $y=\frac1{2k}$) is $4k^2-2$, so the condition is
+$k^2\le\frac12$. The range is $\left[-\frac1{\sqrt2},\frac1{\sqrt2}\right]$, with the maximum at $x=y=\frac1{\sqrt2}$ and the minimum at $x=y=-\frac1{\sqrt2}$.
+\Lesson{With two free variables, apply the root-existence test twice: once to get a condition on $y$, once to see that some $y$ meets it; treat a vanishing leading coefficient ($k=0$) apart.}
+
+\asol{c2quad-21} \emph{Signal:} two symmetric conditions after normalising. Both sides have degree $6$; if $x^2+y^2+z^2=0$ all vanish, so
+scale to $x^2+y^2+z^2=6$. By \aref{c2quad-06}, $|z|\le2$, and $xy=z^2-3$. Since $x+y+z=0$, $x^3+y^3+z^3=3xyz=3(z^3-3z)$. On $[-2,2]$,
+\[ z^3-3z-2=(z-2)(z+1)^2\le0,\qquad z^3-3z+2=(z+2)(z-1)^2\ge0, \]
+so $|z^3-3z|\le2$ and $(x^3+y^3+z^3)^2\le36$, i.e.\ $6(x^3+y^3+z^3)^2\le216=(x^2+y^2+z^2)^3$. Equality needs $z^3-3z=\pm2$, i.e.\
+$z\in\{2,-1\}$ or $z\in\{-2,1\}$; with $x+y=-z$ and $xy=z^2-3$ this gives the permutations of $\pm(2,-1,-1)$. After scaling: equality iff
+$(x,y,z)$ is a permutation of $(2t,-t,-t)$ for some real $t$.
+\Lesson{A homogeneous inequality under $x+y+z=0$ is a range problem in disguise: normalise the sum of squares and the range of one variable bounds the product.}

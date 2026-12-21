@@ -1,1 +1,134 @@
-% Archetypes for section c4-integral (solutions): to be written
+% Archetypes for section c4-integral (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c4-integral}: Functional and integral inequalities}
+
+\asol{c4integral-02} By Theorem~\ref{thm:c4-integral}(1) with the partner $\sin x$,
+$\bigl(\int_0^\pi f\sin x\bigr)^2\le\int_0^\pi f^2\int_0^\pi\sin^2x\,dx=\frac\pi2\int_0^\pi f^2$. Equality holds iff $f=c\sin x$ for a
+constant $c$ (including $c=0$).
+\Lesson{When the constraint is $\int fg$ with no weight, the partner is $g$ itself and the extremal functions are the
+multiples of $g$ (Pattern~\ref{pat:c4integral-cs}).}
+
+\asol{c4integral-03} Integrate by parts with the antiderivative $x-1$ of $1$, which vanishes at $x=1$:
+\[\int_0^1f\,dx=\bigl[(x-1)f(x)\bigr]_0^1+\int_0^1(1-x)f'(x)\,dx=f(0)+\int_0^1(1-x)f'(x)\,dx=\int_0^1(1-x)f'(x)\,dx.\]
+By Cauchy--Schwarz, $\bigl(\int_0^1f\bigr)^2\le\int_0^1f'^2\int_0^1(1-x)^2\,dx=\frac13\int_0^1f'^2$. Equality holds iff $f'=c(1-x)$,
+that is $f=c\bigl(x-\frac{x^2}2\bigr)$.
+\Lesson{To bound $\int f$ by an energy in $f'$, integrate by parts choosing the antiderivative that kills the unknown boundary
+term; the partner is then visible.}
+
+\asol{c4integral-04} Here $A,B>0$. For $a,b>0$ and $R>0$, Cauchy--Schwarz with the partner $(a+bx^2)^{-1/2}$ gives
+\[\int_0^Rf\le\Bigl(\int_0^Rf^2(a+bx^2)\Bigr)^{1/2}\Bigl(\int_0^R\frac{dx}{a+bx^2}\Bigr)^{1/2}\le\sqrt{aA+bB}\,\sqrt{\frac\pi{2\sqrt{ab}}},\]
+using $\int_0^\infty\frac{dx}{a+bx^2}=\frac\pi{2\sqrt{ab}}$. So $\int_0^\infty f$ converges and
+$\bigl(\int_0^\infty f\bigr)^2\le\frac{\pi(aA+bB)}{2\sqrt{ab}}$ for every $a,b>0$. The choice $a=B$, $b=A$ balances the two terms and
+gives $\bigl(\int f\bigr)^2\le\frac{\pi\cdot2AB}{2\sqrt{AB}}=\pi\sqrt{AB}$; squaring proves the claim. For $f=\frac1{1+x^2}$,
+$\int f=\frac\pi2$ and $A=B=\frac\pi4$, so both sides equal $\frac{\pi^4}{16}$; this is the case where $f$ is proportional to
+$\frac1{a+bx^2}$ with $a=b$.
+\Lesson{When the right partner is not known, insert a partner with free parameters, apply Pattern~\ref{pat:c4integral-cs}, and
+optimise the parameters at the end.}
+
+\asol{c4integral-06} On $[0,1]$, $\sqrt x$ increases and $\frac1{1+x}$ decreases, so they are oppositely ordered and
+Theorem~\ref{thm:c4-integral}(2) gives
+$\int_0^1\frac{\sqrt x}{1+x}\le\int_0^1\sqrt x\int_0^1\frac{dx}{1+x}=\frac23\ln2\approx0.4621$, strictly because neither factor is
+constant. With $x=u^2$, $\int_0^1\frac{\sqrt x}{1+x}\,dx=\int_0^1\frac{2u^2}{1+u^2}\,du=2-\frac\pi2\approx0.4292$.
+\Lesson{Before applying Chebyshev, read off the direction from the monotonicity of each factor: alike gives $\ge$,
+opposite gives $\le$.}
+
+\asol{c4integral-07} All four integrals are positive. Put
+\[D=\int f^2\int xf-\int xf^2\int f=\iint f(x)^2f(y)\,(y-x)\,dx\,dy.\]
+Exchanging $x$ and $y$ and averaging,
+$D=\frac12\iint f(x)f(y)\,(y-x)\bigl(f(x)-f(y)\bigr)\,dx\,dy$. Since $f$ decreases, $y-x$ and $f(x)-f(y)$ have the same sign, so
+the integrand is non-negative and $D\ge0$, which is the claim. This is Chebyshev for the increasing $x$ and the decreasing
+$f$ with respect to the measure $f(x)\,dx$. If $D=0$, the continuous non-negative integrand vanishes, so $f(x)=f(y)$ for all
+$x\ne y$: $f$ is constant, and constants give equality.
+\Lesson{A positive factor that is neither of the two monotone factors belongs in the measure; the double-integral proof
+works for any positive weight (Pattern~\ref{pat:c4integral-cheb}).}
+
+\asol{c4integral-09} \emph{Upper bound.} The left inequality of \aref{c4integral-08} at $x=k-\frac12$ reads
+$\frac1k<\ln\frac{k+1/2}{k-1/2}$. Adding over $k=n+1,\dots,2n$ (the logarithms telescope),
+$S_n<\ln\frac{2n+1/2}{n+1/2}=\ln\frac{4n+1}{2n+1}<\ln2$.
+\emph{Lower bound.} The right inequality at $x=k$ reads $\ln\frac{k+1}k<\frac12\bigl(\frac1k+\frac1{k+1}\bigr)$. Adding over
+$k=n,\dots,2n-1$,
+\[\ln2<\frac12\sum_{k=n}^{2n-1}\Bigl(\frac1k+\frac1{k+1}\Bigr)=\frac12\Bigl(\frac1n+2S_n-\frac1{2n}\Bigr)=S_n+\frac1{4n}.\]
+\Lesson{Use the midpoint form of Pattern~\ref{pat:c4integral-hh} for an upper bound on a sum of a convex function and the
+trapezoid form for a lower bound; each telescopes on its own grid.}
+
+\asol{c4integral-10} The middle quantity $I$ satisfies
+$\ln I=\frac{b\ln b-a\ln a}{b-a}-1=\frac1{b-a}\int_a^b\ln t\,dt$, because $t\ln t-t$ is an antiderivative of $\ln t$. So $\ln I$ is
+the average of the strictly concave function $\ln$ over $[a,b]$, and Theorem~\ref{thm:c4-hh} (reversed for concave functions,
+strict since $\ln$ is not linear) gives
+$\frac{\ln a+\ln b}2<\ln I<\ln\frac{a+b}2$. Exponentiate.
+\Lesson{A strange exponent such as $\frac1{b-a}$ signals an average over $[a,b]$: take logarithms and look for an integral, then
+Pattern~\ref{pat:c4integral-hh} applies.}
+
+\asol{c4integral-11} Apply Theorem~\ref{thm:c4-hh} on $[a,m]$ and on $[m,b]$, whose midpoints are $q_1=\frac{3a+b}4$ and
+$q_3=\frac{a+3b}4$, and average the two results; the average over $[a,b]$ is the mean of the averages over the halves. This
+gives $\frac{f(q_1)+f(q_3)}2\le\frac1{b-a}\int_a^bf\le\frac12\bigl(\frac{f(a)+f(m)}2+\frac{f(m)+f(b)}2\bigr)$, the claim. The bounds
+are sharper: $f(m)\le\frac{f(q_1)+f(q_3)}2$ because $m$ is the midpoint of $q_1,q_3$, and $\frac{f(a)+2f(m)+f(b)}4\le\frac{f(a)+f(b)}2$
+because $f(m)\le\frac{f(a)+f(b)}2$. For the strictly convex $f(x)=\frac1x$ on $[1,2]$ all inequalities are strict and the average is
+$\ln2$:
+\[\frac12\Bigl(\frac45+\frac47\Bigr)=\frac{24}{35}<\ln2<\frac14\Bigl(1+\frac43+\frac12\Bigr)=\frac{17}{24}.\]
+\Lesson{Hermite--Hadamard refines itself: split the interval, apply it to each piece, and average.}
+
+\asol{c4integral-13} Let $x<y$ and $n\ge1$, and put $x_k=x+\frac kn(y-x)$. By the triangle inequality,
+\[|f(y)-f(x)|\le\sum_{k=1}^n|f(x_k)-f(x_{k-1})|\le n\Bigl(\frac{y-x}n\Bigr)^2=\frac{(y-x)^2}n.\]
+Letting $n\to\infty$ gives $f(y)=f(x)$. Every constant function satisfies the condition.
+\Lesson{A bound of order higher than $1$ in the step size forces constancy once the interval is cut into $n$ steps: iterate
+before concluding (Pattern~\ref{pat:c4integral-force}).}
+
+\asol{c4integral-14} The function $e^x$ works: $e^{x+y}=e^xe^y$ and $e^x\ge1+x$. Conversely, let $f$ satisfy both conditions.
+\emph{Iterate.} Fix $x$ and an integer $n>|x|$, and put $s=\frac xn$; then $f(s)\ge1+s>0$. By induction $f(ks)\ge f(s)^k$ for
+$k\ge1$: $f\bigl((k+1)s\bigr)\ge f(ks)f(s)\ge f(s)^{k+1}$, multiplying by $f(s)>0$. Hence $f(x)\ge\bigl(1+\frac xn\bigr)^n$, and letting
+$n\to\infty$, $f(x)\ge e^x$ for every $x$.
+\emph{Substitute $0$ and $-x$.} From $f(0)\ge f(0)^2$ and $f(0)\ge1$ we get $f(0)\le1$, so $f(0)=1$. Then
+$1=f(0)\ge f(x)f(-x)\ge e^xf(-x)\ge e^xe^{-x}=1$, using $f(x)\ge e^x>0$ and $f(-x)\ge e^{-x}>0$. All the inequalities are
+equalities, so $f(x)=e^x$. The only solution is $f(x)=e^x$.
+\Lesson{When the given lower bound is too weak to pair with the structure directly, iterate the structure to boost the
+bound ($1+x$ becomes $e^x$), and only then substitute $0$ and $-x$.}
+
+\asol{c4integral-15} Substitute $x=t^2$ in the first integral: $\int_0^1f(x)\,dx=\int_0^12t\,f(t^2)\,dt$. Since $\int_0^1t^2\,dt=\frac13$,
+the condition becomes
+\[\int_0^1\bigl(f(t^2)^2-2tf(t^2)+t^2\bigr)\,dt\le0,\qquad\text{i.e.}\qquad\int_0^1\bigl(f(t^2)-t\bigr)^2\,dt\le0.\]
+The integrand is continuous and non-negative, so it vanishes: $f(t^2)=t$ on $[0,1]$, that is $f(x)=\sqrt x$. Conversely
+$f(x)=\sqrt x$ gives $\frac23=\frac13+\frac13$. The only solution is $f(x)=\sqrt x$.
+\Lesson{If an integral condition mixes $f(x)$ and $f(x^2)$, substitute until one argument remains, then complete the square;
+an integral inequality with a square on the wrong side forces equality.}
+
+\asol{c4integral-16} \emph{Signal:} an energy in $f'$ with a weight, and a constraint $f(1)-f(0)=1$ that is linear in $f'$:
+Pattern~\ref{pat:c4integral-cs}. Since $1=\int_0^1f'=\int_0^1\sqrt{1+x}\,f'\cdot\frac1{\sqrt{1+x}}$,
+\[1\le\int_0^1(1+x)f'^2\int_0^1\frac{dx}{1+x}=\ln2\int_0^1(1+x)f'^2.\]
+Equality iff $f'=\frac c{1+x}$; with the boundary values, $f(x)=\frac{\ln(1+x)}{\ln2}$.
+\Lesson{The extremal derivative is the reciprocal of the weight; the boundary values only fix the constant.}
+
+\asol{c4integral-17} \emph{Signal:} a weighted energy with one linear constraint, so Pattern~\ref{pat:c4integral-cs} suggests
+$\int xf^2\ge\frac{(\int f)^2}{\int_0^1dx/x}$. This is the decoy: $\int_0^1\frac{dx}x$ diverges, so the bound is $0$, and in fact
+there is no minimum. For $0<\delta<1$ let $L=\ln\frac{1+\delta}\delta$ and $f_\delta(x)=\frac1{L(x+\delta)}$. Then $\int_0^1f_\delta=1$ and
+\[\int_0^1xf_\delta^2=\frac1{L^2}\int_0^1\frac{x}{(x+\delta)^2}\,dx\le\frac1{L^2}\int_0^1\frac{dx}{x+\delta}=\frac1L\ \longrightarrow\ 0\qquad(\delta\to0).\]
+So the infimum is $0$. It is not attained: $\int_0^1xf^2=0$ would force $f=0$ on $(0,1]$, hence $f\equiv0$ by continuity,
+contradicting $\int f=1$. On $[\varepsilon,1]$ the pattern works again: the minimum is $\frac1{\ln(1/\varepsilon)}$, attained
+by $f\propto\frac1x$.
+\Lesson{Before trusting a Cauchy--Schwarz bound with a weight, check that the partner's integral $\int g^2/w$ is finite; if
+it is not, look for a minimising sequence instead of a minimum.}
+
+\asol{c4integral-18} \emph{Signal:} an energy $\int f'^2$ to bound a product, given $f(0)=0$; Cauchy--Schwarz after a
+monotone majorant. Let $g(x)=\int_0^x|f'(t)|\,dt$. Then $g'=|f'|$ and $|f(x)|=\bigl|\int_0^xf'\bigr|\le g(x)$, so
+\[\int_0^a|f||f'|\le\int_0^ag\,g'=\frac{g(a)^2}2\le\frac12\cdot a\int_0^af'^2,\]
+the last step by Cauchy--Schwarz, $\bigl(\int_0^a|f'|\cdot1\bigr)^2\le a\int_0^af'^2$. Equality needs $|f'|$ constant (Cauchy--Schwarz)
+and $|f|=g$, so $f'$ keeps one sign: $f(x)=cx$. These do give equality: both sides equal $\frac{c^2a^2}2$.
+\Lesson{To bound $\int|ff'|$, replace $|f|$ by the increasing majorant $\int_0^x|f'|$, which turns the integrand into an exact
+derivative; Pattern~\ref{pat:c4integral-cs} finishes.}
+
+\asol{c4integral-19} \emph{Signal:} the average of a decreasing function over an initial segment against its average over
+the whole interval: Pattern~\ref{pat:c4integral-cheb}, with the decreasing step function $\mathbf 1_{[0,a]}$ as the second
+factor. A direct proof avoids the discontinuity: with $x=at$,
+\[\int_0^af(x)\,dx=a\int_0^1f(at)\,dt\ge a\int_0^1f(t)\,dt,\]
+since $at\le t$ and $f$ decreases. Equality forces $f(at)=f(t)$ for all $t\in[0,1]$, so $f$ is constant on $[at,t]$ for every $t$;
+taking $t=1,a,a^2,\dots$ shows $f$ is constant on $(0,1]$, hence on $[0,1]$. Constants give equality.
+\Lesson{An indicator of an initial segment is a decreasing function; Chebyshev's comparison then reads ``a decreasing
+function's early average is at least its overall average''.}
+
+\asol{c4integral-20} \emph{Signal:} three moments $\int f$, $\int xf$, $\int x^2f$ of a non-negative $f$, with the middle one
+squared: Pattern~\ref{pat:c4integral-cs} with the split $xf=\sqrt f\cdot x\sqrt f$. Cauchy--Schwarz gives
+$\bigl(\int xf\bigr)^2\le\int f\int x^2f$. Equality needs $x\sqrt{f(x)}=\lambda\sqrt{f(x)}$ for all $x$ (or $f\equiv0$), so $f$ vanishes
+except possibly at $x=\lambda$, and by continuity $f\equiv0$. Equivalently, the difference equals
+$\frac12\iint f(x)f(y)(x-y)^2\,dx\,dy$, which is $\bigl(\int f\bigr)^2$ times the variance of the density $f/\int f$
+(Section~\ref{sec:c4-prob}).
+\Lesson{Moments $\int f,\int xf,\int x^2f$ of a non-negative function always satisfy ``variance $\ge0$''; spot the square of the
+middle moment.}

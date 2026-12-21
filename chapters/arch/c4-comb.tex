@@ -1,1 +1,220 @@
-% Archetypes for section c4-comb: to be written
+% Archetypes for section c4-comb (Inequalities in combinatorics)
+\subsubsection{Archetypes and meta-strategies}\label{sec:c4comb-arch}
+
+Every inequality in this section came from the same two-step: count one set of small objects in two ways, then compare
+the counts with a convexity inequality. The four patterns below separate what is counted and what is convexified.
+Pattern~\ref{pat:c4comb-degsq} counts along edges and closes with Cauchy--Schwarz on $\sum d^2$ (as in Mantel's theorem);
+Pattern~\ref{pat:c4comb-cherry} counts \emph{pairs} at a point and closes with the convexity of $\binom x2$ (as in
+Example~\ref{ex:c4-c4free} and the tournament example); Pattern~\ref{pat:c4comb-avg} is pigeonhole read as ``some term is
+at least the average'', with the integer rounding that makes it sharp; Pattern~\ref{pat:c4comb-order} counts random
+orderings (the proof of Sperner's theorem, \pref{p45}) and turns ``at most one per ordering'' into a sum of probabilities
+that is at most $1$.
+
+\begin{pattern}{Edge sums become $\sum d^2$}{c4comb-degsq}
+\Signal A local condition on each \emph{edge} (or each marked cell, each incidence) that bounds $d(u)+d(v)$, and a global
+count (edges, marks) to be bounded.
+\Move Sum the local bound over the edges, using $\sum_{uv\in E}\bigl(d(u)+d(v)\bigr)=\sum_vd(v)^2$; then apply
+$\sum_vd(v)^2\ge\frac1n\bigl(\sum_vd(v)\bigr)^2=\frac{4e^2}n$ and solve for $e$.
+\Why Each vertex $v$ is an endpoint of exactly $d(v)$ edges, so the edge sum weights $d(v)$ by itself. Cauchy--Schwarz then
+converts a bound on the weighted sum into a bound on the plain sum $2e$.
+\Breaks when the local bound depends on more than the two endpoints' degrees (then count triangles or cherries instead,
+Pattern~\ref{pat:c4comb-cherry}), or when the extremal graph is far from regular: Cauchy--Schwarz is tight only for equal
+degrees, so the bound is then weak.
+\end{pattern}
+
+\begin{testbed}{Few triangles on each edge}{c4comb-01}
+\level{$\star\star$} A graph has $n$ vertices and $e$ edges, and every edge lies in at most $t$ triangles ($t\ge0$ an integer).
+Prove $e\le\frac{n(n+t)}4$.
+\tcblower
+\emph{Signal spotted.} The hypothesis is about each edge, and $t=0$ is Mantel's theorem (Example~\ref{ex:c4-mantel}). So
+the plan is to bound $d(u)+d(v)$ on each edge and sum.
+
+\emph{Equality case.} Cauchy--Schwarz is tight only for a regular graph, so the extremal graphs have all degrees equal
+to $\frac{n+t}2$. The complete $s$-partite graph with $s$ parts of size $r$ fits: $n=rs$, every degree is $n-r$, and an
+edge lies in $n-2r$ triangles, so $t=n-2r$ and $\frac{n+t}2=n-r$. It has $\frac{n(n-r)}2=\frac{n(n+t)}4$ edges.
+
+\emph{The move.} Fix an edge $uv$. The sets $N(u)\setminus\{v\}$ and $N(v)\setminus\{u\}$ lie in the $n-2$ other vertices,
+have sizes $d(u)-1$ and $d(v)-1$, and meet in the common neighbours of $u$ and $v$, of which there are at most $t$. By
+inclusion--exclusion $(d(u)-1)+(d(v)-1)-t\le n-2$, that is $d(u)+d(v)\le n+t$. Summing over the $e$ edges,
+\[\frac{4e^2}n\ \le\ \sum_vd(v)^2\ =\ \sum_{uv\in E}\bigl(d(u)+d(v)\bigr)\ \le\ (n+t)e,\]
+so $e\le\frac{n(n+t)}4$.
+
+\emph{Check.} The balanced complete multipartite graphs above attain the bound, including $K_{n/2,n/2}$ ($t=0$), the
+octahedron $K_{2,2,2}$ ($n=6$, $t=2$, $12$ edges) and $K_n$ ($r=1$, $t=n-2$).
+
+\emph{Variations.} With $t=0$ this is Mantel. If instead every edge lies in \emph{at least} $t$ triangles, the hypothesis
+bounds common neighbours from below, which yields lower bounds on triangle counts (as in \exref{e4-12}) and no upper bound
+on $e$: the pattern needs a bound \emph{from above} on $d(u)+d(v)$. Changing ``triangles on an edge'' to ``common neighbours
+of any two vertices'' moves the problem to Pattern~\ref{pat:c4comb-cherry} (\aref{c4comb-06}).
+\end{testbed}
+
+\arch{c4comb-02}\level{$\star$} In a finite social network with at least one friendship, each person writes down, for each
+of their friends, that friend's number of friends. Prove that the average of all the numbers written is at least the
+average number of friends per person, with equality iff everyone has the same number of friends.
+
+\arch{c4comb-03}\level{$\star\star$} Some $N$ cells of an $m\times n$ board are marked. Every marked cell shares its row or its
+column with at most $s$ other marked cells. Prove $N\le\frac{(s+2)mn}{m+n}$.
+
+\begin{pattern}{Count pairs at a point, then use convexity of $\binom x2$}{c4comb-cherry}
+\Signal ``Any two (vertices, judges, points) share at most $\lambda$ \dots'', or a count of configurations that are
+determined by a point together with a \emph{pair} of objects through it.
+\Move Count the triples (point; pair through it) in two ways: from the points it is $\sum_x\binom{r_x}2$, from the pairs it
+is at most $\lambda\binom N2$. Bound $\sum_x\binom{r_x}2$ below by Jensen at the mean of the $r_x$, or, when the
+$r_x$ are integers and the mean is not, by the balanced integer split.
+\Why The function $\binom x2=\frac{x(x-1)}2$ is convex, so for a fixed total $\sum r_x$ the sum $\sum\binom{r_x}2$ is
+smallest when the $r_x$ are as equal as possible; for integers, moving two values towards each other never increases it.
+\Breaks when the objects are not pairs of equal type (for incidences of points and lines use Cauchy--Schwarz and solve a
+quadratic, \aref{c4comb-20}), or when the real Jensen bound is used where the integer bound is needed: the real bound
+at a half-integer mean is too weak by exactly $\frac14$ per point (\aref{c4comb-04}).
+\end{pattern}
+
+\begin{testbed}{Judges who rarely agree}{c4comb-04}
+\level{$\star\star\star$} (IMO 1998) In a competition there are $a$ contestants and $b$ judges, where $b\ge3$ is an odd
+integer. Each judge rates each contestant as either ``pass'' or ``fail''. Suppose that $k$ is a number such that, for any two
+judges, their ratings coincide for at most $k$ contestants. Prove that $\frac ka\ge\frac{b-1}{2b}$.
+\tcblower
+\emph{Signal spotted.} ``Any two judges agree at most $k$ times'' bounds a count of (contestant; pair of judges who agree on
+that contestant) from above. Counted at each contestant, it is a sum of binomial coefficients.
+
+\emph{Equality case.} The bound should come from contestants on whom the judges split as evenly as possible. With $b$ odd,
+the most even split is $\frac{b-1}2$ against $\frac{b+1}2$, an integer split, not $\frac b2$ each.
+
+\emph{The move.} Let $N$ be the number of triples (contestant $c$; unordered pair of judges who give $c$ the same rating).
+From the pairs: $N\le k\binom b2$. From the contestants: if $x$ judges pass contestant $c$, the agreeing pairs on $c$ number
+$\binom x2+\binom{b-x}2$. For integer $x$ this is smallest at $x=\frac{b\pm1}2$ (moving $x$ one step towards $\frac b2$
+lowers it as long as $|x-\frac b2|>\frac12$), where it equals
+\[\binom{(b-1)/2}{2}+\binom{(b+1)/2}{2}=\frac{(b-1)(b-3)+(b+1)(b-1)}8=\frac{(b-1)^2}4.\]
+Hence $\frac{a(b-1)^2}4\le N\le k\,\frac{b(b-1)}2$, which rearranges to $\frac ka\ge\frac{b-1}{2b}$.
+
+\emph{Check.} The bound uses only integer splits, which is why it beats real Jensen: at $x=\frac b2$ the expression is
+$\frac{b(b-2)}4$, smaller by $\frac14$, and would give only $\frac ka\ge\frac{b-2}{2(b-1)}$. Brute force on small $a$ and $b$
+confirms the inequality.
+
+\emph{Variations.} For even $b$ the minimum is at $x=\frac b2$ and the argument gives $\frac ka\ge\frac{b-2}{2(b-1)}$. Replace
+``judges'' by vertices and ``agree on a contestant'' by ``are both adjacent to a vertex'' and the same count is
+Example~\ref{ex:c4-c4free}; replace ``agree'' by ``give the same colour to an edge at a vertex'' and it counts monochromatic
+triangles (\aref{c4comb-07}).
+\end{testbed}
+
+\arch{c4comb-05}\level{$\star$} A graph has $n\ge2$ vertices and $e$ edges. Prove that some two distinct vertices have at least
+$\frac{2e(2e-n)}{n^2(n-1)}$ common neighbours.
+
+\arch{c4comb-06}\level{$\star\star$} In a graph on $n$ vertices, any two distinct vertices have at most $\lambda$ common
+neighbours. Prove that the number of edges is at most $\frac n4\bigl(1+\sqrt{1+4\lambda(n-1)}\bigr)$, and that $K_n$
+attains it. (Example~\ref{ex:c4-c4free} is $\lambda=1$.)
+
+\arch{c4comb-07}\level{$\star\star\star$} Each edge of the complete graph $K_n$ is coloured red or blue. Prove that there are
+at least $\frac{n(n-1)(n-5)}{24}$ monochromatic triangles, and that for even $n$ there are at least $\frac{n(n-2)(n-4)}{24}$.
+Deduce that every red--blue colouring of $K_6$ has at least two monochromatic triangles.
+
+\begin{pattern}{Pigeonhole is an averaging inequality}{c4comb-avg}
+\Signal ``Prove that some (block, pair, step, difference) is at least \dots'' with no structure to exploit beyond a total.
+\Move Find a family of quantities whose total is known, divide by their number, and conclude that one of them is at
+least the average; if the quantities are integers, round the average \emph{up}. To sharpen, choose the family cleverly
+(disjoint blocks, a short path) so that its average is larger.
+\Why The maximum of finitely many numbers is at least their mean. All of the skill is in the choice of family: the
+bound is the mean of \emph{that} family, so a family that avoids small terms gives a better bound.
+\Breaks when the natural family has a non-integer average and the rounding is done the wrong way, or when the best
+family is not the obvious one: averaging all ten windows in \aref{c4comb-08} gives only $17$, not the sharp $18$.
+\end{pattern}
+
+\begin{testbed}{Three neighbours on a circle}{c4comb-08}
+\level{$\star\star$} The numbers $1,2,\dots,10$ are placed around a circle in some order. Prove that some three consecutive
+numbers have sum at least $18$, and that $18$ cannot be replaced by $19$.
+\tcblower
+\emph{Signal spotted.} ``Some three consecutive have sum at least \dots'' with only the total $1+\cdots+10=55$ known.
+
+\emph{Equality case.} Before proving anything, test the obvious family: the ten windows of three consecutive places cover
+each number three times, so their average is $\frac{3\cdot55}{10}=16.5$ and some window has sum at least $17$. Since the
+target is $18$, the obvious family is too weak and a better one is needed.
+
+\emph{The move.} Remove the number $1$. The other nine places, read clockwise from the place after $1$, split into three
+disjoint windows of three consecutive places, with total $55-1=54$. One of them has sum at least $\frac{54}3=18$.
+
+\emph{Check.} Around the circle, the order
+\[1,\ 4,\ 9,\ 5,\ 3,\ 7,\ 8,\ 2,\ 6,\ 10\qquad\text{has window sums}\qquad 14,\ 18,\ 17,\ 15,\ 18,\ 17,\ 16,\ 18,\ 17,\ 15,\]
+all at most $18$. So $18$ is best possible.
+
+\emph{Variations.} With $1,\dots,3k+1$ the same removal leaves $k$ disjoint windows with total $\frac{9k(k+1)}2$, so some
+window has sum at least $\bigl\lceil\frac{9(k+1)}2\bigr\rceil$, while the ten-window average gives only about $\frac{9k}{2}$.
+With windows of length $2$ on $1,\dots,2k+1$, remove $1$ and split the rest into $k$ disjoint adjacent pairs: some adjacent
+pair sums to at least $2k+3$. In general, discard the smallest numbers until the rest splits into disjoint windows.
+\end{testbed}
+
+\arch{c4comb-09}\level{$\star\star$} (Erd\H{o}s--Szekeres) Prove that every sequence of $n^2+1$ distinct real numbers has a
+monotone (increasing or decreasing) subsequence of length $n+1$, and that $n^2$ terms do not suffice.
+
+\arch{c4comb-10}\level{$\star$} (Dirichlet) Let $\alpha$ be real and $N\ge1$ an integer. Prove that there are integers $p$ and
+$q$ with $1\le q\le N$ and $|q\alpha-p|\le\frac1{N+1}$, and that $\alpha=\frac1{N+1}$ shows the bound cannot be lowered.
+
+\arch{c4comb-11}\level{$\star\star$} Prove that among any seven real numbers there are two, $x$ and $y$, with $1+xy>0$ and
+\[0\le\frac{x-y}{1+xy}<\frac1{\sqrt3}.\]
+
+\begin{pattern}{Count orderings: at most $r$ per ordering}{c4comb-order}
+\Signal A family of sets with a forbidden configuration that is \emph{monotone along chains or cycles} (no containment, no
+chain of three, every two sets meet), and a bound by a binomial coefficient.
+\Move Choose a uniformly random ordering (or cyclic ordering) of the ground set. Show that each ordering ``sees'' at most
+$r$ members of the family, and compute the probability $p_A$ that a member $A$ is seen. Then $\sum_Ap_A\le r$.
+\Why Linearity of expectation: $\sum_Ap_A$ is the expected number of members seen, and it cannot exceed the maximum $r$.
+The probabilities $p_A$ depend only on $|A|$, so the inequality is a weighted count that is easy to optimise.
+\Breaks when the forbidden configuration is not visible in a single ordering (then the count gives nothing), or when the
+optimum of the weighted count needs the levels to be full: $\sum_A p_A\le r$ gives $|F|\le r\binom n{\lfloor n/2\rfloor}$,
+but the sharp answer is the sum of the $r$ largest binomial coefficients (\aref{c4comb-12}).
+\end{pattern}
+
+\begin{testbed}{No chain of three sets}{c4comb-12}
+\level{$\star\star$} A family $F$ of subsets of $\{1,\dots,n\}$ contains no three sets with $A\subsetneq B\subsetneq C$. Prove
+$\sum_{A\in F}\binom n{|A|}^{-1}\le2$, and deduce that $|F|$ is at most the sum of the two largest binomial coefficients
+$\binom nk$ (so in particular $|F|\le2\binom n{\lfloor n/2\rfloor}$).
+\tcblower
+\emph{Signal spotted.} A forbidden chain, as in Sperner's theorem (\pref{p45}), but of length three instead of two.
+
+\emph{Equality case.} Two adjacent full levels, $\binom n{\lfloor n/2\rfloor}$ and $\binom n{\lfloor n/2\rfloor+1}$, contain no
+chain of three. The bound should be tight for them.
+
+\emph{The move.} Take a uniformly random ordering $\pi$ of $\{1,\dots,n\}$ and call $A$ \emph{seen} if $A$ is an initial
+segment $\{\pi_1,\dots,\pi_{|A|}\}$. The initial segments of one ordering form a chain, so at most two members of $F$ are
+seen. A set of size $k$ is seen with probability $\frac{k!(n-k)!}{n!}=\binom nk^{-1}$. By linearity of expectation,
+\[\sum_{A\in F}\binom n{|A|}^{-1}=\mathbb E[\text{number of members seen}]\le2.\]
+For the deduction write $f_k$ for the number of members of size $k$ and $w_k=f_k/\binom nk\in[0,1]$. Then $\sum w_k\le2$ and
+$|F|=\sum_kw_k\binom nk$. A sum of weights in $[0,1]$ with total at most $2$, against the numbers $\binom nk$, is largest when
+weight $1$ sits on the two largest $\binom nk$.
+
+\emph{Check.} Two adjacent middle levels give equality in both steps. For odd $n$ the two largest coefficients are equal,
+so the bound is $2\binom n{\lfloor n/2\rfloor}$ exactly; for even $n$ it is $\binom n{n/2}+\binom n{n/2+1}<2\binom n{n/2}$.
+Brute force for $n\le4$ confirms the maxima $3,6,10$.
+
+\emph{Variations.} Forbid chains of $r+1$ sets and the same count gives $\sum_A\binom n{|A|}^{-1}\le r$ and the sum of the $r$
+largest coefficients. Forbid containment ($r=1$) and it is Sperner. Replace initial segments by arcs of a cyclic order and
+the count proves Erd\H{o}s--Ko--Rado (\aref{c4comb-19}).
+\end{testbed}
+
+\arch{c4comb-13}\level{$\star$} A set $D$ of positive divisors of $30030=2\cdot3\cdot5\cdot7\cdot11\cdot13$ has the property
+that no member of $D$ divides another. Prove $|D|\le20$, and find such a set with $20$ members.
+
+\arch{c4comb-14}\level{$\star\star\star$} (Bollob\'as) Let $A_1,\dots,A_m$ be $a$-element sets and $B_1,\dots,B_m$ be $b$-element
+sets such that $A_i\cap B_i=\varnothing$ for every $i$ and $A_i\cap B_j\ne\varnothing$ for all $i\ne j$. Prove
+$m\le\binom{a+b}a$, and show that the bound is attained.
+
+\paragraph{Pattern drill}
+The problems below are not labelled. Each needs one of the four patterns; one is a decoy.
+
+\arch{c4comb-15}\level{$\star$} A graph on $n$ vertices has more than $\frac{n^2}4$ edges. Without quoting Mantel's theorem,
+prove that some edge $uv$ satisfies $d(u)+d(v)\ge n+1$, and deduce that the graph contains a triangle.
+
+\arch{c4comb-16}\level{$\star$} A set $S\subseteq\{1,2,\dots,2n\}$ has the property that no element of $S$ divides another.
+Prove $|S|\le n$, and find such a set with $|S|=n$.
+
+\arch{c4comb-17}\level{$\star\star$} Prove that a tournament on $8$ players has at most $20$ cyclic triangles, and that $20$ is
+attained.
+
+\arch{c4comb-18}\level{$\star\star$} The numbers $1,2,\dots,100$ are written in the cells of a $10\times10$ board, one in each
+cell. Prove that some two cells with a common side contain numbers differing by at least $6$.
+
+\arch{c4comb-19}\level{$\star\star\star$} (Erd\H{o}s--Ko--Rado) Let $n\ge2k$, and let $F$ be a family of $k$-element subsets of
+$\{1,\dots,n\}$ in which every two members intersect. Prove $|F|\le\binom{n-1}{k-1}$.
+
+\arch{c4comb-20}\level{$\star\star\star$} Given $n$ points and $m$ lines in the plane, let $I$ be the number of pairs (point, line)
+with the point on the line. Prove
+\[I\le\frac m2+\sqrt{\frac{m^2}4+mn(n-1)},\]
+and show that equality holds when the lines are the $\binom n2$ lines through pairs of $n$ points in general position.

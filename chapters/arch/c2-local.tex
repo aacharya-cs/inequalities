@@ -1,1 +1,203 @@
-% Archetypes for section c2-local: to be written
+% Archetypes for section c2-local (Isolated Fudging and Abel Summation)
+\subsection{Archetypes and meta-strategies}\label{sec:c2local-arch}
+
+Both tools of this section are \emph{local}: they replace a global inequality by many small ones, each proved on its own.
+Isolated fudging bounds one fraction by $\frac{a^r}{a^r+b^r+c^r}$, and tangency at the equality case fixes $r$
+(Pattern~\ref{pat:c2local-exp}); its two-variable cousin bounds a cyclic term by a linear form, tangent at $a=b$
+(Pattern~\ref{pat:c2local-tan}). Abel summation moves the information onto partial sums: either the partial sums are
+dominated by those of an extremal sequence (Pattern~\ref{pat:c2local-dom}), or they oscillate and stay bounded
+(Pattern~\ref{pat:c2local-alt}). The drill ends with a fraction for which no single exponent works.
+
+%------------------------------------------------------------------
+\begin{pattern}{Tangency fixes the exponent}{c2local-exp}
+\Signal A sum of three degree-$0$ terms, each depending on one variable and a symmetric function of the other two, to be
+compared with a constant $K$; equality at $a=b=c$.
+\Move Seek $f(a,b,c)\ge\frac K3\cdot\frac{3a^r}{a^r+b^r+c^r}$. Match the derivative in $a$ at $(1,1,1)$: the right side
+has derivative $\frac{2rK}9$. Then prove the term bound by AM--GM or a power mean, after testing it at extreme points.
+\Why Both sides are homogeneous of degree $0$ and symmetric in $b,c$, so first-order agreement in $a$ at $(1,1,1)$ is
+first-order agreement in every direction; without it the term bound fails on one side of the equality point.
+\Breaks The forced $r$ can give a false term bound far from $a=b=c$ (\aref{c2local-19}); and when the equality case is on
+the boundary, the tangency must be taken there instead (\aref{c2local-16}).
+\end{pattern}
+
+\begin{testbed}{Cubes against cubes of sums}{c2local-01}
+For $a,b,c>0$ prove
+$\displaystyle\frac{a^3}{a^3+(b+c)^3}+\frac{b^3}{b^3+(c+a)^3}+\frac{c^3}{c^3+(a+b)^3}\ \ge\ \frac13$.
+\tcblower
+\textit{Signal spotted.} Each term depends on $a$ and $b+c$ only, the terms are of degree $0$, and nothing couples them:
+an isolated fudge $\frac{a^3}{a^3+(b+c)^3}\ge\frac13\cdot\frac{a^r}{a^r+b^r+c^r}$ would finish the proof.
+
+\textit{Equality case.} At $a=b=c$ each term is $\frac19$. With $b=c=1$, $\frac{d}{da}\frac{a^3}{a^3+8}=\frac{24a^2}{(a^3+8)^2}$,
+which is $\frac8{27}$ at $a=1$. Matching $\frac{2r}{27}=\frac8{27}$ gives $r=4$.
+
+\textit{The move.} The term bound is $3a^3(a^4+b^4+c^4)\ge a^4\big(a^3+(b+c)^3\big)$, that is
+\[ 2a^4+3b^4+3c^4\ \ge\ a(b+c)^3. \]
+By the power mean, $(b+c)^3\le4(b^3+c^3)$ (the difference is $3(b+c)(b-c)^2$), and by AM--GM on $a,b,b,b$,
+$4ab^3\le a^4+3b^4$. Hence $a(b+c)^3\le4ab^3+4ac^3\le2a^4+3b^4+3c^4$. Summing the three term bounds gives the claim.
+
+\textit{Check.} Equality in both steps needs $b=c=a$; so equality holds exactly at $a=b=c$.
+
+\textit{Variations.} For the exponent $k$ in place of $3$, the same computation gives $r=\frac{3k\,2^k}{2(1+2^k)}$: $r=1$
+for $k=1$, where the sum is identically $1$; $r=\frac{12}5$ for $k=2$, where the term bound still holds but needs a
+messier proof. Replacing $(b+c)^3$ by $8bc\,a$ turns the problem into Example~\ref{ex:c2b-imo2001}, with $r=\frac43$.
+\end{testbed}
+
+\arch{c2local-02}\level{$\star$} For $a,b,c>0$ prove
+$\displaystyle\frac a{a+2\sqrt{bc}}+\frac b{b+2\sqrt{ca}}+\frac c{c+2\sqrt{ab}}\ge1$.
+
+\arch{c2local-03}\level{$\star\star$} For $x,y,z>0$ prove
+$\displaystyle\cyc\frac{x}{x+\sqrt{(x+y)(x+z)}}\le1$.
+
+\arch{c2local-04}\level{$\star\star\star$} For $a,b,c>0$ with $abc=1$ prove
+$\displaystyle\frac1{\sqrt{1+8a}}+\frac1{\sqrt{1+8b}}+\frac1{\sqrt{1+8c}}\ge1$.
+
+%------------------------------------------------------------------
+\begin{pattern}{A cyclic term above its tangent plane}{c2local-tan}
+\Signal A cyclic sum $\sum f(a,b)$ with $f$ homogeneous of degree $1$, to be compared with $k(a+b+c)$, equality at
+$a=b=c$.
+\Move Find the linear form $\alpha a+\beta b$ tangent to $f$ at $(1,1)$: $\alpha+\beta=f(1,1)$ and
+$\alpha=\partial_af(1,1)$. Prove $f(a,b)\ge\alpha a+\beta b$ by clearing denominators; the difference has the factor
+$(a-b)^2$. Sum cyclically: $\sum(\alpha a+\beta b)=(\alpha+\beta)(a+b+c)$.
+\Why It is the tangent line trick of Section~\ref{sec:calculus} in two variables; homogeneity makes the tangent plane a
+linear form with no constant term, and the cyclic sum absorbs the negative coefficient.
+\Breaks If the cofactor of $(a-b)^2$ changes sign, the tangent bound is false somewhere; for instance
+$\frac{a^4}{a^3+b^3}\ge\frac{5a-3b}4$ fails at $(a,b)=(1,0)$. Then the terms must interact (SOS or Cauchy--Schwarz).
+\end{pattern}
+
+\begin{testbed}{Cubes over squared sums}{c2local-05}
+For $a,b,c>0$ prove
+$\displaystyle\frac{a^3}{(a+b)^2}+\frac{b^3}{(b+c)^2}+\frac{c^3}{(c+a)^2}\ \ge\ \frac{a+b+c}4$.
+\tcblower
+\textit{Signal spotted.} Cyclic, each term $f(a,b)=\frac{a^3}{(a+b)^2}$ homogeneous of degree $1$, right side linear.
+
+\textit{Equality case.} At $a=b$, $f=\frac a4$. For the tangent plane at $(1,1)$,
+$\partial_af=\frac{3a^2(a+b)-2a^3}{(a+b)^3}$ equals $\frac12$ there, and $\alpha+\beta=\frac14$, so $\beta=-\frac14$; the
+candidate is $\frac{2a-b}4$.
+
+\textit{The move.} Clearing the denominator,
+\[ 4a^3-(2a-b)(a+b)^2=2a^3-3a^2b+b^3=(a-b)^2(2a+b)\ \ge\ 0. \]
+So $\frac{a^3}{(a+b)^2}\ge\frac{2a-b}4$, and summing cyclically gives $\frac{(2-1)(a+b+c)}4$.
+
+\textit{Check.} Equality in each term needs $a=b$, $b=c$, $c=a$: exactly $a=b=c$, admissible.
+
+\textit{Variations.} With $a^4/(a+b)^3$ the tangent is $\frac{5a-3b}{16}$ and the cofactor $11a^2+10ab+3b^2$ is still
+positive (\aref{c2local-07}). With $a^4/(a^3+b^3)$ the cofactor changes sign and the pattern breaks. The same plane
+works for symmetric terms $f(a,b+c)$ (\aref{c2local-06}).
+\end{testbed}
+
+\arch{c2local-06}\level{$\star$} For $a,b,c>0$ prove
+$\displaystyle\frac{a^3}{a^2+(b+c)^2}+\frac{b^3}{b^2+(c+a)^2}+\frac{c^3}{c^2+(a+b)^2}\ge\frac{a+b+c}5$.
+
+\arch{c2local-07}\level{$\star\star$} For $a,b,c>0$ prove
+$\displaystyle\frac{a^4}{(a+b)^3}+\frac{b^4}{(b+c)^3}+\frac{c^4}{(c+a)^3}\ge\frac{a+b+c}8$.
+
+\arch{c2local-08}\level{$\star\star\star$} For $a,b,c>0$ with $a+b+c=3$ prove
+\[\frac{a^2}{\sqrt{a^2+ab+b^2}}+\frac{b^2}{\sqrt{b^2+bc+c^2}}+\frac{c^2}{\sqrt{c^2+ca+a^2}}\ \ge\ \sqrt3 .\]
+
+%------------------------------------------------------------------
+\begin{pattern}{Dominated partial sums: compare with the extremal sequence}{c2local-dom}
+\Signal Constraints on the partial sums $S_k=x_1+\dots+x_k$ (all $k$), and a target that is a weighted sum with
+\emph{decreasing} non-negative weights, or can be reduced to one.
+\Move Write the target with Lemma~\ref{lem:c2b-abel} as $\sum(w_k-w_{k+1})S_k+w_nS_n$, bound each $S_k$ by its
+constraint, and recognise the result as the same expression for the extremal sequence whose partial sums equal the
+bounds. For a quadratic target, choose the weights to be that extremal sequence and finish with Cauchy--Schwarz.
+\Why All the coefficients $w_k-w_{k+1}$ and $w_n$ are non-negative, so the bound on each $S_k$ transfers to the sum.
+\Breaks If the weights are not monotone, the coefficients change sign; if the constraint is on single terms rather than
+partial sums, Abel adds nothing.
+\end{pattern}
+
+\begin{testbed}{Partial sums at least $\sqrt k$}{c2local-09}
+Real numbers $x_1,\dots,x_n$ satisfy $x_1+\dots+x_k\ge\sqrt k$ for every $k$. Prove
+\[ x_1^2+x_2^2+\dots+x_n^2\ >\ \frac14\Big(1+\frac12+\dots+\frac1n\Big). \]
+\tcblower
+\textit{Signal spotted.} Only partial sums are controlled, and the target is quadratic: Abel against well-chosen weights,
+then Cauchy--Schwarz.
+
+\textit{Equality case.} The extremal sequence has $S_k=\sqrt k$ exactly, i.e.\ $x_k=c_k=\sqrt k-\sqrt{k-1}$. These
+$c_k=\frac1{\sqrt k+\sqrt{k-1}}$ are positive and decreasing, so they are admissible weights.
+
+\textit{The move.} By Abel summation and $S_k\ge\sqrt k$,
+\[ \sum c_kx_k=\sum_{k<n}(c_k-c_{k+1})S_k+c_nS_n\ \ge\ \sum_{k<n}(c_k-c_{k+1})\sqrt k+c_n\sqrt n=\sum c_k^2, \]
+the last step being the same identity for the sequence $c$ itself. Cauchy--Schwarz gives
+$(\sum c_k^2)^2\le(\sum c_kx_k)^2\le\sum c_k^2\sum x_k^2$, so $\sum x_k^2\ge\sum c_k^2$. Finally
+$c_k>\frac1{2\sqrt k}$, so $\sum c_k^2>\frac14\sum\frac1k$.
+
+\textit{Check.} The intermediate bound $\sum x_k^2\ge\sum c_k^2$ is attained at $x=c$; the last step is strict for every
+$k$, so the stated inequality is strict and $\frac14$ cannot be replaced by anything larger than $\lim\frac{\sum c_k^2}{\sum 1/k}=\frac14$.
+
+\textit{Variations.} With $S_k\ge k^\theta$ ($0<\theta\le1$) the same weights $k^\theta-(k-1)^\theta$ work. If the
+constraint is reversed ($S_k\le\sqrt k$) and the $x_k$ decrease, Example~\ref{ex:c2b-abel-squares} gives the upper bound
+$\sum x_k^2\le\sum c_k^2$ instead.
+\end{testbed}
+
+\arch{c2local-10}\level{$\star$} Reals $x_1\ge x_2\ge x_3\ge0$ satisfy $x_1\le3$, $x_1+x_2\le5$ and
+$x_1+x_2+x_3\le6$. Prove $x_1^2+x_2^2+x_3^2\le14$.
+
+\arch{c2local-11}\level{$\star\star$} Reals $x_1,\dots,x_n$ satisfy $x_1+\dots+x_k\le\frac{k(k+1)}2$ for every $k$.
+Prove $x_1+\frac{x_2}2+\frac{x_3}3+\dots+\frac{x_n}n\le n$.
+
+\arch{c2local-12}\level{$\star\star$} Positive reals satisfy $a_1a_2\cdots a_k\ge1$ for every $k=1,\dots,n$. Prove
+$a_1+\frac{a_2}2+\dots+\frac{a_n}n\ge1+\frac12+\dots+\frac1n$.
+
+%------------------------------------------------------------------
+\begin{pattern}{Alternating sums: pair, or sum from the tail}{c2local-alt}
+\Signal Signs that alternate, or a factor ($\pm1$, $\sin kx$) whose partial sums stay bounded, multiplied by a
+monotone sequence.
+\Move Use Abel's inequality: with $a_k$ decreasing and non-negative and $m\le B_k\le M$, the sum lies in $[a_1m,a_1M]$.
+For alternating sums, introduce the tail sums $T_k=a_k-a_{k+1}+a_{k+2}-\cdots$, which are non-negative and satisfy
+$a_k=T_k+T_{k+1}$.
+\Why Pairing consecutive terms of a decreasing sequence gives non-negative pieces; Abel summation is that pairing made
+systematic.
+\Breaks Without monotonicity the tail sums can be negative and every bound collapses, e.g.\ $(0,1,0)$ has alternating
+sum $-1$.
+\end{pattern}
+
+\begin{testbed}{Alternating squares}{c2local-13}
+Let $a_1\ge a_2\ge\dots\ge a_n\ge0$ and $A=a_1-a_2+a_3-\dots+(-1)^{n+1}a_n$. Prove
+\[ a_1^2-a_2^2+a_3^2-\dots+(-1)^{n+1}a_n^2\ \ge\ A^2. \]
+\tcblower
+\textit{Signal spotted.} Alternating signs on a decreasing sequence; the target compares an alternating sum of squares
+with the square of the alternating sum.
+
+\textit{Equality case.} For $n=2$ the claim is $(a_1-a_2)(a_1+a_2)\ge(a_1-a_2)^2$, with equality iff $a_1=a_2$ or $a_2=0$.
+So equality is a matter of pairs being equal or tails vanishing; the tail sums will record exactly that.
+
+\textit{The move.} Let $T_k=\sum_{j\ge k}(-1)^{j-k}a_j$ and $T_{n+1}=0$. Pairing $(a_k-a_{k+1})+(a_{k+2}-a_{k+3})+\cdots$
+shows $T_k\ge0$, and $a_k=T_k+T_{k+1}$, $T_1=A$. Expanding $(T_k+T_{k+1})^2$, the squares telescope:
+\[ \sum_k(-1)^{k+1}a_k^2=T_1^2+2\sum_{k=1}^{n-1}(-1)^{k+1}T_kT_{k+1}
+ =A^2+2\sum_{\substack{k<n\\k\ \mathrm{odd}}}T_{k+1}(a_k-a_{k+1}), \]
+because $T_k-T_{k+2}=a_k-a_{k+1}$. Every product on the right is non-negative.
+
+\textit{Check.} Equality holds iff for every odd $k<n$, $a_k=a_{k+1}$ or $T_{k+1}=0$. For instance $(3,1,1,0)$ and
+$(3,2,2,0)$ give equality; $(3,1,1,1)$ does not ($8>4$).
+
+\textit{Variations.} The cube version $\sum(-1)^{k+1}a_k^3\ge A^3$ also holds, by induction on $n$. Let $d=a_1-a_2$ and let
+$B=a_3-a_4+\cdots$, so $0\le B\le a_3\le a_2$ (pairing) and $A=d+B$. By induction the alternating sum of cubes from $a_3$ is at
+least $B^3$, and $t\mapsto(t+d)^3-t^3$ increases for $t\ge0$, so $a_1^3-a_2^3=(a_2+d)^3-a_2^3\ge(B+d)^3-B^3$. Adding,
+$\sum(-1)^{k+1}a_k^3\ge(d+B)^3=A^3$. The same argument works for every convex $f$ with $f(0)=0$ in place of $t^3$. With $a_k$ not
+monotone, $(0,1,0)$ breaks both versions.
+\end{testbed}
+
+\arch{c2local-14}\level{$\star$} Prove $\frac12\le1-\frac12+\frac13-\dots+\frac{(-1)^{n+1}}n<1$ for every $n\ge2$,
+with equality on the left only for $n=2$. (This sharpens Exercise~\exref{e2-b29}.)
+
+\arch{c2local-15}\level{$\star\star$} For $0<x<\pi$ and $n\ge1$ prove
+$\displaystyle\Big|\sum_{k=1}^n\frac{\sin kx}k\Big|\le\frac1{\sin\frac x2}$.
+
+%------------------------------------------------------------------
+\subsubsection*{Pattern drill}
+
+\arch{c2local-16}\level{$\star$} For $a,b,c\ge0$, not all zero, find the minimum of
+$\displaystyle\frac a{\sqrt{a^2+(b+c)^2}}+\frac b{\sqrt{b^2+(c+a)^2}}+\frac c{\sqrt{c^2+(a+b)^2}}$ and every point where it is attained.
+
+\arch{c2local-17}\level{$\star$} Reals $x_1,\dots,x_n$ satisfy $|x_1+\dots+x_k|\le1$ for every $k$. Prove
+$\big|x_1+\frac{x_2}2+\dots+\frac{x_n}n\big|\le1$.
+
+\arch{c2local-18}\level{$\star$} For $a,b,c>0$ prove
+$\displaystyle\frac{a^3}{b(a+b)}+\frac{b^3}{c(b+c)}+\frac{c^3}{a(c+a)}\ge\frac{a+b+c}2$.
+
+\arch{c2local-19}\level{$\star\star$} For $a,b,c>0$ prove
+$\displaystyle\frac{a^2}{(a+b)(a+c)}+\frac{b^2}{(b+c)(b+a)}+\frac{c^2}{(c+a)(c+b)}\ge\frac34$.
+
+\arch{c2local-20}\level{$\star\star\star$} Let $a_1\ge a_2\ge\dots\ge a_n>0$ and let $b_1,\dots,b_n>0$ satisfy
+$b_1b_2\cdots b_k\ge a_1a_2\cdots a_k$ for every $k$. Prove $b_1+\dots+b_n\ge a_1+\dots+a_n$.

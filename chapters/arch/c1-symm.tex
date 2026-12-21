@@ -1,1 +1,188 @@
-% Archetypes for section c1-symm: to be written
+% Archetypes for section c1-symm
+\subsection{Archetypes and meta-strategies}\label{sec:c1symm-arch}
+
+The theory of this section says one thing in several forms: the elementary symmetric functions of real numbers are not
+independent, and the inequalities between them are sharp exactly when the numbers are equal. The four patterns turn that
+into decisions. For three positive variables, translate into $p,q,r$ and close with one link of the chain
+(Pattern~\ref{pat:c1symm-pqr}). When two of $p,q,r$ are fixed, the third is squeezed between two-equal extremes, read off
+a cubic (Pattern~\ref{pat:c1symm-squeeze}). When positivity is missing but the roots are real, Newton still works, and the
+discriminant is the complete condition (Pattern~\ref{pat:c1symm-real}). With $n$ variables, Maclaurin's chain does the work
+of the $pqr$ dictionary (Pattern~\ref{pat:c1symm-maclaurin}).
+
+\begin{pattern}{Translate to $p,q,r$; each step is one link of the chain}{c1symm-pqr}
+\Signal A symmetric polynomial or rational expression in three positive variables, a constraint fixing one of
+$p=a+b+c$, $q=ab+bc+ca$, $r=abc$, and equality only at $a=b=c$.
+\Move Rewrite everything in $p,q,r$ with the dictionary of the section, substitute the constraint, and read the target as a
+monotone statement in the remaining symmetric functions. Close it with links of the chain $p^2\ge3q$, $q^2\ge3pr$, $pq\ge9r$,
+$p^3\ge27r$, each used in the direction the target needs.
+\Why Every link is sharp exactly at $a=b=c$. If the target is sharp there too and depends monotonically on the free
+symmetric functions, the links lose nothing that the target needs.
+\Breaks when the target has a second equality case, such as $(1,1,0)$: every link is strict there, so Schur or $uvw$ is needed
+(Chapter~2, Pattern~\ref{pat:c2intro-hunt}). It also breaks when the target needs a link in the direction that no link
+provides, such as a lower bound for $r$ with $p,q$ fixed (Pattern~\ref{pat:c1symm-squeeze}), or when the free
+symmetric functions are not comparable (\aref{c1symm-16}).
+\end{pattern}
+
+\begin{testbed}{Two links in opposite directions}{c1symm-01}
+Let $a,b,c>0$ with $ab+bc+ca=3$. Prove $(a+b)(b+c)(c+a)\ge2(a+b+c)+2$.
+\tcblower
+\textbf{Signal spotted.} Symmetric, positive, constraint on $q$. The dictionary gives $(a+b)(b+c)(c+a)=pq-r=3p-r$.
+
+\textbf{Equality case.} $a=b=c=1$: $8=2\cdot3+2$. No other candidate: the target has no boundary equality, so the chain is
+admissible.
+
+\textbf{The move.} The target is $3p-r\ge2p+2$, i.e.\ $p-r\ge2$: increasing in $p$, decreasing in $r$. Maclaurin with
+$S_2=\frac q3=1$ supplies both directions:
+\[ \frac p3=S_1\ge\sqrt{S_2}=1,\qquad \sqrt[3]r=\sqrt[3]{S_3}\le\sqrt{S_2}=1. \]
+So $p\ge3$ and $r\le1$, and $p-r\ge2$.
+
+\textbf{Check.} Equality needs $p=3$ and $r=1$, each of which forces $a=b=c$; so equality holds iff $a=b=c=1$.
+
+\textbf{Variations.} The family $(a+b)(b+c)(c+a)\ge\lambda(a+b+c)+8-3\lambda$ is $(3-\lambda)p-r\ge8-3\lambda$. For
+$\lambda\le3$ it follows from $p\ge3$, $r\le1$; at $\lambda=3$ only one link is used, and it reads $(a+b)(b+c)(c+a)\ge3(a+b+c)-1$.
+For $\lambda>3$ it fails, since $p$ is unbounded ($a$ large, $b=c$ small). \exref{e1-75} ($\ge8$) is the weakest member, $\lambda=0$.
+\end{testbed}
+
+\arch{c1symm-02}\level{$\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove $\dfrac{a^2+b^2+c^2}{3}\ge abc$.
+
+\arch{c1symm-03}\level{$\star\star$} Let $a,b,c>0$ with $abc=1$. Prove $\dfrac1{a^2}+\dfrac1{b^2}+\dfrac1{c^2}\ge a+b+c$.
+
+\begin{pattern}{Two symmetric functions fixed: the third is squeezed}{c1symm-squeeze}
+\Signal Real variables with two of $p,q,r$ prescribed (or two power sums, which fix them); the question asks for the range of
+the third, of another power sum, or of one variable.
+\Move The variables are exactly the roots of $t^3-pt^2+qt-r$. With $p,q$ fixed, draw $g(t)=t^3-pt^2+qt$: there are three real
+roots iff the horizontal line $y=r$ meets the graph three times, i.e.\ iff $r$ lies between the local minimum and the local
+maximum of $g$. For the range of one variable, the other two are the roots of a quadratic: its discriminant is $\ge0$.
+\Why Real-rootedness is the only relation between $p,q,r$ of real numbers. For fixed $p,q$ it cuts out an interval of
+$r$, whose endpoints are tangencies: a double root, i.e.\ two equal variables.
+\Breaks when the variables must be non-negative: the interval is then cut at $r=0$, a zero variable, and the extreme need not
+have two equal variables (\aref{c1symm-07}). With four or more variables there is no single cubic; the $n-1$ equal variable
+principle (Section~\ref{sec:c2b-symmetric}) is the heuristic replacement.
+\end{pattern}
+
+\begin{testbed}{The range of a product}{c1symm-04}
+Let $a,b,c$ be real with $a+b+c=6$ and $ab+bc+ca=9$. Find all possible values of $abc$.
+\tcblower
+\textbf{Signal spotted.} Real variables, $p$ and $q$ fixed, $r$ asked for. No positivity is given, so AM--GM is unavailable.
+
+\textbf{Equality case.} The answer will be an interval whose ends have two equal variables. With $a=b=t$: $2t+c=6$ and
+$t^2+2tc=9$ give $3t^2-12t+9=0$, so $t=1$ ($c=4$, $r=4$) or $t=3$ ($c=0$, $r=0$).
+
+\textbf{The move.} $a,b,c$ are the roots of $t^3-6t^2+9t-r$, so $r$ must be a value taken three times (with multiplicity) by
+$g(t)=t^3-6t^2+9t=t(t-3)^2$. Since $g'(t)=3(t-1)(t-3)$, $g$ rises to $g(1)=4$, falls to $g(3)=0$, then rises. A horizontal
+line $y=r$ meets the graph three times iff $0\le r\le4$. If $r>4$, then $g(t)\le4<r$ for all $t\le4$ and $g$ is increasing on
+$[4,\infty)$, so there is one real root; if $r<0$, then $g\ge0>r$ on $[0,\infty)$ and $g$ is increasing on $(-\infty,0]$, so
+again one real root.
+
+\textbf{Check.} $abc$ takes exactly the values in $[0,4]$. The ends: $g(t)-4=(t-1)^2(t-4)$ gives $(1,1,4)$, and $g(t)=t(t-3)^2$
+gives $(0,3,3)$; both have two equal variables, as the tangency predicts.
+
+\textbf{Variations.} The same picture bounds every variable: all roots of $g(t)=r$ with $0\le r\le4$ lie in $[0,4]$, which is
+Exercise~\exref{e2-a27} (same constraint, asked about one variable instead of the product). Any other
+symmetric function is a function of $r$ here, for example $a^3+b^3+c^3=p^3-3pq+3r=54+3r\in[54,66]$. With $p=3$, $q=2$ and
+non-negative variables the lower end moves to $r=0$ (\aref{c1symm-07}).
+\end{testbed}
+
+\arch{c1symm-05}\level{$\star$} Let $a,b,c$ be real with $a+b+c=4$ and $ab+bc+ca=5$. Prove $\frac23\le a\le2$, and find when each
+bound is attained. (Compare Example~\ref{ex:range}.)
+
+\arch{c1symm-06}\level{$\star\star$} Let $a,b,c$ be real with $a+b+c=0$ and $a^2+b^2+c^2=24$. Find the largest and smallest
+possible values of $a^3+b^3+c^3$.
+
+\arch{c1symm-07}\level{$\star\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$ and $ab+bc+ca=2$. Find all possible values of $abc$,
+and the triples at which the extreme values are attained.
+
+\begin{pattern}{Real roots: Newton without positivity}{c1symm-real}
+\Signal A polynomial whose roots are all real (stated, or because its roots are real variables) and a question about its
+coefficients; or real, possibly negative, variables, for which AM--GM is not available.
+\Move Read the coefficients as $\pm e_k$, average them to $S_k=e_k/\binom nk$, and use Newton's $S_k^2\ge S_{k-1}S_{k+1}$,
+valid for all real roots. Reverse the polynomial (roots $1/x_i$) to reach the far end of the chain. For a cubic, the
+discriminant is the complete condition.
+\Why Newton's inequalities follow from real-rootedness alone (Rolle's theorem), so they apply when AM--GM, Maclaurin and
+positivity do not.
+\Breaks when the roots are not known to be real: positive coefficients prove nothing (\aref{c1symm-17}). Maclaurin's chain,
+unlike Newton's inequalities, needs positive roots.
+\end{pattern}
+
+\begin{testbed}{The far end of the coefficient list}{c1symm-08}
+The polynomial $x^4+ax^3+bx^2+cx+d$ has four real roots (counted with multiplicity). Prove $3c^2\ge8bd$, with equality iff all
+four roots are equal or $0$ is a root of multiplicity at least $2$. (\exref{e4-06} is the near end, $3a^2\ge8b$.)
+\tcblower
+\textbf{Signal spotted.} Real roots, a question about coefficients, no positivity. Newton's inequalities are the tool; the
+coefficients $c,b,d$ sit at the far end of the list.
+
+\textbf{Equality case.} $(x-t)^4$ has $b=6t^2$, $c=-4t^3$, $d=t^4$, and $3c^2=48t^6=8bd$. Also any $x^2(x^2+ax+b)$ with real
+roots has $c=d=0$, so $3c^2=0=8bd$: a second family, which the proof must account for.
+
+\textbf{The move.} First the near end, for real $y_1,\dots,y_4$ with $e_1=\sum y_i$, $e_2=\sum_{i<j}y_iy_j$:
+\[ 3e_1^2-8e_2=3\sum y_i^2-2\sum_{i<j}y_iy_j=\sum_{i<j}(y_i-y_j)^2\ \ge\ 0. \]
+If $d=0$, then $3c^2\ge0=8bd$, with equality iff $c=0$, i.e.\ iff $x^2$ divides the polynomial. If $d\ne0$, no root is $0$,
+and $Q(x)=\frac1d\,x^4P(\frac1x)=x^4+\frac cdx^3+\frac bdx^2+\frac adx+\frac1d$ has the four real roots $y_i=1/x_i$. For $Q$,
+$e_1=-\frac cd$ and $e_2=\frac bd$, so $3\frac{c^2}{d^2}\ge8\frac bd$; multiplying by $d^2>0$ gives $3c^2\ge8bd$.
+
+\textbf{Check.} For $d\ne0$, equality iff all $y_i$ are equal, i.e.\ all roots of $P$ are equal. Together with the case $d=0$
+this is the stated equality set.
+
+\textbf{Variations.} The middle Newton inequality $S_2^2\ge S_1S_3$ gives $4b^2\ge9ac$. For degree $n$,
+$x^n+a_1x^{n-1}+\cdots+a_n$ with $n$ real roots satisfies $(n-1)a_1^2\ge2na_2$ and $(n-1)a_{n-1}^2\ge2na_na_{n-2}$. If the roots are
+not known to be real, none of this is available (\aref{c1symm-17}).
+\end{testbed}
+
+\arch{c1symm-09}\level{$\star$} Let $a,b,c,d$ be real with $a+b+c+d=4$ and $ab+ac+ad+bc+bd+cd=6$. Prove $a=b=c=d=1$.
+
+\arch{c1symm-10}\level{$\star\star\star$} Let $a,b,c$ be real with $a+b+c=0$. Prove $(a^2+b^2+c^2)^3\ge54(abc)^2$, with equality iff
+two of $a,b,c$ are equal.
+
+\begin{pattern}{One symmetric mean fixed: Maclaurin bounds the rest}{c1symm-maclaurin}
+\Signal $n$ positive variables, a constraint fixing one elementary symmetric function, and a target involving others
+(including $\sum\frac1{x_i}=e_{n-1}/e_n$ and $\prod(1+x_i)=\sum e_k$).
+\Move Pass to the means $S_k$ and place the fixed one in the chain $S_1\ge\sqrt{S_2}\ge\cdots\ge\sqrt[n]{S_n}$: every root to its
+left is at least it, every root to its right at most it. Multiply links for mixed targets ($S_1S_2\ge S_2^{3/2}\ge S_3$).
+\Why For $n\ge4$ there is no usable $pqr$ dictionary, but the chain holds for every $n$ and is sharp only at equal variables.
+\Breaks for bounds in the other direction: with $S_k$ fixed, the roots to its left have no upper bound and those to its right
+no positive lower bound (one variable to $\infty$, or to $0$). It also breaks for real variables of mixed sign.
+\end{pattern}
+
+\begin{testbed}{Fixing $e_3$ of four numbers}{c1symm-11}
+Let $a,b,c,d>0$ with $abc+abd+acd+bcd=4$. Prove $a+b+c+d\ge4$, $ab+ac+ad+bc+bd+cd\ge6$ and $abcd\le1$.
+\tcblower
+\textbf{Signal spotted.} Four variables (so $pqr$ is out), positive, $e_3$ fixed, $e_1,e_2,e_4$ asked for.
+
+\textbf{Equality case.} $a=b=c=d=1$ gives $e_3=4$ and equality in all three claims.
+
+\textbf{The move.} $S_3=\frac{e_3}{4}=1$. Maclaurin:
+\[ \frac{e_1}4=S_1\ \ge\ \sqrt{S_2}=\sqrt{\tfrac{e_2}6}\ \ge\ \sqrt[3]{S_3}=1\ \ge\ \sqrt[4]{S_4}=\sqrt[4]{e_4}. \]
+So $e_1\ge4$, $e_2\ge6$, $e_4\le1$.
+
+\textbf{Check.} Each link is an equality only when $a=b=c=d$, so each bound is attained exactly at $a=b=c=d=1$.
+
+\textbf{Variations.} No reverse bounds exist: $(t,\varepsilon,\varepsilon,\varepsilon)$ with $3t\varepsilon^2+\varepsilon^3=4$ has
+$e_1\to\infty$ and $e_4\to0$ as $\varepsilon\to0$. Fixing $e_2$ instead reverses the role of $e_3$: then $e_3\le4$.
+\end{testbed}
+
+\arch{c1symm-12}\level{$\star\star$} Let $x_1,\dots,x_n>0$ with $n\ge3$. Prove $e_1e_2\ge\dfrac{3n}{n-2}\,e_3$. (For $n=3$ this is
+$pq\ge9r$.)
+
+\arch{c1symm-13}\level{$\star\star\star$} Let $x_1,\dots,x_n>0$ ($n\ge2$) with $\sum_{i<j}x_ix_j=\binom n2$. Prove
+$\displaystyle\sum_{i=1}^n\frac1{x_i}\ge n$.
+
+\arch{c1symm-14}\level{$\star\star\star$} Let $x_1,\dots,x_n>0$ and $G=\sqrt[n]{x_1\cdots x_n}$. Prove
+$(1+x_1)(1+x_2)\cdots(1+x_n)\ge(1+G)^n$ by expanding the product. (For $n=3$ this is \exref{e1-20}.)
+
+\subsubsection*{Pattern drill}
+
+\arch{c1symm-15}\level{$\star$} Let $x,y,z$ be real with $x+y+z=3$. Prove $xy+yz+zx\le3$.
+
+\arch{c1symm-16}\level{$\star\star$} Let $a,b,c>0$ with $abc=1$. Decide whether $a+b+c\ge ab+bc+ca$ always holds, and whether
+the reverse inequality always holds. Then prove $(a+b+c)^2\ge3(ab+bc+ca)$ and $(ab+bc+ca)^2\ge3(a+b+c)$.
+
+\arch{c1symm-17}\level{$\star\star$} The cubic $t^3-pt^2+qt-r$ has $p,q,r>0$. Show that $p^2\ge3q$ need not hold. Then prove
+that if the cubic has three real roots, they are all positive, and $p^2\ge3q$ and $q^2\ge3pr$.
+
+\arch{c1symm-18}\level{$\star\star\star$} Let $a,b,c$ be real with $a+b+c=1$ and $a^2+b^2+c^2=1$. Find the range of
+$a^3+b^3+c^3$.
+
+\arch{c1symm-19}\level{$\star$} The cubic $t^3-pt^2+qt-1$ has three positive roots. Prove $p\ge3$, $q\ge3$ and $pq\ge9$, and find
+when equality holds. (Compare Example~\ref{ex:c1-cubic}.)
+
+\arch{c1symm-20}\level{$\star$} For $a,b,c>0$ prove $(ab+bc+ca)^3\ge27(abc)^2$.

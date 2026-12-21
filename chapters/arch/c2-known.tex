@@ -1,1 +1,225 @@
-% Archetypes for section c2-known: to be written
+% Archetypes for section c2-known (Application of Known Inequalities)
+\subsection{Archetypes and meta-strategies}\label{sec:c2known-arch}
+The section's two rules, that every step must be sharp at the equality point and that grouped terms
+must match in degree, produce five recurring moves. We \emph{add the missing term}
+(Example~\ref{ex:c2-addterm}) so that a denominator cancels in AM--GM, and we \emph{choose the weights}
+(Example~\ref{ex:c2-weighted}) from an equality case that need not be symmetric. The \emph{sign trick}
+of Example~\ref{ex:apmo04} lowers the degree of an awkward product, and the \emph{reverse AM--GM}
+subtracts first so that a denominator estimate points the right way. Throughout, a chain must be
+\emph{tight at one point}: two steps that are sharp at different points give a bound that is never
+attained.
+
+\begin{pattern}{Add the missing term}{c2known-missing}
+\Signal A sum of fractions such as $\frac{a^3}{(b+c)^2}$ or $\frac{x^3}{yz}$ is to be bounded below by a
+polynomial. AM--GM applied to the term alone leaves a root or a denominator.
+\Move Add terms built from the denominator so that the product of all the AM--GM terms is a perfect
+power and the denominator cancels. Choose their coefficient so that, at the equality point, every added
+term equals the original one. Sum, and subtract the added terms.
+\Why AM--GM is an equality exactly when its terms are equal, so this coefficient keeps the step sharp at
+the equality point. The added terms are polynomials, so they can be subtracted at the end.
+\Breaks The subtracted terms may need a second inequality to be controlled, and it must be sharp at the
+same point (Pattern~\ref{pat:c2known-same}). If equality is not at equal variables, the coefficient must
+come from the true equality case.
+\end{pattern}
+
+\begin{testbed}{Cubes over squares}{c2known-01}
+For $a,b,c>0$ prove $\displaystyle\cyc\frac{a^3}{(b+c)^2}\ge\frac{a+b+c}4$.
+\tcblower
+\emph{Signal spotted.} The term $\frac{a^3}{(b+c)^2}$ has a square in the denominator. Two copies of a
+multiple of $b+c$ cancel it in a three-term AM--GM.
+
+\emph{Equality case.} At $a=b=c$ the term equals $\frac a4$ and $b+c=2a$. An added term $k(b+c)$ must
+also equal $\frac a4$ there, so $2ak=\frac a4$ and $k=\frac18$.
+
+\emph{The move.} By AM--GM,
+\[ \frac{a^3}{(b+c)^2}+\frac{b+c}8+\frac{b+c}8\ \ge\ 3\sqrt[3]{\frac{a^3}{64}}=\frac{3a}4. \]
+Adding the three cyclic versions, and using $\cyc\frac{b+c}4=\frac{a+b+c}2$,
+\[ \cyc\frac{a^3}{(b+c)^2}\ \ge\ \frac34(a+b+c)-\frac12(a+b+c)=\frac{a+b+c}4. \]
+
+\emph{Check.} Equality needs $b+c=2a$, $c+a=2b$ and $a+b=2c$, that is, $a=b=c$, and then it holds.
+
+\emph{Variations.} With exponent $m$, add $m$ copies of $\frac{b+c}{2^{m+1}}$: then
+$\cyc\frac{a^{m+1}}{(b+c)^m}\ge\frac{a+b+c}{2^m}$. The case $m=1$ is the Engel form of Cauchy--Schwarz in disguise.
+\end{testbed}
+
+\arch{c2known-02}\level{$\star$} For $x,y,z>0$ prove $\displaystyle\frac{x^3}{yz}+\frac{y^3}{zx}+\frac{z^3}{xy}\ge x+y+z$.
+
+\arch{c2known-03}\level{$\star\star$} Let $a,b,c>0$ with $abc=1$. Prove
+$\displaystyle\frac{a^3}{b(c+1)}+\frac{b^3}{c(a+1)}+\frac{c^3}{a(b+1)}\ge\frac32$.
+
+\begin{pattern}{Let the equality case choose the weights}{c2known-weights}
+\Signal The expression or the constraint is not symmetric (different coefficients, nested roots), so
+equality is not at equal variables.
+\Move Introduce unknown weights or split ratios and write every AM--GM (or $2st\le s^2+t^2$) step with
+them. Then solve two requirements: every step is tight at one common point, and the resulting
+coefficients match the target (for example, all equal).
+\Why A chain is sharp iff all its steps are equalities at one point. With unknown weights this becomes a
+small system of equations whose solution is the equality case.
+\Breaks The system may have no positive solution or only an irrational one. Then locate the equality
+case first by Lagrange multipliers (Section~\ref{sec:c2-lagrange}), and read the weights from it.
+\end{pattern}
+
+\begin{testbed}{Nested means}{c2known-04}
+For $a,b,c\ge0$ prove $a+\sqrt{ab}+\sqrt[3]{abc}\le\frac43(a+b+c)$.
+\tcblower
+\emph{Signal spotted.} The left side mixes three means with the variables entering one at a time, and the
+coefficients on the right are equal. A symmetric AM--GM ($\sqrt{ab}\le\frac{a+b}2$) gives unequal
+coefficients and fails.
+
+\emph{Equality case.} Each new mean brings in one more variable, so we look for equality at
+$a=\lambda b=\lambda^2c$, and we write
+\[ \sqrt{ab}=\frac{\sqrt{a\cdot\lambda b}}{\sqrt\lambda}\le\frac{a+\lambda b}{2\sqrt\lambda},\qquad
+\sqrt[3]{abc}=\frac{\sqrt[3]{a\cdot\lambda b\cdot\lambda^2c}}{\lambda}\le\frac{a+\lambda b+\lambda^2c}{3\lambda}. \]
+Both steps are tight at $a=\lambda b=\lambda^2c$. The total coefficients are
+$1+\frac1{2\sqrt\lambda}+\frac1{3\lambda}$ for $a$, $\frac{\sqrt\lambda}2+\frac13$ for $b$, and $\frac\lambda3$ for $c$.
+
+\emph{The move.} Equating the coefficients of $b$ and $c$ gives $\lambda-\frac32\sqrt\lambda-1=0$, so $\sqrt\lambda=2$
+and $\lambda=4$. Then all three coefficients equal $\frac43$ (the coefficient of $a$ is $1+\frac14+\frac1{12}$, a
+consistency check), and the two displayed bounds add up to the claim.
+
+\emph{Check.} Equality holds iff $a=4b=16c$, that is, for $(a,b,c)=t(16,4,1)$ with $t\ge0$: then
+$16+8+4=28=\frac43\cdot21$.
+
+\emph{Variations.} Without the cube root the same ansatz gives $a+\sqrt{ab}\le\frac{1+\sqrt2}2(a+b)$, with
+$\lambda=(1+\sqrt2)^2$. Irrational weights are no obstacle once they come from equations.
+\end{testbed}
+
+\arch{c2known-05}\level{$\star$} Let $a,b>0$ with $a+b=1$. Find the minimum of $\dfrac2a+\dfrac1b$ and where it is
+attained.
+
+\arch{c2known-06}\level{$\star\star$} Let $x,y,z$ be real numbers with $xy+yz+zx=1$. Prove
+$10x^2+10y^2+z^2\ge4$, and find all cases of equality.
+
+\begin{pattern}{The sign trick}{c2known-sign}
+\Signal A non-homogeneous symmetric inequality with a product term such as $abc$, equality at
+$a=b=c=1$ (or at $a=b=c=t$), and variables $\ge0$. AM--GM on $abc$ would point the wrong way.
+\Move Two of $a-1$, $b-1$, $c-1$ have the same sign; say $(a-1)(b-1)\ge0$. Multiply by $c\ge0$:
+$abc\ge ac+bc-c$. What remains has degree $2$ and is symmetric in $a,b$. Finish with squares, or with
+the discriminant of a quadratic in $a+b$.
+\Why The inequality $(a-1)(b-1)\ge0$ costs nothing (pigeonhole), is sharp at the equality point, and
+lowers the degree of the awkward term.
+\Breaks The multiplier $c$ must be $\ge0$: over the reals the trick, and often the inequality, fails. If
+equality is at $t\neq1$, centre the trick there: $(a-t)(b-t)\ge0$.
+\end{pattern}
+
+\begin{testbed}{A cubic term among squares}{c2known-07}
+For $a,b,c\ge0$ prove $2(a^2+b^2+c^2)+abc+8\ge5(a+b+c)$.
+\tcblower
+\emph{Signal spotted.} There is a single cubic term $abc$, a constant, and equality at $a=b=c=1$
+($6+1+8=15$).
+
+\emph{Equality case.} Only $(1,1,1)$, as the proof will show. This is the centre of the sign trick.
+
+\emph{The move.} Say $(a-1)(b-1)\ge0$. Since $c\ge0$, $abc\ge ac+bc-c$. With $s=a+b$ and
+$2(a^2+b^2)\ge s^2$,
+\[ \text{LHS}-\text{RHS}\ \ge\ s^2+s(c-5)+2c^2-6c+8=\Big(s+\frac{c-5}2\Big)^2+\frac74(c-1)^2\ \ge0. \]
+
+\emph{Check.} Equality needs $c=1$, $s=\frac{5-c}2=2$ and $a=b$, so $a=b=c=1$. The step that used $c\ge0$
+is where the domain enters.
+
+\emph{Variations.} Over the reals the inequality is false: $(10,10,-10)$ gives $-392<50$, and the failing step
+is exactly the multiplication by $c<0$. If equality were at $a=b=c=t$, the trick would be centred at
+$(a-t)(b-t)\ge0$.
+\end{testbed}
+
+\arch{c2known-08}\level{$\star\star$} For $a,b,c\ge0$ prove $a^2+b^2+c^2+2abc+3\ge(1+a)(1+b)(1+c)$.
+
+\arch{c2known-09}\level{$\star\star\star$} Let $x,y,z>0$ with $xyz=1$. Prove $x^2+y^2+z^2+x+y+z\ge2(xy+yz+zx)$.
+
+\begin{pattern}{Tight at the same point}{c2known-same}
+\Signal A proof in two or more steps (remove the constraint, then finish), or a term $t+\frac1t$ in which
+$t$ cannot reach $1$.
+\Move Before chaining, compute where each step is an equality. If the points differ, rebalance: split a
+term as $t+\frac1t=\big(t+\frac{c}t\big)+\frac{1-c}t$ with $c$ chosen for the true equality point, or substitute
+the constraint into the term (homogenise) so that every AM--GM is sharp there.
+\Why A chain $A\ge B\ge C$ is sharp only where both steps are equalities. If no such point exists, $C$ is
+never attained and is not the best bound.
+\Breaks The equality point may lie on the boundary or outside the reach of the natural variable (as
+$t=ab\le\frac14$); then use the monotonicity of $t\mapsto t+\frac1t$ on the allowed range.
+\end{pattern}
+
+\begin{testbed}{A product under a sum constraint}{c2known-10}
+Let $x_1,\dots,x_n>0$ with $x_1+\cdots+x_n=1$. Prove $\displaystyle\prod_{i=1}^n\left(1+\frac1{x_i}\right)\ge(n+1)^n$.
+\tcblower
+\emph{Signal spotted.} The tempting bound $1+\frac1x\ge\frac2{\sqrt x}$ is sharp at $x=1$, but the
+constraint puts the equality point at $x_i=\frac1n$. For $n=2$ it gives only
+$\frac4{\sqrt{x_1x_2}}\ge8<9$.
+
+\emph{Equality case.} $x_i=\frac1n$, where each factor is $n+1$.
+
+\emph{The move.} Homogenise with the constraint: $1+\frac1{x_i}=\frac{2x_i+\sum_{j\ne i}x_j}{x_i}$. AM--GM on the
+$n+1$ numbers $x_i,x_i$ and $x_j$ ($j\ne i$), which are equal at the equality point, gives, with
+$P=\prod_jx_j$,
+\[ 2x_i+\sum_{j\ne i}x_j\ \ge\ (n+1)\big(x_i^2\textstyle\prod_{j\ne i}x_j\big)^{\frac1{n+1}}=(n+1)\,(x_iP)^{\frac1{n+1}}. \]
+Multiplying over $i$, the right sides give $(n+1)^n(P\cdot P^n)^{\frac1{n+1}}=(n+1)^nP$. Dividing by $P$ proves the claim.
+
+\emph{Check.} Each AM--GM is an equality iff all $x_j$ are equal. So equality holds iff $x_i=\frac1n$ for
+every $i$.
+
+\emph{Variations.} The same move gives $\prod\left(\frac1{x_i}-1\right)\ge(n-1)^n$, since
+$1-x_i=\sum_{j\ne i}x_j$; for $n=3$ this is \exref{e1-04}. Under $\sum x_i=s$ the bound becomes
+$\left(1+\frac ns\right)^n$.
+\end{testbed}
+
+\arch{c2known-11}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c\le\frac32$. Prove $a+b+c+\dfrac1a+\dfrac1b+\dfrac1c\ge\dfrac{15}2$.
+
+\arch{c2known-12}\level{$\star\star\star$} Let $a,b,c>0$ with $a^2+b^2+c^2=1$. Prove
+$\displaystyle\frac a{1-a^2}+\frac b{1-b^2}+\frac c{1-c^2}\ge\frac{3\sqrt3}2$.
+
+\begin{pattern}{Reverse AM--GM: subtract first}{c2known-reverse}
+\Signal A sum of fractions is to be bounded \emph{below}, and the denominators are sums such as $1+b^2$
+for which AM--GM ($1+b^2\ge2b$) would bound the fraction from \emph{above}.
+\Move Write $\frac N{1+D}=N-\frac{ND}{1+D}$ and apply AM--GM to the denominator of the subtracted fraction,
+where it now points the right way. Finish the leftover with a known inequality such as
+$ab+bc+ca\le\frac{(a+b+c)^2}3$.
+\Why Subtracting reverses the direction, so the easy denominator estimate becomes usable, and it stays
+sharp because $1+b^2=2b$ at $b=1$.
+\Breaks The leftover (for example $\sum ab$ or $\sum(ab)^{2/3}$) needs a bound that is sharp at the same
+point. If the only available bound is sharp elsewhere, the method loses.
+\end{pattern}
+
+\begin{testbed}{Four variables and a leftover that factors}{c2known-13}
+Let $a,b,c,d>0$ with $a+b+c+d=4$. Prove $\displaystyle\frac a{1+b^2}+\frac b{1+c^2}+\frac c{1+d^2}+\frac d{1+a^2}\ge2$.
+\tcblower
+\emph{Signal spotted.} A lower bound for fractions over $1+b^2$. The estimate $1+b^2\ge2b$ applied directly gives
+$\frac a{1+b^2}\le\frac a{2b}$, the wrong direction.
+
+\emph{Equality case.} $a=b=c=d=1$, where each term is $\frac12$ and $1+b^2=2b$. So the denominator estimate is sharp exactly
+where it is needed, and the subtraction should work.
+
+\emph{The move.} Subtract first:
+\[ \frac a{1+b^2}=a-\frac{ab^2}{1+b^2}\ \ge\ a-\frac{ab^2}{2b}=a-\frac{ab}2 . \]
+Adding the four cyclic versions leaves the cyclic sum $ab+bc+cd+da$, which is not symmetric, but it factors:
+\[ ab+bc+cd+da=(a+c)(b+d)\ \le\ \Big(\frac{a+b+c+d}2\Big)^2=4 . \]
+Hence the sum is at least $4-\frac42=2$.
+
+\emph{Check.} The first step is an equality iff $b=1$ (as $a>0$), and cyclically, so every variable equals $1$; then $a+c=b+d$ and
+the second step is also an equality. So equality holds iff $a=b=c=d=1$, and all steps respect $a,b,c,d>0$.
+
+\emph{Variations.} With three variables this is \pref{p35}, where the leftover $ab+bc+ca$ is symmetric and
+$ab+bc+ca\le\frac{(a+b+c)^2}3$ finishes. With five variables the leftover $ab+bc+cd+de+ea$ no longer factors, and under
+$\sum a=5$ it reaches $\frac{25}4$ at $(\frac52,\frac52,0,0,0)$; the subtraction then gives only $5-\frac{25}8<\frac52$, so the method
+alone cannot reach the value $\frac52$ of the centre. The subtraction always works; the leftover decides whether the bound is sharp.
+\end{testbed}
+
+\arch{c2known-14}\level{$\star$} Let $a,b,c>0$ with $a+b+c=3$. Show that subtracting first and using $1+2a^2\ge2\sqrt2\,a$ does
+not prove $\displaystyle\frac1{1+2a^2}+\frac1{1+2b^2}+\frac1{1+2c^2}\ge1$. Then prove the inequality.
+
+\arch{c2known-15}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove
+$\displaystyle\frac a{1+bc}+\frac b{1+ca}+\frac c{1+ab}\ge\frac32$.
+
+\subsubsection*{Pattern drill}
+
+\arch{c2known-16}\level{$\star$} For $x>0$ find the minimum of $\dfrac{x^2+1}x+\dfrac x{x^2+1}$. (A one-line answer ``$2$, by
+AM--GM'' is tempting.)
+
+\arch{c2known-17}\level{$\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^2}{b+2c}+\frac{b^2}{c+2a}+\frac{c^2}{a+2b}\ge\frac{a+b+c}3$.
+
+\arch{c2known-18}\level{$\star\star$} Let $x,y,z$ be real numbers with $x^2+y^2+z^2=1$. Find the maximum of $xy+yz$
+and all points where it is attained.
+
+\arch{c2known-19}\level{$\star\star\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove
+$\displaystyle\frac{a^2}{a+2b^2}+\frac{b^2}{b+2c^2}+\frac{c^2}{c+2a^2}\ge1$.
+
+\arch{c2known-20}\level{$\star\star$} Let $a,b,c>0$ with $a^2+b^2+c^2=3$. Prove
+$\displaystyle\frac{a^3}{b+2c}+\frac{b^3}{c+2a}+\frac{c^3}{a+2b}\ge1$.

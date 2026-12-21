@@ -1,1 +1,101 @@
-% Archetypes for section c3-point (solutions): to be written
+% Archetypes for section c3-point (solutions)
+\subsection*{Archetypes of Section~\ref{sec:point}: Let \texorpdfstring{$P$}{P} be a Point \dots}
+
+\asol{c3point-02} Let $m=\max(a,b,c)$. Then $2\Delta=ap_a+bp_b+cp_c\le m(p_a+p_b+p_c)$, so $p_a+p_b+p_c\ge\frac{2\Delta}m=\min(h_a,h_b,h_c)$. Equality needs
+$(m-a)p_a=(m-b)p_b=(m-c)p_c=0$; since $P$ is inside, every $p$ is positive, so $a=b=c$, and then equality holds for every interior $P$ (Viviani,
+Exercise~\exref{e3-41}).
+\Lesson{A target linear in $p_a,p_b,p_c$ is affine in $P$, so its extremes are at vertices; the area identity gives the bound in one line (Pattern~\ref{pat:c3point-area}).}
+
+\asol{c3point-03} By Cauchy--Schwarz with the area identity,
+\[ \Big(\sum\sqrt{p_a}\Big)^2=\Big(\sum\frac1{\sqrt a}\cdot\sqrt{ap_a}\Big)^2\le\Big(\sum\frac1a\Big)\Big(\sum ap_a\Big)=\sum\frac{2\Delta}{a}=h_a+h_b+h_c. \]
+Equality iff $\sqrt{ap_a}$ is proportional to $\frac1{\sqrt a}$, i.e.\ $p_a:p_b:p_c=\frac1{a^2}:\frac1{b^2}:\frac1{c^2}$; this is the interior point with area coordinates
+proportional to $\frac1a:\frac1b:\frac1c$.
+\Lesson{Pair each $p_a$ with its side before applying Cauchy--Schwarz; the weights that appear in the equality case name the optimal point.}
+
+\asol{c3point-05} $P$ is inside angle $BAC$, so $B$ and $C$ lie on opposite sides of line $AP$, and the sum of their distances to that line is at most
+$BC=a$. Hence
+\[ \tfrac12(c\,p_c+b\,p_b)=[ABP]+[APC]=\tfrac12\,AP\,\big(d(B,AP)+d(C,AP)\big)\le\tfrac12\,a\cdot AP. \]
+Adding the three such bounds, $\sum a\cdot PA\ge\sum(b\,p_b+c\,p_c)=2\sum ap_a=4\Delta$. Equality in the first bound iff $AP\perp BC$; in all three iff
+$P$ is the orthocentre, which is inside iff the triangle is acute. So equality holds iff the triangle is acute and $P=H$.
+\Lesson{The unreflected projection pairs $p_b$ with $b$, exactly the pairing of the area identity; use it when the target is weighted by the sides, the reflected form when it is not (Pattern~\ref{pat:c3point-project}).}
+
+\asol{c3point-06} In an acute triangle $O$ is inside, $OA=OB=OC=R$, and the distance from $O$ to $BC$ is $R\cos A$ (the isosceles triangle $OBC$ has apex
+angle $2A$). By Theorem~\ref{thm:trigid}, $\sum R\cos A=R+r$, so Erd\H{o}s--Mordell reads $3R\ge2(R+r)$, i.e.\ $R\ge2r$, with equality iff equilateral.
+At $H$: $AH=2R\cos A$ (from $AH^2=4R^2-a^2$), the distance from $H$ to $BC$ is $2R\cos B\cos C$, and $\sum AH=2(R+r)$. With
+$\sum\cos B\cos C=\frac{s^2+r^2-4R^2}{4R^2}$ (\aref{c3rrs-16}) the inequality becomes $s^2\le6R^2+2Rr-r^2$, which is weaker than Gerretsen's bound since
+$6R^2+2Rr-r^2-(4R^2+4Rr+3r^2)=2(R-2r)(R+r)\ge0$.
+\Lesson{A general point inequality, evaluated at a named centre, becomes an inequality between $R$, $r$ and $s$; the stronger the centre's symmetry, the closer the result is to Euler's.}
+
+\asol{c3point-08} \emph{Signal:} $x^2+xy+y^2$ is the cosine rule with an angle of $120^\circ$. Take rays $OX,OY,OZ$ at $120^\circ$ to each other with $OX=x$, $OY=y$,
+$OZ=z$. Then $XY=\sqrt{x^2+xy+y^2}$, $YZ=\sqrt{y^2+yz+z^2}$, $ZX=\sqrt{z^2+zx+x^2}$, and the claim is the triangle inequality $XY+YZ\ge XZ$. It is strict: equality
+would put $Y$ on segment $XZ$, which lies in the angle $XOZ$ of $120^\circ$ and so does not meet ray $OY$.
+\Lesson{A radical $\sqrt{x^2\pm xy+y^2}$ is a side of a triangle with a $120^\circ$ or $60^\circ$ angle; draw the configuration and the inequality is often a triangle inequality (Pattern~\ref{pat:c3point-rotate}).}
+
+\asol{c3point-09} Rotate by $60^\circ$ about $C$ so that $B$ goes to $A$, and let $P$ go to $P'$. Then $AP'=BP$, $\angle AP'C=\angle BPC$, and $CPP'$ is equilateral, so
+$PP'=PC$ and $\angle PP'C=60^\circ$. Orient the figure so that the rotation is anticlockwise; then $C,B,A$ and $C,P,P'$ are anticlockwise, and so is
+$C,B,P$, since $P$ is on the same side of $BC$ as $A$. Hence the ray $PB$ is obtained from $PC$ by turning anticlockwise through $\angle BPC$, and,
+the rotation preserving orientation, $P'A$ is obtained from $P'C$ by turning anticlockwise through $\angle AP'C=\angle BPC$, while $P'P$ is obtained
+from $P'C$ by turning anticlockwise through $60^\circ$. As $\angle BPC>60^\circ$ (below), the ray $P'P$ lies inside the angle $AP'C$, so the angle of
+triangle $APP'$ at $P'$ is $\angle BPC-60^\circ$, and the cosine rule gives
+\[ PA^2=PB^2+PC^2-2\,PB\cdot PC\cos\big(\angle BPC-60^\circ\big). \]
+Since $P$ is inside, $60^\circ=A<\angle BPC<180^\circ$, so $0^\circ<\angle BPC-60^\circ<120^\circ$ and the cosine exceeds $-\frac12$. Hence $PA^2<PB^2+PC^2+PB\cdot PC$. The
+bound is approached as $P$ tends to an interior point of side $BC$, where $\angle BPC\to180^\circ$; the same identity gives $PA^2>(PB-PC)^2$, a form of
+Pompeiu's theorem.
+\Lesson{The $60^\circ$ rotation does more than straighten: it builds a triangle with sides $PA,PB,PC$ and a known angle, and every bound on that angle is an inequality among the three distances.}
+
+\asol{c3point-11} With $X=\frac{1-\alpha}\alpha$ and so on, $X+Y+Z+2=\sum\frac1\alpha-1$, while
+$XYZ=\frac{(1-\alpha)(1-\beta)(1-\gamma)}{\alpha\beta\gamma}=\frac{\alpha\beta+\beta\gamma+\gamma\alpha-\alpha\beta\gamma}{\alpha\beta\gamma}=\sum\frac1\alpha-1$ (using $\alpha+\beta+\gamma=1$). So
+$XYZ=X+Y+Z+2$, and $XYZ\ge8\iff X+Y+Z\ge6$. Then $XY+YZ+ZX\ge3(XYZ)^{2/3}\ge3\cdot4=12$ by AM--GM. Equality iff $P$ is the centroid.
+\Lesson{When three ratios come from one point, look for the identity tying them together; it can make two inequalities one and generate the rest (Pattern~\ref{pat:c3point-cevian}).}
+
+\asol{c3point-12} \emph{Signal:} lengths along cevians. $PD=\alpha\,AD$, $PE=\beta\,BE$, $PF=\gamma\,CF$, so
+$PD+PE+PF=\alpha\,AD+\beta\,BE+\gamma\,CF\le(\alpha+\beta+\gamma)\max(AD,BE,CF)=\max(AD,BE,CF)$, a weighted mean against the largest term. Since $\alpha,\beta,\gamma>0$,
+equality holds iff $AD=BE=CF$.
+\Lesson{A sum of the form $\sum\alpha_i L_i$ with $\sum\alpha_i=1$ is a weighted mean; bound it by the largest term before trying anything cleverer.}
+
+\asol{c3point-13} \emph{Signal:} pieces cut out by parallels through $P$. The two parallels through $P$ to $AB$ and $AC$ meet $BC$ at $X,Y$, and triangle $PXY$
+has its sides parallel to those of $ABC$, so it is similar to $ABC$ with ratio $\frac{p_a}{h_a}=\alpha$; its area is $\alpha^2\Delta$. Likewise the other two
+triangles have areas $\beta^2\Delta$, $\gamma^2\Delta$. By the power mean inequality $\alpha^2+\beta^2+\gamma^2\ge\frac13(\alpha+\beta+\gamma)^2=\frac13$, and the parallelograms have total
+area $\big(1-\sum\alpha^2\big)\Delta\le\frac23\Delta$. Equality iff $P=G$.
+\Lesson{Similar pieces have areas equal to the squares of area coordinates; a constraint $\sum\alpha=1$ and a target $\sum\alpha^2$ is the power mean inequality.}
+
+\asol{c3point-14} \emph{Signal:} the Fermat point is the unique minimiser of $PA+PB+PC$ (Theorem~\ref{thm:c3-fermat}), so its value is below the value at any
+other point. At the vertex $A$ the sum is $b+c$, and $A\ne F$; so $FA+FB+FC<\min(b+c,\,c+a,\,a+b)=a+b+c-\max(a,b,c)$.
+\Lesson{To bound a minimum from above, evaluate the target at a convenient candidate; strictness comes from uniqueness of the minimiser.}
+
+\asol{c3point-15} \emph{Signal:} a Fermat problem, but the hypothesis of Theorem~\ref{thm:c3-fermat} fails: no point inside the triangle sees $BC$ at
+$120^\circ$, since $\angle BPC>A\ge120^\circ$ for every interior $P$. The tempting answer, the bound $\sqrt{\frac{a^2+b^2+c^2}2+2\sqrt3\Delta}$, is not attained.
+
+Put $A$ at the origin and let $\vec u,\vec v$ be the unit vectors along $AB,AC$. Then $|\vec u+\vec v|^2=2+2\cos A\le1$. For every $P$,
+\[ PB\ge(\vec B-\vec P)\cdot\vec u=c-\vec P\cdot\vec u,\qquad PC\ge b-\vec P\cdot\vec v, \]
+so $PB+PC\ge b+c-\vec P\cdot(\vec u+\vec v)\ge b+c-|\vec P|=b+c-PA$. Hence $PA+PB+PC\ge b+c$, with value $b+c$ at $P=A$. Equality forces $P=A$: if
+$A>120^\circ$ then $|\vec u+\vec v|<1$ and $|\vec P|=0$; if $A=120^\circ$ then $\vec P$ must point along $\vec u+\vec v$ (the bisector) while $\vec B-\vec P$ is parallel to
+$\vec u$, so $P$ is on line $AB$ and on the bisector, i.e.\ $P=A$. The minimum is $b+c$, attained only at $A$. Compared with the Fermat bound,
+\[ (b+c)^2-\Big(\frac{a^2+b^2+c^2}2+2\sqrt3\Delta\Big)=2bc\Big(1+\tfrac12\cos A-\tfrac{\sqrt3}2\sin A\Big)=2bc\big(1-\sin(A-30^\circ)\big)\ge0, \]
+with equality only at $A=120^\circ$.
+\Lesson{A rotation bound is a lower bound for every point but is attained only if the straight segment passes through an admissible point; when the angle condition fails, test the vertices (Pattern~\ref{pat:c3point-rotate}).}
+
+\asol{c3point-16} \emph{Signal:} the decoy is ``for every point''. The projection argument behind Lemma~\ref{lem:em-key} needs $B$ and $C$ on opposite sides
+of line $AP$, which fails outside the triangle, and so does the inequality. Take the equilateral triangle $B=(-1,0)$, $C=(1,0)$, $A=(0,\sqrt3)$ and
+$P=(0,-1)$. Then $PA=1+\sqrt3$, $PB=PC=\sqrt2$, $d_a=1$ and $d_b=d_c=\frac{1+\sqrt3}2$, so
+\[ PA+PB+PC-2(d_a+d_b+d_c)=(1+\sqrt3+2\sqrt2)-(4+2\sqrt3)=2\sqrt2-3-\sqrt3<0. \]
+(Far from the triangle along this axis the ratio of the two sides tends to $\frac34$.) The correct statement is Theorem~\ref{thm:em} for $P$ in the closed
+triangle, the boundary following by continuity.
+\Lesson{Before applying a point inequality, check where the point is allowed to be; a proof by projection or by areas usually uses that $P$ is inside.}
+
+\asol{c3point-17} \emph{Signal:} a vertex distance over the sum of the two adjacent side distances, the shape of \aref{c3inscribed-06}: from the pedal
+side $EF=PA\sin A\ge(p_b+p_c)\cos\frac A2$ we get $\frac{PA}{p_b+p_c}\ge\frac1{2\sin(A/2)}$. Hence the sum is at least $\frac12\sum\frac1{\sin(A/2)}\ge\frac12\cdot\frac9{\sum\sin(A/2)}\ge\frac12\cdot\frac9{3/2}=3$,
+using Exercise~\exref{e3-02}. Equality iff the triangle is equilateral and $p_a=p_b=p_c$, i.e.\ $P$ is the centre.
+\Lesson{When the denominator is $p_b+p_c$ rather than a single distance, the pedal form of the projection (with $\cos\frac A2$) is the one that fits.}
+
+\asol{c3point-18} \emph{Signal:} a product of vertex distances against products of side distances; multiply three pedal bounds. By \aref{c3inscribed-06},
+$PA\ge\frac{p_b+p_c}{2\sin(A/2)}$ and cyclically, and $\prod\sin\frac A2=\frac r{4R}$ (Theorem~\ref{thm:trigid}), so
+\[ PA\cdot PB\cdot PC\ge\frac{\prod(p_b+p_c)}{8\cdot\frac r{4R}}=\frac R{2r}\prod(p_b+p_c)\ge\prod(p_b+p_c)\ge8\,p_ap_bp_c, \]
+by Euler and by AM--GM on each factor. Equality iff the triangle is equilateral and $P$ is its centre. This sharpens Exercise~\exref{e3-13}.
+\Lesson{Multiplying three one-vertex bounds produces a product of trigonometric factors; look up its $R,r,s$ value before estimating it.}
+
+\asol{c3point-19} \emph{Signal:} the $120^\circ$ radicals of \aref{c3point-08}, but now each term can be bounded separately:
+$x^2+xy+y^2-\frac34(x+y)^2=\frac14(x-y)^2\ge0$, so $\sqrt{x^2+xy+y^2}\ge\frac{\sqrt3}2(x+y)$; adding the three bounds gives the claim, with equality iff
+$x=y=z$. Read through the $120^\circ$ configuration, it says that in a triangle with all angles below $120^\circ$, $a+b+c\ge\sqrt3\,(FA+FB+FC)$ for the
+Fermat point $F$.
+\Lesson{The geometric reading is a guide, not an obligation: when the target is symmetric and the terms separate, a term-wise tangent bound is shorter than any rotation.}

@@ -1,0 +1,489 @@
+\chapter*{Appendix C: The Pattern Atlas}
+\addcontentsline{toc}{chapter}{Appendix C: The Pattern Atlas}
+\markboth{The Pattern Atlas}{The Pattern Atlas}
+% The introduction and the cross-chapter families are written here; the index below is generated.
+
+\section*{How to use the atlas}
+
+Every pattern box in the book pairs a \emph{signal}, something that can be read off a statement, with a \emph{move}.
+A new problem rarely carries a single signal. It carries several: a type of constraint, a location of equality, a
+symmetry, a shape of term, a domain. Each signal points to a few patterns, and the patterns pointed to by several
+signals at once are the likely ones. Reading a problem is therefore a two-stage process.
+\begin{enumerate}
+\item \textbf{Collect the signals.} The recognition checklist below is the list of questions that produce them. The
+  first question, where equality holds, is asked before anything else, because its answer tests every later step.
+\item \textbf{Try the candidate patterns in order of cost.} First the moves that cost nothing: a substitution that
+  removes the constraint, a known inequality with weights read off the equality case, a square completed by eye.
+  Next the moves that need one verification: a tangent line with its domain check, an SOS criterion, a convexity
+  test on the reachable interval. Last the moves that turn the problem into a calculation: $p,q,r$, mixing
+  variables, calculus. Before executing any step, evaluate it at every equality point and at one random point
+  (Pattern~\ref{pat:c2intro-tight}); a step that fails this test is discarded at no further cost.
+\end{enumerate}
+The atlas has four parts. \emph{The meta-patterns} group the $166$ patterns of the book into twelve families that
+cut across the chapters; each family has one meta-strategy, a set of signals, its members, an observation that
+connects two chapters, and its typical failure together with the family that usually rescues it. \emph{The
+recognition checklist} turns the families into an ordered list of questions. \emph{The recurring decoys} collect the
+failure modes exposed by the drill problems. \emph{The index} lists every pattern, chapter by chapter and section by
+section. Each entry gives the pattern's number and title, the page of its box, its signal in one sentence, and the
+archetypes that carry it. The first archetype of each list is the worked test bed; the line marked \emph{Drill} lists
+the section's unlabelled recognition problems. Throughout, a number such as 2.14 alone is a pattern, and a number with
+a T, such as T2.31, is an archetype.
+
+\section*{The meta-patterns}
+
+\subsection*{1. Equality-case design}
+
+\noindent\textbf{Meta-strategy.} Locate equality before choosing a step, then make every step tight there. The
+equality point fixes the weights of AM--GM, the split of a term, the multiplier in Cauchy--Schwarz, the extremal
+function in an integral inequality and the best constant. A step that is strict at the equality point can never be
+repaired later.
+
+\noindent\textbf{Signals.} Unequal coefficients or exponents; a constraint whose shape differs from the objective;
+``find the minimum'' or ``find the best constant''; a domain that excludes the obvious equality point; a mean
+inequality whose two sides are given equal.
+
+\noindent\textbf{Members.} Finding the point: \ref{pat:c2intro-hunt} hunt for equality; \ref{pat:c2intro-tight}
+tight at every equality point; \ref{pat:c2intro-limit} bounds approached but not attained;
+\ref{pat:c2ravi-boundary} best constants at degenerate triangles. Turning the point into parameters:
+\ref{pat:c1amgm-split} split so the exponents cancel; \ref{pat:c1amgm-pad} pad a fraction; \ref{pat:c1amgm-coef}
+undetermined coefficients; \ref{pat:c2known-weights} let the equality case choose the weights;
+\ref{pat:c2known-same} tight at the same point; \ref{pat:c1cs-weight} weight the vectors with the constraint;
+\ref{pat:c4opt-cs} linear form on a quadric; \ref{pat:c4opt-split} pieces equal at the optimum;
+\ref{pat:c4integral-cs} Cauchy--Schwarz with a chosen partner; \ref{pat:c3point-area} the area identity as a
+constraint; \ref{pat:c3iso-product} area as a product with a fixed sum; \ref{pat:c3beyond-space} AM--GM with one more
+factor in space. Reading the point as information: \ref{pat:c4poly-pin} equality pins the roots;
+\ref{pat:c4opt-bdry} equality outside the domain. The members differ in what the equality point is converted into:
+exponents and multiplicities (AM--GM), proportionality constants (Cauchy--Schwarz, where the extremal vector or
+function is read off the equality condition), or a statement about the data (all roots equal, a degenerate triangle
+as the binding case).
+
+\noindent\textbf{Same move, two disguises.} \aref{c1cs-04} maximises a sum of roots under $a+2b+3c=1$, and
+\aref{c4opt-11} maximises a linear form on an ellipsoid. In both, Cauchy--Schwarz is applied with one vector weighted
+by the coefficients of the constraint, so that one of the two sums is exactly the constraint and the proportionality
+condition is the optimiser. \aref{c1amgm-07} performs the same design with AM--GM, solving for the unknown split
+ratios instead of reading them off.
+
+\noindent\textbf{Failure and rescue.} The parameter system may have no admissible solution (a negative weight, an
+equality point outside the domain), or the bound may be approached only in a limit. Inside the family,
+Pattern~\ref{pat:c4opt-bdry} re-splits at the nearest boundary point. Otherwise Family~7 locates the true extremum
+(two equal variables, a zero variable, the Lagrange heuristic), after which this family applies again with the
+corrected point.
+
+\subsection*{2. Reshape fractions and roots}
+
+\noindent\textbf{Meta-strategy.} When a fraction or a root is the obstacle, change its shape until a standard tool
+sees it: put a square on top, subtract a polynomial so that AM--GM on the denominator points the right way, multiply
+by copies of a sum until the denominator or the root cancels, add the missing term, or invert a ratio. The direction
+rule decides which: AM--GM bounds a denominator below and hence a fraction \emph{above}, so a \emph{lower} bound for a
+fraction needs the fraction turned around first.
+
+\noindent\textbf{Signals.} Sums of fractions with linear or quadratic denominators; a bound in the direction opposite
+to the one that AM--GM on the denominator gives; square or cube roots of sums; a ratio to be maximised.
+
+\noindent\textbf{Members.} \ref{pat:c1cs-engel} Engel: a square on top; \ref{pat:c1cs-upper} complement or split the
+denominator; \ref{pat:c1cs-roots} split each radicand into two factors with known sums; \ref{pat:c1holder-kill}
+copies of the sum kill a denominator or a root; \ref{pat:c1amgm-minus} the minus trick; \ref{pat:c2known-reverse}
+reverse AM--GM; \ref{pat:c2known-missing} add the missing term; \ref{pat:c4opt-recip} maximise a ratio by minimising
+its reciprocal. Engel and H\"older treat all terms at once and leave a polynomial comparison between sums. The minus
+trick and the missing term work term by term and leave a remainder that must be sharp at the same point. The
+complement converts an upper bound into a lower one, where Engel applies again.
+
+\noindent\textbf{Same move, two disguises.} The minus trick appears twice, in the AM--GM section of Chapter~1
+(\aref{c1amgm-10}, cubes over sums of squares, no constraint) and among the known-inequality techniques of
+Chapter~2 (\aref{c2known-13}, a denominator $b^2+1$ under $a+b+c=3$). The second disguise adds a constraint, and the
+remainder then needs a bound on $ab+bc+ca$ that is sharp at the centre: the move is identical, and only the
+remainder changes.
+
+\noindent\textbf{Failure and rescue.} The remainder may be false, or sharp at a different point; the equality
+condition of H\"older may be incompatible with the equality case. The rescue is Family~5 (a tangent line per term,
+which needs no remainder) or Family~8 (clear denominators and prove the polynomial by SOS).
+
+\subsection*{3. Degree bookkeeping}
+
+\noindent\textbf{Meta-strategy.} Every term has a degree, and so does every constant once the constraint is read as
+a unit. Make the degrees agree, by padding with the constraint, by normalising a homogeneous statement, or by
+choosing H\"older or Young exponents from the degrees, and the problem becomes a comparison of monomials or of
+symmetric brackets.
+
+\noindent\textbf{Signals.} Terms of different degrees; a constraint such as $abc=1$ or $a+b+c=3$; fractional exponents;
+an inequality with no constraint and unequal degrees, which is then false or needs a scaling argument.
+
+\noindent\textbf{Members.} \ref{pat:c2intro-homog} normalise or homogenise; \ref{pat:c2homog-pad} pad every term to the
+top degree; \ref{pat:c2homog-term} homogenise inside each term; \ref{pat:c2homog-root} root homogenisers;
+\ref{pat:c2homog-oneside} one-sided constraints; \ref{pat:c2muirhead-homog} a constraint is a homogeniser;
+\ref{pat:c2muirhead-pair} expand, bracket, pair; \ref{pat:c2muirhead-rays} rays and the cyclic hull;
+\ref{pat:c1amgm-group} blocks whose product is the constraint; \ref{pat:c1holder-exponent} the H\"older partner from
+degrees; \ref{pat:c1holder-young} Young with a tuning factor. Homogenising spends the constraint; normalising spends
+homogeneity; the bracket patterns are what comes after, comparing exponent vectors or disproving along rays. Grouping
+and the H\"older and Young patterns make the degrees cancel inside a single step.
+
+\noindent\textbf{Same move, two disguises.} Under a product constraint, \aref{c1cheb-05} compares power sums by
+climbing the Chebyshev ladder, and \aref{c2muirhead-05} compares $a+b+c$ with $\sqrt a+\sqrt b+\sqrt c$ by
+multiplying with a fractional power of $abc$ and bracketing. Both rest on one fact: a product constraint is a free
+homogeniser, because multiplying by $(abc)^t$ changes the degree without changing the value.
+
+\noindent\textbf{Failure and rescue.} Normalising a non-homogeneous statement is illegal (\aref{c2intro-16}); padding
+under an inequality constraint can point the wrong way (\aref{c2homog-19}); after padding, the brackets may refuse to
+pair (\aref{c2muirhead-16}). The rescue is Family~6 ($p,q,r$ with one coordinate left free) or Family~8 (SOS, Schur).
+
+\subsection*{4. Change variables to remove a constraint}
+
+\noindent\textbf{Meta-strategy.} A constraint or a domain condition is an obstacle that a substitution can absorb.
+After the substitution the variables are free positive reals, or angles of a triangle, or points of a simplex, and
+the general tools apply without side conditions.
+
+\noindent\textbf{Signals.} Triangle sides; constraints that are angle identities ($x+y+z=xyz$, $xy+yz+zx=1$,
+$x^2+y^2+z^2+2xyz=1$); a lone $1+x^2$; $x^2+y^2=1$; $abc=1$ with fractions; concurrent cevians; ratios of areas.
+
+\noindent\textbf{Members.} \ref{pat:c2ravi-sides} sides become tangent lengths; \ref{pat:c2ravi-signs} at most one
+factor is negative; \ref{pat:c3geomineq-ravi} clear $\Delta$, $r$, $R$ into Ravi polynomials;
+\ref{pat:c3identities-tangent} half-angles are tangent lengths; \ref{pat:c3identities-switch} move into one world;
+\ref{pat:c2trig-angle} read the constraint as an angle identity; \ref{pat:c2trig-sec} a lone $1+x^2$ is a secant;
+\ref{pat:c2trig-circle} the circle substitution; \ref{pat:c2trig-detrig} de-trigonometrise;
+\ref{pat:c2homog-abc} fit the $abc=1$ substitution to the terms; \ref{pat:c2normal-block} normalise the awkward block;
+\ref{pat:c3point-cevian} area coordinates; \ref{pat:c3inscribed-ceva} Ceva supplies the constraint. Ravi frees the
+triangle condition; the trigonometric substitutions trade an algebraic constraint for $A+B+C=\pi$ and back; the
+$abc=1$ substitutions turn a product constraint into homogeneity; area coordinates and Ceva turn a point or three
+cevians into a constraint on a simplex.
+
+\noindent\textbf{Same move, two disguises.} Ravi's substitution is used in both directions. \aref{c3geomineq-01}
+runs it forwards: $\Delta$, $r$ and $R$ become polynomials in the tangent lengths, and an area bound becomes AM--GM.
+\aref{c2ravi-16} runs it backwards: sums $x+y$, $y+z$, $z+x$ and a root $\sqrt{xyz(x+y+z)}$ are recognised as the
+sides and the area of a triangle, and an algebraic inequality becomes a known triangle inequality. Likewise
+\aref{c2trig-13} proves a classical angle inequality by de-trigonometrising, where Chapter~1 would use Jensen
+(\aref{c1jensen-08}).
+
+\noindent\textbf{Failure and rescue.} A substitution may cover only part of the domain, or more than it: half-angle
+tangents produce every triangle, not only acute ones (\aref{c2trig-17}); without positivity the tangent substitution
+gives angles that need not form a triangle (\aref{c2trig-20}); the wrong $abc=1$ substitution leaves high powers in
+denominators. The rescue is to keep the algebraic form of the identity (for example $1+x^2=(x+y)(x+z)$ when
+$xy+yz+zx=1$) and finish in Family~6 or Family~8.
+
+\subsection*{5. Convexity: equal at the centre, apart at the corners}
+
+\noindent\textbf{Meta-strategy.} For a sum $\sum f(x_i)$ under a linear constraint, convexity decides the extremes. A
+convex $f$ is smallest when the variables are equal (Jensen) and largest when they are pushed as far apart as the
+constraints allow (Karamata, the corner vector). The local substitutes keep only what is needed: $f$ lies above one
+line, or one logarithmic curve, on the set the variables can reach.
+
+\noindent\textbf{Signals.} A sum of one-variable terms, possibly after normalising; a product of identical factors
+(take logarithms); angles of a triangle; a box; caps on partial sums; an expression affine or convex in each variable
+separately; an expectation.
+
+\noindent\textbf{Members.} At the centre: \ref{pat:c1jensen-separate} one function, one linear constraint;
+\ref{pat:c1jensen-weights} weights from the constraint; \ref{pat:c1jensen-angles} angles of a triangle;
+\ref{pat:c1jensen-reach} test convexity only where the variables can go; \ref{pat:c1jensen-partial} Jensen on all
+variables but one; \ref{pat:c3geomineq-jensen} Jensen inside the convexity window; \ref{pat:c3iso-central} central
+angles; \ref{pat:c4prob-asexp} a weighted sum is an expectation; \ref{pat:c2calculus-tangent} tangent line with a
+domain check; \ref{pat:c2calculus-split} when the tangent fails on part of the domain; \ref{pat:c2calculus-log} the
+logarithmic tangent; \ref{pat:c2normal-tangent} normalise, then a tangent line per term; \ref{pat:c2local-exp}
+tangency fixes the exponent; \ref{pat:c2local-tan} a cyclic term above its tangent plane; \ref{pat:c4integral-hh}
+Hermite--Hadamard on each piece. At the corners: \ref{pat:c2major-caps} partial-sum hypotheses are a majorisation;
+\ref{pat:c2major-box} a box and a fixed sum; \ref{pat:c2major-weak} weak majorisation; \ref{pat:c2major-split}
+convexity changes sign; \ref{pat:c2calculus-corner} convex in each variable; \ref{pat:c2normal-max} normalise the
+largest variable; \ref{pat:c3inscribed-ends} push each position to the ends. Jensen needs convexity on the whole
+reachable interval; a tangent line needs only $f\ge T$ there, so it survives inflection points; the local patterns of
+Section~\ref{sec:c2local-arch} extend the tangent idea to terms that involve several variables.
+
+\noindent\textbf{Same move, two disguises.} \aref{c1jensen-12} and \aref{c2calculus-01} bound sums of the same shape,
+$\sum\frac{x}{x^2+k}$. In the first, the variables cannot reach the inflection point and Jensen applies. In the
+second they can, and the tangent line at the centre replaces Jensen, because it asks for one-sided contact, not for
+concavity. At the corners, \aref{c2calculus-10} (a multilinear sum on a cube) and \aref{c3inscribed-11} (points
+confined to the middle thirds of the sides) use the same fact: an expression affine in each variable attains its
+extremes at the ends of each variable's interval.
+
+\noindent\textbf{Failure and rescue.} Convexity may change sign on the reachable set (\aref{c1jensen-18},
+\aref{c4prob-17}); a minimum of a convex expression in a box may be interior. Inside the family, the tangent line with
+a case split (Pattern~\ref{pat:c2calculus-split}) and the region-by-region smoothing (Pattern~\ref{pat:c2major-split})
+cope with one bad region. Otherwise Family~7 ($n-1$ equal variables) or Family~8 (SOS) takes over.
+
+\subsection*{6. Symmetric functions as coordinates}
+
+\noindent\textbf{Meta-strategy.} A symmetric problem in three variables lives in $p,q,r$, and a symmetric triangle
+problem lives in $s,R,r$. Translate, fix what the constraint fixes, and the problem becomes monotone, or quadratic,
+in the one coordinate left. Its range is squeezed between configurations with two equal variables (isosceles
+triangles) and configurations with a zero variable.
+
+\noindent\textbf{Signals.} A symmetric expression; two symmetric functions given; a polynomial whose roots are known
+to be real or positive; a triangle inequality in $R$, $r$, $s$, $\Delta$; a cubic.
+
+\noindent\textbf{Members.} \ref{pat:c1symm-pqr} translate to $p,q,r$; \ref{pat:c1symm-squeeze} two fixed, the third
+squeezed; \ref{pat:c1symm-real} Newton without positivity; \ref{pat:c1symm-maclaurin} Maclaurin bounds the rest;
+\ref{pat:c2schur-pqr} Schur as the lower bound on $abc$; \ref{pat:c2symmetric-uvw} monotone in $r$;
+\ref{pat:c4poly-factor} factor over the roots; \ref{pat:c3identities-dict} read it off the cubic;
+\ref{pat:c2stolarsky-geom} linear in $s^2$, $r^2$, $Rr$; \ref{pat:c3geomineq-bridge} the equilateral chain;
+\ref{pat:c3rrs-side} pick the Gerretsen side; \ref{pat:c3rrs-mobius} fractions in $s^2$; \ref{pat:c3rrs-vertex}
+locate the vertex; \ref{pat:c3rrs-blundon} Blundon's isosceles boundary. The algebraic members fix two of $p,q,r$
+and bound the third; the polynomial members read coefficients as symmetric functions of roots (Newton for real roots,
+Maclaurin for positive ones); the triangle members do the same with $s^2$ playing the role of $r$ and Gerretsen's or
+Blundon's interval playing the role of the squeeze.
+
+\noindent\textbf{Same move, two disguises.} \aref{c1symm-04} finds the range of $abc$ when $a+b+c$ and $ab+bc+ca$ are
+fixed: the extremes have two equal variables. \aref{c3rrs-11} bounds $s^2$ for fixed $R$ and $r$ beyond Gerretsen:
+the extremes are isosceles triangles. The two are one theorem. With two of three symmetric functions fixed, the third
+ranges over an interval whose ends are the double roots of the cubic, and a double root is a pair of equal variables
+or a pair of equal sides.
+
+\noindent\textbf{Failure and rescue.} A cyclic expression is not a function of $p,q,r$ (or of $s,R,r$), since a
+reflection swaps it with its mirror image (\aref{c3identities-05}); non-negativity cuts the squeeze at $r=0$, and the
+extreme may then have a zero variable (\aref{c1symm-07}); Gerretsen may be inconclusive (\aref{c3rrs-19}). The rescue
+is Blundon's bounds inside the family, Ravi variables (Family~4), or sorting and SOS for the cyclic part (Families~9
+and~8).
+
+\subsection*{7. Freeze, merge, isolate: reduction of dimension}
+
+\noindent\textbf{Meta-strategy.} Lower the number of free variables before proving anything. Show that an extremum has
+two equal variables (mixing) or $n-1$ equal variables; freeze all variables but one; isolate one variable and bound
+the others by a symmetric inequality; or induct by merging the first $n$ variables into one aggregate.
+
+\noindent\textbf{Signals.} A symmetric statement with a sum or product constraint; the range of one variable; $n$
+variables; a real-root condition; an optimisation in two stages (shape, then size).
+
+\noindent\textbf{Members.} \ref{pat:c2symmetric-mix} mix by the mean that keeps the constraint;
+\ref{pat:c2symmetric-ev} $n-1$ equal variables, certified by a double root; \ref{pat:c2intro-symm} what may be
+assumed; \ref{pat:c2normal-centre} two variables: centre or ratio; \ref{pat:c1cs-reverse} trap one variable;
+\ref{pat:c2quad-range} a real root exists; \ref{pat:c4poly-spread} isolate one root; \ref{pat:c2induction-merge} one
+variable at a time; \ref{pat:c2induction-fb} forward--backward induction; \ref{pat:c3iso-twostage} first the shape,
+then the sizes. Mixing and the equal-variable principle predict the extremal configuration; trapping and isolating
+use QM--AM or a discriminant on the remaining variables; the induction patterns reduce $n$ variables to two.
+
+\noindent\textbf{Same move, two disguises.} \aref{c1cs-10} asks for the range of one real variable when the sum and
+the sum of pairwise products of three are fixed; \aref{c4poly-05} asks for the largest root of a quartic with two
+known coefficients. Both are solved by isolating the variable, applying $(\sum u_i)^2\le m\sum u_i^2$ to the others,
+and solving a quadratic inequality: Vieta's formulas only rename the data.
+
+\noindent\textbf{Failure and rescue.} The extremum may have a zero variable and two unequal ones, which no mixing
+towards equality reaches (\aref{c2symmetric-11}); a cyclic extremum may have no two variables equal
+(\aref{c2intro-11}); the extremal configuration may have two values each repeated. The rescue is to push the smallest
+variable to the boundary (Family~1, Pattern~\ref{pat:c2intro-hunt}) or to certify directly (Family~8).
+
+\subsection*{8. Sums of squares and positivity certificates}
+
+\noindent\textbf{Meta-strategy.} Prove that a difference is non-negative by exhibiting the reason: a sum of squares, a
+non-negative combination of Schur forms and AM--GM terms, a discriminant, a product of factors of known sign, or a
+finite set of test values that is provably sufficient.
+
+\noindent\textbf{Signals.} A polynomial difference; an expression quadratic in one variable; ``for all real''; two
+equality cases $(1,1,1)$ and $(1,1,0)$; a symmetric cubic in the sides of a triangle; a variance; a functional
+inequality that should force the function.
+
+\noindent\textbf{Members.} Quadratics: \ref{pat:c1intro-complete} complete the square one variable at a time;
+\ref{pat:c4opt-square} complete the square (optimisation form); \ref{pat:c1intro-meanspread} mean and spread;
+\ref{pat:c2quad-onevar} quadratic in one chosen variable; \ref{pat:c2quad-form} peel off squares;
+\ref{pat:c2quad-values} evaluate at a well-chosen point. Higher degree: \ref{pat:c1intro-lift} lift to blocks;
+\ref{pat:c1intro-factor} factor the difference; \ref{pat:c2symmetric-sos} choose the SOS criterion;
+\ref{pat:c2schur-twin} the Schur fingerprint; \ref{pat:c2schur-four} degree four; \ref{pat:c2schur-relay} Schur feeds
+AM--GM; \ref{pat:c2muirhead-split} Muirhead plus Schur; \ref{pat:c2ravi-schur} the degenerate triangle $(1,1,2)$
+means Schur; \ref{pat:c2known-sign} the sign trick; \ref{pat:c3geomineq-hf} strengthen by a measure of
+non-equilaterality. Finite tests: \ref{pat:c2stolarsky-test} three points; \ref{pat:c2stolarsky-clear} clear
+denominators to degree three; \ref{pat:c2stolarsky-best} each test point is a linear condition. Other worlds:
+\ref{pat:c4integral-force} an inequality that forces the function; \ref{pat:c4prob-var} variance is non-negative. The
+quadratic members read positivity off pivots; SOS and Schur certify symmetric forms with one or two equality cases;
+the Stolarsky members replace a certificate by three evaluations, valid for symmetric cubics only.
+
+\noindent\textbf{Same move, two disguises.} \aref{c1intro-01} and \aref{c4opt-05} run the same procedure, completing
+the square variable by variable; Chapter~1 reads the leftover constant as a lower bound, Chapter~4 as the minimum with
+its minimiser. Similarly \aref{c1intro-04} and \aref{c2quad-09} both ask for which $k$ a quadratic form is
+non-negative, and both answers are read off the pivots.
+
+\noindent\textbf{Failure and rescue.} For non-negative variables the discriminant test is too strong
+(\aref{c2quad-17}); an SOS form of an inequality that is not tight at the centre has the wrong sign
+(\aref{c2symmetric-19}); in degree four the Schur fingerprint is shared by other forms, and a third equality case can
+exclude Schur altogether (\aref{c2schur-16}). The rescue is Family~5 (corners, boundary) or Family~6 ($p,q,r$).
+
+\subsection*{9. Order: sort, pair, exchange}
+
+\noindent\textbf{Meta-strategy.} When a sum of products is to be bounded, the relative order of the factors decides
+the inequality. Sort (symmetry allows it), then apply Chebyshev (the average of all pairings), rearrangement (one
+pairing against another), Abel summation (partial sums against monotone weights), or the exchange argument: an optimal
+configuration admits no improving swap.
+
+\noindent\textbf{Signals.} Two factors monotone in the same variable; a cyclic sum against a diagonal sum; an
+assignment or a schedule; distinct integers; partial-sum hypotheses; alternating sums; crossing segments; sums of
+absolute values.
+
+\noindent\textbf{Members.} \ref{pat:c1cheb-uncouple} two factors that rise together; \ref{pat:c1cheb-ladder} the
+power-sum ladder; \ref{pat:c1cheb-reverse} opposite orders give upper bounds; \ref{pat:c1cheb-weights} positions,
+indicators and weights; \ref{pat:c4integral-cheb} Chebyshev inside a measure; \ref{pat:c1rearr-cyclic} a cyclic sum is
+a scrambled pairing; \ref{pat:c1rearr-shifts} average the shifts; \ref{pat:c1rearr-assign} sort, and prove it by
+exchange; \ref{pat:c1rearr-integers} distinct integers; \ref{pat:c2local-dom} dominated partial sums;
+\ref{pat:c2local-alt} alternating sums; \ref{pat:c3beyond-uncross} crossing segments can be shortened;
+\ref{pat:c1intro-median} pair the outermost points. Chebyshev and rearrangement compare whole pairings; Abel compares
+through partial sums and so needs only monotone weights; the exchange patterns prove optimality by local swaps.
+
+\noindent\textbf{Same move, two disguises.} \aref{c1rearr-08} schedules customers by swapping two adjacent ones, and
+\aref{c3beyond-04} matches red and blue points without crossings by swapping the ends of two crossing segments. In
+both, a configuration of least cost exists because there are finitely many, and it admits no improving swap; only the
+cost of a swap differs (waiting times, the triangle inequality). In the same way \aref{c1cheb-12} (prefix averages)
+and \aref{c4integral-19} (the average of a decreasing function over an initial segment) are one Chebyshev inequality
+with an indicator as the second list, discrete and continuous.
+
+\noindent\textbf{Failure and rescue.} For real variables, functions such as $x^2$ are not monotone, and the lists are
+not similarly ordered (\aref{c1rearr-15}); a denominator involving other variables may be ordered only partly
+(\aref{c1cheb-04}); an exchange that shortens does not prove a \emph{maximum} (\aref{c3beyond-15}). The rescue is
+Family~8 (SOS after sorting) or a case split on the order.
+
+\subsection*{10. Geometry to algebra and back}
+
+\noindent\textbf{Meta-strategy.} Two directions. Geometry to algebra: translate lengths into sides, $R$, $r$, $s$ or
+barycentric weights, and use Families~4 and~6. Algebra to geometry: read a root as a length, a weighted sum of squares
+as a moment of inertia, a product of differences as Ptolemy; then straighten by reflection, rotation or pairing, so
+that the inequality becomes the triangle inequality for a fixed segment.
+
+\noindent\textbf{Signals.} Sums of roots of sums of squares; sums of distances to fixed points; weighted squared
+distances; four points, or a point on a circumcircle; a pedal triangle; the perimeter of an inscribed path; lengths
+from $O$ or $H$.
+
+\noindent\textbf{Members.} Straightening: \ref{pat:c1holder-mink} a sum of roots is a broken line;
+\ref{pat:c3inscribed-reflect} reflect; \ref{pat:c3point-rotate} rotate; \ref{pat:c3beyond-pair} pair along diagonals.
+Centres: \ref{pat:c3leibniz-centre} go to the weighted centre; \ref{pat:c3leibniz-weights} weights that make a
+centre; \ref{pat:c3leibniz-median} medians; \ref{pat:c3leibniz-bisector} bisectors. Ptolemy and areas:
+\ref{pat:c3ptolemy-linear} equal sides make Ptolemy linear; \ref{pat:c3ptolemy-identity} products of differences;
+\ref{pat:c3ptolemy-complete} complete to a cyclic quadrilateral; \ref{pat:c3ptolemy-area} area through the diagonals;
+\ref{pat:c3iso-dual} the isoperimetric inequality backwards. Trading distances: \ref{pat:c3inscribed-pedal} pedal
+triangles; \ref{pat:c3point-project} vertex distances dominate side distances; \ref{pat:c3identities-signed} lengths
+from $O$ and $H$ carry a sign. Straightening moves end with a fixed segment; centre moves end with a single distance
+from a fixed point; Ptolemy moves end with an identity or an equation that is then bounded.
+
+\noindent\textbf{Same move, two disguises.} \aref{c1holder-08} minimises a sum of two roots of quadratics by reading
+them as lengths of vectors that add up to a fixed vector, and \aref{c3inscribed-01} minimises a perimeter in an angle
+by reflecting. Both make the endpoints fixed and compare the broken line with the straight segment. Likewise
+\aref{c3leibniz-01} (a weighted sum of squared distances) and \aref{c4prob-05} (the spread of normalised data) use one
+identity: Lagrange's lemma is the decomposition of a mean square into the squared distance to the mean plus the
+variance.
+
+\noindent\textbf{Failure and rescue.} The straight segment may miss the set where the points must lie, and then the
+bound is not attained (\aref{c3inscribed-18}, \aref{c3point-15}); Leibniz controls squared distances only
+(\aref{c3leibniz-17}); projection bounds need the point inside the triangle (\aref{c3point-16}). The rescue is algebra:
+Ravi variables or $s,R,r$ (Families~4 and~6), or a boundary analysis (Family~1).
+
+\subsection*{11. Counting, averaging and size}
+
+\noindent\textbf{Meta-strategy.} Some member of a family is at least the average of the family: this is pigeonhole,
+the probabilistic method and double counting followed by Jensen or Cauchy--Schwarz. For integers, add the free unit
+gap and round in the favourable direction. For sizes, let one term dominate the rest.
+
+\noindent\textbf{Signals.} ``Some'', ``at least one'', ``there exist''; graphs and families of sets; points in a
+region; distinct or ordered integers; divisibility; factorials and primes; roots of a polynomial in a region.
+
+\noindent\textbf{Members.} \ref{pat:c4comb-avg} pigeonhole is averaging; \ref{pat:c3beyond-pigeon} pigeonhole on a
+cover; \ref{pat:c4prob-method} some outcome is at least the average; \ref{pat:c4prob-tail} counting large terms is a
+tail bound; \ref{pat:c4comb-degsq} edge sums become $\sum d^2$; \ref{pat:c4comb-cherry} count pairs at a point;
+\ref{pat:c4comb-order} count orderings; \ref{pat:c4nt-gap} a non-zero integer is at least $1$; \ref{pat:c4nt-size}
+order the unknowns; \ref{pat:c4nt-multiplicative} prime power by prime power; \ref{pat:c4nt-legendre} Legendre;
+\ref{pat:c4poly-dominant} one term dominates. The averaging members differ in the family averaged over (pieces of a
+cover, edges, orderings, random objects); the integer members differ in where the unit gap enters (a difference, a
+divisor, a valuation).
+
+\noindent\textbf{Same move, two disguises.} \aref{c3beyond-07} (seven points in a hexagon) and \aref{c4comb-08}
+(numbers around a circle) are both pigeonhole as averaging, and in both the difficulty is to choose the family: the
+six triangles of the hexagon, a set of disjoint windows of the circle. Similarly \aref{c1rearr-12} (a permutation,
+where the $k$-th smallest of distinct positive integers is at least $k$) and \aref{c4nt-17} (strictly ordered
+integers) both turn ``distinct'' into a gap of at least $1$.
+
+\noindent\textbf{Failure and rescue.} The natural family may have an average that is not sharp (averaging all windows
+in \aref{c4comb-08} falls short); the real optimum may round to the wrong integer (\aref{c4nt-18}); a familiar count
+may already be an integer and give no gain from rounding (\aref{c4comb-17}). The rescue is a better family, or
+structure in place of size (factorisation, descent).
+
+\subsection*{12. Growth: telescoping, induction and potentials}
+
+\noindent\textbf{Meta-strategy.} For sums, products and recursions indexed by $n$, compare with the continuous model
+(the integral of the term, the solution of $y'=f(y)$), then make the comparison exact: telescope against an
+antiderivative, carry a slack term through an induction, keep the first terms exact and estimate only the tail.
+
+\noindent\textbf{Signals.} A sum to $n$ with a constant bound; a recursion; a product (take logarithms); a sequence to be
+shown monotone; a one-variable inequality with equality at an end point.
+
+\noindent\textbf{Members.} \ref{pat:c2induction-slack} record the slack; \ref{pat:c2induction-map} carry the bound
+through a monotone map; \ref{pat:c2induction-tele} guess the antiderivative, then telescope; \ref{pat:c4seq-potential}
+the quantity that grows linearly; \ref{pat:c4seq-monotone} compare consecutive terms; \ref{pat:c4seq-head} sum the
+head exactly; \ref{pat:c4seq-log} take logarithms; \ref{pat:c2calculus-monotone} differentiate the difference. The
+induction members prove a stronger statement so that the step closes; the sequence members sum an exact identity and
+bound its error; differentiation is the continuous limit of comparing consecutive terms.
+
+\noindent\textbf{Same move, two disguises.} \aref{c2induction-04} and \aref{c4seq-01} study recursions that decrease
+like $x_{n+1}\approx x_n-x_n^3$. Both are read through the continuous model $y'=-y^3$, whose potential $y^{-2}$ grows
+linearly. Chapter~2 carries a bound of the shape $\frac1{\sqrt{cn}}$ through the monotone map; Chapter~4 sums the
+potential identity and controls the error, which gives both bounds at once. Likewise \aref{c2induction-01} and
+\aref{c4seq-09} bound slowly converging series by a constant, the first by recording slack, the second by keeping the
+head exact.
+
+\noindent\textbf{Failure and rescue.} If the target leaves no slack, or lies below the limit of the sum, a crude
+telescope fails or the claim is false (\aref{c4seq-17}, \aref{c2induction-20}). The rescue is to keep more terms exact,
+or to replace rectangles by chords and tangents (Pattern~\ref{pat:c4integral-hh}, Family~5).
+
+\section*{A recognition checklist}
+
+The questions are asked in this order; each answer points to families and patterns.
+\begin{enumerate}
+\item \textbf{Where does equality hold, and is it attained?} Test the centre, the two-equal line, the boundary and the
+  degenerate triangles (\ref{pat:c2intro-hunt}). One interior point: Family~1. Equality at $(1,1,1)$ and $(1,1,0)$:
+  Schur (\ref{pat:c2schur-twin}, \ref{pat:c2ravi-schur}). A limit only: \ref{pat:c2intro-limit}. Outside the domain:
+  \ref{pat:c4opt-bdry}.
+\item \textbf{Is it homogeneous? Of which degree is each term, and the constraint?} Homogeneous: normalise. Not
+  homogeneous with a constraint: pad (Family~3). Not homogeneous without one: test scaling, since the claim may be false.
+\item \textbf{Which symmetry?} Symmetric: Families~6 and~7. Cyclic: sort only partly (\ref{pat:c2intro-symm}), then
+  Family~9, a tangent plane (\ref{pat:c2local-tan}) or SOS. None: equality-case weights (Family~1).
+\item \textbf{Which constraint?} A linear sum: Jensen or a tangent line (Family~5). A product: logarithms, the $abc=1$
+  substitutions, or a homogeniser (Families~3 and~4). A sum of squares: Cauchy--Schwarz with matched weights
+  (\ref{pat:c4opt-cs}) or a normalised block (\ref{pat:c2normal-block}). An angle identity: Family~4. A box or caps on
+  partial sums: majorisation (\ref{pat:c2major-box}, \ref{pat:c2major-caps}). An inequality: pad only in the safe
+  direction (\ref{pat:c2homog-oneside}).
+\item \textbf{Which domain?} Positive or non-negative reals: everything applies. All reals: no AM--GM, but squares,
+  Newton (\ref{pat:c1symm-real}) and the discriminant. Triangle sides: Ravi (\ref{pat:c2ravi-sides}); factors such as
+  $b+c-a$ with no triangle given: \ref{pat:c2ravi-signs}. Acute triangles: a narrower convexity window
+  (\ref{pat:c3geomineq-jensen}). Integers: Family~11.
+\item \textbf{What shape are the terms?} One variable each: Family~5. Fractions: Family~2. Roots: \ref{pat:c1cs-roots},
+  \ref{pat:c2homog-root}, \ref{pat:c1holder-kill}, or lengths (\ref{pat:c1holder-mink}). Products of sums: H\"older or
+  AM--GM blocks (\ref{pat:c1amgm-group}). Absolute values: \ref{pat:c1intro-median}. Quadratic in one variable:
+  \ref{pat:c2quad-onevar}.
+\item \textbf{Do two factors move together?} A product of two monotone factors, a cyclic pairing, partial sums:
+  Family~9.
+\item \textbf{Is one quantity asked for, or a root?} The range of one variable: \ref{pat:c1cs-reverse},
+  \ref{pat:c2quad-range}, \ref{pat:c4poly-spread}. The range of the third symmetric function: \ref{pat:c1symm-squeeze}.
+\item \textbf{Is there a figure?} Sums of distances: Family~10. Symmetric functions of the sides: $s,R,r$ (Family~6).
+\item \textbf{Is there an index $n$ or an existence claim?} Sums, products and recursions: Family~12. ``Some'' or
+  ``at least one'': Family~11.
+\item \textbf{Before each step:} is it true at a random point, and tight at every equality point
+  (\ref{pat:c2intro-tight})?
+\end{enumerate}
+
+\section*{Recurring decoys}
+
+The drill decoys of the book fail in a small number of ways. Each failure is a hypothesis of a pattern that the
+statement does not satisfy.
+\begin{itemize}
+\item \textbf{Equality outside the domain.} The natural equality point is excluded, so a sharp-looking bound is never
+  attained (\aref{c1amgm-17}, \aref{c1holder-16}). Re-split at the boundary.
+\item \textbf{Steps tight at different points.} Each link is valid, but the chain is not sharp (\aref{c4opt-20},
+  \aref{c2known-16}).
+\item \textbf{Convexity changes sign where the variables can go.} Jensen is unavailable although the reflex calls
+  for it (\aref{c1jensen-18}, \aref{c4prob-17}); for angles, an obtuse triangle leaves the window
+  (\aref{c3geomineq-18}).
+\item \textbf{A substitution that covers part of the domain, or more.} Half-angle tangents give obtuse triangles
+  too (\aref{c2trig-17}); signed lengths change form for obtuse triangles (\aref{c3identities-20}).
+\item \textbf{A normalisation that is not allowed.} The statement is not homogeneous, so ``without loss of
+  generality'' fails (\aref{c2intro-16}, \aref{c2normal-15}).
+\item \textbf{A sign hypothesis dropped.} Rearrangement for reals (\aref{c1rearr-15}); AM--GM for roots known only to
+  be real (\aref{c4poly-18}); Newton for roots that are not real (\aref{c1symm-17}).
+\item \textbf{A symmetric test applied to a cyclic statement.} The three-point test passes and the claim is false
+  (\aref{c2stolarsky-14}); the two-equal line misses the extremum (\aref{c2intro-11}).
+\item \textbf{The centre is not the extremum.} The value at equal variables is beaten elsewhere (\aref{c2symmetric-20},
+  \aref{c2intro-17}).
+\item \textbf{A termwise bound that is false.} The sum is true but the termwise bound forced by tangency fails far from
+  the centre (\aref{c2local-19}, \aref{c3geomineq-17}).
+\item \textbf{The wrong certificate for a fingerprint.} A third equality case excludes Schur (\aref{c2schur-16}); an
+  inequality not tight at the centre has SOS coefficients of the wrong sign (\aref{c2symmetric-19}); the discriminant
+  test is too strong on the non-negative orthant (\aref{c2quad-17}).
+\item \textbf{A partner that diverges, a rounding that gains nothing.} \aref{c4integral-17}; \aref{c4comb-17},
+  \aref{c4nt-18}.
+\item \textbf{Maximum confused with minimum.} Uncrossing proves minima only (\aref{c3beyond-15}); AM--GM on a fixed sum
+  gives the largest area, not the smallest (\aref{c3iso-18}).
+\item \textbf{Inconclusive is not false; plausible is not true.} A bound too weak to decide (\aref{c3rrs-19}) differs
+  from a false claim reached by analogy (\aref{c2ravi-15}, \aref{c3leibniz-17}).
+\item \textbf{No slack for the step.} A telescope or an induction that is too weak for the constant, or a constant below
+  the limit (\aref{c4seq-17}, \aref{c2induction-20}).
+\end{itemize}
+
+\input{back/atlas-index}

@@ -1,1 +1,204 @@
-% Archetypes for section c2-homog: to be written
+% Archetypes for section c2-homog: pad with the constraint, homogenise inside each term, abc=1 substitutions,
+% root homogenisers, one-sided constraints.
+\subsection{Archetypes and meta-strategies}\label{sec:c2homog-arch}
+A constraint $g=k$ with $g$ homogeneous is a scale fixed in advance, and homogenising gives that scale back to the
+problem. Every pattern below is one way of doing this. With a polynomial constraint we multiply each term by the power of
+$g/k$ that its degree is missing, and then compare monomials (Pattern~\ref{pat:c2homog-pad}). With fractions we can often
+homogenise inside each term, and a known homogeneous inequality appears
+(Pattern~\ref{pat:c2homog-term}). The constraint $abc=1$ is handled by a substitution chosen to fit the shape of the
+terms (Pattern~\ref{pat:c2homog-abc}). When the missing degree is not a multiple of the constraint's degree, a square
+root appears; we bridge it with a mean inequality (Pattern~\ref{pat:c2homog-root}). A one-sided constraint allows padding
+in only one direction (Pattern~\ref{pat:c2homog-oneside}). Locating the equality case first is the general advice of the
+Chapter~2 introduction; here it decides which tool closes the homogenised inequality.
+
+\begin{pattern}{Pad every term up to the top degree}{c2homog-pad}
+\Signal A polynomial inequality with a constraint such as $a+b+c=1$ or $a+b+c=3$, whose terms have different degrees.
+\Move Let $m$ be the largest degree present. Multiply each term of degree $k$ by $\big(\frac{a+b+c}{s}\big)^{m-k}$ (where
+$a+b+c=s$), expand both sides into symmetric brackets, and finish by Muirhead, Schur or AM--GM.
+\Why The padding factors equal $1$ on the constraint, so nothing changes there. The padded inequality is homogeneous, so
+it holds on every ray as soon as it holds on the constraint. Monomial comparison tools need equal degrees, and padding
+supplies them.
+\Breaks If the expanded form is cyclic rather than symmetric, Muirhead and Schur do not apply. Then we sort the
+variables or use SOS (Section~\ref{sec:c2b-symmetric}). If $m-k$ is not a multiple of the constraint's degree, the
+padding factor is a root (Pattern~\ref{pat:c2homog-root}). If the constraint is an inequality, see
+Pattern~\ref{pat:c2homog-oneside}.
+\end{pattern}
+
+\begin{testbed}{Two equality cases point to Schur}{c2homog-01}
+\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=1$. Prove
+$a^4+b^4+c^4+abc\ge a^3(b+c)+b^3(c+a)+c^3(a+b)$.
+\tcblower
+\emph{Signal spotted.} The terms have degrees $4$, $3$ and $4$, and the constraint is linear.
+\par\emph{Equality case.} At $a=b=c=\frac13$ both sides equal $\frac6{81}$. At $(\frac12,\frac12,0)$ both sides equal
+$\frac18$. Two equality cases, the centre and a point with two equal variables and the third zero, are the fingerprint of
+Schur's inequality (Theorem~\ref{thm:schur}). Muirhead alone cannot be sharp at $(\frac12,\frac12,0)$.
+\par\emph{The move.} Pad the degree-$3$ term with one factor $a+b+c$:
+\[ a^4+b^4+c^4+abc(a+b+c)\ \ge\ a^3(b+c)+b^3(c+a)+c^3(a+b). \]
+Since $a^2(a-b)(a-c)=a^4-a^3(b+c)+a^2bc$, the difference of the two sides is
+\[ \cyc a^2(a-b)(a-c)\ \ge\ 0, \]
+Schur's inequality with $t=2$.
+\par\emph{Check.} Schur's equality cases are $a=b=c$ and two equal with the third $0$. On the constraint these are
+$(\frac13,\frac13,\frac13)$ and the permutations of $(\frac12,\frac12,0)$, the two points found above.
+\par\emph{Variations.} With $abc$ replaced by $k\,abc$ the claim holds exactly for $k\ge1$; the centre forces this. On the
+slice $a+b+c=3$ the same homogeneous inequality reads $\sum a^4+3abc\ge\sum a^3(b+c)$, a different-looking constant
+for the same statement. The degree-$3$ analogue is Exercise~\exref{e2-a39}. The padding survives every change of slice.
+It fails when the terms are cyclic, which is where sorting the variables takes over (\aref{c2homog-04}).
+\end{testbed}
+
+\arch{c2homog-02}\level{$\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove $a^3+b^3+c^3\ge a^2+b^2+c^2$.
+
+\arch{c2homog-03}\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$. Prove $a^3+b^3+c^3+3\ge2(a^2+b^2+c^2)$.
+
+\arch{c2homog-04}\level{$\star\star\star$} Let $a,b,c>0$ with $a+b+c=1$. Prove
+$\displaystyle\frac{a^2+b}{b+c}+\frac{b^2+c}{c+a}+\frac{c^2+a}{a+b}\ge2$.
+
+\begin{pattern}{Homogenise inside each term}{c2homog-term}
+\Signal A sum of fractions under a linear constraint, with constants inside the terms: $1-a$, $1+a$, $2-a$, $c+ab$, or
+$a^2+3$ under $ab+bc+ca=3$.
+\Move Replace each constant inside its own term by the matching multiple of the constraint ($1-a=b+c$,
+$1+a=2a+b+c$, $c+ab=(c+a)(c+b)$, $a^2+ab+bc+ca=(a+b)(a+c)$). Then read the homogeneous sum as a known inequality.
+\Why A linear (or quadratic) constraint can be spent term by term. The rewritten denominators show their real
+structure, often a product of pair sums, and that structure points to Nesbitt, Cauchy--Schwarz or $pq\ge9r$.
+\Breaks If the constant sits next to a non-linear term that the constraint cannot absorb, such as $1+a^2$ under $a+b+c=3$,
+homogenising the term leaves a messy denominator. Then normalise and use the tangent line instead
+(Section~\ref{sec:c2b-normal}).
+\end{pattern}
+
+\begin{testbed}{Each constant becomes the sum it stands for}{c2homog-05}
+\level{$\star$} Let $a,b,c>0$ with $a+b+c=1$. Prove $\displaystyle\cyc\frac{1+a}{1-a}\ge6$.
+\tcblower
+\emph{Signal spotted.} The constants $1$ sit inside each fraction, next to a single variable.
+\par\emph{Equality case.} $a=b=c=\frac13$ gives $3\cdot\frac{4/3}{2/3}=6$, so we must not lose anything at the centre.
+\par\emph{The move.} Inside the $a$-term, $1+a=2a+b+c$ and $1-a=b+c$, so
+\[ \frac{1+a}{1-a}=\frac{2a+b+c}{b+c}=1+\frac{2a}{b+c},\qquad
+\cyc\frac{1+a}{1-a}=3+2\cyc\frac a{b+c}\ \ge\ 3+2\cdot\frac32=6 \]
+by Nesbitt's inequality (Example~\ref{ex:c2b-norm-nesbitt}).
+\par\emph{Check.} Nesbitt is sharp exactly at $a=b=c$, so equality holds iff $a=b=c=\frac13$.
+\par\emph{Variations.} $\cyc\frac{1-a}{1+a}\ge\frac32$ becomes $\cyc\frac{b+c}{2a+b+c}\ge\frac32$. Cauchy--Schwarz gives at
+least $\frac{4(a+b+c)^2}{2\sum a^2+6\sum ab}$, which is $\ge\frac32$ iff $\sum a^2\ge\sum ab$. With $a+b+c=3$ the terms
+$\frac{3+a}{3-a}$ are homogenised the same way. The pattern survives because every constant multiplies a linear
+expression.
+\end{testbed}
+
+\arch{c2homog-06}\level{$\star$} Let $a,b,c>0$ with $a+b+c=1$. Prove $\displaystyle\cyc\frac a{1+a}\le\frac34$.
+
+\arch{c2homog-07}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=1$. Prove $\displaystyle\cyc\frac{ab}{c+ab}\ge\frac34$.
+
+\arch{c2homog-08}\level{$\star\star$} Let $a,b,c>0$ with $ab+bc+ca=3$. Prove
+$\displaystyle\frac1{a^2+3}+\frac1{b^2+3}+\frac1{c^2+3}\le\frac34$.
+
+\begin{pattern}{Fit the $abc=1$ substitution to the shape of the terms}{c2homog-abc}
+\Signal The constraint $abc=1$, with terms whose degrees do not match, such as $a^2+a+1$, $a+b+1$, $a^3$ against $a^2$,
+or large powers of $a$ in a denominator.
+\Move Pick the substitution that makes each term homogeneous of one degree. Use $a=x^3$ when the degree gaps are $1$ or
+$2$ (so $1=xyz$); $a=\frac{yz}{x^2}$ or $\frac{x^2}{yz}$ for symmetric terms; $a=\frac xy$ for cyclic ratios;
+$a=\frac1x$ when $a$ sits in a denominator with a high power. Then apply a homogeneous tool.
+\Why $abc=1$ is one condition of degree $3$. Each substitution turns $1$ into a monomial of the right degree. The
+choice also decides whether the large powers land in numerators, where Cauchy--Schwarz and H\"older can use them.
+\Breaks The wrong choice leaves the large powers in denominators, where no inequality can use them (compare
+\aref{c2homog-12}). A cyclic substitution $a=\frac xy$ in a symmetric problem breaks the symmetry. If the constraint is
+$abc\ge1$, padding is one-sided (\aref{c2homog-19}).
+\end{pattern}
+
+\begin{testbed}{Two substitutions, two routes}{c2homog-09}
+\level{$\star\star$} Let $a,b,c>0$ with $abc=1$. Prove $\displaystyle\frac1{1+2a}+\frac1{1+2b}+\frac1{1+2c}\ge1$.
+\tcblower
+\emph{Signal spotted.} The constraint is $abc=1$, and each term mixes degrees $0$ and $1$: a gap of $1$, not a multiple
+of $3$.
+\par\emph{Equality case.} $a=b=c=1$, where each term is $\frac13$.
+\par\emph{The move.} The problem is symmetric, so we use $a=\frac{yz}{x^2}$, $b=\frac{zx}{y^2}$, $c=\frac{xy}{z^2}$ with
+$x,y,z>0$. This places $x^2$ in the numerator, and the denominator can then be bounded by AM--GM:
+\[ \frac1{1+2a}=\frac{x^2}{x^2+2yz}\ \ge\ \frac{x^2}{x^2+y^2+z^2},\qquad\text{so}\qquad \cyc\frac1{1+2a}\ \ge\ 1 . \]
+A second route: $a=x^3$ (with $xyz=1$) gives $\frac1{1+2a}=\frac{xyz}{xyz+2x^3}=\frac{yz}{yz+2x^2}$, and Engel's form of
+Cauchy--Schwarz gives at least $\frac{(xy+yz+zx)^2}{\sum y^2z^2+2xyz(x+y+z)}=1$ exactly.
+\par\emph{Check.} In the first route equality needs $2yz=y^2+z^2$ for each term, so $x=y=z$ and $a=b=c=1$. Every positive
+triple with $abc=1$ has the required form: take $x=a^{-1/3}$, $y=b^{-1/3}$, $z=c^{-1/3}$.
+\par\emph{Variations.} For $0<k<2$ the analogue $\sum\frac1{1+ka}\ge\frac3{1+k}$ fails: along $(t,t,t^{-2})$ with $t\to\infty$
+the sum tends to $1<\frac3{1+k}$. So the coefficient $2$ is exactly where the centre stops being the minimum. For
+$\sum\frac1{a^2+a+1}\ge1$ see \aref{c2calculus-09}; with $a=\frac{yz}{x^2}$ its terms become $\frac{x^4}{x^4+x^2yz+y^2z^2}$,
+and the same Engel step works.
+\end{testbed}
+
+\arch{c2homog-10}\level{$\star$} Let $a,b,c>0$ with $abc=1$. Prove $ab+bc+ca\ge\sqrt a+\sqrt b+\sqrt c$.
+
+\arch{c2homog-11}\level{$\star\star$} For $x,y,z>0$ prove $\displaystyle\frac y{x+2y}+\frac z{y+2z}+\frac x{z+2x}\le1$.
+(Compare \aref{c2calculus-18}.)
+
+\arch{c2homog-12}\level{$\star\star\star$} Let $a,b,c>0$ with $abc=1$. Prove
+$\displaystyle\cyc\frac1{a^5(b+2c)^2}\ge\frac13$.
+
+\begin{pattern}{Root homogenisers: bridge with a mean}{c2homog-root}
+\Signal A quadratic constraint ($a^2+b^2+c^2=3$ or $ab+bc+ca=3$) and terms of odd degree, so the padding factor would be
+$\big(\frac{a^2+b^2+c^2}3\big)^{1/2}$ or a power of it.
+\Move Write the homogeneous form with the root, then remove the root with a mean inequality of matching degree:
+$\sqrt{\frac{a^2+b^2+c^2}3}\ge\frac{a+b+c}3$ or $a+b+c\ge\sqrt{3(ab+bc+ca)}$. If both sides are non-negative,
+squaring is an alternative.
+\Why The square root of a homogeneous quadratic is homogeneous of degree $1$. A power-mean bridge replaces it by a
+polynomial, and it is sharp at $a=b=c$, where these problems usually have equality.
+\Breaks If equality is not at $a=b=c$ the bridge loses too much. If the exponents are themselves fractional
+($\sqrt a$), stop homogenising and spend the constraint on the right side instead (\aref{c2homog-20}).
+\end{pattern}
+
+\begin{testbed}{A sum against a quadratic constraint}{c2homog-13}
+\level{$\star$} Let $a,b,c>0$ with $a^2+b^2+c^2=3$. Prove $a+b+c\ge ab+bc+ca$.
+\tcblower
+\emph{Signal spotted.} Degrees $1$ and $2$ under a constraint of degree $2$: the left side needs a factor of degree $1$,
+which is $\sqrt{(a^2+b^2+c^2)/3}$.
+\par\emph{Equality case.} $a=b=c=1$, where QM and AM agree, so the power-mean bridge is safe.
+\par\emph{The move.} The homogeneous form is $(a+b+c)\sqrt{\tfrac{a^2+b^2+c^2}3}\ge ab+bc+ca$. By QM--AM,
+\[ (a+b+c)\sqrt{\tfrac{a^2+b^2+c^2}3}\ \ge\ \frac{(a+b+c)^2}3\ \ge\ ab+bc+ca . \]
+\par\emph{Check.} Both steps are sharp iff $a=b=c$, which with the constraint gives $a=b=c=1$.
+\par\emph{Variations.} Without homogenising: $p^2=3+2q$, so $p\ge q$ iff $p^2-2p-3\le0$ iff $p\le3$, which is QM--AM again.
+On the slice $ab+bc+ca=3$ the same idea gives $a+b+c\ge3$. Replacing $ab+bc+ca$ by $3abc$, the claim
+$a+b+c\ge3abc$ has an even degree gap ($3-1=2$) and needs no root at all: it is $(a+b+c)(a^2+b^2+c^2)\ge9abc$.
+\end{testbed}
+
+\arch{c2homog-14}\level{$\star$} Let $a,b,c>0$ with $a^2+b^2+c^2=3$. Prove
+$\displaystyle\frac1{a+b}+\frac1{b+c}+\frac1{c+a}\ge\frac32$.
+
+\arch{c2homog-15}\level{$\star\star$} Let $a,b,c\ge0$ with $ab+bc+ca=3$. Prove $a^3+b^3+c^3+6abc\ge9$. (Compare
+Exercise~\exref{e2-b24}.)
+
+\begin{pattern}{One-sided constraints: pad only in the safe direction}{c2homog-oneside}
+\Signal The constraint is an inequality: $a+b+c\le k$, $abc\ge1$, $a+b+c\ge abc$.
+\Move Replace a constant by the matching power of the constraint only if the replacement makes the claim
+\emph{stronger}. Otherwise collapse to the scale variable ($a+b+c$, or $\sqrt[3]{abc}$) with a homogeneous bound and
+check monotonicity over the allowed range.
+\Why If $g\le k$, then $k\ge g$, and proving a bound against $g$ proves it against $k$ only in one direction. The scale
+variable records exactly how far the constraint lets the triple shrink or grow.
+\Breaks If the expression is not monotone in the scale, the extremum may lie inside the allowed range, and the
+constraint is not active. For example, under $a+b+c\le6$ the minimum of $\sum(a+\frac1a)$ is $6$, attained at the
+interior point $a=b=c=1$ (variations of \aref{c2homog-16}).
+\end{pattern}
+
+\begin{testbed}{Padding points the wrong way; collapse to the scale}{c2homog-16}
+\level{$\star$} Let $a,b,c>0$ with $a+b+c\le3$. Prove $\displaystyle\frac1{1+a}+\frac1{1+b}+\frac1{1+c}\ge\frac32$.
+\tcblower
+\emph{Signal spotted.} The constraint is an inequality, and each term contains the constant $1$.
+\par\emph{Equality case.} $a=b=c=1$, on the boundary $a+b+c=3$: the constraint is active.
+\par\emph{The tempting move.} Pad $1$ by $\frac{a+b+c}3$. Since $\frac{a+b+c}3\le1$, this gives $1+a\ge a+\frac{a+b+c}3$
+and so $\frac1{1+a}\le\frac1{a+\frac{a+b+c}3}$: an \emph{upper} bound, useless for a lower bound.
+\par\emph{The move.} Collapse to the scale instead. By Cauchy--Schwarz, $\sum\frac1{1+a}\ge\frac9{3+a+b+c}=\varphi(p)$,
+and $\varphi$ is decreasing, so $p\le3$ gives $\varphi(p)\ge\frac96=\frac32$.
+\par\emph{Check.} Equality needs $a=b=c$ (Cauchy--Schwarz) and $p=3$, so $a=b=c=1$.
+\par\emph{Variations.} With $a+b+c\le k$ the bound is $\frac9{3+k}$; $k=1$ recovers Example~\ref{ex:c1-jensen-recip}.
+With $a+b+c\ge3$ the claim fails ($a=b=c=2$ gives $1$): the direction of the constraint must match the monotonicity of
+$\varphi$. For $\sum(a+\frac1a)$, which is not monotone in the scale, the constraint $a+b+c\le6$ is inactive: the
+minimum $6$ sits at the interior point $a=b=c=1$.
+\end{testbed}
+
+\arch{c2homog-17}\level{$\star$} Let $a,b,c>0$ with $abc\ge1$. Prove $a^3+b^3+c^3\ge a+b+c$, and show that the claim
+fails under $abc\le1$.
+
+\arch{c2homog-18}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c\ge abc$. Prove $a^2+b^2+c^2\ge\sqrt3\,abc$.
+
+\subsubsection*{Pattern drill}
+\arch{c2homog-19}\level{$\star\star$} Let $a,b,c>0$ with $abc\ge1$. Prove $\displaystyle\cyc\frac1{a+b+1}\le1$.
+
+\arch{c2homog-20}\level{$\star\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$. Prove
+$3\big(\sqrt[3]a+\sqrt[3]b+\sqrt[3]c\big)+3\ge4(ab+bc+ca)$, and find when equality holds. (Problem~\pref{p09} is the square-root
+analogue $\sqrt a+\sqrt b+\sqrt c\ge ab+bc+ca$.)
+
+\arch{c2homog-21}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=1$. Prove $\displaystyle\cyc\frac a{(1-a)^2}\ge\frac94$.
+
+\arch{c2homog-22}\level{$\star$} Let $a,b,c>0$ with $a+b+c=2$. Prove $\displaystyle\frac1{2-a}+\frac1{2-b}+\frac1{2-c}\ge\frac94$.

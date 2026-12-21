@@ -1,1 +1,95 @@
-% Archetypes for section c3-rrs (solutions): to be written
+% Archetypes for section c3-rrs (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c3-rrs}: The \texorpdfstring{$R,r,s$}{R, r, s} Method}
+
+\asol{c3rrs-02} By Example~\ref{ex:c3-ra} and Exercise~\exref{e3-15}, $\sum r_a=4R+r$ and $\sum r_ar_b=s^2$, so
+\[ r_a^2+r_b^2+r_c^2=(4R+r)^2-2s^2. \]
+The coefficient of $s^2$ is negative, so the \emph{upper} Gerretsen bound gives the lower bound:
+$(4R+r)^2-2(4R^2+4Rr+3r^2)=8R^2-5r^2$. Then $8R^2-5r^2\ge32r^2-5r^2=27r^2$ by Euler. Equality in both steps iff the triangle is equilateral.
+\Lesson{A minus sign in front of $s^2$ sends a lower bound to Gerretsen's upper end; decide the end from the sign, never from the direction of the target.}
+
+\asol{c3rrs-03} $\sum\frac{a^2}{bc}=\frac{\sum a^3}{abc}=\frac{2s(s^2-3r^2-6Rr)}{4Rrs}=\frac{s^2-3r^2-6Rr}{2Rr}$, increasing in $s^2$. The upper end gives
+$\frac{4R^2-2Rr}{2Rr}=\frac{2R}{r}-1$; the lower end gives $\frac{10Rr-8r^2}{2Rr}=5-\frac{4r}{R}$ (which is $\ge3$ by Euler, recovering AM--GM).
+Equality on either side iff the triangle is equilateral.
+\Lesson{When the target is linear in $s^2$, both Gerretsen ends are available at once, and a two-sided refinement costs nothing extra (Pattern~\ref{pat:c3rrs-side}).}
+
+\asol{c3rrs-04} \emph{Signal:} a ratio of sines is a ratio of sides ($\sin A=\frac a{2R}$), so the sum is $\sum\frac{b+c}a=2s\sum\frac1a-3$, and
+$\sum\frac1a=\frac{\sum ab}{abc}=\frac{s^2+r^2+4Rr}{4Rrs}$. Hence
+\[ \sum\frac{\sin B+\sin C}{\sin A}=\frac{s^2+r^2+4Rr}{2Rr}-3, \]
+increasing in $s^2$. The upper end gives $\frac{4(R+r)^2}{2Rr}-3=\frac{2R}r+1+\frac{2r}R$; the lower end gives $\frac{20Rr-4r^2}{2Rr}-3=7-\frac{2r}R$,
+and $7-\frac{2r}R\ge6\iff R\ge2r$. Equality throughout iff the triangle is equilateral.
+\Lesson{Homogeneous expressions in $\sin A,\sin B,\sin C$ are expressions in $a,b,c$; translate them before thinking about trigonometry.}
+
+\asol{c3rrs-06} $\frac{\sum a^2}{\sum ab}=\frac{2(u-r^2-4Rr)}{u+r^2+4Rr}$ with $u=s^2$; here $\alpha\delta-\beta\gamma=4(r^2+4Rr)>0$, so the quotient increases with $u$.
+At $u=4R^2+4Rr+3r^2$ it equals $\frac{2(4R^2+2r^2)}{4(R+r)^2}=\frac{2R^2+r^2}{(R+r)^2}$. At $u=16Rr-5r^2$ it equals $\frac{2(12Rr-6r^2)}{20Rr-4r^2}=\frac{6R-3r}{5R-r}$,
+so $\frac{\sum a^2}{\sum ab}\ge\frac{6R-3r}{5R-r}\ge1$, the last step being $R\ge2r$. Equality iff equilateral.
+\Lesson{A quotient of two symmetric sums of equal degree is a M\"obius function of $s^2$; its monotonicity is read off one $2\times2$ determinant (Pattern~\ref{pat:c3rrs-mobius}).}
+
+\asol{c3rrs-07} $\sum r_a=4R+r$ and $\sum h_a=\frac{s^2+r^2+4Rr}{2R}$ (\aref{c3rrs-01}), so the ratio is $\frac{2R(4R+r)}{s^2+r^2+4Rr}$, decreasing in $s^2$. The
+upper end gives $\frac{2R(4R+r)}{4(R+r)^2}=\frac{R(4R+r)}{2(R+r)^2}$, and this is $\ge1$ iff $4R^2+Rr\ge2R^2+4Rr+2r^2$, i.e.\ $(2R+r)(R-2r)\ge0$.
+Equality iff equilateral.
+\Lesson{A ratio of two sums each of which has a clean $R,r,s$ form is one more M\"obius function: translate numerator and denominator separately.}
+
+\asol{c3rrs-09} $h_a=\frac{bc}{2R}$, so $\sum h_a^2=\frac{\sum b^2c^2}{4R^2}\ge\frac{16r^2(9R^2-5Rr+r^2)}{4R^2}$ by \aref{c3rrs-08}, which is the first bound. In
+$t=\frac Rr$ the second reads $36-\frac{20}t+\frac4{t^2}\ge27$, that is $9t^2-20t+4=(9t-2)(t-2)\ge0$. Equality iff equilateral.
+\Lesson{Before starting a new reduction, look for a factor that turns the target into one already done: here $\sum h_a^2$ is $\sum a^2b^2$ in disguise.}
+
+\asol{c3rrs-10} With $\sum a^2=2(u-r^2-4Rr)$ and $F(u)=\sum a^2b^2$ from \aref{c3rrs-08},
+\[ \textstyle\sum a^4=(\sum a^2)^2-2\sum a^2b^2=2u^2-4(4Rr+3r^2)\,u+2(r^2+4Rr)^2. \]
+The vertex $u=4Rr+3r^2$ lies below $16Rr-5r^2$ (the difference is $4r(3R-2r)>0$), so $\sum a^4$ increases on the Gerretsen interval and is at most
+its value at $u=4R^2+4Rr+3r^2$, which expands to $16(2R^4-2Rr^3-r^4)$. Equality iff equilateral. In particular $\sum a^4<32R^4$ always. Conversely,
+in the isosceles triangle with apex angle $A\to0$ we have $a=2R\sin A\to0$ and $b=c=2R\cos\frac A2\to2R$, so $\frac{\sum a^4}{R^4}\to32$: no constant below
+$32$ works. The equilateral triangle gives only $27R^4$, so $\sum a^4\le27R^4$ is false (for instance when $A$ is small).
+\Lesson{Locate the vertex before choosing an end, and test the degenerate isosceles triangle before trusting the constant that the equilateral triangle suggests (Pattern~\ref{pat:c3rrs-vertex}).}
+
+\asol{c3rrs-12} Let $L$ be Blundon's lower bound. Using $(R-r)^2-R(R-2r)=r^2$,
+\[ L-(16Rr-5r^2)=2(R-2r)\big((R-r)-\sqrt{R(R-2r)}\big)=\frac{2(R-2r)\,r^2}{(R-r)+\sqrt{R(R-2r)}}\ \ge\ \frac{2(R-2r)\,r^2}{2(R-r)}, \]
+since $\sqrt{R(R-2r)}\le R-r$. So $s^2\ge L\ge16Rr-5r^2+\frac{r^2(R-2r)}{R-r}$, and the added term is positive whenever $R>2r$. Equality needs $R=2r$, the
+equilateral triangle.
+\Lesson{To sharpen Gerretsen, write Blundon minus Gerretsen as a product containing $R-2r$ and rationalise the root; any bound on the root then gives an explicit polynomial improvement.}
+
+\asol{c3rrs-13} Here $s=k+2$, $a=2$, $b=c=k+1$, and Heron gives $\Delta^2=sxyz=k(k+2)$. So $r^2=\frac{\Delta^2}{s^2}=\frac k{k+2}$ and
+$Rr=\frac{abc}{4s}=\frac{(k+1)^2}{2(k+2)}$, whence $\frac Rr=\frac{Rr}{r^2}=\frac{(k+1)^2}{2k}$ and $\frac{s^2}{r^2}=\frac{(k+2)^3}{k}$. Then
+\[ \frac{s^2-16Rr+5r^2}{r^2}=\frac{(k+2)^3-8(k+1)^2+5k}{k}=\frac{k^3-2k^2+k}{k}=(k-1)^2. \]
+Put $t=\frac Rr$. Then $t-2=\frac{(k-1)^2}{2k}$, so $(k-1)^2=2k(t-2)$ and $s^2=16Rr-5r^2+2k\,r(R-2r)$. For given $t>2$ the equation $(k+1)^2=2kt$
+has the two positive roots $k=t-1\mp\sqrt{t(t-2)}$ (product $1$), and substituting,
+\[ s^2=16Rr-5r^2+2(R-2r)\big(R-r\mp\sqrt{R(R-2r)}\big)=2R^2+10Rr-r^2\mp2(R-2r)\sqrt{R(R-2r)}, \]
+exactly Blundon's two bounds. The minus sign belongs to the root $k<1$, that is $s-a<s-b$, i.e.\ $a>b$: the base is longer than the legs.
+\Lesson{On the isosceles family every $R,r,s$ quantity is rational in one parameter, so a sharp inequality in $R,r,s$ can be tested, and often proved, on that family alone (Pattern~\ref{pat:c3rrs-blundon}).}
+
+\asol{c3rrs-14} \emph{Signal:} Ravi variables squared, $\sum x^2=s^2-2(xy+yz+zx)=s^2-2r^2-8Rr$, increasing in $s^2$. Gerretsen's upper end gives
+$4R^2+4Rr+3r^2-2r^2-8Rr=4R^2-4Rr+r^2=(2R-r)^2$. Equality iff equilateral. (The lower end gives $\sum x^2\ge8Rr-7r^2\ge9r^2$.)
+\Lesson{Symmetric functions of the tangent lengths $x,y,z$ translate as directly as those of the sides; the perfect square on the right was produced by Gerretsen, not guessed.}
+
+\asol{c3rrs-15} \emph{Signal:} linear in $s$; square first. With $k=3\sqrt3-4$, $4k-4=12\sqrt3-20>0$ and $k^2-3=40-24\sqrt3=-2(12\sqrt3-20)$, so
+\[ (2R+kr)^2-(4R^2+4Rr+3r^2)=(4k-4)Rr+(k^2-3)r^2=(12\sqrt3-20)\,r\,(R-2r)\ge0. \]
+Hence $s^2\le4R^2+4Rr+3r^2\le(2R+kr)^2$. For the least constant: in the equilateral triangle $s=3\sqrt3r$ and $R=2r$, so $s\le2R+k'r$ forces
+$k'\ge3\sqrt3-4$. Equality iff equilateral.
+\Lesson{For a linear bound in $s$, the equilateral triangle fixes the best constant and Gerretsen then has to be checked to factor with $t-2$; if it does, the constant is proved optimal at the same time.}
+
+\asol{c3rrs-16} \emph{Signal:} a symmetric expression in the cosines. By Theorem~\ref{thm:trigid}, $\sum\cos A=1+\frac rR$ and
+$\sum\cos^2A=1-2\prod\cos A$, and by Exercise~\exref{e3-32}, $\prod\cos A=\frac{s^2-(2R+r)^2}{4R^2}$. So
+\[ \sum\cos A\cos B=\tfrac12\Big(\big(\textstyle\sum\cos A\big)^2-\sum\cos^2A\Big)=\frac{s^2+r^2-4R^2}{4R^2}, \]
+increasing in $s^2$. Gerretsen's upper end gives $\frac{4Rr+4r^2}{4R^2}=\frac{r(R+r)}{R^2}$, and $\frac{r(R+r)}{R^2}\le\frac34\iff3R^2-4Rr-4r^2=(3R+2r)(R-2r)\ge0$.
+Equality iff equilateral.
+\Lesson{Trigonometric sums enter the method through three identities ($\sum\cos A$, $\prod\cos A$, $\sum\sin A$); once translated, the problem is an ordinary squeeze.}
+
+\asol{c3rrs-17} \emph{Signal:} a power sum of the exradii, whose elementary symmetric functions are $4R+r$, $s^2$, $rs^2$ (since $r_ar_br_c=\frac{\Delta^3}{xyz}=rs^2$). So
+\[ \sum r_a^3=(4R+r)^3-3(4R+r)s^2+3rs^2=(4R+r)^3-12Rs^2, \]
+decreasing in $s^2$; Gerretsen's upper end gives $(4R+r)^3-12R(4R^2+4Rr+3r^2)=16R^3-24Rr^2+r^3$. In $t=\frac Rr$,
+$16t^3-24t+1-81=8(t-2)(2t^2+4t+5)\ge0$. Equality iff equilateral.
+\Lesson{After the squeeze, divide the one-variable polynomial by $t-2$; a quotient with positive coefficients finishes the proof at once.}
+
+\asol{c3rrs-18} \emph{Signal:} a product of sums of exradii. $r_a+r_b=\Delta\big(\frac1x+\frac1y\big)=\frac{\Delta c}{xy}$, so
+$\prod(r_a+r_b)=\frac{\Delta^3abc}{(xyz)^2}=\frac{r^3s^3\cdot4Rrs}{r^4s^2}=4Rs^2$. By Theorem~\ref{thm:sbounds}, $s\le\frac{3\sqrt3}{2}R$, so
+$4Rs^2\le27R^3$. Equality iff equilateral.
+\Lesson{The translation can make Gerretsen unnecessary: once the target is a monomial in $R$ and $s$, the basic bounds on $s$ suffice.}
+
+\asol{c3rrs-19} \emph{Signal:} a lower bound for $s^2$, so try Gerretsen's lower end. It gives
+$16Rr-5r^2-(2R^2+8Rr+3r^2)=-2(R-2r)^2\le0$, the wrong sign: Gerretsen is inconclusive, which is not the same as false. Pattern~\ref{pat:c3rrs-blundon}
+says to test the isosceles boundary, and it fails there: for the sides $2,2,3$ we have $s=\frac72$, $\Delta=\frac{3\sqrt7}4$, $r=\frac{3\sqrt7}{14}$, $R=\frac4{\sqrt7}$ and
+\[ s^2-(2R^2+8Rr+3r^2)=\frac{49}{4}-\Big(\frac{32}7+\frac{48}7+\frac{27}{28}\Big)=-\frac17<0. \]
+So the inequality is false in general (this triangle is obtuse). For a right triangle $\prod\cos A=0$, so $s=2R+r$ by Exercise~\exref{e3-32}, and
+\[ s^2-(2R^2+8Rr+3r^2)=2R^2-4Rr-2r^2=2\big((R-r)^2-2r^2\big)\ge0, \]
+because $R\ge(1+\sqrt2)r$ in a right triangle (Exercise~\exref{e3-21}). Equality iff the right triangle is isosceles. (Numerical evidence suggests that the
+inequality holds for every acute triangle; a proof needs more than Gerretsen's bounds and is beyond this section.)
+\Lesson{When Gerretsen leaves a residue of the wrong sign, test the isosceles family before attempting a proof: the residue may be a genuine counterexample.}

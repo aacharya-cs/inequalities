@@ -1,1 +1,138 @@
-% Archetypes for section c2-calculus (solutions): to be written
+% Archetypes for section c2-calculus (solutions)
+\subsection*{Archetypes of Section~\ref{sec:calculus}: Use of Calculus in Inequalities}
+
+\asol{c2calculus-02} The constraint puts the equality point at $m=\frac13$, not at $1$. For
+$f(x)=\frac{3x^2-x}{1+x^2}$ we have $f(\frac13)=0$ and $f'(\frac13)=\frac9{10}$, so $T(x)=\frac3{10}(3x-1)$, and
+\[ f(x)-T(x)=\frac{(3x-1)^2(3-x)}{10(1+x^2)}\ \ge0\qquad(x\le3). \]
+Every variable lies in $(0,1)$, so $\sum f\ge\frac3{10}\big(3(x+y+z)-3\big)=0$. Equality holds iff $x=y=z=\frac13$.
+\Lesson{The tangent point is the mean that the constraint imposes; the leftover factor ($3-x$) shows how far beyond the
+domain the bound survives, which is the margin for variations.}
+
+\asol{c2calculus-03} The expression is homogeneous of degree $0$; normalise $a+b+c=3$. Since
+$a^3+(3-a)^3=9(a^2-3a+3)$, the term is $f(a)=\frac{a^3}{9(a^2-3a+3)}$, with $f(1)=\frac19$ and $f'(1)=\frac49$. So
+$T(a)=\frac{4a-3}9$ and
+\[ f(a)-T(a)=\frac{(a-1)^2(3-a)}{3(a^2-3a+3)}\ \ge0\qquad(0<a<3), \]
+since $a^2-3a+3>0$. Summing, $\sum f\ge\frac{12-9}9=\frac13$. Equality holds iff $a=b=c$.
+\Lesson{Normalise a degree-$0$ expression first, then compute $R$: here the bad root is $3$, exactly the edge of the domain,
+so no case split is needed (contrast the squares in \aref{c2calculus-04}).}
+
+\asol{c2calculus-05} Normalise $a+b+c+d=4$; the term is $f(x)=\frac{x^2}{2(x^2-4x+8)}$, with $f(1)=\frac1{10}$ and
+$f'(1)=\frac6{25}$, so $T(x)=\frac{12x-7}{50}$. Then
+\[ f(x)-T(x)=\frac{2(x-1)^2(14-3x)}{25(x^2-4x+8)}\ \ge0\qquad\big(x\le\tfrac{14}3\big), \]
+and every variable lies in $(0,4)$. So no case split is needed: $\sum f\ge\frac{48-28}{50}=\frac25$, with equality iff
+$a=b=c=d$. With five or six variables the bad region starts at $\frac{115}{16}$ or $\frac{51}5$, again beyond the reach.
+\Lesson{The bad region of $R$ moves with the number of variables; recompute it rather than reuse the case split of
+another version of the problem.}
+
+\asol{c2calculus-06} For $f(x)=\frac{x+2}{x^2+2}$: $f(1)=1$, $f'(1)=-\frac13$, $T(x)=\frac{4-x}3$, and
+\[ T(x)-f(x)=\frac{(x-1)^2(2-x)}{3(x^2+2)}, \]
+which is $\ge0$ only for $x\le2$. \emph{Case 1:} all variables are at most $2$; then $\sum f\le\sum T=\frac{12-3}3=3$.
+\emph{Case 2:} say $a>2$ (only one variable can be). Then $f(a)<\frac23$, because
+$3(a+2)<2(a^2+2)\iff(2a+1)(a-2)>0$. For every $x>0$, $f(x)\le\frac{2+\sqrt6}4$, because
+\[ (2+\sqrt6)(x^2+2)-4(x+2)=(2+\sqrt6)\big(x-(\sqrt6-2)\big)^2\ \ge0. \]
+So $\sum f<\frac23+\frac{2+\sqrt6}2=\frac{10+3\sqrt6}6<3$, since $3\sqrt6<8$. Equality occurs only in Case 1, iff
+$a=b=c=1$.
+\Lesson{When the bad region is at the top and $f$ is small there, bound that term by its value at the threshold and the
+others by the global maximum of $f$; crude bounds suffice because the bad region is far from equality.}
+
+\asol{c2calculus-08} The constraint is a product, but of $1+a$, $1+b$, $1+c$. So put $x=1+a$ (and so on), with $x>1$,
+$xyz=8$, equality at $x=2$, and the target $\sum(x-1)^2\ge3$. The logarithmic tangent at $m=2$ is
+$L(x)=1+2\cdot2\ln\frac x2=1+4\ln\frac x2$. Let $g(x)=(x-1)^2-1-4\ln\frac x2$; then
+\[ g'(x)=2(x-1)-\frac4x=\frac{2(x-2)(x+1)}x, \]
+so $g\ge g(2)=0$ for $x>0$. Summing, $a^2+b^2+c^2\ge3+4\ln\frac{xyz}8=3$. Equality holds iff $a=b=c=1$.
+\Lesson{A product constraint on shifted variables is still a product constraint: shift, and take the logarithmic tangent
+at the common value $m$, with slope factor $mf'(m)$.}
+
+\asol{c2calculus-09} The logarithmic tangent fails here (Pattern~\ref{pat:c2calculus-log}): $f$ is bounded near $0$, while
+$L(x)=\frac13-\frac13\ln x\to+\infty$. So we use the product constraint algebraically. With $p=a+b+c$, $q=ab+bc+ca$ and $abc=1$,
+direct expansion gives
+\[ \prod(a^2+a+1)=p^2+pq+q^2,\qquad\cyc(b^2+b+1)(c^2+c+1)=2p^2+pq+q^2-3q. \]
+Hence
+\[ \cyc\frac1{a^2+a+1}-1=\frac{p^2-3q}{\prod(a^2+a+1)}=\frac{(a-b)^2+(b-c)^2+(c-a)^2}{2\prod(a^2+a+1)}\ \ge0. \]
+Equality holds iff $a=b=c$, that is, $a=b=c=1$.
+\Lesson{When the logarithmic tangent fails because $f$ is bounded, clear denominators: under $r=1$ the expansion collapses to
+the elementary functions $p,q$, and the inequality often reduces to $p^2\ge3q$.}
+
+\asol{c2calculus-11} With $s=b+c$ and $t=\frac1b+\frac1c$ fixed, the expression is $(a+s)\left(\frac1a+t\right)=1+st+at+\frac sa$,
+which is strictly convex in $a$ (as $s>0$). So its maximum over $a\in[1,2]$ is at $a=1$ or $a=2$, and only there. The same
+holds for $b$ and $c$. At the vertices: $(1,1,1)$ and $(2,2,2)$ give $9$; two $1$'s and one $2$ give
+$4\cdot\frac52=10$; one $1$ and two $2$'s give $5\cdot2=10$. So the maximum is $10$. By strict convexity it is attained only at
+vertices, that is, iff $(a,b,c)$ is a permutation of $(1,1,2)$ or $(1,2,2)$.
+\Lesson{Strict convexity in each variable gives the maximum \emph{and} pins equality to the vertices; plain convexity
+(linearity) would allow whole edges, as in the test bed.}
+
+\asol{c2calculus-12} Let $F=a^2(1-b)+b^2(1-c)+c^2(1-a)-1$; we prove $F\le0$. As a function of $a$, $F=(1-b)a^2-c^2a+\text{const}$,
+which is convex because $1-b\ge0$; similarly for $b$ and $c$. So the maximum is at a vertex. At a vertex $x^2=x$, so there
+\[ F=a(1-b)+b(1-c)+c(1-a)-1=-(1-a)(1-b)(1-c)-abc\ \le0. \]
+In fact this identity proves the claim everywhere: $x^2\le x$ on $[0,1]$ gives $F\le-(1-a)(1-b)(1-c)-abc\le0$.
+\emph{Equality} needs $(1-a)(1-b)(1-c)=0$, $abc=0$, and $a^2(1-b)=a(1-b)$, $b^2(1-c)=b(1-c)$,
+$c^2(1-a)=c(1-a)$. Going through the cases (some variable is $1$ and another is $0$), equality holds exactly on the
+three edges
+\[ \{a=1,\ b=0\},\qquad\{b=1,\ c=0\},\qquad\{c=1,\ a=0\}, \]
+with the third variable arbitrary in $[0,1]$. For example, at $(1,0,c)$ both sides equal $1+c^2$.
+\Lesson{Convexity in each variable locates the extremum at the corners; the corner values then suggest the identity
+($x^2=x$ there) that proves the inequality on the whole box.}
+
+\asol{c2calculus-14} Take logarithms: the claim is $\left(x+\frac12\right)\ln\left(1+\frac1x\right)>1$. With $t=\frac1x>0$ it reads
+$\ln(1+t)>\frac1{1/t+1/2}=\frac{2t}{2+t}$, which is \aref{c2calculus-13}, strict for $t>0$. There is no equality case.
+\Lesson{Take logarithms of a power with a variable exponent, then substitute so that the equality point moves to $0$:
+the claim becomes a one-variable inequality already proved.}
+
+\asol{c2calculus-15} Let $h(x)=2\sin x+\tan x-3x$, so $h(0)=0$. With $c=\cos x\in(0,1)$,
+\[ h'(x)=2c+\frac1{c^2}-3=\frac{2c^3-3c^2+1}{c^2}=\frac{(c-1)^2(2c+1)}{c^2}>0, \]
+so $h$ increases and $h(x)>0$ on $(0,\frac\pi2)$. (Equivalently, AM--GM on $c,c,\frac1{c^2}$.) There is no equality case. The
+weights $2$ and $1$ are exactly those for which the $x^3$ terms of $2\sin x$ and $\tan x$ cancel:
+$2\sin x+\tan x=3x+\frac3{20}x^5+O(x^7)$.
+\Lesson{Substitute $c=\cos x$ to turn $h'$ into a rational function of a bounded variable; a double root at $c=1$ is the
+signature of a sharp weighting.}
+
+\asol{c2calculus-16} \emph{Signal:} a sum $\sum f(a)$ with $\sum a=3$ and equality at $(1,1,1)$, so we compute the tangent line:
+$f(x)=\frac1{x^2-x+1}$ has $f(1)=1$, $f'(1)=-1$, $T(x)=2-x$, and
+\[ f(x)-T(x)=\frac{1-(2-x)(x^2-x+1)}{x^2-x+1}=\frac{(x-1)^3}{x^2-x+1}. \]
+The gap has a \emph{triple} root: $x=1$ is an inflection point of $f$, and $f-T$ changes sign there. This means that
+$(1,1,1)$ is not a local extremum of the sum, so neither inequality can hold. Along $(1+t,1+t,1-2t)$ the sum is
+$3+(2t^3-8t^3)+O(t^4)=3-6t^3+O(t^4)$, which changes sign with $t$. Explicitly,
+\[ (0.6,0.6,1.8):\ \ \tfrac{50}{19}+\tfrac{25}{61}=\tfrac{3525}{1159}>3,\qquad(1.2,1.2,0.6):\ \ \tfrac{50}{31}+\tfrac{25}{19}=\tfrac{1725}{589}<3. \]
+So the sum is neither always $\le3$ nor always $\ge3$. Locating the true maximum by the Lagrange heuristic (two equal
+variables) gives about $3.0456$, near $(0.649,0.649,1.703)$.
+\Lesson{Before trying a tangent line, look at the multiplicity of the root of $f-T$: a triple root means an inflection at
+the equality point, and then no inequality with equality there is true.}
+
+\asol{c2calculus-17} \emph{Signal:} the sum is not symmetric, so the equality point is not $a=b$. The Lagrange condition gives
+$3a^2=6b^2=\lambda$, so $a=\sqrt2\,b$, and with $a+b=1$: $b_0=\sqrt2-1$, $a_0=2-\sqrt2$. Now use tangent lines at
+\emph{different} points with the common slope $\lambda$. For $x,x_0\ge0$,
+$x^3-x_0^3-3x_0^2(x-x_0)=(x-x_0)^2(x+2x_0)\ge0$, so
+\[ a^3+2b^3\ \ge\ a_0^3+2b_0^3+3a_0^2(a-a_0)+6b_0^2(b-b_0)=a_0^3+2b_0^3+\lambda(a+b-1)=a_0^3+2b_0^3. \]
+With $b_0^3=5\sqrt2-7$ and $a_0^3=2\sqrt2\,b_0^3$, the minimum is $(2\sqrt2+2)(5\sqrt2-7)=6-4\sqrt2$. It is attained only at
+$(a,b)=(2-\sqrt2,\sqrt2-1)$.
+\Lesson{For a non-symmetric sum $\sum f_i(x_i)$ under a linear constraint, use tangent lines at different points with
+equal slopes; Lagrange's $\lambda$ is that common slope.}
+
+\asol{c2calculus-18} \emph{Signal:} a product constraint, so the logarithmic tangent comes to mind:
+$L(x)=\frac13-\frac19\ln x$. But $f(x)=\frac1{x+2}>0$, while $L(e^3)=0$, so $f\le L$ fails for large $x$, which is the
+\emph{Breaks} clause of Pattern~\ref{pat:c2calculus-log}. Clear denominators instead. With $p=a+b+c$,
+$q=ab+bc+ca$ and $abc=1$,
+\[ \prod(a+2)-\cyc(b+2)(c+2)=(1+2q+4p+8)-(q+4p+12)=q-3\ \ge0, \]
+since $q\ge3\sqrt[3]{(abc)^2}=3$. So $\sum\frac1{a+2}\le1$, with equality iff $a=b=c=1$.
+\Lesson{A bounded summand rules out the logarithmic tangent in one direction; under $abc=1$, clearing denominators
+usually leaves a single AM--GM on $q$ or $p$.}
+
+\asol{c2calculus-19} \emph{Signal:} the constraint is on cubes and the target is linear, so we use a tangent line in the
+variable $x^3$: a bound $x\le\alpha+\beta x^3$ on $[-1,1]$ gives $\sum x_i\le n\alpha$. The Lagrange condition $1=3\beta x^2$ allows only the
+interior values $\pm t$. A maximiser needs negative values to cancel the cubes, and the cheapest is the endpoint $-1$; so we
+look for a line that touches the curve at $t>0$ and passes through $(-1,-1)$:
+\[ t=\alpha+\beta t^3,\quad 1=3\beta t^2,\quad -1=\alpha-\beta\quad\Longrightarrow\quad 2t^3+3t^2-1=(t+1)^2(2t-1)=0, \]
+so $t=\frac12$, $\beta=\frac43$, $\alpha=\frac13$. Indeed
+\[ \frac13+\frac43x^3-x=\frac13(x+1)(2x-1)^2\ \ge0\qquad(x\ge-1), \]
+so $\sum x_i\le\frac n3+\frac43\sum x_i^3=\frac n3$. \emph{Equality} holds iff every $x_i\in\{-1,\frac12\}$ and $\sum x_i^3=0$. With $k$ values
+$-1$ this needs $-k+\frac{n-k}8=0$, that is, $n=9k$. So equality is possible iff $9\mid n$, with exactly $\frac n9$ values $-1$
+and the rest $\frac12$.
+\Lesson{When the constraint is on $g(x_i)$ and the target on $h(x_i)$, use a tangent line in the variable $g$; if the extremum
+uses the boundary, the line must touch at an interior point and pass through the endpoint.}
+
+\asol{c2calculus-20} \emph{Signal:} one variable, equality at the end point $0$, so differentiate the difference. Let
+$h(x)=\tan x-x-\frac{x^3}3$, with $h(0)=0$. Then
+\[ h'(x)=\sec^2x-1-x^2=\tan^2x-x^2=(\tan x-x)(\tan x+x)>0, \]
+because $\tan x>x$ on $(0,\frac\pi2)$ (its difference has derivative $\tan^2x>0$). So $h>0$ there, with no equality case.
+\Lesson{Differentiate until a known inequality appears; here $h'$ factors as a difference of squares whose sign is the
+previous inequality.}

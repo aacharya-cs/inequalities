@@ -1,1 +1,218 @@
-% Archetypes for section c2-calculus: to be written
+% Archetypes for section c2-calculus (Use of Calculus in Inequalities)
+\subsection{Archetypes and meta-strategies}\label{sec:c2calculus-arch}
+Calculus enters an inequality in two ways: it turns a many-variable problem into a one-variable
+check, or it proves the one-variable check itself. The tangent line trick of Example~\ref{ex:tlt1} is
+the first way, and its two hazards (a gap $f-T$ that turns negative on part of the domain, and an equality
+point where $f$ has an inflection) each get a pattern or a drill problem. The logarithmic tangent of
+Example~\ref{ex:c2-logtan} adapts the trick to a product constraint. Convexity in \emph{one} variable sends
+a maximum to the corners of a box, and the derivative of a difference proves the elementary
+one-variable inequalities. The Lagrange heuristic of Section~\ref{sec:c2-lagrange} returns in the drill,
+where it supplies tangent points that differ from one another.
+
+\begin{pattern}{Tangent line with a domain check}{c2calculus-tangent}
+\Signal $\sum f(x_i)$ under a linear constraint $\sum x_i=nm$, equality at $x_i=m$, and $f$ not convex
+(or not concave) on the whole range the variables can reach.
+\Move Put $T(x)=f(m)+f'(m)(x-m)$, factor $f-T=(x-m)^2R(x)/D(x)$, find the set where $R/D$ has the right sign,
+and check that it contains every value a variable can take. The constraint bounds each variable, for
+example $0<x_i<nm$.
+\Why $\sum T(x_i)$ is fixed by the constraint, and the double root at $m$ is forced by tangency, so only the
+sign of $R$ matters. Convexity is not needed, only the sign of $R$ on the reachable set.
+\Breaks $R$ changes sign inside the reachable set (Pattern~\ref{pat:c2calculus-split}); $f$ has an inflection
+at $m$, so that $f-T$ has a triple root (drill); the constraint is not linear
+(Pattern~\ref{pat:c2calculus-log}).
+\end{pattern}
+
+\begin{testbed}{Four variables, a non-concave summand}{c2calculus-01}
+Let $a,b,c,d\ge0$ with $a+b+c+d=4$. Prove $\displaystyle\frac a{a^2+3}+\frac b{b^2+3}+\frac c{c^2+3}+\frac d{d^2+3}\le1$.
+\tcblower
+\emph{Signal spotted.} A sum of one function of each variable under a linear constraint, with equality
+at $a=b=c=d=1$. Since $f(x)=\frac x{x^2+3}$ has $f''(x)=\frac{2x(x^2-9)}{(x^2+3)^3}$, $f$ is convex on $(3,4]$, a
+range the variables can reach. So Jensen's inequality is not available.
+
+\emph{Equality case.} $x=1$: $f(1)=\frac14$ and $f'(1)=\frac{3-1}{16}=\frac18$, so $T(x)=\frac{x+1}8$.
+
+\emph{The move.} Factor the gap:
+\[ T(x)-f(x)=\frac{x+1}8-\frac x{x^2+3}=\frac{x^3+x^2-5x+3}{8(x^2+3)}=\frac{(x-1)^2(x+3)}{8(x^2+3)}\ \ge0\qquad(x\ge-3). \]
+Summing, $\sum f(a)\le\sum\frac{a+1}8=\frac{4+4}8=1$.
+
+\emph{Check.} The bound holds for every $x\ge-3$, which contains $[0,4]$. Equality holds iff
+$a=b=c=d=1$.
+
+\emph{Variations.} For $n$ variables with sum $n$ the same line gives $\sum f\le\frac n4$, since $R(x)=x+3$ does not
+depend on $n$. For three variables with sum $3$ the range is $[0,3]$, where $f$ is concave, so Jensen
+also works. The tangent line is the method that does not care which case occurs.
+\end{testbed}
+
+\arch{c2calculus-02}\level{$\star$} Let $x,y,z>0$ with $x+y+z=1$. Prove
+$\displaystyle\frac{3x^2-x}{1+x^2}+\frac{3y^2-y}{1+y^2}+\frac{3z^2-z}{1+z^2}\ge0$.
+
+\arch{c2calculus-03}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\cyc\frac{a^3}{a^3+(b+c)^3}\ge\frac13$.
+
+\begin{pattern}{When the tangent fails on part of the domain}{c2calculus-split}
+\Signal The factor $R$ of $f-T$ changes sign inside the reachable interval, near one of its ends.
+\Move Split cases. On the good part use the tangent line. On the bad part one variable is extreme, so
+the inequality is far from tight there: bound $f$ of that variable directly (by monotonicity), and the
+other terms crudely (by $f\ge0$, or by the global maximum of $f$).
+\Why The constraint lets at most one variable (or a few) lie in the bad region, and far from the
+equality point crude bounds have room to spare.
+\Breaks If the bad region contains points where the inequality is nearly tight, crude bounds fail. Then
+use the SOS--Schur reading (Section~\ref{sec:c2-sos-schur}) or a two-equal reduction, or check whether the
+inequality is false (Example~\ref{ex:c2-tlt-fail}).
+\end{pattern}
+
+\begin{testbed}{Squares against squares}{c2calculus-04}
+For $a,b,c>0$ prove $\displaystyle\frac{a^2}{a^2+(b+c)^2}+\frac{b^2}{b^2+(c+a)^2}+\frac{c^2}{c^2+(a+b)^2}\ge\frac35$.
+\tcblower
+\emph{Signal spotted.} The expression is homogeneous of degree $0$, so we normalise $a+b+c=3$. Each term is then
+$f(a)=\frac{a^2}{2a^2-6a+9}$, and every variable lies in $(0,3)$.
+
+\emph{Equality case.} $a=b=c=1$, where $f(1)=\frac15$ and $f'(1)=\frac{12}{25}$, so $T(x)=\frac{12x-7}{25}$.
+
+\emph{The move.} The gap is
+\[ f(x)-T(x)=\frac{(x-1)^2(63-24x)}{25(2x^2-6x+9)}, \]
+which is $\ge0$ only for $x\le\frac{21}8$; the interval $(\frac{21}8,3)$ is reachable. \emph{Case 1:} all variables
+are at most $\frac{21}8$. Then $\sum f\ge\sum T=\frac{36-21}{25}=\frac35$. \emph{Case 2:} say $a>\frac{21}8$; only one
+variable can be this large. Since $f'(x)=\frac{6x(3-x)}{(2x^2-6x+9)^2}>0$ on $(0,3)$,
+\[ f(a)>f\big(\tfrac{21}8\big)=\frac{441}{450}=\frac{49}{50}>\frac35, \]
+and $f(b),f(c)>0$, so the sum exceeds $\frac35$.
+
+\emph{Check.} Equality occurs only in Case 1, where it needs every variable equal to $1$. So equality holds
+iff $a=b=c$.
+
+\emph{Variations.} With cubes instead of squares the tangent works on all of $(0,3)$ (\aref{c2calculus-03}). With
+four variables the bad region starts at $\frac{14}3$, beyond the reach $4$ (\aref{c2calculus-05}). Japan 1997
+(\exref{e2-09}) has the same denominators with $(b+c-a)^2$ on top.
+\end{testbed}
+
+\arch{c2calculus-05}\level{$\star$} For $a,b,c,d>0$ prove $\displaystyle\cyc\frac{a^2}{a^2+(b+c+d)^2}\ge\frac25$. Is a case split needed?
+
+\arch{c2calculus-06}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove
+$\displaystyle\frac{a+2}{a^2+2}+\frac{b+2}{b^2+2}+\frac{c+2}{c^2+2}\le3$.
+
+\begin{pattern}{The logarithmic tangent}{c2calculus-log}
+\Signal A product constraint $\prod x_i=1$ (or a product of $g(x_i)$ fixed), equality where every factor is
+equal, and $\sum f(x_i)$ to be bounded.
+\Move Use $L(x)=f(m)+mf'(m)\ln\frac xm$ at the common value $m$ (so $L=f(1)+f'(1)\ln x$ when $m=1$), and prove
+$f\ge L$ (or $\le$) by one derivative. The derivative of $f-L$ has the factor $x-m$.
+\Why $\sum\ln x_i$ is fixed, so $\sum L(x_i)$ is constant. With $x=e^t$ this is the ordinary tangent line in
+$t$.
+\Breaks If $f$ is bounded at an end where $L$ is unbounded in the wrong direction ($k=f'(1)<0$ near $0$
+for a lower bound, $k>0$ at $\infty$ for an upper bound), then $f\ge L$ (or $f\le L$) must fail. Clear denominators
+and use $r=1$ in the $p,q,r$ notation instead.
+\end{pattern}
+
+\begin{testbed}{Squares against square roots}{c2calculus-07}
+Let $x_1,\dots,x_n>0$ with $x_1x_2\cdots x_n=1$. Prove $\displaystyle\sum_{i=1}^nx_i^2\ge\sum_{i=1}^n\sqrt{x_i}$.
+\tcblower
+\emph{Signal spotted.} A product constraint and a sum of $f(x)=x^2-\sqrt x$. The sum $\sum x_i$ is not fixed,
+so a linear tangent is useless; $\sum\ln x_i=0$ is fixed.
+
+\emph{Equality case.} $x_i=1$: $f(1)=0$ and $f'(1)=2-\frac12=\frac32$, so $L(x)=\frac32\ln x$.
+
+\emph{The move.} Let $g(x)=x^2-\sqrt x-\frac32\ln x$. With $u=\sqrt x$,
+\[ g'(x)=2x-\frac1{2\sqrt x}-\frac3{2x}=\frac{4u^4-u-3}{2x}=\frac{(u-1)(4u^3+4u^2+4u+3)}{2x}, \]
+which is negative on $(0,1)$ and positive on $(1,\infty)$. So $g\ge g(1)=0$, and summing,
+$\sum(x_i^2-\sqrt{x_i})\ge\frac32\sum\ln x_i=0$.
+
+\emph{Check.} $L\to-\infty$ as $x\to0^+$ because $k>0$, which only helps; at $\infty$, $x^2$ beats $\ln x$. Equality
+holds iff every $x_i=1$.
+
+\emph{Variations.} The same proof gives $\sum x_i^p\ge\sum x_i^q$ for $p>q\ge0$ under $\prod x_i=1$. Under $\sum x_i=n$
+instead, $x^2-\sqrt x$ is convex and Jensen suffices; the logarithmic tangent is the tool for products.
+\end{testbed}
+
+\arch{c2calculus-08}\level{$\star\star$} Let $a,b,c>0$ with $(1+a)(1+b)(1+c)=8$. Prove $a^2+b^2+c^2\ge3$.
+
+\arch{c2calculus-09}\level{$\star\star\star$} Let $a,b,c>0$ with $abc=1$. Prove $\displaystyle\frac1{a^2+a+1}+\frac1{b^2+b+1}+\frac1{c^2+c+1}\ge1$,
+the inequality for which the warning after Example~\ref{ex:c2-logtan} shows that the logarithmic tangent fails.
+
+\begin{pattern}{Convex in each variable: go to the corners}{c2calculus-corner}
+\Signal Each variable lies in an interval $[m,M]$, there is no constraint linking them, a \emph{maximum} is
+asked, and with the other variables fixed the expression is convex (often linear, or a sum of $x$, $\frac1x$, $x^2$
+with non-negative coefficients).
+\Move Fix all variables but one. By convexity the maximum over that variable is at an endpoint. Repeat for
+each variable, and finish by checking the $2^n$ vertices, or by counting.
+\Why A convex function on an interval lies below its chord, so moving one variable to the better endpoint never
+decreases the value. After $n$ moves the point is a vertex.
+\Breaks For a minimum, convexity says nothing: a minimum may be interior. The convexity in one variable must hold for
+\emph{every} value of the others in the box. With a sum constraint the variables cannot be moved independently;
+use majorisation (Section~\ref{sec:c2-box}).
+\end{pattern}
+
+\begin{testbed}{A cyclic multilinear sum}{c2calculus-10}
+Let $n\ge3$ and $x_1,\dots,x_n\in[0,1]$, with $x_{n+1}=x_1$. Prove $\displaystyle\sum_{i=1}^nx_i-\sum_{i=1}^nx_ix_{i+1}\le\left\lfloor\frac n2\right\rfloor$,
+and show that the bound is attained.
+\tcblower
+\emph{Signal spotted.} Every variable lies in $[0,1]$ and no variable is multiplied by itself (since $n\ge3$),
+so the expression $F$ is \emph{linear} in each variable: a maximum lies at a vertex.
+
+\emph{Equality case.} Alternating vectors such as $(1,0,1,0,\dots)$ suggest the value $\lfloor\frac n2\rfloor$.
+
+\emph{The move.} $F$ is linear in $x_i$ with the others fixed, so replacing $x_i$ by $0$ or $1$, whichever gives
+the larger value, does not decrease $F$. After $n$ such moves $x\in\{0,1\}^n$. There, $F$ is the number of ones
+minus the number of cyclically adjacent pairs of ones. If all $x_i=1$, $F=0$. Otherwise the ones form $k$ cyclic
+blocks, and a block of length $\ell$ contributes $\ell-(\ell-1)=1$. So $F=k$, and since consecutive blocks are
+separated by at least one zero, $2k\le n$.
+
+\emph{Check.} $(1,0,1,0,\dots)$ with $\lfloor\frac n2\rfloor$ ones attains the bound. For odd $n$ there are also
+non-vertex maximisers: $(1,0,1,0,\dots,1,0,t)$ gives $\frac{n-1}2$ for every $t\in[0,1]$, because $F$ is linear and not
+strictly convex in $x_n$.
+
+\emph{Variations.} For $n=3$ this is $x+y+z-xy-yz-zx\le1$ on $[0,1]^3$. For $n=2$ the cyclic sum counts $x_1x_2$
+twice and $F=x_1+x_2-2x_1x_2\le1$, again linear in each variable.
+\end{testbed}
+
+\arch{c2calculus-11}\level{$\star$} Let $a,b,c\in[1,2]$. Prove $(a+b+c)\left(\frac1a+\frac1b+\frac1c\right)\le10$, and find all cases
+of equality. (This is a three-variable relative of \pref{p18}.)
+
+\arch{c2calculus-12}\level{$\star\star$} Let $a,b,c\in[0,1]$. Prove $a^2+b^2+c^2\le a^2b+b^2c+c^2a+1$, and find all cases of
+equality.
+
+\begin{pattern}{Differentiate the difference}{c2calculus-monotone}
+\Signal An inequality between elementary functions of one variable (logarithms, exponentials, trigonometric
+functions) on a half-line or an interval, with equality at its end point.
+\Move Put $h=\text{LHS}-\text{RHS}$ with $h(x_0)=0$, and show $h'\ge0$. Write $h'$ as one fraction or a square. If
+its sign is not clear, substitute ($c=\cos x$, $u=\sqrt x$) to make it rational, or differentiate again using
+$h'(x_0)=0$.
+\Why $h$ starts at $0$ and never decreases.
+\Breaks If $h'$ changes sign, find the minimum of $h$ instead. If equality is not at the end point, compare at
+the minimum. Before differentiating, take logarithms of powers such as $(1+\frac1x)^{x+\frac12}$.
+\end{pattern}
+
+\begin{testbed}{A rational lower bound for the logarithm}{c2calculus-13}
+Prove that $\ln(1+x)\ge\dfrac{2x}{2+x}$ for every $x\ge0$, with equality only at $x=0$.
+\tcblower
+\emph{Signal spotted.} One variable, a logarithm against a rational function, equality at the end point
+$x=0$.
+
+\emph{Equality case.} At $x=0$ both sides vanish. Their derivatives also agree there ($1=1$), which is why
+the gap will be of order $x^3$.
+
+\emph{The move.} Let $h(x)=\ln(1+x)-\frac{2x}{2+x}$. Then
+\[ h'(x)=\frac1{1+x}-\frac4{(2+x)^2}=\frac{(2+x)^2-4(1+x)}{(1+x)(2+x)^2}=\frac{x^2}{(1+x)(2+x)^2}\ \ge0. \]
+So $h(x)\ge h(0)=0$ for $x\ge0$.
+
+\emph{Check.} $h'>0$ for $x>0$, so the inequality is strict there. On $(-1,0)$ we also have $h'>0$, so $h<0$
+and the inequality reverses: the domain $x\ge0$ is needed.
+
+\emph{Variations.} The same computation gives the companion upper bound $\ln(1+x)\le\frac{x(2+x)}{2(1+x)}$ for $x\ge0$:
+its difference has derivative $\frac{x^2}{2(1+x)^2}$. Both are sharper than $\frac x{1+x}\le\ln(1+x)\le x$.
+\end{testbed}
+
+\arch{c2calculus-14}\level{$\star$} Prove that $\left(1+\frac1x\right)^{x+\frac12}>e$ for every $x>0$.
+
+\arch{c2calculus-15}\level{$\star\star$} Prove that $2\sin x+\tan x>3x$ for $0<x<\frac\pi2$. (Compare \pref{p14}.)
+
+\subsubsection*{Pattern drill}
+
+\arch{c2calculus-16}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=3$. Decide whether
+$\displaystyle\frac1{a^2-a+1}+\frac1{b^2-b+1}+\frac1{c^2-c+1}$ is always $\le3$, or always $\ge3$.
+
+\arch{c2calculus-17}\level{$\star\star$} Let $a,b\ge0$ with $a+b=1$. Find the minimum of $a^3+2b^3$ and where it is attained.
+
+\arch{c2calculus-18}\level{$\star\star$} Let $a,b,c>0$ with $abc=1$. Prove $\displaystyle\frac1{a+2}+\frac1{b+2}+\frac1{c+2}\le1$.
+
+\arch{c2calculus-19}\level{$\star\star\star$} Let $x_1,\dots,x_n\in[-1,1]$ with $x_1^3+x_2^3+\cdots+x_n^3=0$. Prove
+$x_1+x_2+\cdots+x_n\le\frac n3$, and determine for which $n$ equality is possible.
+
+\arch{c2calculus-20}\level{$\star$} Prove that $\tan x>x+\dfrac{x^3}3$ for $0<x<\frac\pi2$.

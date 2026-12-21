@@ -1,1 +1,200 @@
-% Archetypes for section c1-amgm: to be written
+% Archetypes for section c1-amgm: split, pad, undetermined coefficients, the minus trick, grouping.
+\subsection{Archetypes and meta-strategies}\label{sec:c1amgm-arch}
+AM--GM turns a sum into a product, and it is sharp only when its terms are equal. Every pattern of this section is a way
+of arranging the terms so that the product is \emph{known} and the terms are \emph{equal at the right point}. We split a
+term into pieces so that the exponents cancel (Pattern~\ref{pat:c1amgm-split}); pad a fraction with extra terms that cancel
+its denominator (Pattern~\ref{pat:c1amgm-pad}); leave coefficients undetermined and let the constraint fix them
+(Pattern~\ref{pat:c1amgm-coef}); apply AM--GM to a denominator only after subtracting, so that the direction comes out
+right (Pattern~\ref{pat:c1amgm-minus}); and apply it to blocks whose product is the constraint
+(Pattern~\ref{pat:c1amgm-group}). The general advice to locate the equality case first belongs to the Chapter~2
+introduction; here it is used, not repeated.
+
+\begin{pattern}{Split so the exponents cancel}{c1amgm-split}
+\Signal A sum of positive and negative powers of the variables (such as $x$, $y$ and $\frac1{xy^2}$) to be minimised,
+with no constraint.
+\Move Split the terms into pieces so that in the product of all the pieces every variable has total exponent $0$; size
+the pieces so that they are all equal at the equality point.
+\Why AM--GM on the pieces gives a lower bound equal to $(\text{number of pieces})\times(\text{product})^{1/\text{number}}$,
+which is a constant once the exponents cancel, and it is attained exactly when the pieces are equal.
+\Breaks If the equality point lies outside the domain (for instance $x\ge2$ for $x+\frac1x$), split unevenly and keep a
+leftover term (\aref{c1amgm-17}). If the exponents cannot be balanced with integer counts, use weighted AM--GM with real
+weights (\aref{c1amgm-03}).
+\end{pattern}
+
+\begin{testbed}{Exponent bookkeeping}{c1amgm-01}
+\level{$\star\star$} Find the minimum of $x+y+\dfrac{1}{xy^2}$ over $x,y>0$.
+\tcblower
+\emph{Signal spotted.} Two positive powers and one term with total exponent $-3$; no constraint, so the product of the
+pieces must be free of $x$ and $y$.
+\par\emph{Equality case.} The exponent of $y$ in the denominator is $2$, so $y$ must be split into two pieces $\frac y2,\frac
+y2$, and $x$ stays whole: the product $x\cdot\frac y2\cdot\frac y2\cdot\frac1{xy^2}=\frac14$ is constant. The pieces
+must be equal at the optimum: $x=\frac y2=\frac1{xy^2}$.
+\par\emph{The move.}
+\[
+x+\frac y2+\frac y2+\frac1{xy^2}\ \ge\ 4\sqrt[4]{x\cdot\frac y2\cdot\frac y2\cdot\frac1{xy^2}}=4\cdot\Big(\frac14\Big)^{1/4}=2\sqrt2 .
+\]
+\par\emph{Check.} $y=2x$ and $x=\frac1{4x^3}$ give $x=\frac1{\sqrt2}$, $y=\sqrt2$, where the value is
+$\frac1{\sqrt2}+\sqrt2+\frac1{\sqrt2}=2\sqrt2$. The minimum is $2\sqrt2$.
+\par\emph{Variations.} With $\frac1{xy^3}$ split $y$ into three pieces: $x+y+\frac1{xy^3}$ has five pieces after splitting, with
+product $\frac1{27}$. With $n$ variables and $\frac1{x_1x_2^2\cdots x_n^n}$ the variable $x_k$ is split into $k$ pieces.
+The pattern survives every such change; it fails only when a variable occurs with the same sign of exponent everywhere,
+in which case there is no minimum.
+\end{testbed}
+
+\arch{c1amgm-02}\level{$\star$} Find the minimum of $\dfrac{x^2}{x-1}$ over $x>1$.
+
+\arch{c1amgm-03}\level{$\star\star$} Let $p,q,C>0$. Find the minimum of $x^p+\dfrac{C}{x^q}$ over $x>0$, and check the answer
+against Example~\ref{ex:amgm-split}.
+
+\begin{pattern}{Pad a fraction until the denominator cancels}{c1amgm-pad}
+\Signal A cyclic sum of fractions whose numerators have higher degree than the target, such as $\frac{a^5}{b^2}$ or
+$\frac{a^3}{bc}$, to be bounded below by a polynomial sum of the same degree.
+\Move To each fraction add terms of the target type, in multiplicities that make the AM--GM product a single target
+monomial (solve a small linear system for the exponents). Sum cyclically; the padding moves to the right side.
+\Why The padding terms cancel the denominator inside the geometric mean. Because they are themselves target terms, they
+are absorbed after summing, and at $a=b=c$ every piece is equal, so nothing is lost.
+\Breaks If the padding needs more target terms than the right side provides, or if the equality case is not
+$a=b=c$; then the pieces must be scaled to agree at the true equality point, as in \aref{c1amgm-06}.
+\end{pattern}
+
+\begin{testbed}{Solving for the multiplicities}{c1amgm-04}
+\level{$\star\star$} For $a,b,c>0$ prove that $\dfrac{a^5}{b^2}+\dfrac{b^5}{c^2}+\dfrac{c^5}{a^2}\ge a^3+b^3+c^3$.
+\tcblower
+\emph{Signal spotted.} Fractions of degree $3$ with a denominator to kill; the target $a^3+b^3+c^3$ supplies padding terms
+$b^3$.
+\par\emph{Equality case.} $a=b=c$, where $\frac{a^5}{b^2}=b^3=a^3$, so every piece is equal and the padding is lossless.
+\par\emph{The move.} Look for $m$ copies of $\frac{a^5}{b^2}$ and $n$ copies of $b^3$ with product a power of $a$ only:
+the exponent of $b$ is $-2m+3n=0$, so $m=3$, $n=2$, and the product is $a^{15}b^0$. AM--GM on five pieces:
+\[
+3\cdot\frac{a^5}{b^2}+2b^3\ \ge\ 5\sqrt[5]{\frac{a^{15}}{b^6}\cdot b^6}=5a^3 .
+\]
+Adding the three cyclic versions, $3\sum\frac{a^5}{b^2}+2\sum a^3\ge5\sum a^3$, which is the claim.
+\par\emph{Check.} Equality needs $\frac{a^5}{b^2}=b^3$, i.e.\ $a=b$, and cyclically, so $a=b=c$.
+\par\emph{Variations.} For $\sum\frac{a^{k+m}}{b^m}\ge\sum a^k$ the same bookkeeping gives $k$ copies of the fraction and $m$ of
+$b^k$. Against the weaker target $ab^2+bc^2+ca^2$ the padding would be $\frac{a^5}{b^2}+4b^3\ge5ab^2$, and the $4b^3$ has
+nothing on the right to cancel against; the cure is to chain through the stronger target, $\sum\frac{a^5}{b^2}\ge\sum a^3\ge
+\sum ab^2$. Padding must be paid for by terms that are actually present.
+\end{testbed}
+
+\arch{c1amgm-05}\level{$\star$} For $a,b,c>0$ prove that $\dfrac{a^3}{bc}+\dfrac{b^3}{ca}+\dfrac{c^3}{ab}\ge a+b+c$.
+
+\arch{c1amgm-06}\level{$\star\star\star$} Let $a,b,c>0$ with $abc=1$. Prove that
+\[\frac{a^3}{(1+b)(1+c)}+\frac{b^3}{(1+c)(1+a)}+\frac{c^3}{(1+a)(1+b)}\ \ge\ \frac34 .\]
+
+\begin{pattern}{Undetermined coefficients from the constraint}{c1amgm-coef}
+\Signal An asymmetric objective (unequal coefficients or exponents) with a symmetric or linear constraint, so the
+equality point is not visible.
+\Move Split the terms with unknown parameters, write the AM--GM pieces that produce the constraint's terms, and choose
+the parameters so that the produced coefficients are those of the constraint.
+\Why Each AM--GM is sharp only on its own equality set. Matching coefficients is exactly the condition that these sets
+meet at one admissible point, which is then the extremum.
+\Breaks If the parameter equation has no root in the admissible range (a weight would be negative), the extremum is on
+the boundary or AM--GM cannot be sharp; locate it first with the Lagrange heuristic of Section~\ref{sec:c2-lagrange}.
+\end{pattern}
+
+\begin{testbed}{Letting the constraint choose the split}{c1amgm-07}
+\level{$\star\star$} Let $a,b,c>0$ with $ab+bc+ca=1$. Find the minimum of $3a^2+3b^2+c^2$.
+\tcblower
+\emph{Signal spotted.} The coefficients $3,3,1$ are unequal, so the minimum is not at $a=b=c$; the constraint has the
+three products $ab$, $bc$, $ca$ with equal coefficients.
+\par\emph{Equality case.} By the symmetry $a\leftrightarrow b$ we expect $a=b$ and $c=\lambda a$ for some unknown $\lambda$.
+\par\emph{The move.} Write $3a^2=ta^2+(3-t)a^2$ (and the same for $b$) and $c^2=\frac{c^2}2+\frac{c^2}2$. Then
+\[
+(3-t)(a^2+b^2)\ge2(3-t)ab,\qquad ta^2+\tfrac{c^2}2\ge\sqrt{2t}\,ac,\qquad tb^2+\tfrac{c^2}2\ge\sqrt{2t}\,bc .
+\]
+To produce $ab+bc+ca$ we need $2(3-t)=\sqrt{2t}$, i.e.\ $2t^2-13t+18=0$, so $t=2$ (the root $t=\frac92$ makes $3-t<0$).
+Then all three coefficients equal $2$, and adding gives $3a^2+3b^2+c^2\ge2(ab+bc+ca)=2$. Equivalently,
+\[3a^2+3b^2+c^2-2(ab+bc+ca)=(a-b)^2+\tfrac12(2a-c)^2+\tfrac12(2b-c)^2 .\]
+\par\emph{Check.} Equality needs $a=b$ and $c=2a$; the constraint gives $5a^2=1$. At $a=b=\frac1{\sqrt5}$, $c=\frac2{\sqrt5}$ the
+value is $\frac35+\frac35+\frac45=2$. The minimum is $2$.
+\par\emph{Variations.} For $10a^2+10b^2+c^2$ the same equation becomes $2t^2-41t+200=0$, $t=8$, and the minimum is $4$ (at
+$a=b=\frac13$, $c=\frac43$). The parameter must stay in range: for $\alpha a^2+\alpha b^2+c^2$ the admissible root
+exists for every $\alpha>0$, but for an objective without $c^2$ there is nothing to split and the infimum is not attained.
+\end{testbed}
+
+\arch{c1amgm-08}\level{$\star$} Find the maximum of $x^3y^2$ over $x,y>0$ with $x+y=5$ (a variation of \exref{e1-38}).
+
+\arch{c1amgm-09}\level{$\star\star$} Find the maximum of $\sin\theta\cos^2\theta$ for $0<\theta<\frac\pi2$.
+
+\begin{pattern}{The minus trick: subtract before using AM--GM on a denominator}{c1amgm-minus}
+\Signal A \emph{lower} bound is wanted for fractions with denominators such as $1+b^2$ or $a^2+b^2$. AM--GM on the
+denominator, $1+b^2\ge2b$, bounds the fraction from \emph{above}: the wrong way.
+\Move Write the fraction as a polynomial minus a correction, $\dfrac{a}{1+b^2}=a-\dfrac{ab^2}{1+b^2}$, and apply AM--GM to the
+denominator of the correction, where an upper bound is now exactly what is needed.
+\Why Subtracting reverses the direction: a lower bound on the denominator gives an upper bound on the correction, hence a
+lower bound on the fraction. The bound is sharp if the AM--GM step is sharp at the equality point.
+\Breaks If the polynomial left over (such as $\sum ab\le3$) is false or lossy, or if the AM--GM step is not sharp at the
+equality point; then use the tangent line trick (Section~\ref{sec:calculus}) or SOS.
+\end{pattern}
+
+\begin{testbed}{Turning the denominator around}{c1amgm-10}
+\level{$\star\star$} For $a,b,c>0$ prove that $\dfrac{a^3}{a^2+b^2}+\dfrac{b^3}{b^2+c^2}+\dfrac{c^3}{c^2+a^2}\ge\dfrac{a+b+c}{2}$.
+\tcblower
+\emph{Signal spotted.} A lower bound for fractions with $a^2+b^2$ downstairs; $a^2+b^2\ge2ab$ gives
+$\frac{a^3}{a^2+b^2}\le\frac{a^2}{2b}$, which is useless.
+\par\emph{Equality case.} $a=b=c$, where $a^2+b^2=2ab$ is sharp, so the minus trick will lose nothing.
+\par\emph{The move.} Subtract first:
+\[
+\frac{a^3}{a^2+b^2}=a-\frac{ab^2}{a^2+b^2}\ \ge\ a-\frac{ab^2}{2ab}=a-\frac b2 .
+\]
+Adding the three cyclic versions, the sum is at least $(a+b+c)-\frac{a+b+c}2=\frac{a+b+c}2$.
+\par\emph{Check.} Equality needs $a=b$, $b=c$, $c=a$, that is $a=b=c$; there each term is $\frac a2$.
+\par\emph{Variations.} Under a constraint the leftover need not cancel: $\sum\frac{a}{1+b^2}\ge\frac32$ for $a+b+c=3$
+(\pref{p35}) leaves $\sum ab\le3$. If the denominator is $a^2+2b^2$ the step $a^2+2b^2\ge2\sqrt2\,ab$ is sharp at $a=\sqrt2b$,
+not at $a=b$, and the pattern loses the equality case.
+\end{testbed}
+
+\arch{c1amgm-11}\level{$\star$} Reprove Example~\ref{ex:tlt1} without calculus: for $a,b,c>0$ with $a+b+c=3$,
+$\dfrac1{1+a^2}+\dfrac1{1+b^2}+\dfrac1{1+c^2}\ge\dfrac32$.
+
+\arch{c1amgm-12}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove that
+$\dfrac{a+1}{b^2+1}+\dfrac{b+1}{c^2+1}+\dfrac{c+1}{a^2+1}\ge3$ (a variation of \pref{p35}).
+
+\arch{c1amgm-13}\level{$\star\star\star$} Let $a,b,c,d>0$ with $a+b+c+d=4$. Prove that
+\[\frac{a}{1+b^2c}+\frac{b}{1+c^2d}+\frac{c}{1+d^2a}+\frac{d}{1+a^2b}\ \ge\ 2 .\]
+
+\begin{pattern}{Group into blocks whose product is the constraint}{c1amgm-group}
+\Signal A product constraint ($abc=1$, $xyz(x+y+z)=1$, $\prod a_i=1$) or a product of factors to be bounded, where single
+variables do not combine into the constraint but certain blocks do.
+\Move Regroup the expression into blocks whose product is (a power of) the constrained quantity, and apply AM--GM to the
+blocks. For a product of factors, split each factor so that the product over all factors telescopes into the constraint.
+\Why AM--GM bounds a sum by the product of its terms; if the terms are blocks with a fixed product, the bound is a
+constant.
+\Breaks If the equality conditions of the blocks are incompatible with the constraint, the bound holds but is never
+attained (as in Example~\ref{ex:c1-imo2012}, where the inequality is strict).
+\end{pattern}
+
+\begin{testbed}{The right two blocks}{c1amgm-14}
+\level{$\star\star$} Let $x,y,z>0$ with $xyz(x+y+z)=1$. Find the minimum of $(x+y)(y+z)$.
+\tcblower
+\emph{Signal spotted.} The constraint is the product of the two quantities $y(x+y+z)$ and $xz$, and expanding the target
+produces exactly these: $(x+y)(y+z)=y(x+y+z)+xz$.
+\par\emph{Equality case.} The two blocks must be equal, and their product is $1$, so both equal $1$.
+\par\emph{The move.}
+\[(x+y)(y+z)=y(x+y+z)+xz\ \ge\ 2\sqrt{y(x+y+z)\cdot xz}=2 .\]
+\par\emph{Check.} We need $xz=1$ and $y(x+y+z)=1$. Taking $x=z=1$ gives $y^2+2y-1=0$, so $y=\sqrt2-1>0$, and then
+$(x+y)(y+z)=(\sqrt2)^2=2$. The minimum is $2$ (attained on a whole curve of points).
+\par\emph{Variations.} AM--GM on single variables, $(x+y)(y+z)\ge4y\sqrt{xz}$, leads nowhere, because $y\sqrt{xz}$ is not
+fixed by the constraint. With the constraint $xy+yz+zx=1$ the expansion regroups as $(x+y)(y+z)=y^2+1$: now the
+blocks show that the infimum is $1$, approached as $y\to0$ but never attained.
+\end{testbed}
+
+\arch{c1amgm-15}\level{$\star$} Let $a_1,\dots,a_n>0$ with $a_1a_2\cdots a_n=1$. Prove that
+$(2+a_1)(2+a_2)\cdots(2+a_n)\ge3^n$.
+
+\arch{c1amgm-16}\level{$\star\star$} Let $n\ge2$ and $x_1,\dots,x_n>0$ with $x_1+\dots+x_n=1$. Prove that
+$\displaystyle\prod_{i=1}^n\Big(\frac1{x_i}-1\Big)\ge(n-1)^n$ (the $n$-variable form of \exref{e1-04}).
+
+\subsubsection*{Pattern drill}
+\arch{c1amgm-17}\level{$\star$} Find the minimum of $x+\dfrac1x$ over $x\ge2$.
+
+\arch{c1amgm-18}\level{$\star\star$} Let $x,y\ge0$ with $x+y=2$. Prove that $x^3y^3(x^3+y^3)\le2$ (a cubic variation of
+\exref{e2-a09}).
+
+\arch{c1amgm-19}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=3$. Prove that
+$\dfrac{a^2}{a+b^2}+\dfrac{b^2}{b+c^2}+\dfrac{c^2}{c+a^2}\ge\dfrac32$.
+
+\arch{c1amgm-20}\level{$\star\star\star$} Let $n\ge2$ and $x_1,\dots,x_n>0$ with
+$\dfrac1{1+x_1}+\dots+\dfrac1{1+x_n}=1$. Prove that $x_1x_2\cdots x_n\ge(n-1)^n$.
+
+\arch{c1amgm-21}\level{$\star\star\star$} Let $a,b>0$ with $a+b=1$. Prove that $a^ab^b+a^bb^a\le1$, and find when equality holds.

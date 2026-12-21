@@ -1,1 +1,170 @@
-% Archetypes for section c1-rearr: to be written
+% Archetypes for section c1-rearr (the rearrangement inequality)
+\subsection{Archetypes and meta-strategies}\label{sec:c1rearr-arch}
+
+Rearrangement compares pairings of two \emph{fixed} multisets, and its proof is a single exchange. The patterns below
+are the four ways that exchange shows up in problems. Pattern~\ref{pat:c1rearr-cyclic} recognises a cyclic sum as a
+scrambled pairing; Pattern~\ref{pat:c1rearr-shifts} adds several shifts to rebuild a symmetric right side;
+Pattern~\ref{pat:c1rearr-assign} treats a choice of order as an assignment and settles it by exchange, even when the
+cost is not a product; Pattern~\ref{pat:c1rearr-integers} handles lists of distinct integers, where sorting is followed by
+the bound $b_k\ge k$. The first question is always the same: \emph{which two multisets are being paired?}
+
+\begin{pattern}{A cyclic sum is a scrambled pairing}{c1rearr-cyclic}
+\Signal A cyclic sum $\sum f(x_i)g(x_{i+1})$ (or any $\sum f(x_i)g(x_{\sigma(i)})$) to be compared with $\sum f(x_i)g(x_i)$,
+the ``diagonal'' pairing of the same two lists.
+\Move Name the two lists $\big(f(x_i)\big)$ and $\big(g(x_i)\big)$. If $f,g$ are monotone in the same sense the diagonal is the
+maximum; if in opposite senses, the minimum. For the equality case use the shift lemma below.
+\Why Both sums pair the same two multisets, and rearrangement ranks all pairings.
+\Breaks when the two sides are not pairings of the same multisets (then no comparison follows, see \aref{c1rearr-15}),
+or when the variables may be negative and $f$ or $g$ is not monotone on the whole range.
+\end{pattern}
+
+\begin{testbed}{Cubes over neighbours}{c1rearr-01}
+\level{$\star\star$} For $a,b,c>0$ prove $\dfrac{a^3}b+\dfrac{b^3}c+\dfrac{c^3}a\ge a^2+b^2+c^2$, with equality iff $a=b=c$.
+\tcblower
+\textbf{Signal spotted.} Each term is $a^3\cdot\frac1b$: a cube times the reciprocal of the neighbour. The lists are $(a^3,b^3,c^3)$ and
+$\big(\frac1a,\frac1b,\frac1c\big)$, and the right side $\sum a^3\cdot\frac1a$ is their diagonal pairing.\\
+\textbf{Equality case.} $a=b=c$; we must also show nothing else gives equality.\\
+\textbf{The move.} The lists are oppositely ordered, so the diagonal is the \emph{minimum} over all pairings, and the cyclic
+pairing is one of them: $\sum\frac{a^3}{b}\ge\sum\frac{a^3}{a}=\sum a^2$.\\
+\textbf{Check (the shift lemma).} Let $f$ be strictly increasing and $g$ strictly decreasing (or both strictly increasing) and suppose
+the cyclic pairing $\sum f(x_i)g(x_{i+1})$ attains the extreme value. By the equality statement after Theorem~\ref{thm:rearr}
+it is then ordered like the diagonal, so $x_i>x_j$ implies $x_{i+1}\ge x_{j+1}$. Let $M=\max x_i$ and $I=\{i:x_i=M\}$. If
+$I$ were not everything, there would be $j\notin I$ with $j+1\in I$; then every $i\in I$ has $x_i>x_j$, so $x_{i+1}\ge x_{j+1}=M$
+and $i+1\in I$. Thus $I$ is closed under $i\mapsto i+1$, so $I$ is everything after all. Hence equality iff all $x_i$ are equal.\\
+\textbf{Variations.} Any exponents $p\ge q\ge0$: $\sum\frac{a^p}{b^q}\ge\sum a^{p-q}$, the lists being $(a^p)$ and $(a^{-q})$. Any
+number of variables and any permutation of the denominators: the proof does not change. With $b+c$ in place of $b$ the
+denominators no longer form the list $(\frac1a)$, and Pattern~\ref{pat:c1rearr-shifts} takes over.
+\end{testbed}
+
+\arch{c1rearr-02}\level{$\star$} For $n\ge2$ and $x_1,\dots,x_n>0$ (indices mod $n$) prove
+$\displaystyle\sum_{i=1}^n\frac{x_i^2}{x_{i+1}}\ge\sum_{i=1}^nx_i$, the $n$-variable form of \exref{e1-12}.
+
+\arch{c1rearr-03}\level{$\star\star$} For $a,b,c>0$ prove $a^3b+b^3c+c^3a\ge abc(a+b+c)$.
+
+\arch{c1rearr-04}\level{$\star\star$} For $x,y,z>0$ prove
+$\displaystyle\frac{(x+y)^2}{y+z}+\frac{(y+z)^2}{z+x}+\frac{(z+x)^2}{x+y}\ge2(x+y+z)$.
+
+\begin{pattern}{Average the shifts}{c1rearr-shifts}
+\Signal A sum of fractions $\sum\frac{u(a)}{v(b,c)}$ whose target, after clearing, is symmetric, while each single
+comparison with the diagonal falls short. Typical: Nesbitt (Example~\ref{ex:c1-rearr-nesbitt}).
+\Move Compare the diagonal pairing with \emph{each} non-trivial cyclic shift and add the resulting inequalities. The sum of
+the shifts is a symmetric expression that a mean inequality can finish.
+\Why Each shift is dominated by the sorted pairing; adding $k$ of them turns $k$ unequal comparisons into one that
+contains a complete symmetric sum.
+\Breaks when the shifts do not reassemble into something simpler (then try Chebyshev, which is the average of
+\emph{all} $n$ shifts, or Cauchy--Schwarz).
+\end{pattern}
+
+\begin{testbed}{Cubes over sums of squares}{c1rearr-05}
+\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^3}{b^2+c^2}+\frac{b^3}{c^2+a^2}+\frac{c^3}{a^2+b^2}\ge\frac{a+b+c}2$.
+\tcblower
+\textbf{Signal spotted.} Lists $(a^3,b^3,c^3)$ and $\big(\frac1{b^2+c^2},\frac1{c^2+a^2},\frac1{a^2+b^2}\big)$; a larger $a$ means a
+smaller $b^2+c^2$ (as $b^2+c^2=Q-a^2$ with $Q=\sum a^2$), so the lists are similarly ordered and the given sum is the maximum.\\
+\textbf{Equality case.} $a=b=c$, where each term is $\frac a2$.\\
+\textbf{The move.} The two cyclic shifts are not larger:
+\[\cyc\frac{a^3}{b^2+c^2}\ge\cyc\frac{b^3}{b^2+c^2},\qquad \cyc\frac{a^3}{b^2+c^2}\ge\cyc\frac{c^3}{b^2+c^2}.\]
+Adding, and then using $2(b^3+c^3)-(b+c)(b^2+c^2)=(b+c)(b-c)^2\ge0$ in each term,
+\[2\cyc\frac{a^3}{b^2+c^2}\ \ge\ \cyc\frac{b^3+c^3}{b^2+c^2}\ \ge\ \cyc\frac{b+c}2=a+b+c.\]
+\textbf{Check.} The last step is an equality iff $a=b=c$, where the claim is an equality.\\
+\textbf{Variations.} The same two shifts prove $\sum\frac{a^{k+1}}{b^k+c^k}\ge\frac{a+b+c}2$ for every $k\ge1$ (the last step is
+$2(b^{k+1}+c^{k+1})\ge(b+c)(b^k+c^k)$, Chebyshev for two numbers). For $n$ variables, adding all $n-1$ shifts of
+$\sum\frac{x_i}{S-x_i}$ gives the $n$-variable Nesbitt inequality of \exref{e1-68} again.
+\end{testbed}
+
+\arch{c1rearr-06}\level{$\star$} For $a,b,c>0$ prove $2(a^3+b^3+c^3)\ge\sym a^2b$.
+
+\arch{c1rearr-07}\level{$\star$} For real $x_1,\dots,x_n$ (any signs; indices mod $n$) prove
+$x_1x_2+x_2x_3+\cdots+x_nx_1\le x_1^2+\cdots+x_n^2$.
+
+\begin{pattern}{Optimal assignment: sort, and prove it by exchange}{c1rearr-assign}
+\Signal A choice of order or of pairing (who goes first, which item goes with which) is to be optimised, and the cost
+is a sum over the pairs.
+\Move Write the cost as $\sum c\big(a_i,b_{\sigma(i)}\big)$. Check the two-element exchange: for $a<a'$ and $b<b'$, is
+$c(a,b)+c(a',b')$ smaller or larger than $c(a,b')+c(a',b)$? Then sort accordingly.
+\Why Any permutation is reached from the sorted one by exchanges of out-of-order pairs; if every such exchange
+helps, the sorted (or reversed) pairing is optimal. For $c(a,b)=ab$ this is Theorem~\ref{thm:rearr} itself.
+\Breaks when the cost is not a sum of pairwise terms (a maximum, or a cost depending on neighbours); then the exchange
+can change other terms too.
+\end{pattern}
+
+\begin{testbed}{The shortest job first}{c1rearr-08}
+\level{$\star\star$} Customers with service times $t_1<t_2<\cdots<t_n$ queue at a single counter. A customer's waiting cost is the time at
+which their service ends. Prove that serving them in the order $t_1,t_2,\dots,t_n$ minimises the total cost, and that no
+other order does.
+\tcblower
+\textbf{Signal spotted.} An order is to be chosen, and the cost is additive.\\
+\textbf{Equality case.} We expect one optimum, the sorted order; uniqueness will come from the strictness of the exchange.\\
+\textbf{The move.} If the customers are served in the order $\sigma(1),\dots,\sigma(n)$, the $k$-th one finishes at
+$t_{\sigma(1)}+\cdots+t_{\sigma(k)}$, so the total cost is
+\[\sum_{k=1}^n\big(t_{\sigma(1)}+\cdots+t_{\sigma(k)}\big)=\sum_{k=1}^n(n-k+1)\,t_{\sigma(k)}:\]
+the decreasing weights $n,n-1,\dots,1$ are paired with the times. By rearrangement the minimum pairs the largest weight with the
+smallest time, that is $\sigma(k)=k$.\\
+\textbf{Check.} The weights are distinct and so are the times, so the opposite-order pairing is the only minimiser.\\
+\textbf{Variations.} With weights $w_i$ (a customer's cost is $w_i$ times their finishing time) the exchange of two
+neighbours shows the optimal order sorts by $\frac{t_i}{w_i}$ (Smith's rule). If the cost is the \emph{largest} waiting time,
+the order does not matter at all: the pattern needs a sum.
+\end{testbed}
+
+\arch{c1rearr-09}\level{$\star$} Two teams of $n$ players have ratings $x_1\le\cdots\le x_n$ and $y_1\le\cdots\le y_n$ (real
+numbers). The players are paired, one from each team, by a permutation $\sigma$, and the pair sums are
+$s_i=x_i+y_{\sigma(i)}$. Prove that the spread $\sum_i(s_i-\bar s)^2$, where $\bar s$ is the mean of the $s_i$, is smallest for the
+opposite pairing $\sigma(i)=n+1-i$. (The case of a squared difference is Problem~\pref{p25}.)
+
+\arch{c1rearr-10}\level{$\star\star\star$} Let $\varphi:\R\to\R$ be convex, let $x_1\le\cdots\le x_n$ and $y_1\le\cdots\le y_n$
+be real, and let $\sigma$ be a permutation. Prove $\sum\varphi(x_i-y_i)\le\sum\varphi\big(x_i-y_{\sigma(i)}\big)$. (For
+$\varphi(t)=|t|$: to match $n$ points to $n$ points on a line with least total distance, match them in order.)
+
+\arch{c1rearr-11}\level{$\star\star\star$} Let $0<a_1\le\cdots\le a_n$ and $0<b_1\le\cdots\le b_n$, and let $\sigma$ be a permutation. Prove
+\[\prod_{i=1}^n(a_i+b_i)\ \le\ \prod_{i=1}^n\big(a_i+b_{\sigma(i)}\big)\ \le\ \prod_{i=1}^n(a_i+b_{n+1-i}).\]
+
+\begin{pattern}{Distinct integers: sort, then $b_k\ge k$}{c1rearr-integers}
+\Signal The variables are distinct positive integers (or a permutation of $1,\dots,n$) and appear against fixed monotone
+weights, as in Example~\ref{ex:imo78}.
+\Move First apply rearrangement to replace the given order by the sorted one $b_1<\cdots<b_n$; then use
+$b_k\ge k$ (distinct positive integers) or $b_k\le k+1$ (the $k$-th smallest of $n-1$ values taken from $\{1,\dots,n\}$).
+\Why Rearrangement removes the unknown order; integrality and distinctness then pin each sorted value to a range.
+\Breaks when the weights are not monotone, or when the integers need not be distinct (then $b_k\ge k$ fails, as for
+$(1,1,\dots,1)$), or when only real lower bounds are known.
+\end{pattern}
+
+\begin{testbed}{Ratios of consecutive terms of a permutation}{c1rearr-12}
+\level{$\star\star\star$} Let $(a_1,\dots,a_n)$ be a permutation of $(1,\dots,n)$, $n\ge2$. Prove
+\[\frac{a_1}{a_2}+\frac{a_2}{a_3}+\cdots+\frac{a_{n-1}}{a_n}\ \ge\ \frac12+\frac23+\cdots+\frac{n-1}{n},\]
+with equality iff $a_k=k$ for all $k$.
+\tcblower
+\textbf{Signal spotted.} A permutation of $1,\dots,n$ against reciprocals. The sum pairs the list $(a_1,\dots,a_{n-1})$ with
+the list $\big(\frac1{a_2},\dots,\frac1{a_n}\big)$; these are \emph{different} multisets, but rearrangement only needs two fixed lists.\\
+\textbf{Equality case.} $a_k=k$; so the sorted bounds must be $b_k=k$ and $c_k=k+1$.\\
+\textbf{The move.} Let $b_1<\cdots<b_{n-1}$ be the numbers $a_1,\dots,a_{n-1}$ sorted, and $c_1<\cdots<c_{n-1}$ the numbers
+$a_2,\dots,a_n$ sorted. The pairing that puts the largest $b$ with the smallest $\frac1c$ is the minimum, so
+\[\sum_{k=1}^{n-1}\frac{a_k}{a_{k+1}}\ \ge\ \sum_{k=1}^{n-1}\frac{b_k}{c_k}\ \ge\ \sum_{k=1}^{n-1}\frac{k}{k+1},\]
+since $b_k\ge k$ (distinct positive integers) and $c_k\le k+1$: the $n-k$ numbers $c_k,\dots,c_{n-1}$ cannot all exceed $k+1$, as only $n-1-k$ elements of $\{1,\dots,n\}$ do.\\
+\textbf{Check.} Equality in the last step forces $b_k=k$ and $c_k=k+1$ for all $k$, so $\{a_1,\dots,a_{n-1}\}=\{1,\dots,n-1\}$,
+whence $a_n=n$; then $\{a_2,\dots,a_n\}=\{2,\dots,n\}$ forces $a_1=1$. Equality in the first step needs the pairing of $a_k$ with
+$a_{k+1}$ to be the sorted one (all values distinct): the $k$-th smallest of $a_1,\dots,a_{n-1}$ is followed by the $k$-th
+smallest of $a_2,\dots,a_n$. Since $a_1=1$ is the smallest of the first list, $a_2=2$ is the smallest of the second; and so
+on, $a_k=k$. Conversely $a_k=k$ gives equality.\\
+\textbf{Variations.} The cyclic version $\sum_{k=1}^n\frac{a_k}{a_{k+1}}$ (with $a_{n+1}=a_1$) pairs two copies of the same
+multiset, and Pattern~\ref{pat:c1rearr-cyclic} with AM--GM gives the bound $n$, which is attained only if all ratios are $1$:
+impossible for distinct values, so the integer structure must be used again.
+\end{testbed}
+
+\arch{c1rearr-13}\level{$\star$} Let $a_1,\dots,a_n$ be distinct positive integers. Prove
+$\displaystyle\sum_{k=1}^n(n+1-k)\,a_k\ge\frac{n(n+1)(n+2)}6$, and find when equality holds.
+
+\arch{c1rearr-14}\level{$\star\star$} Let $a_1,\dots,a_n$ be distinct positive integers. Prove
+$a_1\cdot a_2^{1/2}\cdot a_3^{1/3}\cdots a_n^{1/n}\ \ge\ 1\cdot2^{1/2}\cdot3^{1/3}\cdots n^{1/n}$, with equality iff $a_k=k$ for all $k$.
+
+\subsubsection*{Pattern drill}
+
+\arch{c1rearr-15}\level{$\star\star$} Let $a,b,c$ be real numbers of any sign. Decide whether
+(i) $a^3+b^3+c^3\ge a^2b+b^2c+c^2a$ and (ii) $a^4+b^4+c^4\ge a^3b+b^3c+c^3a$ always hold; prove what is true.
+
+\arch{c1rearr-16}\level{$\star$} For real $x_1,\dots,x_n$ prove $(x_1+\cdots+x_n)^2\le n(x_1^2+\cdots+x_n^2)$ using rearrangement only.
+
+\arch{c1rearr-17}\level{$\star\star$} For $a,b,c>0$ prove $a^3+b^3+c^3\ge3abc$ using rearrangement only.
+
+\arch{c1rearr-18}\level{$\star\star$} Let $\sigma$ be a permutation of $\{1,\dots,n\}$. Prove $\prod_{k=1}^n\big(k+\sigma(k)\big)\le(n+1)^n$
+and find all $\sigma$ that give equality.
+
+\arch{c1rearr-19}\level{$\star\star$} For $a,b,c>0$ and real $p,q\ge0$ prove $a^pb^q+b^pc^q+c^pa^q\le a^{p+q}+b^{p+q}+c^{p+q}$.

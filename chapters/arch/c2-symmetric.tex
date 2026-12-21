@@ -1,1 +1,208 @@
-% Archetypes for section c2-symmetric: to be written
+% Archetypes for section c2-symmetric (Methods for Symmetric Inequalities)
+\subsection{Archetypes and meta-strategies}\label{sec:c2symmetric-arch}
+
+The four methods of this section answer one question in four ways: \emph{how far from $a=b=c$ is the expression allowed to
+wander?} SOS measures the distance by the squares $(a-b)^2$ and asks which coefficient may be negative
+(Pattern~\ref{pat:c2symmetric-sos}). The $uvw$ principle freezes $p$ and $q$ and lets only $r$ move, so a monotone
+dependence on $r$ pushes the extremum to two equal variables or a zero (Pattern~\ref{pat:c2symmetric-uvw}). Mixing moves two
+variables together, by the mean that preserves the constraint (Pattern~\ref{pat:c2symmetric-mix}). For $n$ variables, the
+$n-1$ equal configuration predicts the extremum, and a polynomial with a double root there certifies it
+(Pattern~\ref{pat:c2symmetric-ev}). The drill ends with two decoys in which ``equality at $a=b=c$'' is the wrong guess.
+
+%------------------------------------------------------------------
+\begin{pattern}{Choose the SOS criterion by the sign of each coefficient}{c2symmetric-sos}
+\Signal A symmetric inequality, equality at $a=b=c$ (and possibly at $(t,t,0)$), whose pieces are standard deviations from
+the mean: $\sum a^2-q$, $\sum\frac a{b+c}-\frac32$, $1-\frac{8abc}{(a+b)(b+c)(c+a)}$, and so on.
+\Move Replace each piece by its SOS form from the list in the text, collect $S_a,S_b,S_c$, order $a\ge b\ge c$ and
+read off the signs of $S_b$, $S_a+S_b$ and $S_c+S_b$. Use criterion (1) if all three $S$ are non-negative, otherwise
+criterion (2) (or (3), (4)).
+\Why The long gap $(a-c)^2$ dominates the two short ones, so the coefficient $S_b$ of the long gap can pay for a
+negative neighbour (Figure~\ref{fig:c2b-sos}).
+\Breaks If $S_b<0$ and $S_a+2S_b<0$, no criterion applies; and if the inequality is \emph{not} tight at $a=b=c$, the SOS
+form has the wrong sign and proves nothing (\aref{c2symmetric-19}).
+\end{pattern}
+
+\begin{testbed}{Nesbitt plus a Schur correction}{c2symmetric-01}
+For $a,b,c\ge0$, no two of them zero, prove
+\[ \frac a{b+c}+\frac b{c+a}+\frac c{a+b}+\frac{4abc}{(a+b)(b+c)(c+a)}\ \ge\ 2. \]
+\tcblower
+\textit{Signal spotted.} Two standard pieces: Nesbitt's excess $\sum\frac a{b+c}-\frac32$ and the AM--GM defect
+$1-\frac{8abc}P$, where $P=(a+b)(b+c)(c+a)$. Both have known SOS forms, so the sum has one.
+
+\textit{Equality case.} At $a=b=c$: $\frac32+\frac12=2$. At $(1,1,0)$: $1+1+0+0=2$. Two equality cases, the
+fingerprint of Schur; so some $S$ must be negative somewhere and criterion (1) will fail.
+
+\textit{The move.} With a common denominator,
+\[ \cyc\frac a{b+c}-\frac32=\cyc\frac{(a-b)^2(a+b)}{2P},\qquad \frac{4abc}P-\frac12=-\cyc\frac{c(a-b)^2}{2P}. \]
+Adding, the left side minus $2$ is $\sum S_c(a-b)^2$ with $S_c=\frac{a+b-c}{2P}$, the Schur coefficients. Let $a\ge b\ge c$.
+Then $S_b=\frac{c+a-b}{2P}\ge0$, $S_a+S_b=\frac{c}{P}\ge0$ and $S_b+S_c=\frac aP\ge0$: criterion (2) applies.
+
+\textit{Check.} The proof of criterion (2) gives the lower bound $\frac cP(b-c)^2+\frac aP(a-b)^2+2S_b(a-b)(b-c)$. It
+vanishes only if $a=b$ (as $a>0$) and then $c(b-c)^2=0$. Equality holds exactly at $a=b=c$ and at $(t,t,0)$ and its
+permutations, both admissible.
+
+\textit{Variations.} With $k\,\frac{abc}{P}$ in place of $\frac{4abc}P$ and right side $\frac32+\frac k8$, the coefficient
+becomes $S_c=\frac{4(a+b)-kc}{8P}$; the point $(1,1,0)$ forces $k\le4$, so $4$ is the best constant, and the second
+equality case is the trace of that optimality. Replacing Nesbitt by $\frac{a^2+b^2+c^2}{ab+bc+ca}$ gives
+Example~\ref{ex:c2b-sos-mixed}, where the same criterion is needed.
+\end{testbed}
+
+\arch{c2symmetric-02}\level{$\star$} For $a,b,c>0$ prove
+\[ \frac a{b+c}+\frac b{c+a}+\frac c{a+b}\ \ge\ \frac32+\frac{a^2+b^2+c^2-ab-bc-ca}{(a+b+c)^2}. \]
+
+\arch{c2symmetric-03}\level{$\star\star$} For $a,b,c>0$ prove
+$\displaystyle\frac a{b+c}+\frac b{c+a}+\frac c{a+b}\le\frac{a^2+b^2+c^2}{ab+bc+ca}+\frac12$.
+
+\arch{c2symmetric-04}\level{$\star\star$} For $a,b,c>0$ prove
+\[ (a+b+c)\Big(\frac1a+\frac1b+\frac1c\Big)\ \ge\ 5+\frac{4(a^2+b^2+c^2)}{ab+bc+ca}, \]
+and show that the constant $4$ cannot be increased.
+
+%------------------------------------------------------------------
+\begin{pattern}{Monotone in $r$: check two equal and one zero}{c2symmetric-uvw}
+\Signal A symmetric expression in three non-negative variables with a constraint on $p$, on $q$, or on any function of
+$p$ and $q$ (such as $a^2+b^2+c^2=p^2-2q$), which in $p,q,r$ is linear, monotone or concave in $r$. Rational expressions
+qualify: $\frac1a+\frac1b+\frac1c=\frac qr$ and $\sum\frac a{b+c}=\frac{p^3-2pq+3r}{pq-r}$ are monotone in $r$.
+\Move Rewrite in $p,q,r$; with $p,q$ frozen, decide whether the bad direction is $r$ large or $r$ small; check only the
+endpoint configurations, two equal variables (and, at the lower end, one variable zero).
+\Why By Theorem~\ref{thm:uvw} the admissible $r$ form an interval whose ends are those configurations
+(Figure~\ref{fig:c2b-uvw}), and a monotone function of $r$ is extremal at an end.
+\Breaks When the expression is convex and not monotone in $r$ (for example a hidden $r^2$ with positive coefficient),
+the extremum may be interior; when the expression is only cyclic, it is not a function of $p,q,r$ at all.
+\end{pattern}
+
+\begin{testbed}{A reciprocal sum against $ab+bc+ca$}{c2symmetric-05}
+For $a,b,c>0$ with $a+b+c=3$ prove
+$\displaystyle\frac1a+\frac1b+\frac1c+6\ \ge\ 3(ab+bc+ca)$.
+\tcblower
+\textit{Signal spotted.} Symmetric, $p$ fixed, and $\frac1a+\frac1b+\frac1c=\frac qr$: the expression is
+$F=\frac qr+6-3q$, a decreasing function of $r$ once $p$ and $q$ are frozen.
+
+\textit{Equality case.} At $a=b=c=1$: $3+6=9$. The bad direction is $r$ large, so the only endpoint that matters is the
+upper one, which has two equal variables; the zero endpoint gives $r\to0$ and $F\to\infty$, harmless.
+
+\textit{The move.} By Theorem~\ref{thm:uvw}, for fixed $p=3$ and $q$ the largest $r$ is attained with two equal
+variables, and $F$ is smallest there. So it suffices to take $a=b=t$, $c=3-2t$ with $0<t<\frac32$. Then
+$q=6t-3t^2$, $r=t^2(3-2t)$ and
+\[ F=\frac{3(2-t)}{t(3-2t)}+6-18t+9t^2=\frac{3(t-1)^2\,(2+9t-6t^2)}{t(3-2t)}. \]
+On $[0,\frac32]$ the quadratic $2+9t-6t^2$ is concave with value $2$ at both ends, so it is positive; hence $F\ge0$.
+
+\textit{Check.} Equality needs $t=1$, i.e.\ $a=b=c=1$, which is admissible.
+
+\textit{Variations.} Fixing $q$ instead of $p$ (Example~\ref{ex:c2b-uvw-q3}) changes nothing in the logic. If the
+reciprocals are squared, $\sum\frac1{a^2}=\frac{q^2-2pr}{r^2}$ is still decreasing in $r$, and the pattern survives. If
+$\frac1a+\frac1b+\frac1c$ is compared with $a^2+b^2+c^2$ instead, the two-equal check fails at $(0.6,0.6,1.8)$: the
+pattern also detects false claims.
+\end{testbed}
+
+\arch{c2symmetric-06}\level{$\star$} For $a,b,c\ge0$ with $ab+bc+ca=3$ prove $a^2+b^2+c^2+3abc\ge6$, and find all
+equality cases.
+
+\arch{c2symmetric-07}\level{$\star\star$} For $a,b,c>0$ with $a+b+c=3$ prove
+$\dfrac1a+\dfrac1b+\dfrac1c+abc\ge4$.
+
+\arch{c2symmetric-08}\level{$\star\star\star$} For $a,b,c\ge0$ with $a^2+b^2+c^2=3$ prove $ab+bc+ca-abc\le2$.
+
+%------------------------------------------------------------------
+\begin{pattern}{Mix by the mean that keeps the constraint}{c2symmetric-mix}
+\Signal A symmetric expression with a constraint that is symmetric in each pair: a fixed sum (mix by the arithmetic
+mean), a fixed product (geometric mean), a fixed sum of squares (quadratic mean).
+\Move Compute $D=f(a,b,c)-f(m,m,c)$ for the right mean $m$ of $a,b$, factor out $(a-b)^2$ (or $(\sqrt a-\sqrt b)^2$),
+and choose $c$ as the smallest or the largest variable so that the cofactor has a sign. Then solve the one-variable
+problem $f(m,m,c)$.
+\Why The mixing step keeps the constraint and the third variable, so the inequality for $(a,b,c)$ follows from the one for
+$(m,m,c)$ (Figure~\ref{fig:c2b-mixing}).
+\Breaks If the extremum has a zero variable and two \emph{unequal} ones, no mixing towards equality can reach it;
+then push the smallest variable to $0$ instead (\aref{c2symmetric-11}).
+\end{pattern}
+
+\begin{testbed}{Geometric mixing under $abc=1$}{c2symmetric-09}
+For $a,b,c>0$ with $abc=1$ prove $a^2+b^2+c^2+6\ge3(a+b+c)$.
+\tcblower
+\textit{Signal spotted.} Symmetric, product constraint, and without the constraint the claim is false ($a=b=c=\frac32$
+gives $12.75<13.5$). The mean that preserves $abc$ is the geometric mean: replace $a,b$ by $s=\sqrt{ab}$.
+
+\textit{Equality case.} $a=b=c=1$. The cofactor in the mixing step must be positive near this point.
+
+\textit{The move.} With $f=a^2+b^2+c^2+6-3(a+b+c)$,
+\[ f(a,b,c)-f(s,s,c)=(a-b)^2-3(\sqrt a-\sqrt b)^2=(\sqrt a-\sqrt b)^2\big[(\sqrt a+\sqrt b)^2-3\big]. \]
+Let $c$ be the smallest variable, so $c\le1$ and $ab=\frac1c\ge1$; then $(\sqrt a+\sqrt b)^2\ge4\sqrt{ab}\ge4$, and the
+step does not increase $f$. Now $s\ge1$, $c=\frac1{s^2}$, and
+\[ s^4f\Big(s,s,\frac1{s^2}\Big)=2s^6-6s^5+6s^4-3s^2+1=(s-1)^2\big(2s^3(s-1)+2s+1\big)\ge0. \]
+
+\textit{Check.} Equality needs $s=1$ and $a=b$, so $a=b=c=1$; admissible.
+
+\textit{Variations.} Mixing the two \emph{smallest} variables would give $ab\le1$ and the cofactor could be negative: the
+choice of the kept variable is part of the move. Under $a+b+c=3$ the same expression is mixed by the arithmetic mean
+(Exercise~\exref{e2-b25}); under $a^2+b^2+c^2=3$ by the quadratic mean.
+\end{testbed}
+
+\arch{c2symmetric-10}\level{$\star\star$} For $a,b,c\ge0$ with $a+b+c=3$ prove $a^2b^2+b^2c^2+c^2a^2\le\frac{81}{16}$.
+Where is equality?
+
+\arch{c2symmetric-11}\level{$\star\star\star$} For $a,b,c\ge0$ with $a+b+c=2$ find the maximum of
+\[ (a^2-ab+b^2)(b^2-bc+c^2)(c^2-ca+a^2). \]
+
+%------------------------------------------------------------------
+\begin{pattern}{Predict with $n-1$ equal variables, certify with a double root}{c2symmetric-ev}
+\Signal $n$ real variables, the power sums $\sum x_i$ and $\sum x_i^2$ fixed (or a box $x_i\ge m$), and a target
+$\sum f(x_i)$ with $f$ a polynomial of higher degree.
+\Move Guess the extremal configuration, typically $n-1$ equal values $u$ and one value $w$ (or values at the boundary of
+the box). Then find a polynomial $g(x)=f(x)-\alpha x^2-\beta x-\gamma$ with a \emph{double} root at the repeated value
+$u$ and a simple root at $w$, check its sign on the range of the variables, and sum.
+\Why $\sum g(x_i)$ differs from $\sum f(x_i)$ by a known constant, because $\sum x_i$ and $\sum x_i^2$ are fixed; the
+double root is the $n$-variable version of the tangent line, and the simple root lets the lone variable sit elsewhere.
+\Breaks If the range of the variables is not known in advance (the sign of $g$ fails outside it), or if the extremal
+configuration has two values each repeated, such as $(t,t,-t,-t)$.
+\end{pattern}
+
+\begin{testbed}{The largest sum of cubes}{c2symmetric-12}
+Let $n\ge2$ and let $x_1,\dots,x_n$ be reals with $\sum x_i=0$ and $\sum x_i^2=1$. Prove
+\[ x_1^3+x_2^3+\dots+x_n^3\ \le\ \frac{n-2}{\sqrt{n(n-1)}}. \]
+\tcblower
+\textit{Signal spotted.} Two power sums fixed, a cubic target: the $n-1$ equal configuration is the first thing to test.
+
+\textit{Equality case.} Put $n-1$ variables equal to $-v$ and one equal to $w=(n-1)v$. Then $\sum x_i^2=n(n-1)v^2=1$,
+so $v=\frac1{\sqrt{n(n-1)}}$, and $\sum x_i^3=(n-1)v^3\big((n-1)^2-1\big)=(n-2)v$, the claimed value.
+
+\textit{The move.} Every variable is at most $w$: from $x_i=-\sum_{j\ne i}x_j$ and Cauchy--Schwarz,
+$x_i^2\le(n-1)(1-x_i^2)$, so $x_i^2\le\frac{n-1}n=w^2$. The polynomial with a double root at $-v$ and a root at $w$,
+\[ (x+v)^2(x-w)=x^3+(2v-w)x^2+(v^2-2vw)x-v^2w, \]
+is $\le0$ for $x\le w$. Summing over the $x_i$ and using $\sum x_i=0$, $\sum x_i^2=1$, $n(n-1)v^2=1$:
+\[ \sum x_i^3\ \le\ (w-2v)+nv^2w=(n-3)v+v=(n-2)v. \]
+
+\textit{Check.} Equality needs every $x_i\in\{-v,w\}$; with $\sum x_i=0$ exactly one variable equals $w$. So equality holds
+exactly at the predicted configuration (and its permutations). For $n=2$ the bound is $0$, attained by $(\pm\frac1{\sqrt2})$.
+
+\textit{Variations.} The minimum is $-(n-2)v$ by $x\mapsto-x$. For $\sum x_i^4$ the analogous quartic would need the
+coefficient of $x^3$ to vanish, which moves its second root inside the range of the variables: the certificate is not
+available and the pattern must be supplemented.
+\end{testbed}
+
+\arch{c2symmetric-13}\level{$\star$} Real numbers satisfy $x+y+z=0$ and $x^2+y^2+z^2=6$. Prove $xyz\le2$, with equality
+exactly at $(-1,-1,2)$ and its permutations.
+
+\arch{c2symmetric-14}\level{$\star\star$} Real numbers satisfy $a+b+c+d=6$ and $a^2+b^2+c^2+d^2=12$. Prove
+$24\le a^3+b^3+c^3+d^3\le30$ and find all equality cases.
+
+\arch{c2symmetric-15}\level{$\star\star\star$} Real numbers $x_1,\dots,x_n\ge-1$ satisfy $\sum x_i=0$ and $\sum x_i^2=n$.
+Prove $x_1^3+\dots+x_n^3\ge0$, determine when equality holds, and show that the hypothesis $x_i\ge-1$ cannot be dropped.
+
+%------------------------------------------------------------------
+\subsubsection*{Pattern drill}
+
+\arch{c2symmetric-16}\level{$\star$} Real numbers satisfy $a+b+c+d=4$ and $a^2+b^2+c^2+d^2=7$. Find the largest and
+the smallest possible values of $d$.
+
+\arch{c2symmetric-17}\level{$\star\star$} Find the largest $k$ such that for all $a,b,c\ge0$
+\[ a^3+b^3+c^3-3abc\ \ge\ k\big[(a+b)(b+c)(c+a)-8abc\big]. \]
+
+\arch{c2symmetric-18}\level{$\star\star$} For $a,b,c\ge0$ with $a+b+c=3$ prove $(1+ab)(1+bc)(1+ca)\le8$.
+
+\arch{c2symmetric-19}\level{$\star\star$} For $a,b,c\ge0$, at most one of them zero, prove
+$\displaystyle\frac a{b+c}+\frac b{c+a}+\frac c{a+b}\ge\frac{a^2+b^2+c^2}{ab+bc+ca}$.
+
+\arch{c2symmetric-20}\level{$\star\star$} For $a,b,c\ge0$ with $a+b+c=3$, find the minimum of $(1+a^2)(1+b^2)(1+c^2)$.
+
+\arch{c2symmetric-21}\level{$\star\star\star$} For $a,b,c\ge0$, at most one of them zero, prove
+\[ \frac a{b+c}+\frac b{c+a}+\frac c{a+b}\ \ge\ \frac32+\frac{2(a^2+b^2+c^2-ab-bc-ca)}{(a+b+c)^2}, \]
+and show that $2$ is the best constant.

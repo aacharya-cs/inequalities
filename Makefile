@@ -1,5 +1,6 @@
 .PHONY: pdf check clean release
 pdf:
+	python3 tools/atlas.py
 	latexmk -pdf -interaction=nonstopmode -outdir=build main.tex
 	cp build/main.pdf Mastering-Inequalities.pdf
 check:

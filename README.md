@@ -11,8 +11,11 @@
 - **Part III** Geometric inequalities: triangle identities, Euler, Weitzenböck, Erdős–Mordell and more.
 - **Part IV** Applications and a graded set of mixed problems with hints and full solutions.
 
-Every chapter opens with its learning outcomes and closes with a summary, problem types, review questions
-and a one-page revision sheet. Every inequality, identity, extremum and counterexample is machine-checked
+Every section ends with an *archetypes and meta-strategies* layer: pattern boxes (signal, move, why it works,
+when it breaks), worked test beds, and about twenty archetype problems in growing disguise with deliberate decoys,
+about 770 in all. Appendix C, the Pattern Atlas, groups the patterns into cross-chapter families. Every chapter
+opens with its learning outcomes and closes with a summary, problem types, review questions and a one-page revision
+sheet. Every inequality, identity, extremum and counterexample is machine-checked
 (`verify/`).
 
 Copyright © 2026 Ayan Acharya. All rights reserved.

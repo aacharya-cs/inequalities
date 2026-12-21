@@ -1,1 +1,111 @@
-% Archetypes for section c2-normal (solutions): to be written
+% Archetypes for section c2-normal (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c2b-normal}: Normalisation}
+
+\asol{c2normal-02} Degree $0$, so set $a+b+c=3$. The $a$-term is $f(a)=\frac{3-a}{3+3a}$ with $f(1)=\frac13$ and
+$f'(1)=-\frac13$, so $T(a)=\frac{2-a}3$, and
+\[ f(a)-T(a)=\frac{(3-a)-(2-a)(1+a)}{3(1+a)}=\frac{(a-1)^2}{3(1+a)}\ \ge\ 0 . \]
+Summing, $\sum f\ge\sum\frac{2-a}3=\frac{6-3}3=1$. Equality iff $a=b=c$.
+\Lesson{The tangent line may become negative on part of $(0,3)$; for a lower bound that does no harm, since only
+$f\ge T$ is used (Pattern~\ref{pat:c2normal-tangent}).}
+
+\asol{c2normal-03} Set $a+b+c=3$: $f(a)=\frac{4a^2}{7a^2-18a+27}$, $f(1)=\frac14$, $f'(1)=\frac9{16}$, $T(a)=\frac{9a-5}{16}$, and
+\[ f(a)-T(a)=\frac{9(a-1)^2(15-7a)}{16(7a^2-18a+27)} , \]
+where $7a^2-18a+27>0$ (its discriminant is negative). This is $\ge0$ for $a\le\frac{15}7$, so if $a,b,c\le\frac{15}7$, summing gives
+$\sum f\ge\sum T=\frac{27-15}{16}=\frac34$. \emph{The tangent line fails near $a=3$.} Otherwise one variable, say $a$, exceeds
+$\frac{15}7$, so $b+c<\frac67$, and since $f(a)=\big(1+\frac34(\frac{3-a}a)^2\big)^{-1}$ increases with $a$,
+\[ f(a)\ >\ f\big(\tfrac{15}7\big)=\frac{25}{28}\ >\ \frac34 , \]
+so the sum already exceeds $\frac34$ from one term. Equality iff $a=b=c$.
+\Lesson{When the factor $g$ in $f-T=(a-1)^2g$ changes sign at $a_0$, split at $a_0$: a variable beyond $a_0$ is so
+large that its own term settles the claim, provided $f(a_0)$ already exceeds the target.}
+
+\asol{c2normal-04} With $a+b+c=3$ the right side is $\frac12\sum a^2$, a sum of one-variable terms, so we fold it into
+the left: $g(a)=\frac{a^2}{3-a}-\frac{a^2}2$. Then $g(1)=0$, $g'(1)=\frac14$, and
+\[ g(a)-\tfrac14(a-1)=\frac{(a-1)^2(2a+3)}{4(3-a)}\ \ge\ 0\qquad(0<a<3). \]
+Summing, $\sum g\ge\frac14\sum(a-1)=0$. Equality iff $a=b=c$.
+\Lesson{If the right side is $\sum h(a)$ on the slice, apply the tangent line to $f-h$; a non-constant right side does not
+block the pattern.}
+
+\asol{c2normal-06} Normalise $a+b=2$ and centre: $a=1+t$, $b=1-t$. Then $ab=1-t^2$ and $a^2+b^2=2(1+t^2)$, so the claim is
+$16\ge16(1-t^2)(1+t^2)=16(1-t^4)$, true, with equality iff $t=0$. For the best constant, $a=b$ gives $16\ge2k$, so no $k>8$ works.
+Equality iff $a=b$.
+\Lesson{Centred coordinates turn $ab$ and $a^2+b^2$ into $1\mp t^2$; products of such factors become $1-t^4$-type
+expressions (Pattern~\ref{pat:c2normal-centre}).}
+
+\asol{c2normal-07} Not symmetric, so take the ratio: $b=1$, $t=a$. Then
+\[ 4(t+1)^3-27t^2=4t^3-15t^2+12t+4=(t-2)^2(4t+1)\ \ge\ 0 . \]
+Equality iff $t=2$, that is $a=2b$.
+\Lesson{For a non-symmetric two-variable inequality the equality ratio is a double root of the one-variable polynomial;
+expect it away from $t=1$ (here $a:b=2:1$, the AM--GM split $\frac a2,\frac a2,b$).}
+
+\asol{c2normal-08} Centre with $a+b=2$: $\mathrm{AM}=1$, $\mathrm{GM}=\sqrt{1-t^2}$, $\mathrm{QM}=\sqrt{1+t^2}$,
+$\mathrm{HM}=1-t^2$. The claim $\sqrt{1+t^2}\,(1-t^2)\le\sqrt{1-t^2}$ is, after dividing by $\sqrt{1-t^2}>0$,
+$\sqrt{(1+t^2)(1-t^2)}=\sqrt{1-t^4}\le1$. Equality iff $t=0$, i.e.\ $a=b$.
+\Lesson{Products of two-variable means are one-line inequalities in centred coordinates, because every mean is a simple
+function of $t^2$.}
+
+\asol{c2normal-10} \emph{Block:} the ratios. Put $x=\frac ab$, $y=\frac bc$, $z=\frac ca$, so $xyz=1$, and $\frac ba=\frac1x=yz$
+and so on. The right side is
+\[ 3+\sum\Big(\frac ab+\frac ba\Big)=3+(x+y+z)+(xy+yz+zx). \]
+Let $s=x+y+z\ge3$ (AM--GM) and use $xy+yz+zx\le\frac{s^2}3$. It suffices that $s^2\ge3+s+\frac{s^2}3$, that is
+$2s^2-3s-9=(2s+3)(s-3)\ge0$, true for $s\ge3$. Equality needs $s=3$, so $x=y=z=1$, i.e.\ $a=b=c$.
+\Lesson{A degree-$0$ expression in $\frac ab,\frac bc,\frac ca$ lives on the surface $xyz=1$: normalise the ratios, not the
+variables (Pattern~\ref{pat:c2normal-block}).}
+
+\asol{c2normal-11} \emph{Block:} the root. Normalise $a^2+b^2+c^2=3$; the claim is $S=\sum\frac{a^2}b\ge3$. H\"older with
+the sequences $\frac{a^2}b,\frac{a^2}b,a^2b^2$ gives
+\[ S\cdot S\cdot\textstyle\sum a^2b^2\ \ge\ \big(\sum a^2\big)^3=27, \]
+and $\sum a^2b^2\le\frac13(\sum a^2)^2=3$. So $S^2\ge9$ and $S\ge3$. Equality needs $a^2=b^2=c^2$, so $a=b=c=1$, where
+H\"older is also sharp; in general, equality iff $a=b=c$.
+\Lesson{Normalise the quantity under the root; then the claim is a constant lower bound, and H\"older can bring the
+normalised block in at the exact power it needs.}
+
+\asol{c2normal-13} Normalise $M=1$. Expanding,
+$(1-a)(1-b)(1-c)=1-(a+b+c)+(ab+bc+ca)-abc\ge0$, so
+\[ a+b+c-(ab+bc+ca)\ =\ 1-abc-(1-a)(1-b)(1-c)\ \le\ 1 . \]
+Equality iff $abc=0$ and $(1-a)(1-b)(1-c)=0$: one variable is $0$ and another is $1$. In general, equality iff one variable is
+$0$ and another equals $M$ (the third is arbitrary in $[0,M]$).
+\Lesson{In a box $[0,1]^3$, products $(1-a)(1-b)(1-c)\ge0$ are free inequalities; expand them and compare with the target
+(Pattern~\ref{pat:c2normal-max}).}
+
+\asol{c2normal-14} Normalise $M=1$. The expression is symmetric, so let $a$ be the largest. Then $c+a+1\ge b+c+1$ and
+$a+b+1\ge b+c+1$, so
+\[ \frac a{b+c+1}+\frac b{c+a+1}+\frac c{a+b+1}\ \le\ \frac{a+b+c}{b+c+1}. \]
+By AM--GM on the three non-negative numbers $1-b$, $1-c$, $1+b+c$ (sum $3$), $(1-b)(1-c)(1+b+c)\le1$, so
+$(1-a)(1-b)(1-c)\le\frac{1-a}{1+b+c}$. Adding, the total is $\le\frac{a+b+c+1-a}{1+b+c}=1$.
+\emph{Equality.} We need $b=0$ or $b=a$; $c=0$ or $c=a$; and $a=1$ or $b=c=0$ (equality in AM--GM needs $1-b=1+b+c$). If $b=c=0$,
+every $a$ works: $\frac a1+(1-a)=1$. If $a=1$, then $b,c\in\{0,1\}$. So equality holds iff two of the variables are $0$, or
+all three lie in $\{0,M\}$.
+\Lesson{Under a box normalisation, ordering the variables lets the largest one dominate every denominator; the leftover
+product is then bounded by AM--GM on factors whose sum is a constant.}
+
+\asol{c2normal-15} \emph{Decoy.} The tempting move is to normalise $a+b+c=3$, after which the claim is $\sum a^3\ge3$, true by the power-mean inequality. \emph{This is illegal}: the
+inequality is not homogeneous. At $(t,t,t)$ the two sides are $3t^3+6$ and $9t$, which scale differently, so one slice
+does not decide the rest. The same argument would ``prove'' $a^3+b^3+c^3\ge a+b+c$ (on the slice both sides are
+compared with $3$), which fails at $a=b=c=\frac12$: $\frac38<\frac32$. \emph{Proper solution.} The inequality is
+separable: $a^3-3a+2=(a-1)^2(a+2)\ge0$ for $a>0$, and adding the three gives the claim. Equality iff $a=b=c=1$.
+\Lesson{Check homogeneity before normalising; a separable non-homogeneous inequality is proved term by term, with the
+tangent at the equality point.}
+
+\asol{c2normal-16} \emph{Signal:} symmetric in $a,b$ only. With $s=a+b$ and $c$ fixed, the left side depends on $s$ and
+$c$ only, and the right side is $\frac{100c\,ab}{s+c}$, increasing in $ab\le\frac{s^2}4$. So it suffices to take
+$a=b$. The inequality is homogeneous of degree $2$ in $(s,c)$, so normalise $a=b=1$ ($s=2$):
+\[ 4+(2+4c)^2\ \ge\ \frac{100c}{2+c}\iff 16c^3+48c^2-60c+16\ge0\iff 4(2c-1)^2(c+4)\ge0 . \]
+Equality iff $a=b$ and $c=\frac s4$, that is $a=b=2c$.
+\Lesson{Reduce to two equal variables by a monotonicity argument first; then one normalisation leaves one parameter,
+and the equality ratio is the double root (Pattern~\ref{pat:c2normal-centre}).}
+
+\asol{c2normal-17} \emph{Signal:} two variables, homogeneous of degree $6$, not obviously sharp at $a=b$; take the ratio. If $b=0$ both sides equal $a^6$. Otherwise divide by $b^6$ and put $t=\frac ab$:
+\[ (t^2+1)^3-(t^3+1)^2=3t^4-2t^3+3t^2=t^2(3t^2-2t+3)\ \ge\ 0, \]
+since $3t^2-2t+3$ has negative discriminant. Equality iff $t=0$. So equality holds iff $ab=0$.
+\Lesson{The ratio normalisation also finds equality cases on the boundary: a factor $t^2$ means equality at $a=0$, not at
+$a=b$.}
+
+\asol{c2normal-18} \emph{Block:} the roots. Normalise $a^2+b^2+c^2=1$; then $\sqrt{b^2+c^2}=\sqrt{1-a^2}$ and the
+$a$-term is a function of $a$ alone. By AM--GM, $2a\sqrt{1-a^2}\le a^2+(1-a^2)=1$, so for $a<1$
+\[ \frac a{\sqrt{1-a^2}}=\frac{a^2}{a\sqrt{1-a^2}}\ \ge\ 2a^2 \]
+(also for $a=0$). Summing, the left side is at least $2(a^2+b^2+c^2)=2$. Equality needs $a^2=1-a^2$ for every
+non-zero variable, i.e.\ each non-zero variable equals $\frac1{\sqrt2}$; with $\sum a^2=1$ exactly two are non-zero. So equality holds
+iff two of the variables are equal and the third is $0$. The equality point is on the boundary, not at $a=b=c$, where the
+sum is $\frac3{\sqrt2}>2$.
+\Lesson{After normalising the block, bound each term by a multiple of the normalised quantity ($a^2$ here); the equality
+case of that termwise bound, not the centre, decides where the inequality is sharp.}

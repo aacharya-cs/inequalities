@@ -1,1 +1,194 @@
-% Archetypes for section c1-intro: to be written
+% Archetypes for section c1-intro: squares, sums of squares, factoring, absolute values.
+\subsection{Archetypes and meta-strategies}\label{sec:c1intro-arch}
+Everything in this section comes from two certificates: a square is non-negative, and a detour is never shorter than
+the direct path. The five patterns below turn these certificates into decisions. A quadratic with cross terms is
+reduced one variable at a time (Pattern~\ref{pat:c1intro-complete}); a symmetric quadratic form is split into a
+``mean'' part and a ``spread'' part (Pattern~\ref{pat:c1intro-meanspread}); a higher-degree expression is often the basic
+inequality $X^2+Y^2+Z^2\ge XY+YZ+ZX$ applied to well-chosen blocks (Pattern~\ref{pat:c1intro-lift}); a difference that
+vanishes at $a=b$ is factored and its sign read off (Pattern~\ref{pat:c1intro-factor}); and a sum of absolute values is
+bounded by pairing its outermost points (Pattern~\ref{pat:c1intro-median}).
+
+\begin{pattern}{Complete the square one variable at a time}{c1intro-complete}
+\Signal A polynomial of degree two in several variables, with cross terms and possibly linear terms, to be bounded below.
+\Move Collect every term containing one variable and complete the square in it. Repeat on the remainder with the next
+variable, until only a constant is left.
+\Why Each step writes $f=(\text{linear form})^2+f_1$, where $f_1$ no longer contains the eliminated variable. The process
+ends in a sum of squares plus a constant, and the equality case is read off by setting every square to zero.
+\Breaks If at some stage the square of the next variable has a negative (or zero) coefficient while that variable still
+appears linearly, $f$ is unbounded below and the claimed bound is false. For degree above two, try
+Pattern~\ref{pat:c1intro-lift} or Pattern~\ref{pat:c1intro-factor}.
+\end{pattern}
+
+\begin{testbed}{A cascade of squares}{c1intro-01}
+\level{$\star$} Find the minimum of $f(x,y,z)=x^2+2y^2+2z^2-2xy-2yz-2z$ over all real $x,y,z$.
+\tcblower
+\emph{Signal spotted.} Degree two, cross terms $xy$ and $yz$ linking the variables in a chain, one linear term.
+\par\emph{Equality case.} The chain $x\to y\to z$ suggests that all three are equal at the minimum, so each square should be a
+difference of neighbours, with a last square fixing $z$.
+\par\emph{The move.} The terms with $x$ are $x^2-2xy=(x-y)^2-y^2$; then the terms with $y$ are $y^2-2yz=(y-z)^2-z^2$:
+\[
+f=(x-y)^2+y^2-2yz+2z^2-2z=(x-y)^2+(y-z)^2+z^2-2z=(x-y)^2+(y-z)^2+(z-1)^2-1 .
+\]
+\par\emph{Check.} $f\ge-1$, with equality iff $x=y$, $y=z$, $z=1$. The minimum is $-1$, attained only at $(1,1,1)$.
+\par\emph{Variations.} With $n$ variables, $x_1^2+2\sum_{k\ge2}x_k^2-2\sum x_kx_{k+1}-2x_n$ telescopes the same way, again to
+minimum $-1$. If the coefficient of $z^2$ is $1$ instead of $2$, the last stage leaves $-2z$ with no square, and
+$f(t,t,t)=-2t\to-\infty$: the pattern then \emph{diagnoses} that no minimum exists.
+\end{testbed}
+
+\arch{c1intro-02}\level{$\star$} Prove that $a^2+ab+b^2\ge3(a+b-1)$ for all real $a,b$, and find when equality holds.
+
+\arch{c1intro-03}\level{$\star\star\star$} Find the largest constant $k$ such that
+\[a^2+b^2+c^2+d^2\ \ge\ k\,(ab+bc+cd)\qquad\text{for all real }a,b,c,d.\]
+
+\begin{pattern}{Split a symmetric form into mean and spread}{c1intro-meanspread}
+\Signal A quadratic form that is unchanged when the variables are permuted, or under one swap such as
+$(x,y)\mapsto(y,x)$ or $(x,y)\mapsto(-y,-x)$.
+\Move Rewrite it with the \emph{mean} square $(x_1+\dots+x_n)^2$ and the \emph{spread} $\sum_{i<j}(x_i-x_j)^2$; for two
+variables, pass to $u=x+y$, $v=x-y$. The form is non-negative iff both coefficients are.
+\Why $\sum x_i^2=\frac1n\big[(\sum x_i)^2+\sum_{i<j}(x_i-x_j)^2\big]$ and $\sum_{i<j}x_ix_j$ is also a combination of the
+same two pieces. They vary independently (the mean along $(1,\dots,1)$, the spread across it), so each coefficient must be
+non-negative on its own.
+\Breaks Without symmetry the two pieces do not suffice; use Pattern~\ref{pat:c1intro-complete}. For symmetric forms of
+higher degree the coefficients of $(a-b)^2,\dots$ become functions, which is the SOS method of Chapter~2.
+\end{pattern}
+
+\begin{testbed}{Which multiples of $xy+yz+zx$ are safe?}{c1intro-04}
+\level{$\star\star$} Find all real $k$ such that $x^2+y^2+z^2+k(xy+yz+zx)\ge0$ for all real $x,y,z$.
+\tcblower
+\emph{Signal spotted.} A fully symmetric quadratic form with one parameter.
+\par\emph{Equality case.} The two extreme directions are $x=y=z$ (pure mean) and $x+y+z=0$ (pure spread); a symmetric
+form is tested on exactly these.
+\par\emph{The move.} Expanding the right-hand side confirms the identity
+\[
+x^2+y^2+z^2+k(xy+yz+zx)=\frac{1+k}{3}\,(x+y+z)^2+\frac{2-k}{6}\big[(x-y)^2+(y-z)^2+(z-x)^2\big].
+\]
+If $-1\le k\le2$ both coefficients are non-negative, so the form is non-negative. Conversely $(1,1,1)$ gives $3(1+k)$,
+negative for $k<-1$, and $(1,-1,0)$ gives $2-k$, negative for $k>2$.
+\par\emph{Check.} The answer is $-1\le k\le2$. For $-1<k<2$ equality holds only at $x=y=z=0$; for $k=2$ the form is
+$(x+y+z)^2$, zero on the whole plane $x+y+z=0$; for $k=-1$ it is $\frac12\sum(x-y)^2$, zero on the line $x=y=z$.
+\par\emph{Variations.} For $n$ variables the same split gives
+$\sum x_i^2+k\sum_{i<j}x_ix_j=\frac{2+(n-1)k}{2n}(\sum x_i)^2+\frac{2-k}{2n}\sum_{i<j}(x_i-x_j)^2$, so the safe range is
+$-\frac2{n-1}\le k\le2$. The upper end never moves; the lower end tends to $0$ as $n$ grows.
+\end{testbed}
+
+\arch{c1intro-05}\level{$\star\star$} Prove that $5x^2+8xy+5y^2+2x-2y+2\ge0$ for all real $x,y$, and find when equality holds.
+
+\arch{c1intro-06}\level{$\star\star$} Find the largest constant $k$ such that
+$a^2+b^2+c^2-ab-bc-ca\ge k\,(a-b)^2$ for all real $a,b,c$.
+
+\begin{pattern}{Lift the basic inequality to blocks}{c1intro-lift}
+\Signal A higher-degree symmetric inequality whose terms are squares and pairwise products of a few blocks: $a^4$ and
+$a^2b^2$; $\frac1{a^2}$ and $\frac1{ab}$; $(ab)^2$ and $ab\cdot bc$.
+\Move Name the blocks $X,Y,Z$ and apply $X^2+Y^2+Z^2\ge XY+YZ+ZX$ (or $(X+Y+Z)^2\ge3(XY+YZ+ZX)$) to them. Chain such lifts
+until the target is reached.
+\Why The basic inequality holds for \emph{all} reals, so any substitution is legal, and each lift moves the exponents one
+step towards the middle. (This averaging of exponents is what Muirhead's theorem in Chapter~2 makes systematic.)
+\Breaks Odd degrees and mixed signs (for instance $a^3+b^3+c^3$ against $a^2b+b^2c+c^2a$ fails for negative numbers);
+then positivity and AM--GM with weights are needed. A lift also fails if the target's equality case is not all-equal.
+\end{pattern}
+
+\begin{testbed}{Three lifts in a row}{c1intro-07}
+\level{$\star\star$} Prove that $a^8+b^8+c^8\ge a^2b^2c^2(ab+bc+ca)$ for all real $a,b,c$, and find when equality holds.
+\tcblower
+\emph{Signal spotted.} Degree $8$ on both sides, symmetric, and the left side is a sum of squares of $a^4,b^4,c^4$.
+\par\emph{Equality case.} $a=b=c$ gives $3a^8$ on both sides, so every lift must be sharp at $a=b=c$, which the basic
+inequality is.
+\par\emph{The move.} Lift three times, each time to the products of the previous blocks:
+\begin{align*}
+\textstyle\sum a^8\ &\ge\ \textstyle\sum a^4b^4\ =\ \sum(a^2b^2)^2\ \ge\ \sum a^2b^2\cdot b^2c^2\\
+&=\ a^2b^2c^2(a^2+b^2+c^2)\ \ge\ a^2b^2c^2(ab+bc+ca).
+\end{align*}
+The blocks are $a^4,b^4,c^4$, then $a^2b^2,b^2c^2,c^2a^2$, then $a,b,c$ (the last step multiplied by $a^2b^2c^2\ge0$).
+\par\emph{Check.} Equality in the first lift needs $a^4=b^4=c^4$, so $|a|=|b|=|c|=t$. If $t=0$ all vanish. If $t>0$ the last
+lift needs $a=b=c$. Conversely $a=b=c$ gives equality. So equality holds iff $a=b=c$.
+\par\emph{Variations.} Stopping after two lifts gives the stronger $\sum a^8\ge a^2b^2c^2\sum a^2$. For the odd analogue
+$a^5+b^5+c^5\ge abc(ab+bc+ca)$ the first lift is unavailable (no squares) and the claim is false for $(a,b,c)=(-1,0,0)$; it
+needs $a,b,c\ge0$ and AM--GM.
+\end{testbed}
+
+\arch{c1intro-08}\level{$\star$} For $a,b,c>0$ prove that $\dfrac1{a^2}+\dfrac1{b^2}+\dfrac1{c^2}\ge\dfrac{a+b+c}{abc}$.
+
+\arch{c1intro-09}\level{$\star\star$} Let $x,y,z>0$ with $xy+yz+zx=xyz$. Prove that $xyz\ge3(x+y+z)$, and deduce $x+y+z\ge9$.
+
+\begin{pattern}{Factor the difference and read its sign}{c1intro-factor}
+\Signal The difference of the two sides vanishes when two variables are equal (or at one point), typically in
+two-variable comparisons of powers, or in a cyclic expression under an ordering hypothesis.
+\Move Move everything to one side and extract the factor $(a-b)$ (twice if the zero is double). Read the sign of each
+factor, using that $a-b$ and $a^k-b^k$ have the same sign for $a,b>0$, $k>0$.
+\Why A polynomial that vanishes at $a=b$ is divisible by $a-b$; a double zero produces a square. The sign of a product is
+the product of known signs.
+\Breaks If the zero is simple and nothing fixes the order of the variables, the difference changes sign and the
+inequality is false. Symmetric expressions in three variables usually need an SOS form $\sum S_a(b-c)^2$ instead.
+\end{pattern}
+
+\begin{testbed}{Roots in disguise}{c1intro-10}
+\level{$\star$} For $a,b>0$ prove that $\dfrac a{\sqrt b}+\dfrac b{\sqrt a}\ge\sqrt a+\sqrt b$.
+\tcblower
+\emph{Signal spotted.} Two variables, equality visibly at $a=b$; the roots only hide a polynomial.
+\par\emph{Equality case.} $a=b$. A double zero there is expected, because the difference is non-negative on both sides of it.
+\par\emph{The move.} Put $a=x^2$, $b=y^2$ with $x,y>0$. Then
+\[
+\frac{x^2}{y}+\frac{y^2}{x}-x-y=\frac{x^3+y^3-xy(x+y)}{xy}=\frac{(x+y)(x^2-xy+y^2-xy)}{xy}=\frac{(x+y)(x-y)^2}{xy}\ge0 .
+\]
+\par\emph{Check.} Equality iff $x=y$, that is $a=b$.
+\par\emph{Variations.} The same factoring gives $\frac{x^3}{y}+\frac{y^3}{x}\ge x^2+y^2$, with cofactor
+$\frac{(x-y)^2(x^2+xy+y^2)}{xy}$ (Example~\ref{ex:c1-x4y4}). For three variables, $\sum\frac{a}{\sqrt b}\ge\sum\sqrt a$
+(cyclic) no longer factors this way; it needs Cauchy--Schwarz or rearrangement.
+\end{testbed}
+
+\arch{c1intro-11}\level{$\star$} For $a,b>0$ and real $n>0$, prove $(a+b)(a^n+b^n)\le2(a^{n+1}+b^{n+1})$. What happens for $n<0$?
+
+\arch{c1intro-12}\level{$\star\star$} Let $a\ge b\ge c$ be real numbers. Prove that $a^2b+b^2c+c^2a\ge ab^2+bc^2+ca^2$, and
+show that the ordering hypothesis cannot be dropped.
+
+\arch{c1intro-13}\level{$\star\star$} Let $0<a<b$ and let $n\ge2$ be an integer. Prove that
+\[na^{n-1}(b-a)\ <\ b^n-a^n\ <\ nb^{n-1}(b-a).\]
+
+\begin{pattern}{Absolute values: pair the outermost points}{c1intro-median}
+\Signal A sum of absolute values of linear expressions in one variable, to be minimised; also $\sqrt{(\text{perfect
+square})}$, which is an absolute value in disguise.
+\Move Pull out coefficients, $|mx-p|=m\,|x-\frac pm|$, and read the term as $m$ copies of the point $\frac pm$. Pair the
+outermost copies and use $|x-p|+|x-q|\ge q-p$ (for $p\le q$). The minimum is at the (weighted) median.
+\Why $|x-p|+|x-q|=q-p$ exactly on $[p,q]$. The intervals of the successive pairs are nested and all contain the median,
+so all the pair bounds become equalities at once.
+\Breaks Non-integer coefficients (then argue with slopes: the function is convex and piecewise linear, and its slope
+changes sign at the weighted median). Several variables, or non-linear inner terms, need the chain form
+$|u_1|+\dots+|u_k|\ge|u_1+\dots+u_k|$ or Minkowski's inequality (Section~\ref{sec:c1-holder}).
+\end{pattern}
+
+\begin{testbed}{Weights are multiplicities}{c1intro-14}
+\level{$\star\star$} Find the minimum of $f(x)=|x+1|+|2x-1|+|3x-2|$ over real $x$, and all $x$ where it is attained.
+\tcblower
+\emph{Signal spotted.} A sum of absolute values of linear terms in one variable, with unequal coefficients.
+\par\emph{Equality case.} Write $f(x)=|x+1|+2\,|x-\frac12|+3\,|x-\frac23|$: six copies of points, namely $-1$ once, $\frac12$
+twice, $\frac23$ three times. With an even number of copies the median is any point between the third and fourth copy,
+here the interval $[\frac12,\frac23]$, so we expect a whole interval of minimisers.
+\par\emph{The move.} Pair outermost copies: $(-1,\frac23)$, $(\frac12,\frac23)$, $(\frac12,\frac23)$. Then
+\[
+f(x)=\big(|x+1|+|x-\tfrac23|\big)+2\big(|x-\tfrac12|+|x-\tfrac23|\big)\ \ge\ \tfrac53+2\cdot\tfrac16=2 .
+\]
+\par\emph{Check.} Equality needs $x\in[-1,\frac23]$ and $x\in[\frac12,\frac23]$. The minimum is $2$, attained exactly for
+$\frac12\le x\le\frac23$ (for example $f(\frac12)=\frac32+0+\frac12=2$).
+\par\emph{Variations.} With $|4x-3|$ in place of $|3x-2|$ there are seven copies, the median is the single point $\frac34$,
+and the minimiser is unique. Example~\ref{ex:c1-median} and \exref{e1-34} are the equal-weight cases.
+\end{testbed}
+
+\arch{c1intro-15}\level{$\star$} Find the minimum of $|x-1|+|x-y|+|y-2|$ over real $x,y$, and all pairs where it is attained.
+
+\arch{c1intro-16}\level{$\star\star$} Find the minimum of $\sqrt{x^2-6x+9}+\sqrt{4x^2+4x+1}$ over real $x$.
+
+\arch{c1intro-17}\level{$\star\star\star$} Find the minimum of $\displaystyle\sum_{k=1}^{100}|kx-1|$ over real $x$, and where it is
+attained.
+
+\subsubsection*{Pattern drill}
+\arch{c1intro-18}\level{$\star$} Prove that $x^2+y^2+z^2\ge2(xy+yz-zx)$ for all real $x,y,z$, and find all cases of equality.
+
+\arch{c1intro-19}\level{$\star\star$} Prove that $x^4+y^4+8\ge8xy$ for all real $x,y$, and find when equality holds.
+
+\arch{c1intro-20}\level{$\star\star$} Let $n\ge2$ be an integer. Prove that $x^n-nx+n-1\ge0$ for all $x\ge0$, with equality
+iff $x=1$.
+
+\arch{c1intro-21}\level{$\star\star\star$} (Hlawka's inequality on the line.)\index{Hlawka's inequality} Prove that for all real
+$a,b,c$,
+\[|a|+|b|+|c|+|a+b+c|\ \ge\ |a+b|+|b+c|+|c+a|,\]
+and find exactly when equality holds.

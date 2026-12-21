@@ -1,1 +1,230 @@
-% Archetypes for section c2-intro: to be written
+% Archetypes for section c2-intro
+\subsection{Archetypes and meta-strategies}\label{sec:c2intro-arch}
+
+The three questions above (where is equality, is it homogeneous, what symmetry does it have) are asked before any tool is
+chosen, so their patterns are generic: every later section of the book refers to them. Pattern~\ref{pat:c2intro-hunt}
+locates equality; Pattern~\ref{pat:c2intro-tight} uses the equality set to accept or reject each step of a proof;
+Pattern~\ref{pat:c2intro-homog} counts degrees; Pattern~\ref{pat:c2intro-symm} decides which reductions symmetry allows;
+Pattern~\ref{pat:c2intro-limit} handles bounds that are approached but never attained. Each test costs a few lines of
+arithmetic and often decides the method, or shows that the statement is false.
+
+\begin{pattern}{Hunt for equality: centre, two equal, boundary}{c2intro-hunt}
+\Signal Any inequality, before a method is chosen; above all a symmetric one with a constraint or a bounded domain.
+\Move Evaluate at three kinds of point. The \emph{centre} (all variables equal). The \emph{two-equal line} ($a=b=t$, the third
+from the constraint), which as a one-variable function shows every equality point on it. The \emph{boundary}: a variable equal
+to $0$ or to an end of its interval, a variable tending to $\infty$, a degenerate triangle. Record every equality point.
+\Why The equality set is the fingerprint of the proof: each step of a correct proof must be an equality there
+(Pattern~\ref{pat:c2intro-tight}). It rules out tools at once: AM--GM chains and the $pqr$ links of
+Section~\ref{sec:c1-symm} are strict away from the centre, while Schur, SOS and mixing arguments can be tight at $(1,1,0)$.
+\Breaks for cyclic inequalities, whose extremum may have no two variables equal (Pattern~\ref{pat:c2intro-symm}), for
+asymmetric constraints, and when the bound is not attained (Pattern~\ref{pat:c2intro-limit}).
+\end{pattern}
+
+\begin{testbed}{Two equality points}{c2intro-01}
+Let $a,b,c\ge0$ with $a+b+c+abc=4$. Prove $a+b+c\ge ab+bc+ca$ and find all equality cases.
+\tcblower
+\textbf{Signal spotted.} Symmetric, non-negative variables, and a constraint that mixes degrees $1$ and $3$: there is a boundary
+to inspect, and no scaling to hide behind.
+
+\textbf{Equality case.} Centre: $(1,1,1)$ satisfies the constraint and gives $3=3$, equality. Two-equal line $a=b=t$: the
+constraint gives $c=\frac{2(2-t)}{1+t^2}$, and $c\ge0$ means $0\le t\le2$. Then
+\[ (1+t^2)\big(a+b+c-ab-bc-ca\big)=(t-1)^2(4-t^2), \]
+which vanishes at $t=1$ and at $t=2$, the boundary point $(2,2,0)$. So there are \emph{two} equality cases, and every step of the
+proof must be tight at both. AM--GM in the form $abc\le\big(\frac{a+b+c}3\big)^3$, for instance, is strict at $(2,2,0)$ and may not
+appear in the main chain.
+
+\textbf{The move.} Pass to $p=a+b+c$, $q=ab+bc+ca$, $r=abc=4-p$, and use Schur's inequality (Theorem~\ref{thm:schur}), whose two
+equality cases are exactly the centre and $(t,t,0)$: $p^3-4pq+9r\ge0$. With $r=4-p$,
+\[ 4p\,(p-q)\ \ge\ 4p^2-p^3-9(4-p)=(4-p)(p-3)(p+3). \]
+Both factors are signed by the constraint. Since $r\ge0$, $p\le4$. Since $4-p=r\le\big(\frac p3\big)^3$, we get
+$p^3+27p-108=(p-3)(p^2+3p+36)\ge0$, so $p\ge3$. Hence the right side is $\ge0$, and as $p>0$, $p\ge q$.
+
+\textbf{Check.} Equality needs $(4-p)(p-3)=0$ and equality in Schur. If $p=3$, then $r=1=\big(\frac p3\big)^3$ and AM--GM forces
+$a=b=c=1$. If $p=4$, then $r=0$, and Schur with a zero variable is tight only at $(2,2,0)$ and its permutations. The AM--GM step,
+strict at $(2,2,0)$, was used only to show $p\ge3$, and at that point the factor $p-3=1$ need not vanish: each factor of the
+product vanishes at its own equality point, which is how one chain can be tight at two places.
+
+\textbf{Variations.} Under $a+b+c=3$ alone the claim $q\le3$ has only the centre as equality case; the term $abc$ in the
+constraint is what creates the boundary point. The same hunt on $a^2+b^2+c^2+abc=4$ (\pref{p56}) finds the centre and
+$(\sqrt2,\sqrt2,0)$, the two points where $ab+bc+ca-abc=2$. \aref{c2intro-19} runs the same hunt to find a best constant.
+\end{testbed}
+
+\arch{c2intro-02}\level{$\star$} Let $a,b,c\in[0,1]$. Prove $a+b+c-ab-bc-ca\le1$ and find all equality cases.
+
+\arch{c2intro-03}\level{$\star\star\star$} Let $a,b,c$ be real with $a^2+b^2+c^2=2$. Prove $a+b+c-abc\le2$ and find all equality cases.
+
+\begin{pattern}{Every step must be tight at every equality point}{c2intro-tight}
+\Signal A proposed step on the way to the target: a termwise bound, an AM--GM or Cauchy--Schwarz step, a known inequality; or a
+choice between several candidate lemmas.
+\Move Before using a step, evaluate it at every equality point found by Pattern~\ref{pat:c2intro-hunt} and at one random point.
+Discard it if it is false at the random point or strict at an equality point. At an interior equality point a tight step must
+also be tight to first order (same partial derivatives); this fixes its free constants. Then test the \emph{reduced} inequality
+at a second point.
+\Why A chain of inequalities is an equality only where every link is, so a link that is strict at an equality point proves
+something false. Near an interior equality point the target's difference vanishes to second order, so every link must too.
+\Breaks Tightness at the equality points is necessary, not sufficient: a tight step can still lose too much elsewhere
+(\aref{c2intro-06}). And if the only admissible step touches to odd order, the target itself is false (\aref{c2intro-05}).
+\end{pattern}
+
+\begin{testbed}{A termwise bound forced by its equality case}{c2intro-04}
+For $a,b,c>0$ prove $\displaystyle\frac{a^3}{a^2+2b^2}+\frac{b^3}{b^2+2c^2}+\frac{c^3}{c^2+2a^2}\ge\frac{a+b+c}{3}$.
+\tcblower
+\textbf{Signal spotted.} A cyclic sum of fractions, each in two variables; a termwise bound $\frac{a^3}{a^2+2b^2}\ge\alpha a+\beta b$
+with $\alpha+\beta=\frac13$ would finish by summing.
+
+\textbf{Equality case.} $a=b=c$: each term is $\frac a3$. The boundary gives no equality (as $b\to0$ the first term tends to $a$,
+well above $\frac a3$).
+
+\textbf{The move.} The tempting lemma $\frac{a^3}{a^2+2b^2}\ge\frac a3$ is tight at $a=b$, but one random point kills it:
+$(a,b)=(1,2)$ gives $\frac19<\frac13$. First-order tightness fixes the right lemma: at $a=b$,
+$\partial_a\frac{a^3}{a^2+2b^2}=\frac79$ and $\partial_b\frac{a^3}{a^2+2b^2}=-\frac49$, so $\alpha=\frac79$, $\beta=-\frac49$. And indeed
+\[ \frac{a^3}{a^2+2b^2}-\frac{7a-4b}{9}=\frac{2(a-b)^2(a+4b)}{9(a^2+2b^2)}\ \ge\ 0. \]
+Summing: $\sum\frac{a^3}{a^2+2b^2}\ge\sum\frac{7a-4b}9=\frac{a+b+c}3$.
+
+\textbf{Check.} Equality needs $a=b$, $b=c$, $c=a$: exactly the equality case found. The lemma holds for all $a,b>0$, since
+$a+4b>0$.
+
+\textbf{Variations.} For $\frac{a^3}{a^2+kb^2}$ ($k>0$) the same derivative test forces the lemma
+$\frac{(3k+1)a-2kb}{(1+k)^2}$, and the difference is $\frac{k(a-b)^2\left((k-1)a+2kb\right)}{(1+k)^2(a^2+kb^2)}$. For $k\ge1$ it is
+non-negative ($k=1$ gives the lemma $a-\frac b2$). For $k<1$ it is negative once $a>\frac{2k}{1-k}\,b$; the only admissible
+termwise lemma is false, so the termwise route is closed and another method is needed.
+\end{testbed}
+
+\arch{c2intro-05}\level{$\star\star$} Let $a,b,c>0$ with $a+b+c=3$. Equality holds in $\displaystyle\cyc\frac{a+1}{a^2+1}\le3$ at
+$a=b=c=1$. Is the inequality true?
+
+\arch{c2intro-06}\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$. The step $a^2\ge2a-1$ (tight at $a=1$) turns
+$\displaystyle\cyc\frac1{a^2-a+3}\le1$ into $\displaystyle\cyc\frac1{a+2}\le1$. Show that this step is fatal, and prove the
+original inequality. (Compare \pref{p34}, where the same trap waits.)
+
+\begin{pattern}{Count degrees: normalise or homogenise}{c2intro-homog}
+\Signal Compare the degrees of all terms. All equal: the inequality is homogeneous. Different degrees and a constraint: the
+constraint is a homogeniser. Different degrees and no constraint: suspicious.
+\Move (i) Homogeneous: impose the normalisation that simplifies most ($a+b+c=3$, $abc=1$, one variable equal to $1$).
+(ii) With a constraint: replace constants by the matching power of the constraint ($\frac{a+b+c}3$, $\sqrt[3]{abc}$, or
+$1=a+b+c$ inside an expression) until every term has the same degree, then use a homogeneous tool. (iii) Mixed degrees and no
+constraint: apply the scaling test $a=b=c=t$ with $t\to0$ and $t\to\infty$.
+\Why Scaling maps a homogeneous inequality to itself, so one degree of freedom is free. With mixed degrees the two sides scale
+by different powers of $t$, so one end of the scale wins unless a constraint pins the scale.
+\Breaks Normalising a non-homogeneous inequality is illegal (\aref{c2intro-16}). Homogenising with an expression that is not
+tight at the equality case gives a false homogeneous inequality; check the result at the equality point.
+\end{pattern}
+
+\begin{testbed}{Degree three against degree two}{c2intro-07}
+Let $a,b,c>0$ with $abc=1$. Prove $a^3+b^3+c^3\ge a^2+b^2+c^2$.
+\tcblower
+\textbf{Signal spotted.} Degrees $3$ and $2$; the constraint has degree $3$. Without it the claim fails by scaling:
+$a=b=c=\frac12$ gives $\frac38<\frac34$. The constraint must supply the missing degree, and in the direction ``scale at
+least $1$''.
+
+\textbf{Equality case.} $a=b=c=1$.
+
+\textbf{The move.} Homogenise with $\sqrt[3]{abc}=1$: the target is $\sum a^3\ge\sqrt[3]{abc}\,\sum a^2$, of degree $3$. Chebyshev's
+inequality ($a$ and $a^2$ are similarly ordered) gives $3\sum a^3\ge\big(\sum a\big)\big(\sum a^2\big)$, and AM--GM gives
+$\sum a\ge3\sqrt[3]{abc}$. Together, $\sum a^3\ge\sqrt[3]{abc}\sum a^2=\sum a^2$.
+
+\textbf{Check.} Both steps are equalities iff $a=b=c$; with $abc=1$ that is $a=b=c=1$, the equality case found.
+
+\textbf{Variations.} Under $a+b+c=3$, the homogeniser is $\frac{a+b+c}3$ and the Chebyshev step alone suffices. Under
+$ab+bc+ca=3$ or $a^2+b^2+c^2=3$ it is again true, because each of these forces $a+b+c\ge3$. Under $a+b+c=\frac32$ it fails
+(scale below $1$): the degree count also tells which constraints can work.
+\end{testbed}
+
+\arch{c2intro-08}\level{$\star$} Show that $x^3+y^3\ge x^2+y^2$ fails for some $x,y>0$, and prove it when $x,y\ge0$ and $x+y=2$.
+
+\arch{c2intro-09}\level{$\star$} Let $a,b,c>0$ with $a^2+b^2+c^2=3$. Prove $ab+bc+ca\le a+b+c$.
+
+\begin{pattern}{Symmetric or cyclic: what may be assumed}{c2intro-symm}
+\Signal The expression is unchanged under all permutations (symmetric), only under cyclic shifts (cyclic), or changes sign
+under a transposition (antisymmetric, like $(a-b)(b-c)(c-a)$).
+\Move Symmetric: assume $a\ge b\ge c$ (or only $c=\min$) and use the two-equal line. Cyclic: assume only that $a$ is the
+largest, so two orders remain ($a\ge b\ge c$ and $a\ge c\ge b$); compare the cyclic sum with its reflection, the difference being
+a multiple of $(a-b)(b-c)(c-a)$. Antisymmetric: choose the sign, then shift all variables by a common amount.
+\Why A ``without loss of generality'' is legitimate only if the symmetry maps both the domain and the expression to
+themselves. Cyclic shifts realise three of the six orders, so one order must be kept as a case.
+\Breaks For cyclic expressions the extremum often has no two variables equal (for instance $(2,1,0)$), so the two-equal test
+of Pattern~\ref{pat:c2intro-hunt} can mislead (\aref{c2intro-11}).
+\end{pattern}
+
+\begin{testbed}{A cyclic sum against its reflection}{c2intro-10}
+Let $a\ge b\ge c>0$. Prove $\dfrac ab+\dfrac bc+\dfrac ca\le\dfrac ba+\dfrac cb+\dfrac ac$, and show that the hypothesis on the order
+cannot be dropped.
+\tcblower
+\textbf{Signal spotted.} The left side is cyclic and the right side is its reflection ($b\leftrightarrow c$ maps one to the
+other). Their difference is antisymmetric, so it must contain the factor $(a-b)(b-c)(c-a)$.
+
+\textbf{Equality case.} Any two variables equal: then the two sides coincide.
+
+\textbf{The move.} Multiply the difference by $abc>0$:
+\[ abc\Big(\frac ba+\frac cb+\frac ac-\frac ab-\frac bc-\frac ca\Big)=b^2c+ac^2+a^2b-a^2c-ab^2-bc^2=(a-b)(b-c)(a-c), \]
+which is $\ge0$ when $a\ge b\ge c$.
+
+\textbf{Check.} Equality iff two of the variables are equal. For $(a,b,c)=(3,1,2)$, where $a\ge c\ge b$, the left side is
+$3+\frac12+\frac23>\frac13+2+\frac32$: the inequality reverses in the other cyclic order, so the hypothesis is needed.
+
+\textbf{Variations.} The same identity governs $a^2b+b^2c+c^2a-(ab^2+bc^2+ca^2)=-(a-b)(b-c)(c-a)$. A cyclic sum is its
+symmetric part plus half this antisymmetric difference: the symmetric part goes to symmetric tools, the difference is settled
+by the order.
+\end{testbed}
+
+\arch{c2intro-11}\level{$\star\star$} Let $a,b,c\ge0$ with $a+b+c=3$. Show that at the centre and on the line $a=b$ the cyclic sum
+$a^2b+b^2c+c^2a$ never exceeds $\frac{27}8$. Then find its true maximum and every point where it is attained.
+
+\arch{c2intro-12}\level{$\star\star\star$} Let $a,b,c\ge0$ with $a+b+c=1$. Find the maximum of $(a-b)(b-c)(c-a)$ and every point
+where it is attained.
+
+\begin{pattern}{Bounds approached but not attained}{c2intro-limit}
+\Signal A best constant is asked for; or the hunt of Pattern~\ref{pat:c2intro-hunt} finds no equality point in the domain, yet
+the value approaches a bound as a variable tends to $0$ or $\infty$, or as a triangle degenerates.
+\Move Find the limiting configuration (one variable to $0$; a geometric progression $(1,t,t^2)$ with $t\to0$; a degenerate
+triangle $a=b+c$), and take the limiting value as the candidate constant. Prove the strict inequality with steps that are
+each strict in the domain but become equalities in the limit.
+\Why A best constant that is not attained has its ``equality case'' on the edge of the domain, outside it. The proof must be
+tight there in the limit; a step that loses a fixed amount at the edge cannot reach the constant.
+\Breaks when the limiting configuration belongs to the domain (a zero variable allowed); the bound is then attained, and
+Pattern~\ref{pat:c2intro-hunt} applies directly.
+\end{pattern}
+
+\begin{testbed}{Strictly between $1$ and $2$}{c2intro-13}
+For $a,b,c>0$ prove $1<\dfrac a{a+b}+\dfrac b{b+c}+\dfrac c{c+a}<2$, and show that neither bound can be improved.
+\tcblower
+\textbf{Signal spotted.} Homogeneous of degree $0$, cyclic, positive variables, and the question asks for best constants.
+
+\textbf{Equality case.} The centre gives $\frac32$, and so does the whole line $a=b$: $\frac12+\frac1{1+t}+\frac t{1+t}=\frac32$ for
+$(1,1,t)$. The hunt finds no extreme inside; along $(1,t,t^2)$ the sum is $\frac2{1+t}+\frac{t^2}{1+t^2}$, which tends to $2$ as
+$t\to0$ and to $1$ as $t\to\infty$. The bounds live at the edge.
+
+\textbf{The move.} Each term exceeds its value with the full sum in the denominator: $\frac a{a+b}>\frac a{a+b+c}$, so $S>1$.
+The reflected sum $S'=\frac b{a+b}+\frac c{b+c}+\frac a{c+a}$ satisfies $S+S'=3$ and, by the same bound, $S'>1$; hence $S<2$.
+
+\textbf{Check.} Both bounds are strict, since $c>0$ makes each termwise bound strict. The limits along $(1,t,t^2)$ show that $1$
+and $2$ are best. The termwise bound loses $\frac{ac}{(a+b)(a+b+c)}$, which tends to $0$ in the limit: tight exactly where it must be.
+
+\textbf{Variations.} For $n$ cyclic variables the same two steps give $1<\sum\frac{a_i}{a_i+a_{i+1}}<n-1$. The constant value on
+the line $a=b$ is a warning from Pattern~\ref{pat:c2intro-symm}: two-equal tests see nothing of a cyclic sum.
+\end{testbed}
+
+\arch{c2intro-14}\level{$\star$} Let $a,b,c$ be the sides of a triangle. Prove
+$\Big(\dfrac a{b+c}\Big)^2+\Big(\dfrac b{c+a}\Big)^2+\Big(\dfrac c{a+b}\Big)^2<2$ and show that $2$ cannot be replaced by a smaller
+constant.
+
+\arch{c2intro-15}\level{$\star$} Let $x,y,z>0$ with $xyz=1$. Prove $1<\dfrac1{1+x}+\dfrac1{1+y}+\dfrac1{1+z}<2$, and show that
+both bounds are best.
+
+\subsubsection*{Pattern drill}
+
+\arch{c2intro-16}\level{$\star$} A proposed proof that $a^2+b^2+c^2\ge a+b+c$ for all $a,b,c>0$ normalises $a+b+c=3$ and then uses
+$a^2+b^2+c^2\ge\frac{(a+b+c)^2}3=3$. Find the error, and prove the inequality whenever $a+b+c\ge3$.
+
+\arch{c2intro-17}\level{$\star\star$} Let $a,b,c\ge0$ with $a^2+b^2+c^2=3$. The centre suggests $a+b+c\le abc+2$. Decide whether this
+holds, and prove $a+b+c-abc\le\sqrt6$ with all equality cases. (Compare \aref{c2intro-03}.)
+
+\arch{c2intro-18}\level{$\star\star\star$} Let $n\ge4$ and $x_1,\dots,x_n\ge0$ with $x_1+\cdots+x_n=1$. Prove
+\[ x_1x_2+x_2x_3+\cdots+x_{n-1}x_n+x_nx_1\ \le\ \frac14. \]
+Find all equality cases for $n=4$, and compare with the case $n=3$.
+
+\arch{c2intro-19}\level{$\star\star\star$} Let $a,b,c\ge0$ with $ab+bc+ca=3$. Find the largest constant $k$ such that
+$a+b+c-3\ge k\,(1-abc)$ for all such $a,b,c$, and the equality cases for that $k$.
+
+\arch{c2intro-20}\level{$\star\star\star$} Let $x,y,z\ge0$ with $x+y+z=1$. Prove $x^2y^2+y^2z^2+z^2x^2\le\frac1{16}$ and find all
+equality cases.

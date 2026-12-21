@@ -1,1 +1,187 @@
-% Archetypes for section c2-trig: to be written
+% Archetypes for section c2-trig (Trigonometric Substitutions)
+\subsection{Archetypes and meta-strategies}\label{sec:c2trig-arch}
+Every pattern of this section comes from one fact: a few algebraic shapes are trigonometric identities
+in disguise. A symmetric constraint of mixed degree may be $A+B+C=\pi$ written in tangents, half-angle
+tangents or cosines (Pattern~\ref{pat:c2trig-angle}). A lone $1+x^2$ is $\sec^2\theta$ (Pattern~\ref{pat:c2trig-sec}).
+A circle or a root $\sqrt{1-x^2}$ is a cosine--sine pair (Pattern~\ref{pat:c2trig-circle}).
+And a triangle inequality in angles can be pushed back into algebra (Pattern~\ref{pat:c2trig-detrig}).
+Each substitution comes with a \emph{domain}: which angles it really produces. Most failures of this section are
+failures to track that domain.
+
+\begin{pattern}{Read the constraint as an angle identity}{c2trig-angle}
+\Signal Positive variables under a symmetric constraint whose terms have different degrees:
+$x+y+z=xyz$, $xy+yz+zx=1$, $x^2+y^2+z^2+2xyz=1$, or a rescaled copy such as $a^2+b^2+c^2+abc=4$.
+\Move Rescale until the constraint is one of the three identities of Theorem~\ref{thm:trigsub}. Substitute
+$\tan A$, $\tan\frac A2$ or $\cos A$, rewrite each term as one trigonometric function, and finish with a known
+triangle inequality (Lemma~\ref{lem:cos32}, Example~\ref{ex:sines}, Jensen).
+\Why The constraint is $A+B+C=\pi$ in disguise, and the theorem says every positive solution comes from a triangle.
+So the substitution loses nothing, and the symmetric equality point $x=y=z$ becomes the equilateral triangle.
+\Breaks when the variables may be zero or negative (the angles then need not form a triangle, \aref{c2trig-20}),
+or when the target is not a function of single angles. Then work with the algebraic form of the identity, for
+example $1+x^2=(x+y)(x+z)$ when $xy+yz+zx=1$.
+\end{pattern}
+
+\begin{testbed}{Tangents give sines}{c2trig-01}
+Let $x,y,z>0$ with $x+y+z=xyz$. Prove
+\[ \frac{x}{\sqrt{1+x^2}}+\frac{y}{\sqrt{1+y^2}}+\frac{z}{\sqrt{1+z^2}}\le\frac{3\sqrt3}{2}. \]
+\tcblower
+\textbf{Signal spotted.} Degrees $1$ and $3$ in a symmetric constraint: this is the tangent identity of an acute triangle.
+The term $\frac{x}{\sqrt{1+x^2}}$ is $\tan\cdot\cos$, so it is a sine.
+
+\textbf{Equality case.} By symmetry try $x=y=z$: then $3x=x^3$ gives $x=\sqrt3$, so $A=B=C=\frac\pi3$, where each term is $\frac{\sqrt3}2$.
+
+\textbf{The move.} Put $x=\tan A$, $y=\tan B$, $z=\tan C$ with $A,B,C$ the angles of an acute triangle
+(Theorem~\ref{thm:trigsub}). As $\cos A>0$,
+\[ \frac{\tan A}{\sqrt{1+\tan^2A}}=\tan A\cos A=\sin A, \]
+so the claim is $\sin A+\sin B+\sin C\le\frac{3\sqrt3}{2}$. This is Example~\ref{ex:sines} ($\sin$ is concave on $[0,\pi]$; Jensen).
+
+\textbf{Check.} Equality in Jensen forces $A=B=C$, so equality holds iff $x=y=z=\sqrt3$, which satisfies the constraint.
+
+\textbf{Variations.} Squaring each term gives $\sum\frac{x^2}{1+x^2}=\sum\sin^2A\le\frac94$: the pattern survives any
+function of $\sin A$. Under $xy+yz+zx=1$ the same term is $\sin\frac A2$ and the bound becomes $\frac32$
+(Exercise~\exref{e3-02}). Without positivity the reading fails: see \aref{c2trig-20}.
+\end{testbed}
+
+\arch{c2trig-02}\level{$\star$} Let $a,b,c>0$ satisfy $a^2+b^2+c^2+abc=4$. Prove $a+b+c\le3$.
+(Compare Problem~\pref{p56}, which uses the same constraint.)
+
+\arch{c2trig-03}\level{$\star\star$} Let $a,b,c>0$ satisfy $a+b+c=abc$. Prove
+\[ \frac{\sqrt{1+a^2}-1}{a}+\frac{\sqrt{1+b^2}-1}{b}+\frac{\sqrt{1+c^2}-1}{c}\ \ge\ \sqrt3. \]
+
+\arch{c2trig-04}\level{$\star\star\star$} Let $x,y,z>0$ satisfy $x+y+z=xyz$. Prove
+\[ xy+yz+zx\ \ge\ 3+\sqrt{1+x^2}+\sqrt{1+y^2}+\sqrt{1+z^2}. \]
+
+\begin{pattern}{A lone $1+x^2$ is a secant}{c2trig-sec}
+\Signal A free real variable inside $1+x^2$ or $\sqrt{1+x^2}$, often with numerators such as $2x$, $1-x^2$, $x-y$, $1-xy$, $3x-x^3$.
+\Move Put $x=\tan\theta$ with $\theta\in(-\frac\pi2,\frac\pi2)$. Then $1+x^2=\sec^2\theta$, and the numerators become
+multiple-angle or addition formulas; read off the bound $|\sin|\le1$, $|\cos|\le1$.
+\Why $\tan$ is a bijection from $(-\frac\pi2,\frac\pi2)$ onto $\R$, so nothing is lost, and the polynomial
+numerators are exactly the expansions of $\sin n\theta$, $\cos n\theta$, $\sin(\alpha\pm\beta)$, $\cos(\alpha\pm\beta)$
+after division by a power of $\cos$.
+\Breaks when the numerator is not homogeneous of the same degree as the power of $\sqrt{1+x^2}$ below it (the
+quotient is then not a function of $\theta$ alone), or when the angle range $(-\frac\pi2,\frac\pi2)$ cuts off the
+extremum of the trigonometric expression (\aref{c2trig-19}).
+\end{pattern}
+
+\begin{testbed}{A quadruple angle}{c2trig-05}
+Prove that for every real $x$
+\[ -\frac14\ \le\ \frac{x(1-x^2)}{(1+x^2)^2}\ \le\ \frac14, \]
+and find all $x$ giving equality.
+\tcblower
+\textbf{Signal spotted.} Numerator of degree $3$ over $(1+x^2)^2$, so after $x=\tan\theta$ the quotient is a form of degree $4$ in $\sin\theta,\cos\theta$.
+
+\textbf{Equality case.} Not visible by inspection: calculus would need the roots of $x^4-6x^2+1=0$. This is the
+signal that the extremum sits at a ``nice angle'' rather than a nice number.
+
+\textbf{The move.} With $x=\tan\theta$, $\theta\in(-\frac\pi2,\frac\pi2)$, multiply numerator and denominator by $\cos^4\theta$:
+\[ \frac{x(1-x^2)}{(1+x^2)^2}=\sin\theta\cos\theta\,(\cos^2\theta-\sin^2\theta)=\tfrac12\sin2\theta\cos2\theta=\tfrac14\sin4\theta. \]
+
+\textbf{Check.} $4\theta$ runs over $(-2\pi,2\pi)$, so both values $\pm1$ of $\sin4\theta$ are attained. The maximum
+$\frac14$ occurs at $\theta=\frac\pi8$ and $\theta=-\frac{3\pi}8$, that is $x=\sqrt2-1$ and $x=-1-\sqrt2$; the minimum at
+$x=1-\sqrt2$ and $x=1+\sqrt2$ (the function is odd).
+
+\textbf{Variations.} $\frac{1-6x^2+x^4}{(1+x^2)^2}=\cos4\theta$ and $\frac{3x-x^3}{(1+x^2)^{3/2}}=\sin3\theta$ (\aref{c2trig-06}).
+Two variables: $\frac{(x+y)(1-xy)}{(1+x^2)(1+y^2)}=\frac12\sin2(\alpha+\beta)$ (Example~\ref{ex:c2-real-tan}). Under $xy+yz+zx=1$ the
+same function of $x=\tan\frac A2$ is $\frac14\sin2A$, and the three-term sum is \aref{c1jensen-17}.
+\end{testbed}
+
+\arch{c2trig-06}\level{$\star$} Find the range of $\displaystyle\frac{3x-x^3}{(1+x^2)^{3/2}}$ over real $x$, and where its extreme values are attained.
+
+\arch{c2trig-07}\level{$\star\star$} For real $u,v$ put $d(u,v)=\dfrac{|u-v|}{\sqrt{1+u^2}\,\sqrt{1+v^2}}$. Prove that for all real $x,y,z$
+\[ d(x,y)\le d(x,z)+d(z,y), \]
+with equality iff $z=x$ or $z=y$.
+
+\arch{c2trig-08}\level{$\star\star\star$} For real $a,b,c,d$ let $e_1,\dots,e_4$ be their elementary symmetric
+functions ($e_1=a+b+c+d$, \dots, $e_4=abcd$). Prove
+\[ (1-e_2+e_4)^2\le(1+a^2)(1+b^2)(1+c^2)(1+d^2)\quad\text{and}\quad(e_1-e_3)^2\le(1+a^2)(1+b^2)(1+c^2)(1+d^2), \]
+and find when each is an equality. (A four-variable form of Exercise~\exref{e2-a23}.)
+
+\begin{pattern}{A circle or $\sqrt{1-x^2}$ is a cosine--sine pair}{c2trig-circle}
+\Signal A constraint $x^2+y^2=1$ (or an ellipse, or $a^2+b^2=c^2$), a factor $\sqrt{1-x^2}$ with $|x|\le1$, or a
+recursion of the shape $P_{n+1}=2xP_n-P_{n-1}$.
+\Move Put $x=\cos\theta$, $y=\sin\theta$ (rescale an ellipse first). Combine $a\cos\varphi+b\sin\varphi=\sqrt{a^2+b^2}\cos(\varphi-\varphi_0)$,
+using double angles when the expression is quadratic.
+\Why A point of the circle is one angle, so a two-variable problem with one constraint becomes a one-variable
+trigonometric bound whose extremes are visible.
+\Breaks when $|x|>1$: the cosine is replaced by $\cosh$ (or by $x=\frac12(t+t^{-1})$), and bounds such as $|\cos n\theta|\le1$
+reverse (\aref{c2trig-12}).
+\end{pattern}
+
+\begin{testbed}{A quadratic form on the unit circle}{c2trig-09}
+Real $x,y$ satisfy $x^2+y^2=1$. Find the maximum and the minimum of $x^2+4xy-2y^2$.
+\tcblower
+\textbf{Signal spotted.} A quadratic expression on the unit circle: one angle and double-angle formulas.
+
+\textbf{Equality case.} Testing $(1,0)$ and $(0,1)$ gives $1$ and $-2$; the extremes are elsewhere, at an angle fixed by the cross term.
+
+\textbf{The move.} Put $x=\cos\theta$, $y=\sin\theta$. Then
+\[ x^2+4xy-2y^2=\frac{1+\cos2\theta}{2}+2\sin2\theta-(1-\cos2\theta)=-\frac12+\frac32\cos2\theta+2\sin2\theta. \]
+Since $\frac32\cos2\theta+2\sin2\theta=\frac52\cos(2\theta-\varphi)$ with $\cos\varphi=\frac35$, $\sin\varphi=\frac45$, the
+expression lies in $[-\frac12-\frac52,-\frac12+\frac52]=[-3,2]$.
+
+\textbf{Check.} The maximum $2$ is attained at $(x,y)=\pm\left(\frac2{\sqrt5},\frac1{\sqrt5}\right)$ and the minimum $-3$ at
+$(x,y)=\pm\left(\frac1{\sqrt5},-\frac2{\sqrt5}\right)$; both points lie on the circle.
+
+\textbf{Variations.} The extremes $2$ and $-3$ are the roots of $\lambda^2+\lambda-6=0$, the eigenvalues of the matrix of
+the form: the same answer comes from the discriminant method of the next section. On $x^2+y^2\le1$ (a disc) write
+$x=\rho\cos\theta$, $y=\rho\sin\theta$; the expression scales by $\rho^2$, so the range is again $[-3,2]$.
+\end{testbed}
+
+\arch{c2trig-10}\level{$\star$} For $x,y\in[0,1]$ prove $x\sqrt{1-y^2}+y\sqrt{1-x^2}\le1$, with equality iff $x^2+y^2=1$.
+
+\arch{c2trig-11}\level{$\star\star$} A right triangle has legs $a,b$ and hypotenuse $c$. Prove $\dfrac{c^3}{\sqrt2}\le a^3+b^3<c^3$.
+When is the left inequality an equality?
+
+\arch{c2trig-12}\level{$\star\star\star$} Define polynomials by $P_0(x)=1$, $P_1(x)=x$ and $P_{n+1}(x)=2xP_n(x)-P_{n-1}(x)$.
+Prove that $|P_n(x)|\le1$ for all $n\ge0$ when $|x|\le1$, and that $|P_n(x)|>1$ for all $n\ge1$ when $|x|>1$.
+
+\begin{pattern}{De-trigonometrise a triangle inequality}{c2trig-detrig}
+\Signal An inequality in the angles of an arbitrary triangle, built from $\sin A$, $\cos A$ and the half-angle tangents.
+\Move Run the substitution backwards: $x=\tan\frac A2$, etc., with $xy+yz+zx=1$. Then
+\[ 1+x^2=(x+y)(x+z),\qquad \sin A=\frac{2x}{(x+y)(x+z)},\qquad \cos A=\frac{1-x^2}{(x+y)(x+z)}, \]
+and the claim becomes a symmetric inequality in $p=x+y+z$, $q=1$, $r=xyz$.
+\Why The half-angle tangents of \emph{any} triangle satisfy $q=1$ (Exercise~\exref{e3-16}), and the factorisation
+$1+x^2=x^2+q$ clears every denominator. AM--GM and $p^2\ge3q$ then do the work.
+\Breaks when the triangle is required to be acute and the inequality is false for obtuse ones: half-angle tangents
+cover every triangle, so the acute condition $x,y,z<1$ must be added by hand (\aref{c2trig-17}).
+\end{pattern}
+
+\begin{testbed}{The sine bound without Jensen}{c2trig-13}
+Using $x=\tan\frac A2$, $y=\tan\frac B2$, $z=\tan\frac C2$, prove $\sin A+\sin B+\sin C\le\frac{3\sqrt3}2$ for every triangle.
+\tcblower
+\textbf{Signal spotted.} A triangle inequality in single angles, and an explicit instruction to go to half-angle tangents.
+
+\textbf{Equality case.} The equilateral triangle: $x=y=z=\frac1{\sqrt3}$, so $p=\sqrt3$, $r=\frac1{3\sqrt3}$.
+
+\textbf{The move.} With $q=xy+yz+zx=1$, we have $1+x^2=(x+y)(x+z)$, so $\sin A=\frac{2x}{1+x^2}=\frac{2x}{(x+y)(x+z)}$. Hence
+\[ \sum\sin A=\frac{2\sum x(y+z)}{(x+y)(y+z)(z+x)}=\frac{4q}{pq-r}=\frac{4}{p-r}. \]
+It remains to show $p-r\ge\frac{8}{3\sqrt3}$. AM--GM gives $pq\ge9r$, that is $p-r=pq-r\ge\frac89\,pq=\frac89\,p$, and
+$p^2\ge3q=3$ gives $p\ge\sqrt3$. So $p-r\ge\frac{8\sqrt3}{9}=\frac{8}{3\sqrt3}$.
+
+\textbf{Check.} Equality needs $x=y=z$ (both AM--GM steps), the equilateral triangle; the bound $\frac{3\sqrt3}2$ is attained there.
+
+\textbf{Variations.} The same identities give $\sum\cos A=\frac{4p}{p-r}-3$, so Lemma~\ref{lem:cos32} is equivalent to
+$pq\ge9r$; and $\prod(1+\cos A)=\frac{8}{(p-r)^2}$ (\aref{c2trig-15}). The key lemma $(x+y)(y+z)(z+x)\ge\frac89(x+y+z)(xy+yz+zx)$
+is worth memorising.
+\end{testbed}
+
+\arch{c2trig-14}\level{$\star$} Prove that in every triangle $\tan^2\frac A2+\tan^2\frac B2+\tan^2\frac C2\ge1$, with equality iff the triangle is equilateral.
+
+\arch{c2trig-15}\level{$\star\star$} Prove that in every triangle $(1+\cos A)(1+\cos B)(1+\cos C)\le\frac{27}{8}$.
+
+\subsubsection*{Pattern drill}
+\arch{c2trig-16}\level{$\star$} Let $a,b,c>0$ with $ab+bc+ca=3$. Prove $\displaystyle\frac{a}{a^2+3}+\frac{b}{b^2+3}+\frac{c}{c^2+3}\le\frac34$.
+
+\arch{c2trig-17}\level{$\star\star$} Let $x,y,z>0$ with $xy+yz+zx=1$ and $x,y,z\ne1$. Decide whether
+\[ \frac{2x}{1-x^2}+\frac{2y}{1-y^2}+\frac{2z}{1-z^2}\ \ge\ 3\sqrt3 \]
+always holds, and find a correct statement.
+
+\arch{c2trig-18}\level{$\star\star$} Let $x,y,z>0$ with $x^2+y^2+z^2+2xyz=1$. Find all possible values of
+\[ \frac{x}{\sqrt{(1-y^2)(1-z^2)}}+\frac{y}{\sqrt{(1-z^2)(1-x^2)}}+\frac{z}{\sqrt{(1-x^2)(1-y^2)}}. \]
+
+\arch{c2trig-19}\level{$\star\star$} Find the range of $\displaystyle\frac{x+\sqrt3}{\sqrt{1+x^2}}$ over real $x$.
+
+\arch{c2trig-20}\level{$\star\star\star$} Real numbers $x,y,z$ (of any sign) satisfy $x+y+z=xyz$.
+(a) Show that $\sum\frac{1}{\sqrt{1+x^2}}\le\frac32$ (Example~\ref{ex:korea98}) can fail.
+(b) Prove that it holds whenever, in addition, $xy+yz+zx>1$.
+(c) Find the maximum of $\sum\frac{1}{\sqrt{1+x^2}}$ over all real solutions of $x+y+z=xyz$.

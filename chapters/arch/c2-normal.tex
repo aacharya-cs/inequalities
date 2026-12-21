@@ -1,1 +1,160 @@
-% Archetypes for section c2-normal: to be written
+% Archetypes for section c2-normal: sum slice + tangent line, centring two variables, normalising the awkward block,
+% normalising the largest variable (box).
+\subsection{Archetypes and meta-strategies}\label{sec:c2normal-arch}
+Normalisation spends the one degree of freedom that homogeneity gives away, and the whole skill is in choosing what to
+spend it on. Spent on $a+b+c=3$, it makes every term a function of one variable, so the tangent line can bound each term
+separately (Pattern~\ref{pat:c2normal-tangent}). Spent on a two-variable problem, it leaves one parameter: centre the
+variables if the problem is symmetric, take their ratio if it is not (Pattern~\ref{pat:c2normal-centre}). Spent on the
+ugliest block (a cube root, a square root, a product), it makes that block equal to $1$
+(Pattern~\ref{pat:c2normal-block}). Spent on the largest variable, it puts the problem in a box, where concavity and
+endpoints decide everything (Pattern~\ref{pat:c2normal-max}). All of this needs homogeneity, and the drill contains an
+inequality that does not have it.
+
+\begin{pattern}{Normalise the sum, then a tangent line per term}{c2normal-tangent}
+\Signal A homogeneous symmetric sum in which each term depends only on $a$ and $b+c$ (or on $a$ and $a+b+c$), with
+equality at $a=b=c$.
+\Move Set $a+b+c=3$, so the $a$-term is $f(a)$ on $(0,3)$. Compute the tangent line $T(a)=f(1)+f'(1)(a-1)$, factor
+$f-T=(a-1)^2\,g(a)$, and check the sign of $g$ on the whole interval $(0,3)$.
+\Why The linear parts $f'(1)(a-1)$ add up to $0$ on the slice, so $\sum f\ge\sum T=3f(1)$. The factor $(a-1)^2$ is
+guaranteed because $T$ touches $f$ at $a=1$, so only the sign of $g$ needs work.
+\Breaks If $g$ changes sign inside $(0,3)$, the tangent line fails near one end. Then treat the large variable
+separately (\aref{c2normal-03}) or move to SOS. If the right side is not constant but a sum of one-variable terms, fold
+it into $f$ first (\aref{c2normal-04}).
+\end{pattern}
+
+\begin{testbed}{A tangent line from above}{c2normal-01}
+\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\cyc\frac1{a^2+(b+c)^2}\le\frac{27}{5(a+b+c)^2}$.
+\tcblower
+\emph{Signal spotted.} Homogeneous of degree $-2$; each term depends on $a$ and $b+c$ only.
+\par\emph{Equality case.} $a=b=c$, where each term is $\frac1{5a^2}$ and the right side is $\frac{27}{45a^2}=\frac3{5a^2}$.
+\par\emph{The move.} Normalise $a+b+c=3$. The $a$-term is $f(a)=\frac1{2a^2-6a+9}$ and the target is $\frac35$. Since
+$f(1)=\frac15$ and $f'(1)=\frac2{25}$, the tangent line is $T(a)=\frac{2a+3}{25}$, and
+\[ T(a)-f(a)=\frac{(2a+3)(2a^2-6a+9)-25}{25(2a^2-6a+9)}=\frac{2(a-1)^2(2a+1)}{25(2a^2-6a+9)}\ \ge\ 0 \]
+on all of $(0,3)$; the denominator is $2(a-\frac32)^2+\frac92>0$. Summing, $\sum f\le\sum\frac{2a+3}{25}=\frac{6+9}{25}=\frac35$.
+\par\emph{Check.} Each bound is sharp only at $a=1$, so equality holds iff $a=b=c$.
+\par\emph{Variations.} The same normalisation proves the Japan inequality (Example~\ref{ex:japan}) from below and
+$\sum\frac{a^2}{a^2+(b+c)^2}\ge\frac35$ (Test bed~\aref{c2calculus-04}), and its relative $\sum\frac{4a^2}{4a^2+3(b+c)^2}\ge\frac34$
+(\aref{c2normal-03}); in both the tangent line fails near $a=3$. The upper tangent
+works here because the remaining factor $2a+1$ is positive on the whole interval.
+\end{testbed}
+
+\arch{c2normal-02}\level{$\star$} For $a,b,c>0$ prove $\displaystyle\frac{b+c}{4a+b+c}+\frac{c+a}{4b+c+a}+\frac{a+b}{4c+a+b}\ge1$.
+
+\arch{c2normal-03}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\cyc\frac{4a^2}{4a^2+3(b+c)^2}\ge\frac34$. (Test
+bed~\aref{c2calculus-04} treats the coefficient $1$ in place of $\frac34$.)
+
+\arch{c2normal-04}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\cyc\frac{a^2}{b+c}\ge\frac{3(a^2+b^2+c^2)}{2(a+b+c)}$
+(this sharpens Exercise~\exref{e1-17}).
+
+\begin{pattern}{Two variables: centre them, or take the ratio}{c2normal-centre}
+\Signal A homogeneous inequality in two variables (or a term of a cyclic sum that involves only two of them).
+\Move If it is symmetric, normalise $a+b=2$ and centre: $a=1+t$, $b=1-t$; everything becomes even in $t$, often a
+function of $t^2$. If it is not symmetric, normalise $b=1$ and work with $t=\frac ab$; the equality ratio is a double root
+of the resulting polynomial.
+\Why Homogeneity removes one of the two degrees of freedom. Centring makes the symmetry visible: the means become
+$\mathrm{AM}=1$, $\mathrm{GM}=\sqrt{1-t^2}$, $\mathrm{QM}=\sqrt{1+t^2}$, $\mathrm{HM}=1-t^2$.
+\Breaks With three genuinely independent variables one parameter is not enough. First reduce to two equal variables
+(\aref{c2normal-16}), or use the slices of Pattern~\ref{pat:c2normal-tangent}.
+\end{pattern}
+
+\begin{testbed}{Quadratic mean plus geometric mean}{c2normal-05}
+\level{$\star$} For $a,b>0$ prove $\displaystyle\sqrt{\frac{a^2+b^2}2}+\sqrt{ab}\le a+b$.
+\tcblower
+\emph{Signal spotted.} Two variables, symmetric, homogeneous of degree $1$.
+\par\emph{Equality case.} $a=b$, so centre at $a=b=1$.
+\par\emph{The move.} Normalise $a+b=2$ and put $a=1+t$, $b=1-t$ with $|t|<1$. The claim becomes
+$\sqrt{1+t^2}+\sqrt{1-t^2}\le2$. By $(u+v)^2\le2(u^2+v^2)$,
+\[ \big(\sqrt{1+t^2}+\sqrt{1-t^2}\big)^2\ \le\ 2\big((1+t^2)+(1-t^2)\big)=4 . \]
+\par\emph{Check.} Equality iff $1+t^2=1-t^2$, that is $t=0$, i.e.\ $a=b$.
+\par\emph{Variations.} With HM in place of GM, $\mathrm{QM}+\mathrm{HM}\le2\,\mathrm{AM}$ becomes
+$\sqrt{1+t^2}\le1+t^2$, which is also true. Products of means behave just as well (\aref{c2normal-08}). In the centred
+coordinates each mean is a function of $t^2$, so such comparisons are inequalities in one variable $u=t^2\in[0,1)$.
+\end{testbed}
+
+\arch{c2normal-06}\level{$\star$} For $a,b>0$ prove $(a+b)^4\ge8ab(a^2+b^2)$, and show that $8$ is the best constant.
+
+\arch{c2normal-07}\level{$\star\star$} For $a,b>0$ prove $4(a+b)^3\ge27a^2b$, and find when equality holds.
+
+\arch{c2normal-08}\level{$\star\star$} For $a,b>0$ prove $\displaystyle\sqrt{\frac{a^2+b^2}2}\cdot\frac{2ab}{a+b}\le\frac{a+b}2\cdot\sqrt{ab}$
+(that is, $\mathrm{QM}\cdot\mathrm{HM}\le\mathrm{AM}\cdot\mathrm{GM}$).
+
+\begin{pattern}{Normalise the awkward block to $1$}{c2normal-block}
+\Signal The inequality contains one ugly homogeneous block: $\sqrt[3]{abc}$, $\sqrt{a^2+b^2+c^2}$, or a product of
+ratios $\frac ab\cdot\frac bc\cdot\frac ca$.
+\Move Normalise exactly that block: $abc=1$, $a^2+b^2+c^2=3$ (or $1$), or, for ratios, set $x=\frac ab$, $y=\frac bc$,
+$z=\frac ca$ with $xyz=1$. Then use AM--GM or H\"older on what is left.
+\Why A homogeneous inequality may be checked on any slice, so we choose the slice on which the hardest part is a
+constant. Fractional powers disappear, and AM--GM exponents can be found by solving a linear system.
+\Breaks If the block is not homogeneous (for instance $abc+1$), it cannot be normalised; homogenise it first
+(Section~\ref{sec:c2b-homog}) or use another tool.
+\end{pattern}
+
+\begin{testbed}{Normalising away a cube root}{c2normal-09}
+\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac ab+\frac bc+\frac ca\ge\frac{ab+bc+ca}{\sqrt[3]{a^2b^2c^2}}$.
+\tcblower
+\emph{Signal spotted.} Both sides have degree $0$, and the only awkward block is $\sqrt[3]{abc}$.
+\par\emph{Equality case.} $a=b=c$, where both sides equal $3$.
+\par\emph{The move.} Normalise $abc=1$. Then $\frac ab=a\cdot ac=a^2c$, and the claim is $a^2c+b^2a+c^2b\ge ab+bc+ca$.
+We look for weights with $(a^2c)^\alpha(b^2a)^\beta(c^2b)^\gamma=ab\cdot(abc)^{1/3}$, the degree-$3$ form of $ab$. Solving
+$2\alpha+\beta=\frac43$, $2\beta+\gamma=\frac43$, $2\gamma+\alpha=\frac13$ gives $\alpha=\frac13$, $\beta=\frac23$,
+$\gamma=0$:
+\[ \frac{a^2c+2b^2a}{3}\ \ge\ \sqrt[3]{a^4b^4c}=ab\,(abc)^{1/3}=ab . \]
+Summing cyclically, each of $a^2c,b^2a,c^2b$ appears with total weight $1$, so $\sum a^2c\ge\sum ab$.
+\par\emph{Check.} AM--GM is sharp iff $a^2c=b^2a$ (and cyclically), which with $abc=1$ gives $a=b=c=1$. So equality holds iff $a=b=c$.
+\par\emph{Variations.} The same linear system with target $a\,(abc)^{2/3}$ gives weights $\frac23,\frac13,0$ and the companion
+$\frac ab+\frac bc+\frac ca\ge\frac{a+b+c}{\sqrt[3]{abc}}$ (the key step of Problem~\pref{p46}). The two bounds are
+independent, since on $abc=1$ neither of $a+b+c$ and $ab+bc+ca$ dominates the other (\aref{c1symm-16}). Normalising
+$a+b+c=3$ instead would leave the cube root in place: the normalisation would be spent on the wrong block.
+\end{testbed}
+
+\arch{c2normal-10}\level{$\star\star$} For $a,b,c>0$ prove
+$\displaystyle\Big(\frac ab+\frac bc+\frac ca\Big)^2\ge(a+b+c)\Big(\frac1a+\frac1b+\frac1c\Big)$.
+
+\arch{c2normal-11}\level{$\star\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{a^2}b+\frac{b^2}c+\frac{c^2}a\ge\sqrt{3(a^2+b^2+c^2)}$.
+
+\begin{pattern}{Normalise the largest variable: a box}{c2normal-max}
+\Signal Variables bounded by a common parameter, $0\le a,b,c\le M$, in an inequality homogeneous in $a,b,c,M$
+together; or a symmetric problem where the largest variable controls everything.
+\Move Normalise $M=1$, so the variables lie in $[0,1]$. Then use $(1-a)(1-b)\ge0$-type facts, or note that the
+expression is linear or concave in each variable separately, so its minimum is at a vertex of the cube.
+\Why A function that is concave in each variable separately attains its minimum over a box at a vertex (fix all
+variables but one and move that one to an endpoint, then repeat). So infinitely many cases reduce to eight.
+\Breaks If the expression is convex in some variable, the minimum may be interior; then the vertex check proves
+nothing, and calculus or SOS is needed.
+\end{pattern}
+
+\begin{testbed}{Concave in each variable}{c2normal-12}
+\level{$\star\star$} Let $M>0$ and $0\le a,b,c\le M$. Prove $M(a^2+b^2+c^2)\le a^2b+b^2c+c^2a+M^3$, and find all cases of
+equality.
+\tcblower
+\emph{Signal spotted.} Every term has degree $3$ in $(a,b,c,M)$ together, and $M$ bounds the variables.
+\par\emph{Equality case.} Try vertices of the box: $(M,0,0)$ and $(M,M,0)$ give equality, $(0,0,0)$ and
+$(M,M,M)$ do not. Several equality points suggest a vertex argument rather than AM--GM.
+\par\emph{The move.} Normalise $M=1$ and let $F=1+a^2b+b^2c+c^2a-a^2-b^2-c^2$. As a function of $a$, $F$ is a quadratic
+with leading coefficient $b-1\le0$, so it is concave in $a$. Likewise it is concave in $b$ (coefficient $c-1$) and in $c$
+(coefficient $a-1$). Hence $\min F$ over $[0,1]^3$ is attained at a vertex. At a vertex with $k$ coordinates equal to $1$,
+$F=1+(\text{number of terms }a^2b\text{ equal to }1)-k$, which is $1,0,0,1$ for $k=0,1,2,3$. So $F\ge0$.
+\par\emph{Check (equality).} If $F=0$ and $b<1$, then $F$ is strictly concave in $a$, so $a\in\{0,1\}$; likewise
+$c<1\Rightarrow b\in\{0,1\}$ and $a<1\Rightarrow c\in\{0,1\}$. If $b=1$: $F=c(1-c+ac)$, zero iff $c=0$, or $c=1$ and
+$a=0$. If $b<1$ and $a=1$: $F=b(1-b+bc)$, zero iff $b=0$. If $b<1$ and $a=0$: then $c\in\{0,1\}$, and $F=1-b^2\ne0$ for
+$c=0$, while $F=0$ for $c=1$. So equality holds exactly on the three edges $(t,M,0)$, $(M,0,t)$, $(0,t,M)$ with $0\le t\le M$.
+\par\emph{Variations.} The same vertex argument gives $M(a+b+c)-(ab+bc+ca)\le M^2$ (\aref{c2normal-13}), which is linear in
+each variable. For an expression convex in some variable, such as $a^3$ in place of $a^2$, the argument fails.
+\end{testbed}
+
+\arch{c2normal-13}\level{$\star$} Let $M>0$ and $0\le a,b,c\le M$. Prove $M(a+b+c)-(ab+bc+ca)\le M^2$, with all cases of
+equality.
+
+\arch{c2normal-14}\level{$\star\star\star$} Let $M>0$ and $0\le a,b,c\le M$. Prove
+\[ \frac a{b+c+M}+\frac b{c+a+M}+\frac c{a+b+M}+\frac{(M-a)(M-b)(M-c)}{M^3}\ \le\ 1, \]
+and find all cases of equality.
+
+\subsubsection*{Pattern drill}
+\arch{c2normal-15}\level{$\star$} For $a,b,c>0$ prove $a^3+b^3+c^3+6\ge3(a+b+c)$.
+
+\arch{c2normal-16}\level{$\star\star\star$} For $a,b,c>0$ prove $\displaystyle(a+b)^2+(a+b+4c)^2\ge\frac{100abc}{a+b+c}$.
+
+\arch{c2normal-17}\level{$\star$} For real $a,b$ prove $(a^2+b^2)^3\ge(a^3+b^3)^2$, and find all cases of equality.
+
+\arch{c2normal-18}\level{$\star\star$} For $a,b,c\ge0$, at most one of them $0$, prove
+$\displaystyle\frac a{\sqrt{b^2+c^2}}+\frac b{\sqrt{c^2+a^2}}+\frac c{\sqrt{a^2+b^2}}\ge2$, and find when equality holds.

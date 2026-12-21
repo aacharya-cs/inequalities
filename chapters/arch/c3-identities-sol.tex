@@ -1,1 +1,131 @@
-% Archetypes for section c3-identities (solutions): to be written
+% Archetypes for section c3-identities (solutions)
+\subsection*{Archetypes of Section~\ref{sec:tri-id}: Some Identities Involving Elements of a Triangle}
+
+\asol{c3identities-02} Since $h_a=\frac{2\Delta}{a}=\frac{2rs}{a}$, the three altitudes are $2rs$ times the reciprocals of the sides, and the
+elementary symmetric functions of $\frac1a,\frac1b,\frac1c$ are $\frac{\sum ab}{abc}$, $\frac{\sum a}{abc}$, $\frac1{abc}$. With Theorem~\ref{thm:Rrs},
+\begin{align*}
+\textstyle\sum h_a&=2rs\cdot\frac{s^2+r^2+4Rr}{4Rrs}=\frac{s^2+r^2+4Rr}{2R}, &
+\textstyle\sum h_ah_b&=4r^2s^2\cdot\frac{2s}{4Rrs}=\frac{2rs^2}{R},\\
+h_ah_bh_c&=\frac{8r^3s^3}{4Rrs}=\frac{2r^2s^2}{R}, &
+\textstyle\sum\frac1{h_a}&=\frac{\sum h_ah_b}{h_ah_bh_c}=\frac1r.
+\end{align*}
+(Directly: $\sum\frac1{h_a}=\frac{a+b+c}{2\Delta}=\frac{2s}{2rs}$.) These are identities, valid for every triangle.
+\Lesson{A family of the form $\frac{\text{constant}}{\text{side}}$ has the reciprocal elementary symmetric functions of the sides, so its
+dictionary entry is free (Pattern~\ref{pat:c3identities-dict}).}
+
+\asol{c3identities-03} Here $r_a=\frac\Delta x=\frac{rs}{x}$, so the elementary symmetric functions of the exradii are $rs$, $r^2s^2$, $r^3s^3$ times those of
+$\frac1x,\frac1y,\frac1z$:
+\[ \textstyle\sum r_a=rs\cdot\frac{r^2+4Rr}{r^2s}=4R+r,\qquad \sum r_ar_b=r^2s^2\cdot\frac{s}{r^2s}=s^2,\qquad r_ar_br_c=\frac{r^3s^3}{r^2s}=rs^2. \]
+By Vieta's formulas the exradii are the roots of the stated cubic. Then $\sum r_a^2=(\sum r_a)^2-2\sum r_ar_b=(4R+r)^2-2s^2$. For the bound,
+the identity is not the efficient tool (it leads to Gerretsen, as in \aref{c3rrs-02}): by the QM--AM inequality and Example~\ref{ex:c3-ra},
+$\sum r_a^2\ge\frac13(\sum r_a)^2=\frac13(4R+r)^2\ge\frac13(9r)^2=27r^2$. Equality iff the triangle is equilateral.
+\Lesson{Once a triple is the root set of a cubic with coefficients in $R,r,s$, every symmetric function of it is known; but finish with the
+cheapest inequality, which here is QM--AM, not Gerretsen.}
+
+\asol{c3identities-04} By the sine rule $\sin A+\sin B=\frac{a+b}{2R}$, so the product is $\frac{(a+b)(b+c)(c+a)}{8R^3}$. The identity
+$(a+b)(b+c)(c+a)=(a+b+c)(ab+bc+ca)-abc$ and Theorem~\ref{thm:Rrs} give
+\[ (a+b)(b+c)(c+a)=2s(s^2+r^2+4Rr)-4Rrs=2s(s^2+r^2+2Rr), \]
+which is the claim after division by $8R^3$. For the bound, AM--GM and Example~\ref{ex:sines} give
+$\prod(\sin A+\sin B)\le\big(\frac23\sum\sin A\big)^3\le(\sqrt3)^3=3\sqrt3$, with equality iff the triangle is equilateral.
+\Lesson{Sines of the same degree in numerator and denominator, or a product of sums of sines, are sides in disguise: switch with
+$a=2R\sin A$ and then use the dictionary.}
+
+\asol{c3identities-05} Since $a-b=(y+z)-(z+x)=y-x$, and similarly for the other pairs, the left side is $(x-y)^2(y-z)^2(z-x)^2$, the discriminant
+of the cubic $t^3-e_1t^2+e_2t-e_3$ whose roots are $x,y,z$:
+\[ (x-y)^2(y-z)^2(z-x)^2=e_1^2e_2^2-4e_2^3-4e_1^3e_3+18e_1e_2e_3-27e_3^2. \]
+Substituting $e_1=s$, $e_2=r(4R+r)$, $e_3=r^2s$ (Theorem~\ref{thm:Rrs}) and collecting powers of $s$:
+\[ e_1^2e_2^2-4e_1^3e_3=-4r^2s^4+r^2(4R+r)^2s^2,\qquad 18e_1e_2e_3-27e_3^2=18r^3(4R+r)s^2-27r^4s^2, \]
+and $-4e_2^3=-4r^3(4R+r)^3$. The coefficient of $s^2$ is $r^2\big((4R+r)^2+18r(4R+r)-27r^2\big)=r^2(16R^2+80Rr-8r^2)=8r^2(2R^2+10Rr-r^2)$, which
+gives the stated form.
+
+\emph{Blundon.} Put $u=s^2$ and $P=2R^2+10Rr-r^2$. The left side is $\ge0$, so $u^2-2Pu+r(4R+r)^3\le0$, and $u$ lies between the roots
+$P\pm\sqrt{P^2-r(4R+r)^3}$. Expanding, $P^2-r(4R+r)^3=4R^4-24R^3r+48R^2r^2-32Rr^3=4R(R-2r)^3$, and as $R\ge2r$ its square root is
+$2(R-2r)\sqrt{R(R-2r)}$. These are exactly the bounds of Theorem~\ref{thm:c3-blundon}. Equality on either side means the left side vanishes,
+that is, two sides are equal: only isosceles triangles reach the bounds.
+\Lesson{A cyclic or antisymmetric quantity is not a function of $R,r,s$, but its square is, and the square of $(a-b)(b-c)(c-a)$ is the
+discriminant; its sign is the whole content of the fundamental inequality.}
+
+\asol{c3identities-07} By the sine rule each term is $\frac{a}{b+c}$. The lower bound is Nesbitt's inequality (Example~\ref{ex:nesbitt}), with
+equality iff $a=b=c$. For the upper bound, $a<b+c$ gives $\frac a{b+c}<\frac{2a}{a+b+c}$ (cross-multiply: $a+b+c<2(b+c)$), and adding the
+three, the sum is $<2$. The bound $2$ is not attained but is approached by $a=b$, $c\to0$. (\aref{c3rrs-05} sharpens both bounds in terms of $R$ and $r$.)
+\Lesson{After the switch the triangle inequality $a<b+c$ becomes available, which no statement about angles offers directly; that is where
+the upper bound comes from (Pattern~\ref{pat:c3identities-switch}).}
+
+\asol{c3identities-08} Over a common denominator the sum is $\frac{\sin A+\sin B+\sin C}{\sin A\sin B\sin C}$. By Theorem~\ref{thm:trigid}
+$\sum\sin A=\frac sR$, and $\prod\sin A=\frac{abc}{8R^3}=\frac{4Rrs}{8R^3}=\frac{rs}{2R^2}$. The quotient is $\frac{2R}{r}$, and $\frac{2R}r\ge4$ is
+Euler's inequality. Equality iff the triangle is equilateral.
+\Lesson{A sum of reciprocal pairwise products is $e_1/e_3$, so the hidden signal is the common denominator; once there, the sine rule
+reduces every elementary symmetric function of the sines to $R,r,s$.}
+
+\asol{c3identities-11} In the right triangle $AFI$, $\cot\frac A2=\frac{AF}{r}=\frac xr$. So $\sum\cot\frac A2=\frac{x+y+z}{r}=\frac sr$ and
+$\prod\cot\frac A2=\frac{xyz}{r^3}=\frac{r^2s}{r^3}=\frac sr$. By Theorem~\ref{thm:sbounds}, $s\ge3\sqrt3\,r$, so the sum is at least $3\sqrt3$,
+with equality iff the triangle is equilateral.
+\Lesson{Cotangents of half-angles are tangent lengths measured in units of $r$, so their symmetric functions are those of $x,y,z$ divided by
+powers of $r$.}
+
+\asol{c3identities-12} \emph{Tangent lengths.} $\frac1{\sin^2(A/2)}=\frac{bc}{yz}=\frac{(x+y)(x+z)}{yz}=\frac{x^2}{yz}+\frac xy+\frac xz+1$. Summing,
+\[ \sum\frac1{\sin^2\frac A2}=\sum\frac{x^2}{yz}+\sum\Big(\frac xy+\frac yx\Big)+3\ \ge\ 3+6+3=12, \]
+by AM--GM for the first sum (its terms have product $1$) and $t+\frac1t\ge2$ for the second. Equality iff $x=y=z$: equilateral.
+\emph{Second route.} By AM--GM and $\prod\sin\frac A2=\frac r{4R}\le\frac18$, the sum is at least $3\big(\prod\sin\frac A2\big)^{-2/3}\ge3\cdot4=12$.
+\Lesson{A half-angle sine squared is $\frac{yz}{bc}$; after the substitution the inequality is a constraint-free statement about three positive
+numbers, usually AM--GM.}
+
+\asol{c3identities-13} \emph{Tangent lengths.} $AE=AF=x$ and $\angle EAF=A$, so $EF=2x\sin\frac A2$ and $EF^2=\frac{4x^2yz}{bc}=\frac{4xyz\cdot x}{(x+y)(x+z)}$. Since
+$\sum\frac{x}{(x+y)(x+z)}=\frac{\sum x(y+z)}{(x+y)(y+z)(z+x)}=\frac{2(xy+yz+zx)}{abc}$,
+\[ \sum EF^2=\frac{8xyz\,(xy+yz+zx)}{abc}=\frac{8r^2s\cdot r(4R+r)}{4Rrs}=\frac{2r^2(4R+r)}{R}. \]
+\emph{Half-angles.} $IE=IF=r$ and $\angle EIF=\pi-A$, so $EF=2r\cos\frac A2$, and
+$\sum EF^2=4r^2\sum\cos^2\frac A2=2r^2\sum(1+\cos A)=2r^2\big(4+\frac rR\big)$, the same value.
+So $\sum EF^2=8r^2+\frac{2r^3}{R}$, which exceeds $8r^2$, and is at most $9r^2$ iff $2r\le R$. Equality on the right iff the triangle is equilateral.
+\Lesson{Every incircle quantity has two readings, through the tangent lengths and through the half-angles at $I$; computing both is a
+free check, and the half-angle reading usually lands on $\sum\cos A=1+\frac rR$.}
+
+\asol{c3identities-15} With $O$ at the origin, $\vec H=\vec A+\vec B+\vec C$ (Theorem~\ref{thm:dist}), so $\vec H-\vec A=\vec B+\vec C=2\vec M_a$ and
+$AH=2\,OM_a=2R|\cos A|$ by the computation in \aref{c3identities-14}; also $AH^2=4R^2-a^2=4R^2\cos^2A$. In an acute triangle all three cosines are
+positive and $AH+BH+CH=2R\sum\cos A=2(R+r)$. If $A$ is obtuse then $B,C$ are acute, $AH=-2R\cos A$, $BH=2R\cos B$, $CH=2R\cos C$, and
+$BH+CH-AH=2R\sum\cos A=2(R+r)$. (Right angle at $A$: $H=A$ and both forms agree.)
+\Lesson{The vector identity $\vec H=\vec A+\vec B+\vec C$ makes $AH$ twice a signed distance from $O$, so it inherits the sign rule of
+Pattern~\ref{pat:c3identities-signed}.}
+
+\asol{c3identities-16} The hidden signal is a side times a cotangent: $a\cot A=2R\sin A\cdot\frac{\cos A}{\sin A}=2R\cos A$, with the sign of
+$\cos A$, valid for every $A\in(0,\pi)$. Hence $\sum a\cot A=2R\sum\cos A=2(R+r)$ for every triangle, and $2(R+r)\le3R$ is $R\ge2r$. Equality
+iff the triangle is equilateral. In an acute triangle the sum equals $AH+BH+CH$; in an obtuse one it does not.
+\Lesson{A signed identity needs no case split; the case split appears only when the signed terms are reinterpreted as lengths.}
+
+\asol{c3identities-17} \emph{Signal:} both families are $\Delta$ over a length ($h_a=\frac{2\Delta}a$, $r_a=\frac\Delta x$), so the ratios are free of $\Delta$ and live
+in Ravi variables. First, $\frac{h_a}{r_a}=\frac{2x}{a}=\frac{2x}{y+z}$, and $\sum\frac{2x}{y+z}\ge3$ is Nesbitt's inequality. Second,
+$\frac{r_a}{h_a}=\frac a{2x}$, and by \aref{c3identities-01} $\sum\frac a{2x}=\frac{2R-r}{r}$, which is $\ge3$ iff $R\ge2r$. Both are equalities iff the
+triangle is equilateral.
+\Lesson{The two halves of a reciprocal pair can need different finishing tools (Nesbitt for one, Euler for the other); translate both before
+assuming that one implies the other.}
+
+\asol{c3identities-18} \emph{Signal:} $AI$ is an incircle length (Pattern~\ref{pat:c3identities-tangent}). From $AI=\frac{r}{\sin(A/2)}$,
+$\frac1{AI^2}=\frac{\sin^2(A/2)}{r^2}=\frac{1-\cos A}{2r^2}$, so
+\[ \sum\frac1{AI^2}=\frac{3-\big(1+\frac rR\big)}{2r^2}=\frac{2R-r}{2Rr^2}. \]
+Then $\frac{2R-r}{2Rr^2}-\frac3{4r^2}=\frac{R-2r}{4Rr^2}\ge0$, with equality iff the triangle is equilateral, and $\frac{2R-r}{2Rr^2}<\frac{2R}{2Rr^2}=\frac1{r^2}$.
+The upper bound is not attained; it is approached when $\frac rR\to0$.
+\Lesson{Squared half-angle sines are linear in $\cos A$, so a sum of them is $\sum\cos A=1+\frac rR$ in disguise.}
+
+\asol{c3identities-19} \emph{Signal:} half-angle cosines, so $\cos^2\frac A2=\frac{sx}{bc}$. Then
+$\prod\cos^2\frac A2=\frac{s^3xyz}{(abc)^2}=\frac{s^3\cdot r^2s}{16R^2r^2s^2}=\frac{s^2}{16R^2}$, and as all three cosines are positive,
+$\prod\cos\frac A2=\frac s{4R}$. The bound $\frac s{4R}\le\frac{3\sqrt3}8$ is $s\le\frac{3\sqrt3}{2}R$ (Theorem~\ref{thm:sbounds}). Equality iff the triangle is equilateral. Test bed~\aref{c1jensen-08} reaches the same bound by Jensen for $\ln\cos x$ at the
+half-angles; the identity explains it, since the bound on the product is exactly the bound on $s$.
+\Lesson{Products of half-angle functions are square roots of ratios of Ravi products, so they come out as simple monomials in $R,r,s$.}
+
+\asol{c3identities-20} \emph{Signal:} a sum of $2R\cos A$ read as lengths, which is legitimate only when every cosine is positive. The claim is
+false. Take $A=150^\circ$, $B=C=15^\circ$: then $AH=2R|\cos150^\circ|=\sqrt3R$ and $BH=CH=2R\cos15^\circ=\frac{\sqrt6+\sqrt2}{2}R$, so
+\[ AH+BH+CH=\big(\sqrt3+\sqrt6+\sqrt2\big)R\approx5.60R>3R. \]
+The flaw is the sign: for obtuse $A$ the length is $AH=-2R\cos A$ (\aref{c3identities-15}).
+
+\emph{The correct statement.} If the triangle is acute or right, $AH+BH+CH=2(R+r)\le3R$, with equality iff equilateral. If $A$ is obtuse,
+$AH+BH+CH=2R(\cos B+\cos C-\cos A)<6R$, because each of the three cosines has absolute value less than $1$. So $k=6$ works. No smaller
+$k$ does: for $A=\pi-2\varepsilon$, $B=C=\varepsilon$ the sum is $2R(2\cos\varepsilon+\cos2\varepsilon)\to6R$. The least constant is $k=6$, twice the
+tempting one, and the bound is never attained.
+\Lesson{Before summing signed lengths as distances, check the sign of each; in obtuse triangles a bound proved through $\sum\cos A$ can fail
+by a factor of two.}
+
+\asol{c3identities-21} \emph{Signal:} sums and differences of exradii, each a difference of fractions $\frac\Delta x$. First
+$r_a-r=\frac\Delta x-\frac\Delta s=\frac{\Delta(s-x)}{xs}=\frac{ra}{x}$, so $\prod(r_a-r)=\frac{r^3abc}{xyz}=\frac{r^3\cdot4Rrs}{r^2s}=4Rr^2$. Next
+$r_a+r_b=\frac{\Delta(x+y)}{xy}=\frac{\Delta c}{xy}$, so $\prod(r_a+r_b)=\frac{\Delta^3abc}{(xyz)^2}=\frac{r^3s^3\cdot4Rrs}{r^4s^2}=4Rs^2$. The ratio of the
+products is $\frac{s^2}{r^2}\ge27$ (Theorem~\ref{thm:sbounds}), with equality iff the triangle is equilateral.
+\Lesson{Combining two fractions $\frac\Delta x\pm\frac\Delta y$ puts a side in the numerator; products of such combinations always reduce to
+$abc=4Rrs$ over $xyz=r^2s$.}

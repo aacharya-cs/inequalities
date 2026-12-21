@@ -1,1 +1,127 @@
-% Archetypes for section c3-leibniz (solutions): to be written
+% Archetypes for section c3-leibniz (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c3-leibniz}: Medians, Bisectors and Leibniz's Formula}
+
+\asol{c3leibniz-02} By Leibniz, $PA^2+PB^2+PC^2=3PG^2+\frac{a^2+b^2+c^2}3$, so we must minimise $PG$ over the line $BC$. The centroid is a third of the
+way from $BC$ to $A$ along the median, so its distance to $BC$ is $\frac{h_a}3$, and the nearest point of the line is the foot of the
+perpendicular from $G$. The minimum is
+\[ \frac{h_a^2}{3}+\frac{a^2+b^2+c^2}{3}, \]
+attained exactly at that foot (which lies outside the segment $BC$ when the angle at $B$ or $C$ is obtuse).
+\Lesson{A constrained point turns the Leibniz minimum into a distance problem: the nearest point of the allowed set to the weighted
+centre (Pattern~\ref{pat:c3leibniz-centre}).}
+
+\asol{c3leibniz-03} By Theorem~\ref{thm:dist}, $OG^2=R^2-\frac{a^2+b^2+c^2}9<R^2$, so $G$ is inside the circumcircle and $\frac{a^2+b^2+c^2}{3}=3(R^2-OG^2)$. For $P$
+on the circle, $PG$ takes every value in $[R-OG,\,R+OG]$, the extremes at the ends of the diameter through $G$ (any diameter if $G=O$). By
+Leibniz,
+\[ PA^2+PB^2+PC^2=3PG^2+3R^2-3OG^2, \]
+which at $PG=R\pm OG$ equals $6R^2\pm6R\cdot OG=6R(R\pm OG)$. These are the bounds, and both are attained. The sum is constant iff $OG=0$, i.e.\
+$O=G$; then each median is a perpendicular bisector, so the triangle is equilateral (and the constant is $6R^2=2a^2$).
+\Lesson{On a circle the Leibniz sum is an affine function of $PG^2$, so its range is read off from the nearest and farthest points of the
+circle to $G$.}
+
+\asol{c3leibniz-04} Let $G$ be the centroid of the points and $O$ the centre of the disc. Lagrange's lemma with $\lambda_i=\frac1n$ and $P=O$ gives
+$\frac1n\sum OA_i^2=OG^2+\frac1{n^2}\sum_{i<j}A_iA_j^2$, so
+\[ \sum_{i<j}A_iA_j^2=n\sum_iOA_i^2-n^2OG^2\le n\cdot nR^2-0=n^2R^2. \]
+Equality iff every $A_i$ lies on the boundary circle and $G=O$; for instance the vertices of a regular $n$-gon. For $n=3$ on the circle this is
+$a^2+b^2+c^2\le9R^2$.
+\Lesson{Pairwise squared distances are $n^2$ times the variance of the points, and the variance about any centre is at most the mean squared
+distance to that centre.}
+
+\asol{c3leibniz-06} From the median formula, $m_b^2-m_a^2=\frac{(2c^2+2a^2-b^2)-(2b^2+2c^2-a^2)}{4}=\frac34(a^2-b^2)$, so $m_a<m_b$ iff $a>b$, and $m_a=m_b$ iff $a=b$.
+Applied to the pairs, $a\ge b\ge c$ gives $m_a\le m_b\le m_c$.
+\Lesson{Differences of squared medians are differences of squared sides with the opposite sign; the order of the medians reverses the
+order of the sides.}
+
+\asol{c3leibniz-07} By the cosine rule, $\cot B+\cot C=\frac{(a^2+c^2-b^2)+(a^2+b^2-c^2)}{4\Delta}=\frac{a^2}{2\Delta}=\frac{a}{h_a}$. Since $\angle BGC=90^\circ$, the centroid lies on the
+circle with diameter $BC$, so its distance to $BC$ is at most the radius $\frac a2$. That distance is $\frac{h_a}3$, so $h_a\le\frac{3a}2$ and
+$\cot B+\cot C\ge\frac23$. Equality iff $G$ is the top of that circle, i.e.\ $GM_a\perp BC$, so the median from $A$ is an altitude and $b=c$. (In terms of the
+sides, $BG^2+CG^2=a^2$ reads $\frac49(m_b^2+m_c^2)=a^2$, i.e.\ $b^2+c^2=5a^2$; so equality means $b=c=\sqrt{5/2}\,a$.)
+\Lesson{A right angle at the centroid puts $G$ on a circle; translate the condition into the distance from $G$ to a side, which is a third of
+an altitude.}
+
+\asol{c3leibniz-08} If no angle is obtuse, $O$ lies in the closed triangle and $OM_a=R\cos A$ (\aref{c3identities-14}). By the triangle inequality
+$m_a=AM_a\le AO+OM_a=R+R\cos A$, so by Theorem~\ref{thm:trigid}
+\[ m_a+m_b+m_c\le3R+R(\cos A+\cos B+\cos C)=4R+r. \]
+Equality at $A$ needs $O$ on the segment $AM_a$. If $O\ne M_a$ this makes $AM_a$ the perpendicular bisector of $BC$, so $b=c$; if $O=M_a$ the angle at
+$A$ is right, and then equality at $B$ would need $c=a$, impossible against the hypotenuse $a$. So equality holds iff the triangle is
+equilateral. Since $4R+r\le\frac92R$ (Euler), this sharpens Example~\ref{ex:c3-medsum}. For obtuse $A$ the signed distance changes:
+$OM_a=-R\cos A$, and the argument gives only $4R+r-2R\cos A$, which exceeds $4R+r$. (Numerical evidence suggests that the inequality
+remains true for obtuse triangles; this proof does not reach them, and a proof is beyond this section.)
+\Lesson{The triangle inequality through $O$ turns medians into $R$ plus a signed distance, and then the acute case is a cosine identity; the
+obtuse case needs another idea (Pattern~\ref{pat:c3identities-signed}).}
+
+\asol{c3leibniz-10} By Example~\ref{ex:c3-chain}, $w_a\le\sqrt{s(s-a)}=\sqrt{sx}$. Hence $\sum w_aw_b\le s\sum\sqrt{xy}\le s\sum\frac{x+y}2=s(x+y+z)=s^2$. Equality needs
+$b=c$, $c=a$ (the chain) and $x=y=z$: the equilateral triangle.
+\Lesson{For sums and products of bisectors, trade each for $\sqrt{s(s-a)}$; the problem becomes AM--GM on tangent lengths
+(Pattern~\ref{pat:c3leibniz-bisector}).}
+
+\asol{c3leibniz-11} By HM--GM, $w_a=\frac{2bc}{b+c}\cos\frac A2\le\sqrt{bc}\,\cos\frac A2$. By the cosine rule,
+$a^2=(b-c)^2+2bc(1-\cos A)\ge4bc\sin^2\frac A2$, so $\sqrt{bc}\le\frac{a}{2\sin(A/2)}$. Together, $w_a\le\frac a2\cot\frac A2$, and both steps are equalities iff
+$b=c$. (The bound is the altitude of the isosceles triangle; for fixed $a$ and $A$ the vertex runs over an arc, and $h_a$ and $m_a$ are also
+largest at its midpoint.)
+\Lesson{With one side and its opposite angle fixed, every cevian from that vertex is longest in the isosceles triangle; for the bisector the
+proof is HM $\le$ GM followed by the cosine rule.}
+
+\asol{c3leibniz-12} From $w_a=\frac{2bc\cos(A/2)}{b+c}$, $\frac1{w_a}=\frac{u_a}{2}\sec\frac A2$ with $u_a=\frac1b+\frac1c=\sigma-\frac1a$, $\sigma=\frac1a+\frac1b+\frac1c$. If $a\ge b$ then
+$u_a\ge u_b$, and $A\ge B$, so $\sec\frac A2\ge\sec\frac B2$ ($\sec$ increases on $(0,\frac\pi2)$): the two triples are similarly ordered. By Chebyshev's
+inequality (Theorem~\ref{thm:cheb}) and Testbed~\aref{c3geomineq-05},
+\[ \sum\frac1{w_a}=\frac12\sum u_a\sec\frac A2\ \ge\ \frac12\cdot\frac13\Big(\sum u_a\Big)\Big(\sum\sec\frac A2\Big)\ \ge\ \frac16\cdot2\sigma\cdot2\sqrt3=\frac{2}{\sqrt3}\,\sigma. \]
+Equality needs equality in the secant bound, so the triangle is equilateral; and the equilateral triangle gives equality.
+\Lesson{Writing $\frac1{w_a}$ as a side factor times an angle factor lets Chebyshev separate them, and each factor is then bounded by its own
+pattern; the crude bound $\cos\frac A2<1$ loses the constant $\frac2{\sqrt3}$.}
+
+\asol{c3leibniz-14} The excircle opposite $A$ is tangent to all three side lines at distance $r_a$, and $I_a$ lies on the opposite side of $BC$ from $A$, so
+the signed areas of $I_aBC$, $I_aCA$, $I_aAB$ are $-\frac12ar_a$, $\frac12br_a$, $\frac12cr_a$. Barycentric weights are proportional to these areas, so
+$I_a=\frac{-aA+bB+cC}{b+c-a}$, with weights $\lambda=\frac{(-a,b,c)}{2x}$ summing to $1$. Then
+\[ \sum_{i<j}\lambda_i\lambda_jA_iA_j^2=\frac{-ab\,c^2-ac\,b^2+bc\,a^2}{4x^2}=\frac{abc\,(a-b-c)}{4x^2}=-\frac{abc}{2x}=-\frac{4R\Delta}{2x}=-2Rr_a, \]
+and Lagrange's lemma at $P=O$ gives $R^2=OI_a^2-2Rr_a$. Adding the three and Euler's formula, with $\sum r_a=4R+r$,
+$OI^2+\sum OI_a^2=(R^2-2Rr)+3R^2+2R(4R+r)=12R^2$. So $\sum OI_a^2=11R^2+2Rr$, which exceeds $11R^2$ and is at most $12R^2$ by Euler, with equality
+iff the triangle is equilateral.
+\Lesson{Lagrange's lemma needs only $\sum\lambda_i=1$, not positivity; negative weights give the excentres, with $r_a$ in place of $-r$
+(Pattern~\ref{pat:c3leibniz-weights}).}
+
+\asol{c3leibniz-15} Take $\lambda=\frac1\sigma\big(\frac1a,\frac1b,\frac1c\big)$ with $\sigma=\sum\frac1a=\frac{\sum ab}{abc}$. Then
+$\sum_{i<j}\lambda_i\lambda_jA_iA_j^2=\frac1{\sigma^2}\sum\frac{c^2}{ab}=\frac{\sum a^3}{\sigma^2abc}$, and Lagrange's lemma gives
+\[ \frac1\sigma\sum\frac{PA^2}{a}\ \ge\ \frac{\sum a^3}{\sigma^2abc},\qquad\text{i.e.}\qquad \sum\frac{PA^2}a\ge\frac{\sum a^3}{\sigma\,abc}=\frac{a^3+b^3+c^3}{ab+bc+ca}, \]
+with equality iff $P$ is the weighted centre. For the second inequality, $3\sum a^3\ge(\sum a)(\sum ab)=\sum_{\mathrm{sym}}a^2b+3abc$ follows from
+$a^3+b^3\ge ab(a+b)$ (summed) and $\sum a^3\ge3abc$; equality iff $a=b=c$. Overall equality iff the triangle is equilateral and $P$ is its centre.
+\Lesson{Any positive weights define a centre, and the minimum of the weighted sum is the pair sum $\sum\lambda_i\lambda_jA_iA_j^2$; choose the
+weights first, then simplify that constant.}
+
+\asol{c3leibniz-16} \emph{Signal:} the weights $a,b,c$ belong to $I$, and the incircle is a circle about $I$. With $\lambda=\frac{(a,b,c)}{2s}$, Lagrange's lemma and the
+computation in the insight after Theorem~\ref{thm:c3-lagrange} give $\frac1{2s}\sum a\,PA^2=PI^2+\frac{abc}{2s}=PI^2+2Rr$. On the incircle $PI=r$, so
+$\sum a\,PA^2=2s(r^2+2Rr)=2sr^2+abc$, the same for every such $P$.
+\Lesson{A weighted sum of squared distances is constant on every circle about its weighted centre; this is how ``the sum does not depend
+on $P$'' problems are built.}
+
+\asol{c3leibniz-17} \emph{Signal:} unsquared distances, which Leibniz does not cover. The statement is false. Take $B=(-3,0)$, $C=(3,0)$, $A=(0,1)$, so $G=(0,\frac13)$:
+\[ GA+GB+GC=\tfrac23+\tfrac23\sqrt{82}\approx6.70,\qquad\text{while}\qquad AA+AB+AC=2\sqrt{10}\approx6.32. \]
+In fact $G$ fails in \emph{every} non-equilateral triangle. The function $f(P)=PA+PB+PC$ is differentiable away from the vertices, with gradient
+$\vec e_A+\vec e_B+\vec e_C$, the sum of the unit vectors from the vertices to $P$. If $G$ were a minimiser this sum would vanish at $G$, so the three unit
+vectors would be at $120^\circ$ to each other with $\vec e_C=-\vec e_A-\vec e_B$. But also $\sum\overrightarrow{AG}=\vec0$, i.e.\ $GA\,\vec e_A+GB\,\vec e_B+GC\,\vec e_C=\vec0$, which
+becomes $(GA-GC)\vec e_A+(GB-GC)\vec e_B=\vec0$; as $\vec e_A,\vec e_B$ are independent, $GA=GB=GC$, so $G=O$ and the triangle is equilateral. The correct
+replacement is Theorem~\ref{thm:c3-fermat}: for angles below $120^\circ$ the minimiser is the Fermat point. So the claim holds exactly for equilateral
+triangles.
+\Lesson{Leibniz's formula is about squared distances; for $\sum PA$ the first-order condition (unit vectors summing to zero) replaces it, and
+the centroid satisfies it only in the equilateral triangle.}
+
+\asol{c3leibniz-18} \emph{Signal:} distances between centres, which Lagrange's lemma with the incentre weights computes
+(Pattern~\ref{pat:c3leibniz-weights}): at $P=O$ it gives Euler's $OI^2=R^2-2Rr$, and at $P=H$ it gives $IH^2=4R^2+4Rr+3r^2-s^2$
+(Theorem~\ref{thm:c3-gerretsen}). Then
+\[ 4\,OI^2-IH^2=s^2-12Rr-3r^2\ \ge\ (16Rr-5r^2)-12Rr-3r^2=4r(R-2r)\ \ge\ 0 \]
+by Gerretsen's lower bound and Euler, so $IH\le2\,OI$; equality iff the triangle is equilateral (where both distances vanish). For sharpness let
+the triangle flatten with $b,c$ fixed and $a\to b+c$: then $s$ stays bounded, $r\to0$, $Rr=\frac{abc}{4s}$ stays bounded and $R\to\infty$, so
+$\frac{IH^2}{OI^2}=\frac{4R^2+4Rr+3r^2-s^2}{R^2-2Rr}\to4$. No constant below $2$ works.
+\Lesson{Every centre is a weighted centre, so every distance between two of them is a formula in $R,r,s$; comparing two such distances is
+then an ordinary $R,r,s$ inequality, and flat triangles decide the best constant.}
+
+\asol{c3leibniz-19} \emph{Signal:} a sum of squared distances to four points, so Pattern~\ref{pat:c3leibniz-centre} with $\lambda_i=\frac14$. The centroid of the
+vertices is the centre $O$ of the rectangle, and $OA^2=\frac{p^2+q^2}4$ for every vertex. Lagrange's lemma gives
+$\sum PA^2=4PO^2+4\cdot\frac{p^2+q^2}{4}$, so the minimum is $p^2+q^2$, attained only at the centre.
+\Lesson{Leibniz works for any number of points; the minimiser is the centroid of the points, not of the region they bound.}
+
+\asol{c3leibniz-20} \emph{Signal:} the fixed vectors $\overrightarrow{GA}$, $\overrightarrow{GB}$, $\overrightarrow{GC}$ sum to zero, the identity behind Leibniz's formula (Pattern~\ref{pat:c3leibniz-centre}), but the distances are not squared. By Cauchy--Schwarz for vectors, $PA\cdot GA\ge(\vec P-\vec A)\cdot(\vec G-\vec A)$. Summing and writing $\vec P-\vec A=(\vec P-\vec G)+(\vec G-\vec A)$,
+\[ \sum PA\cdot GA\ \ge\ (\vec P-\vec G)\cdot\sum(\vec G-\vec A)+\sum GA^2=\sum GA^2=\frac{a^2+b^2+c^2}3, \]
+since $\sum(\vec G-\vec A)=\vec0$, and by Exercise~\exref{e3-23}. Equality needs $\vec P-\vec A$ to be a non-negative multiple of $\vec G-\vec A$ for each vertex, so $P$ lies
+on the rays from $A$, $B$ and $C$ through $G$; two of these rays meet only at $G$. So equality holds iff $P=G$.
+\Lesson{A product of a variable length and a fixed length is at least a dot product, and $\sum(\vec G-\vec A)=\vec0$ removes the variable point;
+this is the same cancellation that proves Leibniz's formula.}

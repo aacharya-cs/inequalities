@@ -1,1 +1,194 @@
-% Archetypes for section c4-seq: to be written
+% Archetypes for section c4-seq: Sequences, sums and estimates
+\subsubsection{Archetypes and meta-strategies}\label{sec:c4seq-arch}
+
+The two devices of this section, telescoping and integral comparison, already have their patterns: ``guess the
+antiderivative, then telescope'' (Pattern~\ref{pat:c2induction-tele}) and the midpoint and trapezoid comparisons
+(Pattern~\ref{pat:c4integral-hh}). The patterns below are the decisions that come \emph{after} them, when the object is
+a recursion, a limit or a product, or when the standard bound is not quite good enough. For a recursion, find the
+quantity that grows by a constant each step (Pattern~\ref{pat:c4seq-potential}), as squaring did in
+Example~\ref{ex:recursion}. For a limit, compare consecutive terms and pair the sequence with one moving the other way
+(Pattern~\ref{pat:c4seq-monotone}). For a tight bound, sum the first terms exactly and estimate only the tail
+(Pattern~\ref{pat:c4seq-head}), the strategy ``sharpen by starting later'' made systematic. For a product, take logarithms,
+but keep the large early factors whole (Pattern~\ref{pat:c4seq-log}).
+
+\begin{pattern}{Find the quantity that grows linearly}{c4seq-potential}
+\Signal A recursion $a_{n+1}=a_n+f(a_n)$ with a small step $f(a_n)$, or $a_{n+1}=h(a_n)$ with $h(a)$ close to $a$, and a
+question about the size of $a_n$ for large $n$.
+\Move Choose $\varphi$ with $\varphi'=\frac1f$ (solve $y'=f(y)$ by separating variables). Then
+$\varphi(a_{n+1})-\varphi(a_n)$ is a constant plus a small error. Sum this exact identity: dropping the error gives one
+bound, and bounding the error with that first bound gives the other.
+\Why The recursion is a discrete version of $y'=f(y)$, whose solution has $\varphi(y)=t+C$. For $f(a)=\frac1a$ this is
+$\varphi=\frac{a^2}2$, which is why squaring works in Example~\ref{ex:recursion}.
+\Breaks the step is not small compared with $a_n$ (for $a_{n+1}=2a_n$ the growth is geometric and $\varphi=\ln a$ is
+needed), or the error terms are not controlled by the first bound. When only a single bound $b_n$ is wanted and $h$ is
+increasing, induction through the monotone map (Pattern~\ref{pat:c2induction-map}) is often shorter.
+\end{pattern}
+
+\begin{testbed}{A slowly decaying recursion}{c4seq-01}
+\level{$\star\star$} Let $a_1=\frac12$ and $a_{n+1}=a_n-a_n^3$. Prove that
+\[2n+2\ \le\ \frac1{a_n^2}\ \le\ 2n+2+\frac83\left(H_n-1\right)\qquad(n\ge1),\]
+and deduce that $\sqrt n\,a_n\to\frac1{\sqrt2}$.
+\tcblower
+\textbf{Signal spotted.} The step $a_n^3$ is small compared with $a_n$. With $f(a)=-a^3$ the potential is
+$\varphi=\frac1{2a^2}$, so $\frac1{a_n^2}$ should grow by about $2$ per step.
+
+\textbf{Equality case.} Both bounds are equalities at $n=1$, where $\frac1{a_1^2}=4$; this fixes the constant $2$ in $2n+2$.
+
+\textbf{The move.} The sequence decreases and stays in $(0,\frac12]$. With $u=a_n^2\in(0,\frac14]$,
+\[\frac1{a_{n+1}^2}-\frac1{a_n^2}=\frac1{u(1-u)^2}-\frac1u=\frac{2-u}{(1-u)^2}=2+\frac{3u-2u^2}{(1-u)^2}.\]
+The last fraction is positive and at most $\frac{3u}{(3/4)^2}=\frac{16}3u$. Summing from $1$ to $n-1$ gives
+$\frac1{a_n^2}\ge4+2(n-1)=2n+2$, strictly for $n\ge2$. Feeding this back, $a_k^2\le\frac1{2k+2}$, so
+\[\frac1{a_n^2}\le2n+2+\frac{16}3\sum_{k=1}^{n-1}\frac1{2k+2}=2n+2+\frac83\left(H_n-1\right).\]
+
+\textbf{Check.} Dividing by $n$, both bounds tend to $2$ (as $H_n\le1+\ln n$), so $na_n^2\to\frac12$ and
+$\sqrt n\,a_n\to\frac1{\sqrt2}$. The upper bound is also strict for $n\ge2$.
+
+\textbf{Variations.} $a_{n+1}=a_n-a_n^2$ has $\varphi=\frac1a$ (Exercise~\exref{e4-09}); $a_{n+1}=\frac{a_n}{1+a_n^2}$ has the
+same potential as here (\aref{c2induction-04}); $a_{n+1}=\sin a_n$ has $\varphi=\frac3{a^2}$ (\aref{c4seq-04});
+$a_{n+1}=a_n+\frac1{a_n^2}$ has $\varphi=\frac{a^3}3$ (\aref{c4seq-03}).
+\end{testbed}
+
+\arch{c4seq-02}\level{$\star$} Let $a_1=1$ and $a_{n+1}=\dfrac1{a_1+a_2+\cdots+a_n}$. Prove that
+$a_1+\cdots+a_n\ge\sqrt{2n-1}$ for every $n$, and that $a_n\to0$.
+
+\arch{c4seq-03}\level{$\star\star$} Let $x_1=1$ and $x_{n+1}=x_n+\dfrac1{x_n^2}$. Prove that $x_n^3\ge3n+2$ for every
+$n\ge2$, and deduce $30<x_{9000}<30.01$. Why does the bound $x_n^3\ge3n-2$, true for all $n$, not suffice?
+
+\arch{c4seq-04}\level{$\star\star\star$} Let $x_1=1$ and $x_{n+1}=\sin x_n$. Prove that
+$x_n\le\sqrt{\dfrac3{n+2}}$ for every $n\ge1$.
+
+\begin{pattern}{Compare consecutive terms}{c4seq-monotone}
+\Signal A limit to be shown to exist, or to be located, for a sequence given by a formula: $H_n-\ln n$,
+$\frac{n!\,e^n}{n^{n+1/2}}$, a product with a correcting factor.
+\Move Compute $a_{n+1}-a_n$ or $\frac{a_{n+1}}{a_n}$ and reduce its sign to a one-variable inequality (usually
+$\ln(1+x)<x$, a series for the logarithm, Bernoulli or AM--GM). Pair the sequence with a companion that moves the other
+way, with a gap tending to $0$.
+\Why A monotone bounded sequence converges. An increasing and a decreasing sequence with vanishing gap converge to a
+common limit, which lies strictly between any two of their terms.
+\Breaks the differences change sign (then look at even and odd terms separately), or boundedness is the real
+difficulty: monotonicity alone gives no limit.
+\end{pattern}
+
+\begin{testbed}{Euler's constant exists}{c4seq-05}
+\level{$\star\star$} Let $a_n=H_n-\ln n$ and $b_n=H_n-\ln(n+1)$. Prove that $(a_n)$ is decreasing, $(b_n)$ is increasing,
+and both converge to a common limit $\gamma$ with $b_n<\gamma<a_n$ for every $n$. Deduce $0.44<\gamma<0.74$.
+\tcblower
+\textbf{Signal spotted.} Two sequences that differ by $\ln(1+\frac1n)\to0$: compare consecutive terms of each.
+
+\textbf{Equality case.} None; all comparisons are strict, so $\gamma$ is strictly between every $b_n$ and $a_n$.
+
+\textbf{The move.} The differences are
+\[a_{n+1}-a_n=\frac1{n+1}-\ln\Big(1+\frac1n\Big)<0,\qquad b_{n+1}-b_n=\frac1{n+1}-\ln\Big(1+\frac1{n+1}\Big)>0,\]
+by $\ln(1+x)<x$ for the second and by $\ln\frac n{n+1}=\ln\big(1-\frac1{n+1}\big)<-\frac1{n+1}$ for the first. Also
+$a_n-b_n=\ln(1+\frac1n)>0$, and it tends to $0$.
+
+\textbf{Check.} So $b_1<b_2<\cdots<a_2<a_1$: both sequences are monotone and bounded, and they converge to the same
+$\gamma$ with $b_n<\gamma<a_n$. At $n=3$: $b_3=\frac{11}6-\ln4>0.447$ and $a_3=\frac{11}6-\ln3<0.735$. (In fact
+$\gamma\approx0.5772$.)
+
+\textbf{Variations.} The same scheme gives a limit for $\sum_{k\le n}\frac1{\sqrt k}-2\sqrt n$ (\aref{c4seq-06}); a sharper
+one-variable inequality gives a sharper companion (\aref{c4seq-19}) and Stirling-type bounds (\aref{c4seq-08}).
+\end{testbed}
+
+\arch{c4seq-06}\level{$\star$} Let $d_n=\displaystyle\sum_{k=1}^n\frac1{\sqrt k}-2\sqrt n$. Prove that $(d_n)$ is
+decreasing and that $d_n>-2$ for every $n$, so that $(d_n)$ converges.
+
+\arch{c4seq-07}\level{$\star$} Let $c_n=\sqrt n\cdot\dfrac12\cdot\dfrac34\cdots\dfrac{2n-1}{2n}$. Prove that $(c_n)$ is
+increasing and that $c_n<\frac1{\sqrt3}$ for every $n$, so that $(c_n)$ converges.
+
+\arch{c4seq-08}\level{$\star\star\star$} Let $a_n=\dfrac{n!\,e^n}{n^{n+1/2}}$. Prove that $(a_n)$ is strictly decreasing
+(so $a_n\le a_1=e$, which is \aref{c2induction-17}) and that $a_n>e^{11/12}$ for every $n\ge1$. (Together these sharpen
+Problem~\pref{p38}.)
+
+\begin{pattern}{Sum the head exactly, estimate the tail}{c4seq-head}
+\Signal A bound that is tight (the limit of the sum is close to the target) and the standard telescoping or integral
+estimate overshoots it; or an integer part where the estimate's window straddles an integer.
+\Move Compute the first $m$ terms exactly and apply the estimate only to the tail $k>m$; increase $m$ until the target is
+met. For a recursion, keep the first steps of the error sum exact in the same way.
+\Why The standard estimates lose most where the terms change fastest, at small $k$: the error of a termwise majorant is of
+the size of the terms themselves, so starting the comparison at $m+1$ shrinks it to about $f(m+1)$.
+\Breaks the target lies \emph{below} the limit of the sum (then no $m$ works, and the claim is false), or the tail estimate
+itself has the wrong order (for a slowly decaying tail, the integral estimate must replace the crude termwise one).
+\end{pattern}
+
+\begin{testbed}{A tight bound for the odd squares}{c4seq-09}
+\level{$\star\star$} Prove that $\displaystyle\sum_{k=1}^n\frac1{(2k-1)^2}<\frac54$ for every $n\ge1$.
+\tcblower
+\textbf{Signal spotted.} A constant bound with a small margin: the infinite sum is $\frac{\pi^2}8\approx1.2337$, only
+$0.016$ below $\frac54$. Any majorant that is poor at $k=1$ fails, so the head must be exact.
+
+\textbf{Equality case.} None; but the margin decides $m$. With the first term exact the tail needs a majorant accurate to
+$0.016$.
+
+\textbf{The move.} For $k\ge2$, lower each odd square to the product of its even neighbours:
+\[(2k-1)^2>(2k-1)^2-1=4k(k-1),\qquad\frac1{4k(k-1)}=\frac14\left(\frac1{k-1}-\frac1k\right).\]
+So the tail is $\sum_{k=2}^n\frac1{(2k-1)^2}<\frac14\left(1-\frac1n\right)<\frac14$, and with the head $1$ the sum is less
+than $\frac54$.
+
+\textbf{Check.} Every step is strict. The tail majorant is exact to within $\frac14-\big(\frac{\pi^2}8-1\big)\approx0.016$,
+which is the whole margin: starting the majorant at $k=1$ is impossible (it is undefined there).
+
+\textbf{Variations.} With two head terms the same majorant gives $1+\frac19+\frac18=\frac{89}{72}\approx1.2361$. For all
+squares the analogous move is Example~\ref{ex:c4-basel}, where one exact term turns $2$ into $\frac53$; the decoy
+\aref{c4seq-17} needs two.
+\end{testbed}
+
+\arch{c4seq-10}\level{$\star\star$} Find the integer part of $H_{10^6}=1+\frac12+\cdots+\frac1{10^6}$. (Use
+$e^{13}<4.5\cdot10^5$ and $e^{14}>1.2\cdot10^6$.)
+
+\arch{c4seq-11}\level{$\star\star\star$} In Example~\ref{ex:recursion} ($a_1=1$, $a_{n+1}=a_n+\frac1{a_n}$), sharpen the
+upper bound to $a_{1000}<44.76$.
+
+\begin{pattern}{Take logarithms, keep the big factors}{c4seq-log}
+\Signal A product $\prod(1+x_k)$ bounded by a constant, or a limit of a product, with $x_k\to0$.
+\Move Take logarithms and use $x-\frac{x^2}2\le\ln(1+x)\le x$ (for $x\ge0$), or $\ln(1-x)\ge-x-x^2$ (for $0\le x\le\frac12$),
+to turn the product into a sum; keep the first factors exact, where $x_k$ is not small.
+\Why The logarithm turns a product into a sum, and the linear bounds are accurate to second order in $x_k$, so the loss is
+about $\sum x_k^2$, concentrated in the early terms.
+\Breaks some $x_k$ is large (the linear bound $\ln(1+x)\le x$ is then very poor) or the $x_k$ are not summable (the
+product diverges, and only the order of growth survives).
+\end{pattern}
+
+\begin{testbed}{A product over the squares}{c4seq-12}
+\level{$\star\star$} Prove that $\displaystyle\prod_{k=1}^n\left(1+\frac1{k^2}\right)<4$ for every $n\ge1$.
+\tcblower
+\textbf{Signal spotted.} A product of factors $1+x_k$ with $\sum x_k$ known to be bounded: take logarithms.
+
+\textbf{Equality case.} None; the infinite product is $\frac{\sinh\pi}\pi\approx3.676$, so the margin is about $0.32$.
+
+\textbf{The move.} Applying $\ln(1+x)<x$ to every factor gives $\exp\sum\frac1{k^2}<e^{5/3}\approx5.29$ by
+Example~\ref{ex:c4-basel}: too weak, because the first factor $2$ is estimated by $e$. Keep it exact:
+\[\ln\prod_{k=1}^n\left(1+\frac1{k^2}\right)<\ln2+\sum_{k=2}^n\frac1{k^2}<\ln2+\frac23,\]
+using the tail bound $\sum_{k\ge2}\frac1{k^2}<\frac23$ from the same example. So the product is less than
+$2e^{2/3}<2\cdot1.95=3.9<4$ (as $1.95^3>e^2$).
+
+\textbf{Check.} All steps are strict. The bound $3.9$ is within $0.23$ of the true value.
+
+\textbf{Variations.} For $1+\frac1{k^3}$ the same move gives $3$ (\aref{c4seq-13}); for $1-x_k$ a lower bound for
+$\ln(1-x)$ is needed (\aref{c4seq-14}); for $x_k$ depending on $n$ the second-order term decides the limit
+(\aref{c4seq-15}).
+\end{testbed}
+
+\arch{c4seq-13}\level{$\star$} Prove that $\displaystyle\prod_{k=1}^n\left(1+\frac1{k^3}\right)<3$ for every $n\ge1$.
+
+\arch{c4seq-14}\level{$\star\star$} Prove that $\displaystyle\prod_{k=1}^n\left(1-\frac1{2^k}\right)>\frac14$ for every
+$n\ge1$.
+
+\arch{c4seq-15}\level{$\star\star$} Prove that $\displaystyle\prod_{k=1}^n\left(1+\frac k{n^2}\right)\to\sqrt e$ as
+$n\to\infty$.
+
+\paragraph{Pattern drill}
+
+\arch{c4seq-16}\level{$\star$} Let $x_1=1$ and $x_{n+1}=x_n+\dfrac1{2x_n}$. Prove that $x_n\ge\sqrt n$ for every $n$ and
+that $x_{100}<10.1$.
+
+\arch{c4seq-17}\level{$\star\star$} Prove that $\displaystyle\sum_{k=1}^n\frac1{k^2}<1.65$ for every $n\ge1$.
+
+\arch{c4seq-18}\level{$\star\star\star$} Let $x_1=1$ and $x_{n+1}=x_n+\sqrt{x_n}$. Prove that
+$\sqrt{x_n}\le\frac{n+1}2$ for every $n$ and that $\frac{\sqrt{x_n}}n\to\frac12$.
+
+\arch{c4seq-19}\level{$\star\star$} Prove that $u_n=H_n-\ln n-\frac1{2n}$ is increasing. Deduce that
+$H_n<\ln n+\frac1{2n}+\gamma$ for every $n$ and that $\gamma>\frac12$, where $\gamma$ is the limit of
+\aref{c4seq-05}.
+
+\arch{c4seq-20}\level{$\star$} Prove that $\left(1+\frac1n\right)^{n+1}$ decreases as $n$ increases.

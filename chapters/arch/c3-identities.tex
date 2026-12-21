@@ -1,1 +1,213 @@
-% Archetypes for section c3-identities: to be written
+% Archetypes for section c3-identities (Some Identities Involving Elements of a Triangle)
+\subsection{Archetypes and meta-strategies}\label{sec:c3identities-arch}
+
+The identities of this section are a translation service, and every pattern below is one way of using it. A symmetric
+expression in the sides is a symmetric expression in the roots of one cubic, so it can be read off in $s$, $R$, $r$
+(Pattern~\ref{pat:c3identities-dict}). An expression that mixes angles and sides lives in two worlds, and the sine and cosine
+rules move it into one of them (Pattern~\ref{pat:c3identities-switch}). Half-angles, the incentre and the incircle are tangent
+lengths in disguise (Pattern~\ref{pat:c3identities-tangent}). Lengths measured from $O$ and $H$ come with a sign that changes
+when the triangle stops being acute (Pattern~\ref{pat:c3identities-signed}). Recognising a triangle hidden in an algebraic
+constraint belongs to the trigonometric substitutions of Chapter~2, and the Ravi substitution as an algebraic device to
+Theorem~\ref{thm:ravi}; here the direction is the reverse, from the triangle to the algebra.
+
+\begin{pattern}{Symmetric in the sides: read it off the cubic}{c3identities-dict}
+\Signal An expression symmetric under permuting the vertices, built from $a,b,c$, from $x,y,z=s-a,s-b,s-c$, or from
+quantities that are simple in them ($h_a=\frac{2\Delta}{a}$, $r_a=\frac{\Delta}{x}$, $\sin A=\frac a{2R}$).
+\Move Write it in the elementary symmetric functions of $x,y,z$, namely $s$, $r^2+4Rr$, $r^2s$ (or of $a,b,c$, namely $2s$,
+$s^2+r^2+4Rr$, $4Rrs$), and simplify.
+\Why $x,y,z$ are the roots of $t^3-st^2+(r^2+4Rr)t-r^2s$, and every symmetric rational function of the roots of a cubic is a rational
+function of its coefficients.
+\Breaks when the expression is only cyclic, such as $a^2b+b^2c+c^2a$: it is not a function of $R,r,s$, because reflecting the
+triangle swaps it with $ab^2+bc^2+ca^2$. Split it into the symmetric half-sum and $\pm\frac12(a-b)(b-c)(c-a)$, and handle the
+square of the second part with the discriminant (\aref{c3identities-05}).
+\end{pattern}
+
+\begin{testbed}{Sides over tangent lengths}{c3identities-01}
+In every triangle prove
+\[ \frac{a}{s-a}+\frac{b}{s-b}+\frac{c}{s-c}=\frac{4R-2r}{r}, \]
+and deduce that the left side is at least $6$.
+\tcblower
+\textbf{Signal spotted.} The expression is symmetric, and its denominators are the Ravi variables. So it is a symmetric
+function of $x,y,z$, and the dictionary of Theorem~\ref{thm:Rrs} must produce it.
+
+\textbf{Equality case.} For the equilateral triangle each term is $\frac{a}{a/2}=2$, the sum is $6$, and $R=2r$ makes the right side
+$\frac{8r-2r}{r}=6$ as well. The target ``$\ge6$'' is therefore Euler's inequality in disguise.
+
+\textbf{The move.} Write $a=s-x$, so $\frac{a}{x}=\frac sx-1$. Then
+\[ \sum\frac ax=s\cdot\frac{xy+yz+zx}{xyz}-3=s\cdot\frac{r^2+4Rr}{r^2s}-3=\frac{4R+r}{r}-3=\frac{4R-2r}{r}. \]
+Hence $\sum\frac{a}{s-a}-6=\frac{4(R-2r)}{r}\ge0$ by Theorem~\ref{thm:euler}.
+
+\textbf{Check.} Equality iff $R=2r$, that is, iff the triangle is equilateral. Every step is an identity valid for all triangles.
+
+\textbf{Variations.} Put $a^2$ on top: $\sum\frac{(s-x)^2}{x}=s^2\sum\frac1x-6s+s=\frac{4s(R-r)}{r}$, and $\ge4s$ is again $R\ge2r$. Turn the
+fractions over: $\sum\frac{s-a}{a}=s\sum\frac1a-3=\frac{s^2+r^2-8Rr}{4Rr}$, and now ``$\ge\frac32$'' (Nesbitt in Ravi form) reads
+$s^2\ge14Rr-r^2$. The translation still works, but Euler alone no longer finishes; Gerretsen's lower bound does (Section~\ref{sec:c3-rrs}).
+\end{testbed}
+
+\arch{c3identities-02}\level{$\star$} In every triangle express $h_a+h_b+h_c$, $h_ah_b+h_bh_c+h_ch_a$ and $h_ah_bh_c$ in $R,r,s$, and deduce
+\[ \frac1{h_a}+\frac1{h_b}+\frac1{h_c}=\frac1r. \]
+
+\arch{c3identities-03}\level{$\star\star$} Prove that the exradii of every triangle are the roots of
+\[ t^3-(4R+r)\,t^2+s^2\,t-rs^2=0. \]
+Deduce $r_a^2+r_b^2+r_c^2=(4R+r)^2-2s^2$, and show that the bound $r_a^2+r_b^2+r_c^2\ge27r^2$ of \aref{c3rrs-02} also follows without Gerretsen.
+(Compare Example~\ref{ex:c3-ra} and Exercise~\exref{e3-15}.)
+
+\arch{c3identities-04}\level{$\star\star$} In every triangle prove
+\[ (\sin A+\sin B)(\sin B+\sin C)(\sin C+\sin A)=\frac{s\,(s^2+r^2+2Rr)}{4R^3}, \]
+and deduce that the product is at most $3\sqrt3$.
+
+\arch{c3identities-05}\level{$\star\star\star$} Prove that in every triangle
+\[ (a-b)^2(b-c)^2(c-a)^2=4r^2\Big(-s^4+2\big(2R^2+10Rr-r^2\big)s^2-r(4R+r)^3\Big). \]
+Deduce the necessity half of Blundon's inequality (Theorem~\ref{thm:c3-blundon}), and that its two bounds can be attained only by
+isosceles triangles.
+
+\begin{pattern}{Angles and sides: move everything into one world}{c3identities-switch}
+\Signal Trigonometric functions of the angles appear together with sides, or a trigonometric expression is homogeneous in the sines.
+\Move Replace $\sin A$ by $\frac a{2R}$ and $\cos A$ by $\frac{b^2+c^2-a^2}{2bc}$ (or the reverse, $a=2R\sin A$), choosing the world in
+which the finishing tool lives; then products such as $abc$ go to $4R\Delta$ or $8R^3\sin A\sin B\sin C$.
+\Why The extended sine rule and the cosine rule are exact, so nothing is lost; a ratio of sines of the same degree loses $R$
+entirely and becomes a statement about the sides alone.
+\Breaks when the angle functions are not of the form $\sin$, $\cos$ of the angles themselves: half-angles are better in Ravi
+variables (Pattern~\ref{pat:c3identities-tangent}), and functions such as $\sin\frac A3$ or $\frac{\sin A}{A}$ have no
+polynomial translation, so they stay in the angle world (Jensen, Section~\ref{sec:c3-ineq}).
+\end{pattern}
+
+\begin{testbed}{Cosines over sides}{c3identities-06}
+In every triangle prove
+\[ \frac{\cos A}{a}+\frac{\cos B}{b}+\frac{\cos C}{c}\ \ge\ \frac{\sqrt3}{2R}, \]
+and find when equality holds.
+\tcblower
+\textbf{Signal spotted.} Angles and sides are mixed, and the right side has an $R$. The cosine rule turns each $\cos A$ into sides,
+and $R$ will come back through $abc=4R\Delta$.
+
+\textbf{Equality case.} Equilateral: $\cos A=\frac12$, $a=\sqrt3R$, so the left side is $\frac{3}{2\sqrt3R}=\frac{\sqrt3}{2R}$. Equality there, so
+the inequality is sharp and every step must be an equality for the equilateral triangle.
+
+\textbf{The move.} $\frac{\cos A}{a}=\frac{b^2+c^2-a^2}{2abc}$, and adding the three numerators leaves $a^2+b^2+c^2$:
+\[ \frac{\cos A}{a}+\frac{\cos B}{b}+\frac{\cos C}{c}=\frac{a^2+b^2+c^2}{2abc}=\frac{a^2+b^2+c^2}{8R\Delta}. \]
+So the claim is $a^2+b^2+c^2\ge4\sqrt3\,\Delta$, Weitzenb\"ock's inequality (Theorem~\ref{thm:weitz}).
+
+\textbf{Check.} Equality iff the triangle is equilateral. The cosine rule holds for obtuse angles too (the numerator is then negative), so
+no case split is needed.
+
+\textbf{Variations.} With sines on top, $\sum\frac{\sin A}{a}=\frac3{2R}$ exactly: the sine rule kills the problem. With the side on top,
+$\sum a\cos A=R\sum\sin2A=4R\sin A\sin B\sin C=\frac{2\Delta}{R}$ (Example~\ref{ex:c3-sin2}): the switch goes the other way, into angles.
+\end{testbed}
+
+\arch{c3identities-07}\level{$\star$} In every triangle prove
+\[ \frac32\ \le\ \frac{\sin A}{\sin B+\sin C}+\frac{\sin B}{\sin C+\sin A}+\frac{\sin C}{\sin A+\sin B}\ <\ 2. \]
+
+\arch{c3identities-08}\level{$\star\star$} In every triangle prove
+\[ \frac{1}{\sin A\sin B}+\frac{1}{\sin B\sin C}+\frac{1}{\sin C\sin A}=\frac{2R}{r}\ \ge\ 4. \]
+
+\begin{pattern}{Half-angles and the incircle are tangent lengths}{c3identities-tangent}
+\Signal Half-angles $\frac A2$, the distances $AI,BI,CI$, the contact points of the incircle, or cotangents of half-angles.
+\Move Translate with $\tan\frac A2=\frac rx$, $\sin^2\frac A2=\frac{yz}{bc}$, $\cos^2\frac A2=\frac{sx}{bc}$, $AI^2=x^2+r^2=\frac{bc\,x}{s}$, and
+then use $r^2=\frac{xyz}{s}$.
+\Why The incircle cuts the triangle into six right triangles with legs $r$ and $x$, $y$ or $z$, so every half-angle quantity is a ratio
+of a tangent length and $r$; after $r^2s=xyz$ the expression is a rational function of $x,y,z$ alone, with no constraint.
+\Breaks when the quantity belongs to the circumcircle (distances from $O$, chords, $\cos A$ itself): those are cleaner in $R$ and
+the full angles (Pattern~\ref{pat:c3identities-signed}).
+\end{pattern}
+
+\begin{testbed}{Distances to the incentre}{c3identities-10}
+In every triangle prove
+\[ \frac{AI^2}{bc}+\frac{BI^2}{ca}+\frac{CI^2}{ab}=1, \]
+and deduce $AI\cdot BI\cdot CI\le\dfrac{abc}{3\sqrt3}$.
+\tcblower
+\textbf{Signal spotted.} $AI$ is the hypotenuse of the right triangle $AFI$ with legs $r$ and $x=s-a$: a tangent-length quantity.
+
+\textbf{Equality case.} Equilateral: $AI=\frac{a}{\sqrt3}$, so each term is $\frac13$. A sum of three positive terms equal to $1$, with equality
+of the terms in the symmetric case, invites AM--GM on the product.
+
+\textbf{The move.} $AI=\frac{r}{\sin(A/2)}$ and $\sin^2\frac A2=\frac{yz}{bc}$ give
+\[ \frac{AI^2}{bc}=\frac{r^2}{yz}=\frac{xyz}{s\,yz}=\frac xs, \qquad\text{so}\qquad \sum\frac{AI^2}{bc}=\frac{x+y+z}{s}=1. \]
+By AM--GM the product of the three terms is at most $\frac1{27}$: $\frac{(AI\cdot BI\cdot CI)^2}{(abc)^2}\le\frac1{27}$.
+
+\textbf{Check.} Equality iff $x=y=z$, the equilateral triangle. The identity holds in every triangle (the six right triangles exist for
+any shape).
+
+\textbf{Variations.} Cauchy--Schwarz instead of AM--GM: $\sum AI=\sum\sqrt{bc}\sqrt{\frac xs}\le\sqrt{(ab+bc+ca)\cdot1}$, so
+$AI+BI+CI\le\sqrt{ab+bc+ca}$, again sharp at the equilateral triangle. Combined with $AI\cdot BI\cdot CI=4Rr^2$ (Exercise~\exref{e3-18})
+the product bound reads $s\ge3\sqrt3\,r$: the pattern rediscovers Theorem~\ref{thm:sbounds}.
+\end{testbed}
+
+\arch{c3identities-11}\level{$\star$} In every triangle prove $\cot\frac A2+\cot\frac B2+\cot\frac C2=\cot\frac A2\cot\frac B2\cot\frac C2=\dfrac sr$,
+and deduce that the sum is at least $3\sqrt3$.
+
+\arch{c3identities-12}\level{$\star\star$} In every triangle prove
+\[ \frac{1}{\sin^2\frac A2}+\frac{1}{\sin^2\frac B2}+\frac{1}{\sin^2\frac C2}\ \ge\ 12. \]
+
+\arch{c3identities-13}\level{$\star\star\star$} The incircle touches $BC,CA,AB$ at $D,E,F$. Prove
+\[ EF^2+FD^2+DE^2=\frac{2r^2(4R+r)}{R}, \]
+in two ways (through tangent lengths and through $EF=2r\cos\frac A2$), and deduce $8r^2<EF^2+FD^2+DE^2\le9r^2$.
+
+\begin{pattern}{Lengths from $O$ and $H$ carry a sign}{c3identities-signed}
+\Signal Distances from the circumcentre to the sides, distances from the orthocentre to the vertices, or $a\cot A$, $R\cos A$,
+$2R\cos A$.
+\Move Use the signed lengths $OM_a=R\cos A$ and $AH=2R\cos A$ (positive for an acute angle, negative for an obtuse one), sum them with
+$\sum\cos A=1+\frac rR$, and only at the end convert to unsigned lengths, splitting into acute and obtuse cases.
+\Why $\angle BOC=2A$ for acute $A$ and $2\pi-2A$ for obtuse $A$, and $\vec H-\vec A=\vec B+\vec C=2\vec M_a$ with $O$ at the origin; both say
+that the natural quantity is $R\cos A$ with its sign, and only its absolute value is a length.
+\Breaks when the triangle is obtuse and the statement is about unsigned lengths: the identity changes form (one term enters with a
+minus sign) and bounds proved for acute triangles may fail (\aref{c3identities-20}).
+\end{pattern}
+
+\begin{testbed}{Carnot's sum of distances}{c3identities-14}\index{Carnot's theorem}
+Let $ABC$ be an acute triangle with circumcentre $O$, and let $d_a,d_b,d_c$ be the distances from $O$ to $BC,CA,AB$. Prove
+\[ d_a+d_b+d_c=R+r,\qquad\text{and deduce}\qquad 3r\le d_a+d_b+d_c\le\tfrac32R. \]
+What changes if the angle at $A$ is obtuse?
+\tcblower
+\textbf{Signal spotted.} Distances from $O$: each is a leg of a right triangle with hypotenuse $R$, so a cosine of an angle times $R$.
+
+\textbf{Equality case.} Equilateral: $O$ is the incentre, so each $d_a=r$ and $3r=R+r$ because $R=2r$; both bounds are equalities.
+
+\textbf{The move.} With $M_a$ the midpoint of $BC$, the triangle $OBM_a$ is right-angled at $M_a$ and $\angle BOM_a=\frac12\angle BOC=A$ (the
+central angle is twice the inscribed one, and $O$ is inside). So $d_a=R\cos A$, and Theorem~\ref{thm:trigid} gives
+\[ d_a+d_b+d_c=R(\cos A+\cos B+\cos C)=R+r. \]
+Then $R+r\ge3r$ and $R+r\le\frac32R$ are both $R\ge2r$.
+
+\textbf{Check.} Equality in either bound iff $R=2r$: equilateral. Right angle at $A$: $O=M_a$ and $d_a=0=R\cos A$, so the formula still holds.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4); \coordinate (O) at (3,1);
+\coordinate (Ma) at (4,2); \coordinate (Mb) at (1,2); \coordinate (Mc) at (3,0);
+\draw[gray] (O) circle (3.162);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[BrickRed,thick] (O)--(Ma) (O)--(Mb) (O)--(Mc);
+\draw[gray,dashed] (O)--(B);
+\foreach \P in {O,Ma,Mb,Mc} \fill (\P) circle (1.5pt);
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$}; \node[left] at (2.95,1.15){$O$};
+\node[above right] at (Ma){$M_a$}; \node[above left] at (Mb){$M_b$}; \node[below] at (Mc){$M_c$};
+\node[BrickRed,right] at (3.45,1.35){\scriptsize $d_a$}; \node[BrickRed,above] at (2,1.5){\scriptsize $d_b$}; \node[BrickRed,right] at (3,0.45){\scriptsize $d_c$};
+\end{tikzpicture}
+
+\small Acute triangle: $O$ is inside and $d_a+d_b+d_c=R+r$ (here $1+\sqrt2+\sqrt5=\sqrt{10}+r$ with $r\approx1.488$).
+\end{center}
+
+\textbf{Variations.} If $A>90^\circ$, then $O$ and $A$ lie on opposite sides of $BC$, $\angle BOM_a=\pi-A$, and $d_a=-R\cos A$. The signed sum is
+unchanged, so $d_b+d_c-d_a=R+r$: the unsigned sum is $R+r-2R\cos A>R+r$. The same mechanism governs $AH$, $BH$, $CH$ (\aref{c3identities-15}).
+\end{testbed}
+
+\arch{c3identities-15}\level{$\star$} Let $H$ be the orthocentre. Prove $AH+BH+CH=2(R+r)$ in an acute triangle, and $BH+CH-AH=2(R+r)$ when the
+angle at $A$ is obtuse.
+
+\arch{c3identities-16}\level{$\star\star$} Prove that in every triangle (acute, right or obtuse)
+\[ a\cot A+b\cot B+c\cot C=2(R+r)\ \le\ 3R. \]
+
+\subsubsection*{Pattern drill}
+
+\arch{c3identities-17}\level{$\star$} In every triangle prove $\dfrac{h_a}{r_a}+\dfrac{h_b}{r_b}+\dfrac{h_c}{r_c}\ge3$ and $\dfrac{r_a}{h_a}+\dfrac{r_b}{h_b}+\dfrac{r_c}{h_c}\ge3$.
+
+\arch{c3identities-18}\level{$\star\star$} In every triangle prove
+\[ \frac1{AI^2}+\frac1{BI^2}+\frac1{CI^2}=\frac{2R-r}{2Rr^2},\qquad\text{and deduce}\qquad \frac{3}{4r^2}\le\frac1{AI^2}+\frac1{BI^2}+\frac1{CI^2}<\frac1{r^2}. \]
+
+\arch{c3identities-19}\level{$\star$} In every triangle prove $\cos\frac A2\cos\frac B2\cos\frac C2=\dfrac{s}{4R}$, and deduce that the product is at most $\dfrac{3\sqrt3}{8}$.
+
+\arch{c3identities-20}\level{$\star\star\star$} Since $AH=2R\cos A$ and $\cos A+\cos B+\cos C\le\frac32$, it is tempting to conclude $AH+BH+CH\le3R$ for every
+triangle. Prove or disprove this, and find the least constant $k$ such that $AH+BH+CH<kR$ for every triangle.
+
+\arch{c3identities-21}\level{$\star\star$} In every triangle prove
+\[ (r_a-r)(r_b-r)(r_c-r)=4Rr^2\qquad\text{and}\qquad(r_a+r_b)(r_b+r_c)(r_c+r_a)=4Rs^2, \]
+and deduce that the second product is at least $27$ times the first.

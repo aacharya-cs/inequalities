@@ -1,1 +1,127 @@
-% Archetypes for section c3-geomineq (solutions): to be written
+% Archetypes for section c3-geomineq (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c3-ineq}: Some Geometric Inequalities}
+
+\asol{c3geomineq-02} With $a=y+z$, $b=z+x$, $c=x+y$ ($x,y,z>0$) we have $b+c-a=2x$, so the left side is $\frac14\sum\frac1{x^2}$. On the right,
+$ab=(y+z)(z+x)\ge2\sqrt{yz}\cdot2\sqrt{zx}=4z\sqrt{xy}$. Put $u=\frac1x$, $v=\frac1y$, $w=\frac1z$; then $\frac1{z\sqrt{xy}}=w\sqrt{uv}\le\frac{w(u+v)}2$, and
+\[ \frac1{ab}+\frac1{bc}+\frac1{ca}\ \le\ \frac14\sum w\sqrt{uv}\ \le\ \frac14(uv+vw+wu)\ \le\ \frac14(u^2+v^2+w^2)=\frac14\sum\frac1{x^2}. \]
+Equality needs $x=y=z$ in every step: the equilateral triangle. The triangle condition is essential: for $(a,b,c)=(1,1,3)$ the left side is
+$\frac19+\frac19+1=\frac{11}9$ and the right side is $1+\frac13+\frac13=\frac53>\frac{11}9$.
+\Lesson{Expressions in $b+c-a$ are expressions in single tangent lengths; after Ravi a side is a sum of two of them, and the two-variable
+mean inequalities apply directly (Pattern~\ref{pat:c3geomineq-ravi}).}
+
+\asol{c3geomineq-03} $r_a=\frac\Delta x$, so $\sum r_a=\frac{\Delta\,q}{xyz}$ with $q=xy+yz+zx$, $p=x+y+z=s$ and $\Delta=\sqrt{p\,xyz}$. The claim
+$\frac{q\sqrt{p\,xyz}}{xyz}\ge\sqrt3\,p$ is $q\ge\sqrt{3p\,xyz}$, that is $q^2\ge3p\,xyz$, the standard inequality used in Testbed~\aref{c3geomineq-01}.
+Equality iff $x=y=z$. Example~\ref{ex:c3-tanhalf} reached the same inequality $4R+r\ge\sqrt3\,s$ through $R,r,s$ and needed Gerretsen's
+upper bound; in Ravi variables it is one line.
+\Lesson{The $R,r,s$ route and the Ravi route can differ enormously in length; when one needs Gerretsen, try the other before working harder.}
+
+\asol{c3geomineq-04} Multiply $s^2\ge16Rr-5r^2$ by $s>0$ and use $4Rrs=abc$, $r^2s=xyz$: the claim becomes $s^3\ge4abc-5xyz$. With $p=s$,
+$q=xy+yz+zx$ and $abc=(x+y)(y+z)(z+x)=pq-xyz$, this is
+\[ p^3-4pq+9xyz\ \ge\ 0, \]
+which is Schur's inequality $\sum x(x-y)(x-z)\ge0$ (Theorem~\ref{thm:schur} with $t=1$) written in $p,q$ and $xyz$. Schur's equality cases are
+$x=y=z$ and $(t,t,0)$; the second is excluded because $x,y,z>0$. So equality holds iff the triangle is equilateral, and the bound is
+approached by the flat triangle with sides $1,1,2$.
+\Lesson{Gerretsen's lower bound is Schur in tangent lengths; that explains both of its extremal shapes, the equilateral triangle and the
+flat isosceles one.}
+
+\asol{c3geomineq-06} The sides appear alone with $R$, so switch to angles: $\sqrt a=\sqrt{2R}\sqrt{\sin A}$. The function $g=\sqrt{\sin}$ is concave
+on $(0,\pi)$, since $g''=-\frac{1+\sin^2t}{4\sin^{3/2}t}<0$. By Jensen, $\sum\sqrt{\sin A}\le3\sqrt{\sin\frac\pi3}=3\big(\frac34\big)^{1/4}$, so
+\[ \sqrt a+\sqrt b+\sqrt c\le3\sqrt{2R}\Big(\frac34\Big)^{1/4}=3\sqrt[4]3\,\sqrt R. \]
+Equality iff the triangle is equilateral. (A second route: $\sum\sqrt a\le\sqrt{3(a+b+c)}=\sqrt{6s}\le\sqrt{9\sqrt3R}$, by the power-mean inequality
+and Theorem~\ref{thm:sbounds}.)
+\Lesson{Sides compared with $R$ are sines in disguise; after $a=2R\sin A$ the problem is a Jensen problem on $(0,\pi)$.}
+
+\asol{c3geomineq-07} Let $f(t)=\frac{\sin t}{t}$. Then $f''(t)=-\frac{\sin t}{t}-\frac{2\cos t}{t^2}+\frac{2\sin t}{t^3}$, so $f''(\pi)=\frac2{\pi^2}>0$ while $f''(\frac\pi3)<0$:
+$f$ is neither convex nor concave on $(0,\pi)$, and Jensen does not apply. We use the tangent line at $\frac\pi3$ instead,
+\[ \ell(t)=f\big(\tfrac\pi3\big)+\beta\big(t-\tfrac\pi3\big),\qquad f\big(\tfrac\pi3\big)=\frac{3\sqrt3}{2\pi},\qquad \beta=f'\big(\tfrac\pi3\big)=\frac{3(\pi-3\sqrt3)}{2\pi^2}<0, \]
+and prove $f\le\ell$ on $(0,\pi)$. Multiplying by $t>0$, this is $\varphi(t)=t\,\ell(t)-\sin t\ge0$. Now $\varphi''(t)=2\beta+\sin t$, and
+$-2\beta=\frac{3(3\sqrt3-\pi)}{\pi^2}\approx0.62$ lies in $(0,\frac{\sqrt3}2)$, so $\sin t=-2\beta$ has two roots $t_1<\frac\pi3<t_2$; $\varphi$ is convex on $[t_1,t_2]$ and
+concave on $[0,t_1]$ and $[t_2,\pi]$. Moreover $\varphi(\frac\pi3)=0$ and $\varphi'(\frac\pi3)=(tf)'(\frac\pi3)-\cos\frac\pi3=0$, because $(tf)'=\cos t$.
+\begin{itemize}
+\item On $[t_1,t_2]$, $\varphi$ is convex with a double zero at $\frac\pi3$, so $\varphi\ge0$, with equality only at $\frac\pi3$.
+\item On $[0,t_1]$, $\varphi$ is concave with $\varphi(0)=0$ and $\varphi(t_1)>0$, so $\varphi>0$ on $(0,t_1]$.
+\item On $[t_2,\pi]$, $\varphi$ is concave with $\varphi(t_2)>0$ and $\varphi(\pi)=\pi f(\frac\pi3)+\frac{2\pi^2}{3}\beta=\pi-\frac{3\sqrt3}{2}>0$, so $\varphi>0$.
+\end{itemize}
+Hence $f(t)\le\ell(t)$ on $(0,\pi)$, with equality only at $t=\frac\pi3$. Summing over the angles, the $\beta$ terms add to $\beta(A+B+C-\pi)=0$, and
+$\sum\frac{\sin A}{A}\le3f(\frac\pi3)=\frac{9\sqrt3}{2\pi}$. Equality iff the triangle is equilateral.
+\Lesson{Jensen needs convexity on the whole range, but the tangent-line comparison needs only $f\le\ell$; when $f''$ changes sign, prove the
+one-sided comparison by splitting the range into convex and concave pieces.}
+
+\asol{c3geomineq-08} Since $\frac{d^2}{dt^2}\sin^2\frac t2=\frac12\cos t$, the function is convex on $(0,\frac\pi2)$ and concave on $(\frac\pi2,\pi)$, so Jensen does not
+apply to all triangles. The identity route does: $\sin^2\frac A2=\frac{1-\cos A}2$, so by Theorem~\ref{thm:trigid}
+\[ \sum\sin^2\tfrac A2=\frac{3-\sum\cos A}{2}=1-\frac{r}{2R}\ \ge\ \frac34, \]
+the last step being $R\ge2r$. Equality iff the triangle is equilateral.
+\Lesson{A function of an angle that is linear in $\cos A$ should be summed through $\sum\cos A=1+\frac rR$, not through convexity.}
+
+\asol{c3geomineq-10} $\frac{abc}{a+b+c}=\frac{4Rrs}{2s}=2Rr$, and $4r^2\le2Rr\le R^2$ are both $R\ge2r$. Equality on either side iff the triangle is
+equilateral.
+\Lesson{After the dictionary, a two-sided bound often uses the same link of the chain twice, once in each direction.}
+
+\asol{c3geomineq-11} \emph{Hidden signal:} altitudes in the denominators are $\frac{2\Delta}{\text{side}}$, so $h_bh_c=\frac{4\Delta^2}{bc}$ and
+$\frac{a^2}{h_bh_c}=\frac{abc\cdot a}{4\Delta^2}$. The sum is
+\[ \frac{abc\,(a+b+c)}{4\Delta^2}=\frac{4Rrs\cdot2s}{4r^2s^2}=\frac{2R}{r}\ \ge\ 4 \]
+by Euler. Equality iff the triangle is equilateral.
+\Lesson{When the terms of a cyclic sum share the factor $abc$, the sum collapses to a product of elementary symmetric functions and a
+single link of the chain finishes it.}
+
+\asol{c3geomineq-12} By Theorem~\ref{thm:trigid}, $\frac Rr=\frac{1}{4\sin\frac A2\sin\frac B2\sin\frac C2}$. Since $\frac{B+C}2=\frac\pi2-\frac A2$,
+\[ \sin\tfrac B2\sin\tfrac C2=\tfrac12\Big(\cos\tfrac{B-C}2-\cos\tfrac{B+C}2\Big)\le\tfrac12\Big(1-\sin\tfrac A2\Big), \]
+with equality iff $B=C$. So $\frac Rr\ge\frac{1}{2u(1-u)}$ with $u=\sin\frac A2$, and equality iff $b=c$. The chain gives only $\frac Rr\ge2$, because its only
+relevant link, $R\ge2r$, is an equality at the equilateral triangle, which is excluded when $A\ne60^\circ$. Indeed $2u(1-u)\le\frac12$ with equality
+iff $u=\frac12$, so the new bound is $\ge2$, with equality only for $A=60^\circ$. For $A=90^\circ$, $u=\frac1{\sqrt2}$ and the bound is $\frac{1}{\sqrt2-1}=1+\sqrt2$.
+\Lesson{When the hypothesis excludes the equilateral triangle, the bridge through the equilateral chain is not sharp; find the new
+extremal shape (here isosceles) and optimise over the remaining freedom.}
+
+\asol{c3geomineq-14} By Example~\ref{ex:c3-cot}, $\sum\cot A=\frac{\sum a^2}{4\Delta}$, and Hadwiger--Finsler gives $\sum a^2\ge4\sqrt3\Delta+\sum(a-b)^2$. Dividing by
+$4\Delta$ gives the claim, with equality iff equilateral. If $\sum\cot A=\sqrt3$, then $\sum(a-b)^2\le0$, so $a=b=c$.
+\Lesson{A strengthened inequality turns ``equality only for the equilateral triangle'' into a quantitative statement: the excess controls the
+asymmetry.}
+
+\asol{c3geomineq-15} Write $Q=\sum(a-b)^2=2\sum a^2-2\sum ab$. Hadwiger--Finsler in the two forms $\sum a^2\ge4\sqrt3\Delta+Q$ and
+$2\sum ab-\sum a^2\ge4\sqrt3\Delta$ (the proof of Theorem~\ref{thm:weitz}) gives
+\[ (a+b+c)^2=\textstyle\sum a^2+2\sum ab\ \ge\ 2\sum a^2+4\sqrt3\Delta\ \ge\ 2\big(4\sqrt3\Delta+Q\big)+4\sqrt3\Delta=12\sqrt3\Delta+2Q. \]
+Equality iff the triangle is equilateral. For $a=b=1$, $c=\varepsilon\to0$ the left side tends to $4$, $\Delta\to0$ and $Q\to2$; so with $kQ$ in place of
+$2Q$ we need $4\ge2k$, and $2$ is the best constant.
+\Lesson{Strengthenings combine linearly, and the same degenerate isosceles test that calibrated Hadwiger--Finsler certifies the new constant
+(Pattern~\ref{pat:c3geomineq-hf}).}
+
+\asol{c3geomineq-16} With Theorem~\ref{thm:Rrs}, $Q=\sum(a-b)^2=2\sum a^2-2\sum ab=4(s^2-r^2-4Rr)-2(s^2+r^2+4Rr)=2s^2-6r^2-24Rr$. By Euler's formula and
+Theorem~\ref{thm:c3-gerretsen},
+\[ 8\,OI^2-Q=8R^2-16Rr-2s^2+6r^2+24Rr=2\big(4R^2+4Rr+3r^2-s^2\big)=2\,IH^2. \]
+Hence $R(R-2r)=OI^2\ge\frac Q8$, which is the claim; equality iff $Q=0$, the equilateral triangle. For $a=b=1$, $c=\varepsilon\to0$, we have $R\to\frac12$, $r\to0$,
+so $OI^2\to\frac14$ while $\frac Q8\to\frac14$: no constant larger than $\frac18$ works.
+\Lesson{The strengthened Euler inequality is equivalent to Gerretsen's upper bound; strengthenings of classical inequalities are often other
+classical inequalities, and the identity between squared distances shows which.}
+
+\asol{c3geomineq-17} \emph{Signal:} both families are $\Delta$ over a length. Termwise, $r_a\ge h_a$ means $\frac\Delta x\ge\frac{2\Delta}a$, that is $a\ge b+c-a$, or
+$2a\ge b+c$; it fails whenever $a$ is the smallest side. For sides $2,3,3$: $x=2$, $\Delta=2\sqrt2$, $r_a=\sqrt2<h_a=2\sqrt2$. So the termwise route is dead.
+Pair each altitude with the \emph{other two} exradii instead: by $\frac4{y+z}\le\frac1y+\frac1z$,
+\[ h_a=\frac{2\Delta}{y+z}\le\frac12\Big(\frac\Delta y+\frac\Delta z\Big)=\frac{r_b+r_c}{2}. \]
+Adding the three, $h_a+h_b+h_c\le r_a+r_b+r_c$, with equality iff $x=y=z$: equilateral. (The two triples have the same reciprocal sum $\frac1r$, by
+\aref{c3identities-02} and Exercise~\exref{e3-15}; the exradii are simply more spread out. \aref{c3rrs-07} refines the sum inequality by the $R,r,s$ method.)
+\Lesson{When a termwise comparison fails, compare each term with the average of its neighbours; in Ravi variables that is the AM--HM
+inequality $\frac4{y+z}\le\frac1y+\frac1z$.}
+
+\asol{c3geomineq-18} \emph{Signal:} one function of each full angle, so Pattern~\ref{pat:c3geomineq-jensen}, but the window must be checked first. The claim is false. For $A=100^\circ$, $B=C=40^\circ$: $\sec100^\circ\approx-5.76$ and $\sec40^\circ\approx1.31$, so the sum is about $-3.15<6$. The flaw:
+$\sec''t=\sec t\,(\tan^2t+\sec^2t)$ has the sign of $\cos t$, so $\sec$ is convex only on $(0,\frac\pi2)$; an obtuse angle lies outside the window.
+The correct result: for an \emph{acute} triangle all three angles lie in $(0,\frac\pi2)$ and Jensen gives $\sum\sec A\ge3\sec\frac\pi3=6$, with equality iff the
+triangle is equilateral. For an obtuse triangle $\sec A<0$ and the sum is unbounded below: with $A=\frac\pi2+\varepsilon$, $B=C=\frac\pi4-\frac\varepsilon2$ we
+have $\sec A=-\frac1{\sin\varepsilon}\to-\infty$ while $\sec B\to\sqrt2$.
+\Lesson{Before applying Jensen to the full angles, check the window; $\sec$, $\tan$ and $\cos$ change behaviour at $\frac\pi2$, so their Jensen
+bounds hold only for acute triangles (compare Exercise~\exref{e1-26}).}
+
+\asol{c3geomineq-19} \emph{Signal:} a ratio $Q\ge1$ that is $1$ for the equilateral triangle multiplies Euler's inequality: a strengthened Euler. Write
+$\frac{\sum a^2}{\sum ab}=1+\frac{Q}{2\sum ab}$ with $Q=\sum(a-b)^2$, and $\frac R{2r}=1+\frac{R-2r}{2r}$. By \aref{c3geomineq-16}, $\frac{R-2r}{2r}\ge\frac{Q}{16Rr}$, and
+by Example~\ref{ex:c3-18Rr}, $\sum ab\ge18Rr\ge8Rr$, so $\frac Q{16Rr}\ge\frac{Q}{2\sum ab}$. Hence $\frac R{2r}\ge\frac{\sum a^2}{\sum ab}$, with equality iff $Q=0$: the
+equilateral triangle.
+
+\emph{Second proof ($R,r,s$).} The claim is $R(s^2+r^2+4Rr)\ge4r\cdot(s^2-r^2-4Rr)$, i.e.\ $(R-4r)s^2+4R^2r+17Rr^2+4r^3\ge0$. If $R\ge4r$ this is
+clear. Otherwise the coefficient of $s^2$ is negative and Gerretsen's upper bound gives at least
+$(R-4r)(4R^2+4Rr+3r^2)+4R^2r+17Rr^2+4r^3=4(R-2r)(R^2+r^2)\ge0$.
+\Lesson{A strengthened Euler inequality is best proved from a stronger strengthening; once $R-2r\ge\frac Q{8R}$ is known, ratio forms such
+as $\frac R{2r}\ge\frac{\sum a^2}{\sum ab}$ follow by comparing denominators.}
+
+\asol{c3geomineq-20} \emph{Signal:} an area against $R^2$, two kinds of quantity, equality at the equilateral triangle: a bridge. By
+Theorem~\ref{thm:sbounds}, $\Delta\le\frac{s^2}{3\sqrt3}\le\frac{1}{3\sqrt3}\cdot\frac{27R^2}{4}=\frac{3\sqrt3}{4}R^2$. (Equivalently $\Delta=2R^2\sin A\sin B\sin C$ and Exercise~\exref{e1-67}.)
+Equality iff the triangle is equilateral.
+\Lesson{An area against $R^2$ is two links of the chain: the isoperimetric bound, then $s\le\frac{3\sqrt3}2R$.}

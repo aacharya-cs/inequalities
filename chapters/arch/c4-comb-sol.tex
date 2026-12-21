@@ -1,1 +1,151 @@
-% Archetypes for section c4-comb (solutions): to be written
+% Archetypes for section c4-comb (solutions)
+\subsection*{Archetypes of Section~\ref{sec:c4-comb}: Inequalities in combinatorics}
+
+\asol{c4comb-02} Model the network as a graph with $n$ vertices, $e\ge1$ edges and degrees $d(v)$. Person $v$ writes the
+$d(v)$ numbers $d(u)$, $u\in N(v)$, so $2e$ numbers are written, with total
+\[\sum_v\sum_{u\in N(v)}d(u)=\sum_ud(u)\cdot\#\{v:u\in N(v)\}=\sum_ud(u)^2\ \ge\ \frac{(2e)^2}n\]
+by Cauchy--Schwarz. Dividing by $2e$, the average written number is at least $\frac{2e}n$, the average degree. Equality
+in Cauchy--Schwarz holds iff all $d(v)$ are equal.
+\Lesson{A sum over neighbours of a degree is $\sum d^2$ in disguise; Pattern~\ref{pat:c4comb-degsq} then compares it with
+$(\sum d)^2/n$.}
+
+\asol{c4comb-03} Let $r_i$ and $c_j$ be the numbers of marked cells in row $i$ and column $j$. A marked cell $(i,j)$ shares
+its row with $r_i-1$ and its column with $c_j-1$ other marked cells, so $r_i+c_j\le s+2$. Sum over the $N$ marked cells: row
+$i$ contributes $r_i$ to $r_i$ terms and column $j$ contributes $c_j$ to $c_j$ terms, so
+\[\frac{N^2}m+\frac{N^2}n\ \le\ \sum_ir_i^2+\sum_jc_j^2\ =\ \sum_{(i,j)\text{ marked}}(r_i+c_j)\ \le\ (s+2)N,\]
+using Cauchy--Schwarz on $\sum r_i=\sum c_j=N$. Dividing by $N$ gives $N\le\frac{(s+2)mn}{m+n}$. Equality needs equal row
+sums, equal column sums and $r_i+c_j=s+2$ at every mark: the full board ($s=m+n-2$) or, on an $n\times n$ board, $k$ marks in
+every row and column ($s=2k-2$, $N=kn$).
+\Lesson{The marked cells are the edges of a bipartite graph between rows and columns; once the board is seen as a graph,
+the edge-sum identity of Pattern~\ref{pat:c4comb-degsq} applies unchanged.}
+
+\asol{c4comb-05} Count triples (vertex $w$; pair $\{u,v\}$ of neighbours of $w$). From the vertices there are
+$\sum_w\binom{d(w)}2$; since $\binom x2$ is convex, Jensen at the mean degree $\frac{2e}n$ gives at least
+$n\binom{2e/n}2=\frac{e(2e-n)}n$. These triples are spread over the $\binom n2$ pairs, so some pair occurs in at least
+\[\frac{e(2e-n)/n}{n(n-1)/2}=\frac{2e(2e-n)}{n^2(n-1)}\]
+of them, that is, has that many common neighbours. Equality needs a regular graph in which every pair has the same number of
+common neighbours, for example $K_n$ (every pair has $n-2$).
+\Lesson{``Some pair has many common neighbours'' is Pattern~\ref{pat:c4comb-cherry} followed by one averaging step over the
+pairs (Pattern~\ref{pat:c4comb-avg}).}
+
+\asol{c4comb-06} Counting cherries as in \aref{c4comb-05}, each pair of vertices is the pair of at most $\lambda$ cherries, so
+$\sum_v\binom{d(v)}2\le\lambda\binom n2$. With $t=\frac{2e}n$, Jensen gives $n\binom t2\le\lambda\binom n2$, that is
+$t^2-t-\lambda(n-1)\le0$, so $t\le\frac12\bigl(1+\sqrt{1+4\lambda(n-1)}\bigr)$ and $e=\frac{nt}2$ is at most the stated bound.
+For $K_n$, $\lambda=n-2$ and $1+4(n-2)(n-1)=(2n-3)^2$, so the bound is $\frac n4(2n-2)=\binom n2$, the number of edges.
+\Lesson{The parameter $\lambda$ only rescales the right-hand side of the cherry count; Pattern~\ref{pat:c4comb-cherry} survives
+any constant bound on common neighbours.}
+
+\asol{c4comb-07} Call an \emph{angle} a pair of edges at a common vertex; it is \emph{mixed} if the two edges have different
+colours. A monochromatic triangle has no mixed angle, and any other triangle has exactly two (at the two vertices where the
+odd-coloured edge meets the others). If $r_v$ edges at $v$ are red, there are $r_v(n-1-r_v)$ mixed angles at $v$, and every
+mixed angle lies in exactly one triangle. Hence the number $T$ of non-monochromatic triangles satisfies
+\[T=\frac12\sum_vr_v(n-1-r_v)\le\frac n2\Bigl(\frac{n-1}2\Bigr)^2,\]
+by AM--GM on $r_v$ and $n-1-r_v$. So the monochromatic triangles number at least
+$\binom n3-\frac{n(n-1)^2}8=\frac{n(n-1)(n-5)}{24}$. For even $n$, $r_v$ and $n-1-r_v$ are integers with odd sum $n-1$, so their
+product is at most $\frac n2\bigl(\frac n2-1\bigr)$; then $T\le\frac{n^2(n-2)}8$ and the monochromatic triangles number at least
+$\binom n3-\frac{n^2(n-2)}8=\frac{n(n-2)(n-4)}{24}$. For $n=6$ this is $2$; brute force over all $2^{15}$ colourings confirms that
+$2$ is the minimum.
+\Lesson{Counting mixed angles is the judges' count of \aref{c4comb-04} again (Pattern~\ref{pat:c4comb-cherry}); the integer
+split at a half-integer mean is what turns $1.25$ into $2$.}
+
+\asol{c4comb-09} Let the sequence be $a_1,\dots,a_N$ with $N=n^2+1$, and give $a_k$ the label $(i_k,d_k)$, the lengths of the
+longest increasing and longest decreasing subsequences ending at $a_k$. For $j<k$ the labels differ: if $a_j<a_k$, appending
+$a_k$ to an increasing subsequence ending at $a_j$ gives $i_k>i_j$; if $a_j>a_k$, similarly $d_k>d_j$. If every $i_k$ and $d_k$
+were at most $n$, the $N$ distinct labels would lie in a set of $n^2$ pairs, which is impossible. So some $i_k$ or $d_k$ is at
+least $n+1$. The bound is sharp: the $n^2$ terms $n,n-1,\dots,1,\ 2n,\dots,n+1,\ \dots,\ n^2,\dots,n^2-n+1$ ($n$ decreasing
+blocks, the blocks increasing) have no monotone subsequence longer than $n$, since an increasing one takes at most one term
+from each block and a decreasing one stays in a single block.
+\Lesson{Pigeonhole in its purest form, Pattern~\ref{pat:c4comb-avg}: an injective labelling into a small box bounds the size of
+the domain by the size of the box.}
+
+\asol{c4comb-10} Consider the $N+2$ numbers $0=\{0\alpha\},\{\alpha\},\dots,\{N\alpha\}$ and $1$ in $[0,1]$ (braces denote
+fractional parts) and the $N+1$ boxes $\bigl[\frac j{N+1},\frac{j+1}{N+1}\bigr)$ for $0\le j<N$ and $\bigl[\frac N{N+1},1\bigr]$. Two of
+the numbers share a box, so they differ by at most $\frac1{N+1}$; they are not $0$ and $1$, which lie in the first and last boxes.
+If they are $\{q_1\alpha\}$ and $\{q_2\alpha\}$ with $q_1<q_2$, then $q=q_2-q_1\in[1,N]$ and $p=\lfloor q_2\alpha\rfloor-\lfloor q_1\alpha\rfloor$
+work. If they are $\{q\alpha\}$ and $1$, then $q\ge1$ and $p=\lfloor q\alpha\rfloor+1$ works. For $\alpha=\frac1{N+1}$ and $1\le q\le N$,
+the distance from $\frac q{N+1}$ to the nearest integer is $\frac{\min(q,N+1-q)}{N+1}\ge\frac1{N+1}$, so the bound is attained.
+\Lesson{To get $\frac1{N+1}$ rather than $\frac1N$, add one more pigeon (the point $1$) instead of looking for a cleverer box.}
+
+\asol{c4comb-11} Write each number as $\tan\theta$ with $\theta\in\bigl(-\frac\pi2,\frac\pi2\bigr)$, and cut this interval into six
+half-open intervals of length $\frac\pi6$. Two of the seven angles, $\theta\ge\varphi$, lie in the same piece, so
+$0\le\theta-\varphi<\frac\pi6$. For $x=\tan\theta$, $y=\tan\varphi$,
+\[1+xy=\frac{\cos(\theta-\varphi)}{\cos\theta\cos\varphi}>0,\qquad\frac{x-y}{1+xy}=\tan(\theta-\varphi)\in\Bigl[0,\frac1{\sqrt3}\Bigr).\]
+\Lesson{When the target expression is a known function of a difference, substitute first; the pigeonhole of
+Pattern~\ref{pat:c4comb-avg} then runs on the new variable.}
+
+\asol{c4comb-13} Since $30030$ is a product of six distinct primes, $d\mapsto\{p:p\mid d\}$ is a bijection from its divisors to
+the subsets of $\{2,3,5,7,11,13\}$, and $d\mid d'$ iff the first subset is contained in the second. So $D$ corresponds to a
+family of subsets with no containment, and Sperner's theorem (\pref{p45}) gives $|D|\le\binom63=20$. The $20$ products of three
+of the primes form such a set: two different ones each have a prime the other lacks.
+\Lesson{Recognise the Boolean lattice under another name (squarefree divisors, binary strings, committees); the ordering count
+of Pattern~\ref{pat:c4comb-order} then applies verbatim.}
+
+\asol{c4comb-14} Let $X$ be the union of all the sets, and take a uniformly random ordering of $X$. Let $E_i$ be the event that
+every element of $A_i$ comes before every element of $B_i$. Only the relative order of the $a+b$ elements of $A_i\cup B_i$
+matters, so $\mathbb P(E_i)=\frac{a!\,b!}{(a+b)!}=\binom{a+b}a^{-1}$. The events are disjoint: suppose $E_i$ and $E_j$ both
+occur, $i\ne j$, and, say, the last element of $A_i$ comes no later than the last element of $A_j$. Take $x\in A_i\cap B_j$.
+As $x\in B_j$, it comes after the last element of $A_j$, hence after the last element of $A_i$; but $x\in A_i$. This is a
+contradiction. Therefore $m\binom{a+b}a^{-1}=\sum_i\mathbb P(E_i)\le1$. Equality: let $|X|=a+b$, let $A_i$ run over all
+$a$-subsets and $B_i=X\setminus A_i$; for $i\ne j$, $A_i\cap B_j=A_i\setminus A_j\ne\varnothing$.
+\Lesson{In Pattern~\ref{pat:c4comb-order} the event seen in an ordering may be any order pattern (here ``$A$ before $B$''),
+as long as two members cannot both be seen.}
+
+\asol{c4comb-15} \emph{Signal:} a bound on $d(u)+d(v)$ for some edge, which is Pattern~\ref{pat:c4comb-degsq}. The average of
+$d(u)+d(v)$ over the $e$ edges is $\frac1e\sum_vd(v)^2\ge\frac1e\cdot\frac{4e^2}n=\frac{4e}n>n$. Some edge is at least the average,
+and $d(u)+d(v)$ is an integer, so $d(u)+d(v)\ge n+1$ for some edge $uv$. Then $N(u)\setminus\{v\}$ and $N(v)\setminus\{u\}$ have
+sizes adding to at least $n-1$ inside the $n-2$ other vertices, so they share a vertex $w$, and $uvw$ is a triangle.
+\Lesson{Read Mantel backwards: Pattern~\ref{pat:c4comb-degsq} plus an integer average produces the edge whose endpoints must
+share a neighbour.}
+
+\asol{c4comb-16} \emph{Signal:} ``at most $n$'' out of $2n$ numbers, with a relation (divisibility) that is forced inside
+classes: Pattern~\ref{pat:c4comb-avg}. Write each element as $2^ao$ with $o$ odd. There are $n$ possible odd parts
+$1,3,\dots,2n-1$. If $|S|>n$, two elements $2^ao$ and $2^bo$ with $a<b$ share an odd part, and the first divides the second. So
+$|S|\le n$. The set $\{n+1,\dots,2n\}$ has $n$ elements and the ratio of any two lies strictly between $1$ and $2$, so none divides
+another.
+\Lesson{Choose the pigeonholes as chains of the forbidden relation; the number of chains bounds every antichain.}
+
+\asol{c4comb-17} \emph{Signal:} cyclic triangles in a tournament, so Example~\ref{ex:c4-tournament} comes to mind, and with
+$n=8$ it gives $\frac{8\cdot63}{24}=21$. This is the decoy: $21$ is already an integer, so rounding does not lower it, and it is
+not attained, because the example's equality case needs every score equal to $\frac72$. The repair is the integer form of
+Pattern~\ref{pat:c4comb-cherry}. The number of cyclic triangles is $\binom83-\sum_i\binom{s_i}2$, where the scores $s_i$ are
+integers with sum $28$. If $s_i\ge s_j+2$, replacing $(s_i,s_j)$ by $(s_i-1,s_j+1)$ changes $\sum\binom{s}2$ by
+$-(s_i-1)+s_j\le-1$. So over integer sequences with sum $28$ the minimum of $\sum\binom s2$ is attained when all values are $3$
+or $4$, that is four of each, and it is $4\binom42+4\binom32=36$. Hence there are at most $56-36=20$ cyclic triangles. For
+equality, let players $0,\dots,6$ form the regular tournament in which $i$ beats $i+1,i+2,i+3\pmod7$, and let player $7$ beat
+$0,1,2$ and lose to $3,4,5,6$. The scores are $3,3,3,4,4,4,4,3$, so the count is exactly $56-36=20$. (In general an
+even number $n$ of players gives at most $\frac{n(n^2-4)}{24}$, and $\frac{n(n^2-1)}{24}$ exceeds it by $\frac n8$.)
+\Lesson{When the mean of integer variables is not an integer, Jensen at the mean is not the end; smooth to the two nearest
+integers, and only then count.}
+
+\asol{c4comb-18} \emph{Signal:} ``some two neighbours differ by at least\,\dots'' with only the extreme values known:
+Pattern~\ref{pat:c4comb-avg}, with the family chosen as a short path. Let $1$ and $100$ be in cells $P$ and $Q$. Walk from $P$
+along its row to the column of $Q$, then along that column to $Q$: at most $9+9=18$ steps between adjacent cells. The
+differences of consecutive numbers along the walk add up to $100-1=99$, so one of them is at least $\frac{99}{18}=5.5$, hence at
+least $6$. (The averaging bound is only a bound; no claim is made that $6$ is the best constant.)
+\Lesson{To force a large difference somewhere, average along the shortest chain joining the extremes: the shorter the chain,
+the larger the average.}
+
+\asol{c4comb-19} \emph{Signal:} a binomial bound for a family with a pairwise condition, and the condition (intersecting) is
+visible on arcs of a cycle: Pattern~\ref{pat:c4comb-order} with cyclic orders. First a lemma: if the points $0,\dots,n-1$ lie on a
+circle in this order and $n\ge2k$, at most $k$ pairwise intersecting arcs of $k$ consecutive points can be chosen. Indeed,
+fix a chosen arc $A=\{a,\dots,a+k-1\}$. Every other arc meeting $A$ either starts at $a+i$ or ends at $a+i-1$ for some
+$1\le i\le k-1$. For each such $i$ the arc starting at $a+i$ and the arc ending at $a+i-1$ together cover $2k\le n$ consecutive
+points, so they are disjoint and at most one is chosen. That leaves at most $1+(k-1)=k$ arcs.
+Now count pairs (cyclic order $\sigma$, member $A\in F$ that is an arc of $\sigma$). There are $(n-1)!$ cyclic orders, and by the
+lemma each contributes at most $k$ pairs. A fixed $k$-set is an arc of exactly $k!\,(n-k)!$ cyclic orders (arrange $A$ as a block
+in $k!$ ways and the block with the other $n-k$ points around the circle in $(n-k)!$ ways). Hence
+\[|F|\,k!\,(n-k)!\le k\,(n-1)!,\qquad |F|\le\frac{k\,(n-1)!}{k!\,(n-k)!}=\binom{n-1}{k-1}.\]
+The family of all $k$-sets containing a fixed element attains the bound.
+\Lesson{When the forbidden configuration lives on a circle rather than a line, count cyclic orders; the ``at most $r$ per
+ordering'' step becomes a small lemma about arcs.}
+
+\asol{c4comb-20} \emph{Signal:} two points lie on at most one common line, so pairs of points on a line can be counted:
+Pattern~\ref{pat:c4comb-cherry}. If line $\ell$ contains $k_\ell$ of the points, counting (line; pair of points on it) gives
+$\sum_\ell\binom{k_\ell}2\le\binom n2$. Here the total $\sum_\ell k_\ell=I$ is the unknown, so use Cauchy--Schwarz in place of
+Jensen at a known mean: $\sum_\ell k_\ell^2\ge\frac{I^2}m$. Then
+\[\frac{I^2}m-I\le\sum_\ell k_\ell^2-\sum_\ell k_\ell\le n(n-1),\qquad\text{i.e.}\qquad I^2-mI-mn(n-1)\le0,\]
+and $I$ is at most the larger root $\frac m2+\sqrt{\frac{m^2}4+mn(n-1)}$. For $n$ points with no three collinear and the
+$m=\binom n2$ lines through pairs, every $k_\ell=2$ and every pair is on a line, so both steps are equalities: $I=2m$, and
+indeed $\frac m2+\sqrt{\frac{m^2}4+2m^2}=2m$.
+\Lesson{If the total of the $r_x$ is the unknown, Pattern~\ref{pat:c4comb-cherry} ends with a quadratic inequality for that
+total rather than with Jensen at a given mean.}
