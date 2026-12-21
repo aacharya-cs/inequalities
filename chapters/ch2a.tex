@@ -90,6 +90,8 @@ break or become tight.
 \end{warning}
 
 %=====================================================
+\input{chapters/arch/c2-intro}
+
 \section{Use of Induction}\index{induction}
 Induction suits statements indexed by $n$: the number of terms in a sum, the number of variables,
 or an exponent. The step has to pass from $n$ to $n+1$ by adding one term or one variable, so the
@@ -219,6 +221,8 @@ over $[k,k+1]$ lies above the graph.)}
 \exer{e2-a06}\level{$\star\star$} Let $S_n=\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}$. Prove $\frac7{12}\le S_n<\ln2$ for $n\ge2$.
 
 %=====================================================
+\input{chapters/arch/c2-induction}
+
 \section{Application of Known Inequalities}
 The art is in \emph{grouping}: deciding which terms to pair, and with which classical inequality.
 Two rules guide the choice. Every inequality used must be an equality at the equality point of the
@@ -310,6 +314,8 @@ This is \exref{e1-49} again: the strengthening makes it a quick deduction.
 AM--GM: find weights with $a^2bc\le\frac{2a^4+b^4+c^4}{4}$.
 
 %=====================================================
+\input{chapters/arch/c2-known}
+
 \section{Use of Calculus in Inequalities}\label{sec:calculus}
 
 \textbf{Monotonicity.} To prove $f(x)\ge g(x)$ on $[a,\infty)$ it suffices that $f(a)\ge g(a)$ and $f'\ge g'$.
@@ -491,6 +497,8 @@ then prove it with AM--GM.
 \emph{(Hint: study $g(x)=\sin x\,(\cos x)^{-1/3}-x$ and put $u=(\cos x)^{2/3}$.)}
 
 %=====================================================
+\input{chapters/arch/c2-calculus}
+
 \section{Trigonometric Substitutions}\index{trigonometric substitution}
 Some algebraic constraints are trigonometric identities in disguise. When a constraint coincides
 with an identity satisfied by the angles of a triangle, substituting the trigonometric functions
@@ -614,6 +622,8 @@ triangle (the first for non-right triangles).
 \exer{e2-a24}\level{$\star\star$} If $x,y,z>0$ and $x+y+z=xyz$, prove $\displaystyle\cyc\frac1{1+x^2}\ge\frac34$.
 
 %=====================================================
+\input{chapters/arch/c2-trig}
+
 \section{Properties of Quadratic Polynomials}\index{discriminant}
 A quadratic $ax^2+bx+c$ with $a>0$ is non-negative everywhere exactly when it has no two distinct
 real roots. This turns a statement about infinitely many values (an inequality for \emph{all} $x$)
@@ -684,6 +694,8 @@ $\left[\frac12,\frac32\right]$; the maximum $\frac32$ is attained at $x=1$ and t
 \emph{(Hint: the quadratic $f(t)=(a_1t-b_1)^2-\sum_{i\ge2}(a_it-b_i)^2$ is $\le0$ at $t=\frac{b_1}{a_1}$.)}
 
 %=====================================================
+\input{chapters/arch/c2-quad}
+
 \section{A Useful Transformation: the Ravi Substitution}\index{Ravi substitution}
 The sides of a triangle are not free variables: they satisfy three triangle inequalities, which are
 awkward to use. The Ravi substitution trades them for positivity, which every inequality method
@@ -791,6 +803,8 @@ are the circumradius and the inradius.
 \exer{e2-a34}\level{$\star\star\star$} For triangle sides prove $(b+c-a)^a(c+a-b)^b(a+b-c)^c\le a^ab^bc^c$.
 
 %=====================================================
+\input{chapters/arch/c2-ravi}
+
 \section{Schur's Inequality}\index{Schur's inequality}
 AM--GM and its relatives are sharp only when all variables are equal. Many symmetric inequalities,
 however, are also tight when one variable is $0$ and the other two are equal; for these a different
@@ -913,6 +927,8 @@ non-negative) $a,b,c$.
 \exer{e2-a40}\level{$\star\star\star$} Find the smallest $k$ such that $ab+bc+ca-k\,abc\le\frac14$ for all $a,b,c\ge0$ with $a+b+c=1$.
 
 %=====================================================
+\input{chapters/arch/c2-schur}
+
 \section{The Majorisation Technique}\index{majorisation}
 Jensen's inequality compares a vector with its average. Many problems need to compare two vectors
 neither of which is constant, and to say which is ``more spread out''. Majorisation makes this precise
@@ -1022,3 +1038,5 @@ $x_1+\cdots+x_k\ge y_1+\cdots+y_k$ for \emph{every} $k$, including $k=n$. Prove 
 for every convex \emph{increasing} $f$.
 \exer{e2-a45}\level{$\star\star\star$} Let $a_1\ge a_2\ge a_3>0$ and $b_1\ge b_2\ge b_3>0$ with $a_1\ge b_1$,
 $a_1a_2\ge b_1b_2$ and $a_1a_2a_3\ge b_1b_2b_3$. Prove $a_1+a_2+a_3\ge b_1+b_2+b_3$.
+
+\input{chapters/arch/c2-major}

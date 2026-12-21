@@ -49,3 +49,13 @@ grep -c undefined build/main.log   # expect 0 after a full build
 
 Any new inequality, identity, extremum or counterexample gets a line in the chapter's `verify/chN_checks.py`
 (numeric sampling with `chk`, symbolic with `ident`, extrema with `close`). Run it; it must report 0 failed.
+
+## Archetypes and meta-strategies (added 2026-12-22)
+
+Every content section ends with `\input{chapters/arch/<key>}` (statements, worked test beds, pattern boxes) and the chapter's
+solutions file ends with `\input{chapters/arch/<key>-sol}`. Keys: c1-intro, c1-amgm, ..., c4-prob (`ls chapters/arch`).
+- `\begin{pattern}{Title}{key}` with `\Signal`, `\Move`, `\Why`, `\Breaks` -> "Pattern 1.3"; `\ref{pat:key}`.
+- `\begin{testbed}{Title}{key}` statement `\tcblower` narrated solution `\end{testbed}` -> worked archetype "T1.7".
+- `\arch{key}\level{..}` statement -> "T1.8"; solution `\asol{key} ... \Lesson{..}`; reference `\aref{key}`.
+- Keys are prefixed by the section key without the hyphen: `c1amgm-07`, pattern keys `c1amgm-split`.
+- Checks: `verify/arch/<key>_checks.py` (run by `make check`). One section alone: `tools/arch.sh c1-amgm`.

@@ -6,6 +6,7 @@ check:
 	python3 verify/check_ids.py
 	python3 verify/numeric.py
 	for f in verify/ch*_checks.py; do echo "== $$f"; python3 $$f || exit 1; done
+	for f in verify/arch/*_checks.py; do [ -e "$$f" ] || continue; echo "== $$f"; python3 $$f || exit 1; done
 clean:
 	latexmk -C -outdir=build main.tex
 

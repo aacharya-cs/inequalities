@@ -88,6 +88,32 @@
 \newtcolorbox{revision}[1][]{enhanced,breakable,colback=white,colframe=NavyBlue!75!black,boxrule=0.8pt,
   fonttitle=\bfseries,title={Revision sheet: #1}}
 
+% ---------- archetypes and meta-strategies ----------
+% Each content section ends with \subsection{Archetypes and meta-strategies}, built from:
+%   \begin{pattern}{Title}{key} \Signal .. \Move .. \Why .. \Breaks .. \end{pattern}   -> "Pattern 1.3 (Title)", \ref{pat:key}
+%   \begin{testbed}{Title}{key} statement \tcblower narrated solution \end{testbed}   -> worked archetype "T1.7", \aref{key}
+%   \arch{key}\level{$\star$} statement                                                -> archetype problem "T1.8"
+%   \asol{key} solution ... \Lesson{one-line pattern lesson}                           -> in the chapter's solutions
+\newcounter{arch}[chapter]
+\renewcommand{\thearch}{\thechapter.\arabic{arch}}
+\newcommand{\arch}[1]{\par\medskip\refstepcounter{arch}\label{arch:#1}\noindent\textbf{\color{BurntOrange!85!black}T\thearch}\quad}
+\newcommand{\asol}[1]{\par\medskip\noindent\hyperref[arch:#1]{\textbf{\color{BurntOrange!85!black}T\ref*{arch:#1}.}}\quad}
+\newcommand{\aref}[1]{\hyperref[arch:#1]{T\ref*{arch:#1}}}
+\newtcbtheorem[number within=chapter]{pattern}{Pattern}{
+  enhanced,breakable,colback=BurntOrange!6,colframe=BurntOrange!80!black,
+  fonttitle=\bfseries,separator sign={.},description delimiters={(}{)}}{pat}
+\NewDocumentEnvironment{testbed}{m m}{%
+  \par\medskip\refstepcounter{arch}\label{arch:#2}%
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=BurntOrange!80!black,
+    borderline west={3pt}{0pt}{BurntOrange!80!black},fonttitle=\bfseries,
+    title={Test bed T\thearch\ (#1)},segmentation style={dashed,BurntOrange!60}]}%
+  {\end{tcolorbox}}
+\newcommand{\Signal}{\par\noindent\textbf{Signal.}\ }
+\newcommand{\Move}{\par\noindent\textbf{Move.}\ }
+\newcommand{\Why}{\par\noindent\textbf{Why it works.}\ }
+\newcommand{\Breaks}{\par\noindent\textbf{Breaks when.}\ }
+\newcommand{\Lesson}[1]{\par\noindent{\color{BurntOrange!85!black}\textbf{Pattern lesson.}}\ \textit{#1}\par}
+
 % ---------- math macros ----------
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\N}{\mathbb{N}}
