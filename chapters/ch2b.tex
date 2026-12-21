@@ -54,9 +54,8 @@ Nested hulls mirror the chain $(3,0,0)\succ(2,1,0)\succ(1,1,1)$, and hence $[3,0
 \begin{insight}
 Why should majorisation of the exponents be the right condition? Look at Figure~\ref{fig:c2b-simplex}. The point
 $(2,1,0)$ lies on the segment from $(3,0,0)$ to $(0,3,0)$: indeed $(2,1,0)=\frac23(3,0,0)+\frac13(0,3,0)$. Weighted
-AM--GM turns this convex combination of \emph{exponents} into an inequality between \emph{monomials}:
-\[ a^2b=(a^3)^{2/3}(b^3)^{1/3}\le\tfrac23a^3+\tfrac13b^3. \]
-Averaging over all six permutations of $(a,b,c)$ gives $[2,1,0]\le[3,0,0]$. In general, $\alpha\succ\beta$ holds
+AM--GM turns this convex combination of \emph{exponents} into an inequality between \emph{monomials},
+$a^2b=(a^3)^{2/3}(b^3)^{1/3}\le\tfrac23a^3+\tfrac13b^3$. Averaging over all six permutations of $(a,b,c)$ gives $[2,1,0]\le[3,0,0]$. In general, $\alpha\succ\beta$ holds
 exactly when $\beta$ lies in the convex hull of the permutations of $\alpha$ (a theorem of R.~Rado); writing $\beta$ as
 such a convex combination and applying weighted AM--GM, then symmetrising, proves Muirhead. Majorisation is the
 algebraic test; ``inside the hull'' is the picture; weighted AM--GM is the engine.
@@ -173,6 +172,7 @@ so $(1,0,0)$ and its permutations.
 \end{solution}
 \end{example}
 
+\pagebreak[3]
 \begin{example}{Using $abc=1$ as a homogeniser}{abc1}
 $a,b,c>0$, $abc=1$. Prove $\displaystyle\cyc\frac{1}{a+b+1}\le1$.
 \tcblower
@@ -256,9 +256,9 @@ ray exactly once (the line $a+b=\text{const}$, the hyperbola $ab=\text{const}$, 
 \end{figure}
 
 \begin{insight}
-If $f(\lambda a,\lambda b,\lambda c)=\lambda^df(a,b,c)$ for $\lambda>0$, then $f$ has the same sign at every point of the
+If $f(\lambda a,\lambda b,\lambda c)=\lambda^df(a,b,c)$ for $\lambda>0$, then $f$ has one sign along the
 ray through $(a,b,c)$. A slice such as $a+b+c=3$ meets each ray once (Figure~\ref{fig:c2b-rays}), so checking $f\ge0$ on
-the slice is the same as checking it everywhere. Normalisation is free: it costs no generality, and it can remove a
+the slice suffices. Normalisation is free: it costs no generality and can remove a
 variable, turn a cyclic sum into a sum of one-variable functions, or make a tangent line available.
 \end{insight}
 
@@ -458,10 +458,10 @@ negative coefficient $S_b$ attached to the long gap can be absorbed by the other
 
 \begin{insight}
 Why is $S_b$ special when $a\ge b\ge c$? The square $(c-a)^2$ belongs to the \emph{longest} gap
-(Figure~\ref{fig:c2b-sos}), so it dominates the other two squares. If $S_b\ge0$, its term is generous enough to pay
+(Figure~\ref{fig:c2b-sos}), so it dominates the other two squares. If $S_b\ge0$, its term can pay
 for negative $S_a$ or $S_c$, as long as the sums $S_a+S_b$, $S_c+S_b$ stay non-negative (criterion 2). If $S_b<0$, the
 upper bound $(a-c)^2\le2\big((a-b)^2+(b-c)^2\big)$ shows how much damage it can do (criterion 3). So the method asks
-for positivity only ``on average'', weighted by how long each gap is.
+for positivity only ``on average'', weighted by gap length.
 \end{insight}
 
 \textbf{Basic SOS identities} (all verified symbolically):

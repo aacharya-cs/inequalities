@@ -102,7 +102,7 @@ length $c+b+(\text{the two pieces of }a)=2s$.\index{exradius}
 \foreach \P in {Ia,T1,T2,T3} \fill (\P) circle (2.4pt);
 \node[below left] at (A){$A$}; \node[below] at (B){$B$}; \node[left] at (C){$C$}; \node[above right] at (Ia){$I_a$};
 \node[right] at (8.064,2.5){$r_a$};
-\draw[BrickRed,<->] (0,-0.7)--(8.064,-0.7) node[midway,below]{$s$};
+\draw[BrickRed,<->] (0,-1.5)--(8.064,-1.5) node[midway,below]{$s$};
 \end{tikzpicture}
 \end{center}
 
@@ -181,7 +181,7 @@ $\frac A2$ at $A$. Also $AI=\frac{r}{\sin(A/2)}$ (right triangle $AFI$). The pow
 
 \begin{center}
 \begin{minipage}{\linewidth}\centering
-\begin{tikzpicture}[scale=0.95]
+\begin{tikzpicture}[scale=1.15]
 \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4);
 \coordinate (O) at (3,1); \coordinate (G) at (2.667,1.333); \coordinate (H) at (2,2); \coordinate (I) at (2.408,1.488);
 \coordinate (L) at (5.236,3.236);
@@ -192,7 +192,7 @@ $\frac A2$ at $A$. Also $AI=\frac{r}{\sin(A/2)}$ (right triangle $AFI$). The pow
 \draw[ForestGreen!70!black,dashed] (B)--(I);
 \foreach \P in {O,G,H,I,L} \fill (\P) circle (1.5pt);
 \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
-\node[below right] at (O){$O$}; \node[below left] at (G){$G$}; \node[left] at (H){$H$}; \node[above left] at (I){$I$};
+\node[below right] at (O){$O$}; \node at (2.62,0.98){$G$}; \node[left] at (H){$H$}; \node at (2.18,1.13){$I$};
 \node[right] at (L){$L$};
 \node[NavyBlue,above left] at (1.151,2.849){\scriptsize Euler line};
 \end{tikzpicture}
@@ -435,7 +435,7 @@ $b=c$ or $M=O$, which means $A=90^\circ$.
 \draw[gray,dashed] (A)--(As);
 \foreach \P in {O,M,K,As} \fill (\P) circle (1.5pt);
 \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
-\node[above left] at (M){$M$}; \node[above right] at (K){$K$}; \node[below] at (O){$O$};
+\node at (4.17,2.42){$M$}; \node[above right] at (K){$K$}; \node[below] at (O){$O$};
 \node[right] at (As){\scriptsize $AK\le 2R$};
 \end{tikzpicture}
 \end{center}
@@ -580,7 +580,7 @@ The three outer triangles $AFE$, $BDF$, $CED$ are the \textbf{corner triangles}\
 \fill[NavyBlue!10] (D)--(E)--(F)--cycle;
 \draw[thick] (A)--(B)--(C)--cycle; \draw[NavyBlue,thick] (D)--(E)--(F)--cycle;
 \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
-\node[below] at (F){$F$}; \node[right] at (D){$D$}; \node[left] at (E){$E$};
+\node[below] at (F){$F$}; \node[above right] at (D){$D$}; \node[left] at (E){$E$};
 \end{tikzpicture}
 \end{center}
 
@@ -655,7 +655,7 @@ $[DEF]=\dfrac{|R^2-OP^2|}{4R^2}\,\Delta$. Hence, for $P$ inside the circumcircle
 \draw[BrickRed] (P)--(D) (P)--(E) (P)--(F); \draw[BrickRed,dashed] (A)--(P);
 \foreach \P in {P,D,E,F} \fill (\P) circle (1.5pt);
 \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
-\node[right] at (P){$P$}; \node[above right] at (D){$D$}; \node[left] at (E){$E$}; \node[below] at (F){$F$};
+\node[right] at (P){$P$}; \node[above right] at (D){$D$}; \node[above left] at (E){$E$}; \node[below] at (F){$F$};
 \end{tikzpicture}
 
 \small The pedal triangle $DEF$ of $P$. The points $E,F$ lie on the circle with diameter $AP$, so $EF=AP\sin A$.
@@ -743,7 +743,7 @@ with equality iff the triangle is equilateral and $P$ is its centre.
 \draw[BrickRed] (P)--(A) (P)--(B) (P)--(C);
 \coordinate (Da) at ($(B)!(P)!(C)$); \coordinate (Db) at ($(C)!(P)!(A)$); \coordinate (Dc) at ($(A)!(P)!(B)$);
 \draw[NavyBlue,dashed] (P)--(Da) (P)--(Db) (P)--(Dc);
-\fill (P) circle (1.5pt); \node[below] at (P) {\small $P$};
+\fill (P) circle (1.5pt); \node[left] at (P) {\small $P$};
 \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
 \node[NavyBlue] at ($(P)!0.5!(Dc)+(0.25,0)$) {\scriptsize $p_c$};
 \end{tikzpicture}
@@ -923,7 +923,8 @@ $\theta=90^\circ$ and $ABCD$ is cyclic: a cyclic quadrilateral with perpendicula
 \exer{e3-42}\level{$\star$} In a regular pentagon with side $1$ and diagonal $d$, use Ptolemy's theorem to prove $d^2=1+d$, so $d=\frac{1+\sqrt5}{2}$.
 \exer{e3-43}\level{$\star$} For any triangle and any point $P$, prove $a\cdot PA\le b\cdot PB+c\cdot PC$. When does equality hold?
 \exer{e3-44}\level{$\star\star$} $ABCD$ is a square and $P$ any point of the plane. Prove $\sqrt2\,PB\le PA+PC$.
-\exer{e3-45}\level{$\star\star\star$} $ABCDEF$ is a hexagon with $AB=BC$, $CD=DE$, $EF=FA$. Prove $\dfrac{BC}{BE}+\dfrac{DE}{DA}+\dfrac{FA}{FC}\ge\dfrac32$.
+\exer{e3-45}\level{$\star\star\star$} $ABCDEF$ is a hexagon with $AB=BC$, $CD=DE$, $EF=FA$. Prove
+\[ \frac{BC}{BE}+\frac{DE}{DA}+\frac{FA}{FC}\ge\frac32. \]
 
 %=====================================================
 \section{The Isoperimetric Theme}\label{sec:c3-iso}

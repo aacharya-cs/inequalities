@@ -32,9 +32,9 @@ manipulation, to a sum of squares (``SOS'') being non-negative.\index{sum of squ
 
 \begin{insight}
 A square is the simplest certificate of non-negativity: once $f=\sum(\text{real expression})^2$ is written down,
-the inequality $f\ge0$ is proved, and the equality case can be read off by setting every square to zero.
-Most of the named inequalities of this chapter are, at bottom, a cleverly chosen sum of squares; the
-Lagrange identity for Cauchy--Schwarz and the double sum for Chebyshev are explicit instances.
+$f\ge0$ is proved, and the equality case can be read off by setting every square to zero.
+Most named inequalities of this chapter are, at bottom, a cleverly chosen sum of squares (the
+Lagrange identity for Cauchy--Schwarz, the double sum for Chebyshev).
 \end{insight}
 
 \begin{example}{Sum of squares}{sos-basic}
@@ -313,8 +313,7 @@ $\prod a_k=\frac{1}{(n-1)!}<1$ for $n\ge3$, a contradiction. So the inequality i
 Weighted AM--GM with two numbers already contains a very useful estimate for powers.\index{Bernoulli's inequality}
 
 \begin{theorem}{Bernoulli}{c1-bernoulli}
-Let $x>-1$. Then
-\[(1+x)^r\ge1+rx\quad\text{if } r\ge1 \text{ or } r\le0,\qquad (1+x)^r\le1+rx\quad\text{if } 0\le r\le1.\]
+Let $x>-1$. Then $(1+x)^r\ge1+rx$ if $r\ge1$ or $r\le0$, and $(1+x)^r\le1+rx$ if $0\le r\le1$.
 For $r\notin\{0,1\}$ equality holds iff $x=0$.
 \end{theorem}
 \textit{Proof.} For $0<r<1$, weighted AM--GM with weights $r,1-r$ applied to $1+x$ and $1$ gives
@@ -872,7 +871,7 @@ and the induction hypothesis finishes it. \qed
 
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[width=9cm,height=6cm,axis lines=middle,xmin=0,xmax=3.5,ymin=0,ymax=5,xtick={0.6,1.4,3},
+\begin{axis}[width=9cm,height=5cm,axis lines=middle,xmin=0,xmax=3.5,ymin=0,ymax=5,xtick={0.6,1.4,3},
   xticklabels={$x_1$,$\bar x$,$x_2$},ytick=\empty,clip=false]
 \addplot[NavyBlue,thick,domain=0.1:3.3,samples=60]{0.4*x^2+0.5} node[right] {\small $f$};
 \addplot[BrickRed,thick] coordinates {(0.6,0.644) (3,4.1)};
@@ -1155,7 +1154,7 @@ $p^2\ge3q$, $q^2\ge3pr$, $pq\ge9r$, $p^3\ge27r$. Equality iff all equal.
 \section{Problem Types}\label{sec:c1-types}
 \begin{center}
 \small
-\begin{tabular}{p{5.4cm}p{5.2cm}p{4.2cm}}
+\begin{tabular}{@{}p{5.9cm}p{5.6cm}p{3.6cm}@{}}
 \toprule
 Shape of the statement & First technique to try & Model\\
 \midrule

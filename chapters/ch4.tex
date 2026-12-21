@@ -546,17 +546,16 @@ $\frac{2}{1/40+1/60}=48$, not $50$: the slow stage takes longer, so it carries m
 \end{solution}
 \end{example}
 
+\enlargethispage{2\baselineskip}
 \begin{example}{Collisions}{c4-collision}
 \index{collision probability}
 Two people independently pick one of $n$ items, each choosing item $i$ with the same probability $p_i$. Show that the
 probability that they pick the same item is at least $\frac1n$.
 \tcblower
 \begin{solution}
-The collision probability is $\sum_ip_i^2$. By Cauchy--Schwarz (or Jensen with $x^2$),
-$\sum p_i^2\ge\frac1n\left(\sum p_i\right)^2=\frac1n$, with equality iff all $p_i=\frac1n$. So a uniform choice minimises
-collisions, and any bias increases them. This is why the birthday problem, computed with uniform birthdays, is a
-\emph{best case}: already with $23$ people the probability that two share a birthday exceeds $\frac12$ (it is about
-$0.507$), and non-uniform birthdays only make a coincidence more likely.
+By Cauchy--Schwarz the collision probability is $\sum_ip_i^2\ge\frac1n\left(\sum p_i\right)^2=\frac1n$, with equality iff
+all $p_i=\frac1n$: a uniform choice minimises collisions. So the birthday problem with uniform birthdays is a
+\emph{best case}: with $23$ people a shared birthday already has probability about $0.507>\frac12$, and bias only raises it.
 \end{solution}
 \end{example}
 
@@ -625,7 +624,7 @@ Section~\ref{sec:c4-hints}; full solutions follow them.
 \prob{p25}\level{$\star$} (IMO 1975) Let $x_1\ge x_2\ge\cdots\ge x_n$ and $y_1\ge y_2\ge\cdots\ge y_n$ be real numbers, and
 let $z_1,\dots,z_n$ be any permutation of $y_1,\dots,y_n$. Prove $\displaystyle\sum_{i=1}^n(x_i-y_i)^2\le\sum_{i=1}^n(x_i-z_i)^2$.
 \prob{p26}\level{$\star$} (APMO 1991) Positive reals $a_1,\dots,a_n,b_1,\dots,b_n$ satisfy $\sum a_k=\sum b_k$. Prove
-$\displaystyle\sum_{k=1}^n\frac{a_k^2}{a_k+b_k}\ge\frac12\sum_{k=1}^na_k$.
+\[ \sum_{k=1}^n\frac{a_k^2}{a_k+b_k}\ge\frac12\sum_{k=1}^na_k. \]
 \prob{p27}\level{$\star$} An open box (no lid) with a rectangular base has volume $32$. Find the least possible total area
 of its base and four sides, and the dimensions that achieve it.
 \prob{p28}\level{$\star$} $a,b\ge0$ with $a+b=2$. Prove $a^2b^2(a^2+b^2)\le2$.
@@ -634,7 +633,8 @@ of its base and four sides, and the dimensions that achieve it.
 most $\frac14$, and find when equality holds.
 \prob{p31}\level{$\star$} Prove $\displaystyle\frac23n\sqrt n<\sum_{k=1}^n\sqrt k<\frac23(n+1)\sqrt{n+1}$ for every $n\ge1$.
 \prob{p32}\level{$\star\star$} (IMO 1974) Determine all possible values of
-$\displaystyle S=\frac a{a+b+d}+\frac b{a+b+c}+\frac c{b+c+d}+\frac d{a+c+d}$ for positive reals $a,b,c,d$.
+\[ S=\frac a{a+b+d}+\frac b{a+b+c}+\frac c{b+c+d}+\frac d{a+c+d} \]
+for positive reals $a,b,c,d$.
 \prob{p33}\level{$\star$} (Jordan's inequality) Prove $\sin x>\frac{2x}\pi$ for $0<x<\frac\pi2$.
 
 \subsection*{Olympiad}
@@ -651,7 +651,7 @@ $x_1\le x_2\le\cdots\le x_n$ satisfy $\max_i|x_i-a_i|\ge\frac d2$. (b) Show that
 \prob{p16}\level{$\star\star$} $a,b,c\in[0,1]$. Prove $\frac a{bc+1}+\frac b{ca+1}+\frac c{ab+1}\le2$.
 \prob{p17}\level{$\star\star$} (Iran 1998) $x,y,z>1$ with $\frac1x+\frac1y+\frac1z=2$. Prove $\sqrt{x+y+z}\ge\sqrt{x-1}+\sqrt{y-1}+\sqrt{z-1}$.
 \prob{p18}\level{$\star\star$} (USAMO 1977) Numbers $a,b,c,d,e$ lie in the interval $[p,q]$, where $0<p\le q$. Prove
-$\displaystyle(a+b+c+d+e)\left(\frac1a+\frac1b+\frac1c+\frac1d+\frac1e\right)\le25+6\left(\sqrt{\frac pq}-\sqrt{\frac qp}\right)^2,$
+\[ (a+b+c+d+e)\left(\frac1a+\frac1b+\frac1c+\frac1d+\frac1e\right)\le25+6\left(\sqrt{\frac pq}-\sqrt{\frac qp}\right)^2, \]
 and determine when equality holds.
 \prob{p34}\level{$\star\star$} $a,b,c>0$ with $a+b+c=3$. Prove $\displaystyle\frac1{a^2+b+c}+\frac1{b^2+c+a}+\frac1{c^2+a+b}\le1$.
 \prob{p35}\level{$\star\star$} $a,b,c>0$ with $a+b+c=3$. Prove $\displaystyle\frac a{1+b^2}+\frac b{1+c^2}+\frac c{1+a^2}\ge\frac32$.
@@ -675,7 +675,8 @@ member of the family is contained in another. Prove that the family has at most 
 \prob{p46}\level{$\star\star$} (APMO 1998) For $a,b,c>0$ prove
 $\displaystyle\left(1+\frac ab\right)\left(1+\frac bc\right)\left(1+\frac ca\right)\ge2\left(1+\frac{a+b+c}{\sqrt[3]{abc}}\right)$.
 \prob{p47}\level{$\star\star$} (IMO 1982) Positive reals satisfy $1=x_0\ge x_1\ge x_2\ge\cdots$. (a) Prove that for some $n\ge1$,
-$\displaystyle\frac{x_0^2}{x_1}+\frac{x_1^2}{x_2}+\cdots+\frac{x_{n-1}^2}{x_n}\ge3.999$. (b) Find such a sequence for which this
+\[ \frac{x_0^2}{x_1}+\frac{x_1^2}{x_2}+\cdots+\frac{x_{n-1}^2}{x_n}\ge3.999. \]
+(b) Find such a sequence for which this
 sum is less than $4$ for every $n$.
 \prob{p48}\level{$\star\star$} (IMO 2014) Let $a_0<a_1<a_2<\cdots$ be positive integers. Prove that there is exactly one
 integer $n\ge1$ with $\displaystyle a_n<\frac{a_0+a_1+\cdots+a_n}{n}\le a_{n+1}$.
@@ -684,7 +685,8 @@ integer $m\ge0$, and deduce that $L_n\ge2^{n-2}$ for every $n\ge1$.
 \prob{p50}\level{$\star\star\star$} (IMO 1988) Show that the set of real $x$ with $\displaystyle\sum_{k=1}^{70}\frac{k}{x-k}\ge\frac54$
 is a union of disjoint intervals whose total length is $1988$.
 \prob{p51}\level{$\star\star\star$} (IMO 1999) Let $n\ge2$. Find the least constant $C$ such that
-$\displaystyle\sum_{1\le i<j\le n}x_ix_j(x_i^2+x_j^2)\le C\left(\sum_{i=1}^nx_i\right)^4$ for all $x_1,\dots,x_n\ge0$, and
+\[ \sum_{1\le i<j\le n}x_ix_j(x_i^2+x_j^2)\le C\left(\sum_{i=1}^nx_i\right)^4 \]
+for all $x_1,\dots,x_n\ge0$, and
 determine when equality holds.
 
 \subsection*{Hard}
@@ -693,7 +695,8 @@ determine when equality holds.
 $\bigl|ab(a^2-b^2)+bc(b^2-c^2)+ca(c^2-a^2)\bigr|\le M(a^2+b^2+c^2)^2$ for all real $a,b,c$.
 \prob{p20}\level{$\star\star\star$} (IMO 2008) Real $x,y,z\ne1$ with $xyz=1$. Prove $\frac{x^2}{(x-1)^2}+\frac{y^2}{(y-1)^2}+\frac{z^2}{(z-1)^2}\ge1$.
 \prob{p21}\level{$\star\star\star$} (USAMO 2017) Find the minimum of
-$\displaystyle\frac a{b^3+4}+\frac b{c^3+4}+\frac c{d^3+4}+\frac d{a^3+4}$ over non-negative reals $a,b,c,d$ with $a+b+c+d=4$.
+\[ \frac a{b^3+4}+\frac b{c^3+4}+\frac c{d^3+4}+\frac d{a^3+4} \]
+over non-negative reals $a,b,c,d$ with $a+b+c+d=4$.
 \prob{p22}\level{$\star\star\star$} (IMO 1997) Real numbers $x_1,\dots,x_n$ satisfy $|x_1+\cdots+x_n|=1$ and
 $|x_i|\le\frac{n+1}2$ for every $i$. Prove that some permutation $y_1,\dots,y_n$ of $x_1,\dots,x_n$ satisfies
 $|y_1+2y_2+\cdots+ny_n|\le\frac{n+1}2$.
@@ -707,10 +710,12 @@ of them are at distance exactly $1$.
 (rows $i\ne i'$, columns $j\ne j'$). Prove that it contains at most $\frac n2\left(1+\sqrt{4n-3}\right)$ ones.
 \prob{p56}\level{$\star\star\star$} (USAMO 2001) $a,b,c\ge0$ satisfy $a^2+b^2+c^2+abc=4$. Prove $0\le ab+bc+ca-abc\le2$.
 \prob{p57}\level{$\star\star\star$} (IMO 2003) Real numbers satisfy $x_1\le x_2\le\cdots\le x_n$. Prove
-$\displaystyle\Bigl(\sum_{i,j=1}^n|x_i-x_j|\Bigr)^2\le\frac{2(n^2-1)}3\sum_{i,j=1}^n(x_i-x_j)^2$, with equality iff the $x_i$
+\[ \Bigl(\sum_{i,j=1}^n|x_i-x_j|\Bigr)^2\le\frac{2(n^2-1)}3\sum_{i,j=1}^n(x_i-x_j)^2, \]
+with equality iff the $x_i$
 form an arithmetic progression.
 \prob{p58}\level{$\star\star\star$} (IMO 2004) Let $n\ge3$ and let $t_1,\dots,t_n$ be positive reals with
-$\displaystyle n^2+1>(t_1+\cdots+t_n)\left(\frac1{t_1}+\cdots+\frac1{t_n}\right)$. Prove that $t_i,t_j,t_k$ are the sides of a
+\[ n^2+1>(t_1+\cdots+t_n)\left(\frac1{t_1}+\cdots+\frac1{t_n}\right). \]
+Prove that $t_i,t_j,t_k$ are the sides of a
 triangle for all $i<j<k$.
 \prob{p59}\level{$\star\star\star$} (IMO 2020) Reals $a\ge b\ge c\ge d>0$ satisfy $a+b+c+d=1$. Prove
 $(a+2b+3c+4d)\,a^ab^bc^cd^d<1$.
@@ -791,8 +796,9 @@ adjacent vertices are disjoint. 5. $\operatorname{Var}X=\mathbb EX^2-(\mathbb EX
 6. Equality (in either inequality) iff $f$ is linear on $[a,b]$.
 \end{review}
 
+\clearpage
 \begin{revision}[Chapter 4]
-\small
+\small\setlength{\parskip}{8pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{3pt}
 \textbf{Optimisation.} Product with fixed sum: AM--GM with \emph{equalisable} pieces (box: $4x,a-2x,a-2x$; can: $2\pi\rho^2,\frac V\rho,\frac V\rho$,
 so $h=2\rho$). Quadratic under linear constraint: Cauchy--Schwarz, optimiser proportional to the coefficients.
 
@@ -820,3 +826,4 @@ $\operatorname{Var}X\ge0$; harmonic mean $\le$ arithmetic mean; collision probab
 variable $=0$). (2) Choose the tool whose equality case matches. (3) For cyclic constraints try the tangent line at the
 equality point. (4) For extremal structures, count something twice. (5) Check every step for strictness.
 \end{revision}
+\clearpage
