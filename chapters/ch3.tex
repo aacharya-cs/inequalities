@@ -267,7 +267,9 @@ Equality iff the triangle is equilateral.
 \end{theorem}
 \index{Weitzenbock@Weitzenb\"ock's inequality}\index{Hadwiger--Finsler inequality}
 \textit{Proof.} Rearranged, the first inequality reads $2(ab+bc+ca)-(a^2+b^2+c^2)\ge4\sqrt3\Delta$. In Ravi variables the left side
-equals $4(xy+yz+zx)$ and $\Delta=\sqrt{xyz(x+y+z)}$. So we need $(xy+yz+zx)^2\ge3xyz(x+y+z)$, which is $q^2\ge3pr$. \qed
+equals $4(xy+yz+zx)$ and $\Delta=\sqrt{xyz(x+y+z)}$. So we need $(xy+yz+zx)^2\ge3xyz(x+y+z)$, which is
+$(\alpha+\beta+\gamma)^2\ge3(\alpha\beta+\beta\gamma+\gamma\alpha)$ for $\alpha=xy$, $\beta=yz$, $\gamma=zx$, with equality iff $x=y=z$. The second inequality
+is clear, and it is an equality iff $a=b=c$. \qed
 
 \begin{insight}
 Both sides of Weitzenb\"ock are homogeneous of degree $2$ in the lengths, so the inequality compares the shape of the triangle, not its
@@ -351,11 +353,11 @@ which triangles it covers; for an inequality claimed for \emph{all} triangles, t
 \subsection*{Exercises}
 \exer{e3-01}\level{$\star$} Using the identities, show that $\sin\frac A2\sin\frac B2\sin\frac C2\le\frac18$ is equivalent to Euler's inequality.
 \exer{e3-02}\level{$\star$} Prove $\sin\frac A2+\sin\frac B2+\sin\frac C2\le\frac32$.
-\exer{e3-03}\level{$\star$} Prove $r_a+r_b+r_c\ge9r$.
+\exer{e3-03}\level{$\star$} Prove $r_a+r_b+r_c\ge9r$ without using Euler's inequality (compare Example~\ref{ex:c3-ra}).
 \exer{e3-04}\level{$\star$} Prove $a^2+b^2+c^2\ge36r^2$.
 \exer{e3-05}\level{$\star\star$} Prove $m_a<\frac{b+c}{2}$, and deduce $m_a+m_b+m_c<a+b+c$.
-\exer{e3-06}\level{$\star\star$} Prove $ab+bc+ca\ge4\sqrt3\,\Delta$ \emph{and} $ab+bc+ca\le4(R+r)^2$. \emph{(Hint: the $R,r,s$ identities and Gerretsen.)}
-\exer{e3-07}\level{$\star\star$} Prove $\dfrac1{ab}+\dfrac1{bc}+\dfrac1{ca}=\dfrac{1}{2Rr}\le\dfrac{1}{4r^2}$, and deduce $\dfrac{1}{a}+\dfrac1b+\dfrac1c\le\dfrac{\sqrt3}{2r}$.
+\exer{e3-06}\level{$\star\star$} Prove $ab+bc+ca\ge4\sqrt3\,\Delta$ \emph{and} $ab+bc+ca\le4(R+r)^2$. \emph{(Hint: Hadwiger--Finsler for the first; the $R,r,s$ identities and Gerretsen's upper bound for the second.)}
+\exer{e3-07}\level{$\star\star$} Prove $\dfrac1{ab}+\dfrac1{bc}+\dfrac1{ca}=\dfrac{1}{2Rr}\le\dfrac{1}{4r^2}$, and prove $\dfrac{1}{a}+\dfrac1b+\dfrac1c\le\dfrac{\sqrt3}{2r}$.
 \exer{e3-20}\level{$\star\star$} Prove $\Delta\le\frac{\sqrt3}{4}(abc)^{2/3}$, and show that this implies Weitzenb\"ock's inequality.
 \exer{e3-21}\level{$\star\star$} In a right triangle prove $R\ge(1+\sqrt2)\,r$. When does equality hold?
 \exer{e3-22}\level{$\star$} Prove $\dfrac1a+\dfrac1b+\dfrac1c\ge\dfrac{\sqrt3}{R}$.
@@ -364,7 +366,7 @@ which triangles it covers; for an inequality claimed for \emph{all} triangles, t
 \section{Medians, Bisectors and Leibniz's Formula}\label{sec:c3-leibniz}
 
 The vector proof of Example~\ref{ex:leibniz} is one case of a general principle: the weighted sum of squared distances from a point to
-several fixed points is smallest at their weighted centroid, and the excess is the squared distance to that centroid. This is the
+several fixed points (with positive weights) is smallest at their weighted centroid, and the excess is the squared distance to that centroid. This is the
 ``parallel axis theorem'' of mechanics.
 
 \begin{theorem}{Lagrange's lemma and Leibniz's formula}{c3-lagrange}
@@ -597,11 +599,13 @@ Its perimeter is $\dfrac{2\Delta}{R}=a\cos A+b\cos B+c\cos C$.
 \end{theorem}
 \textit{Proof (Fej\'er).} Fix $D$ on $BC$ and reflect it in $AB$ and $AC$ to $D_1,D_2$. Reflection preserves lengths, so $FD=FD_1$ and $ED=ED_2$, and
 \[ DE+EF+FD=D_2E+EF+FD_1\ \ge\ D_1D_2, \]
-with equality when $E,F$ lie on segment $D_1D_2$. Since $AD_1=AD_2=AD$ and $\angle D_1AD_2=2\angle BAC=2A<180^\circ$ (the triangle is acute), the
-segment $D_1D_2$ does cross the sides $AB$ and $AC$, and the isosceles triangle $AD_1D_2$ gives $D_1D_2=2AD\sin A$. So for fixed $D$ the
-least perimeter is $2AD\sin A$, and this is smallest when $AD$ is smallest, i.e.\ when $AD\perp BC$. Hence the optimal $D$ is the foot of the
-altitude from $A$. Running the same argument from $B$ and from $C$ shows that the optimal $E$ and $F$ are also feet of altitudes: the optimum is
-the orthic triangle. Its perimeter is $2h_a\sin A=2\cdot\frac{2\Delta}{a}\cdot\frac{a}{2R}=\frac{2\Delta}{R}$. \qed
+a broken line against a straight segment. Since $AD_1=AD_2=AD$ and $\angle D_1AD_2=2\angle BAC=2A<180^\circ$ (the triangle is acute),
+the isosceles triangle $AD_1D_2$ gives $D_1D_2=2AD\sin A$. Finally $AD\ge h_a$, so every inscribed triangle has perimeter
+\[ DE+EF+FD\ \ge\ 2h_a\sin A=2\cdot\frac{2\Delta}{a}\cdot\frac{a}{2R}=\frac{2\Delta}{R}. \]
+The orthic triangle attains this bound. If $E,F$ are the feet of the altitudes from $B,C$, then $AE=c\cos A$ and $AF=b\cos A$, so triangle $AEF$ is
+similar to triangle $ABC$ with ratio $\cos A$ and $EF=a\cos A$; likewise $FD=b\cos B$, $DE=c\cos C$, and $\sum a\cos A=\frac{2\Delta}R$
+(Exercise~\exref{e3-10}). Conversely, equality in the first step forces $AD=h_a$, so $D$ is the foot of the altitude from $A$; running the same
+argument from $B$ and from $C$ shows that $E$ and $F$ are feet of altitudes too. So the orthic triangle is the only minimiser. \qed
 
 \begin{center}
 \begin{minipage}{\linewidth}\centering
@@ -654,6 +658,9 @@ $[DEF]=\dfrac{|R^2-OP^2|}{4R^2}\,\Delta$. Hence, for $P$ inside the circumcircle
 \end{minipage}
 \end{center}
 
+The formula holds for every point $P$; we prove it for $P$ inside the triangle, the case used in the examples below, and quote the
+general case (where the same argument runs with some angles replaced by their supplements) without proof.
+
 \textit{Proof of the pedal formula (for $P$ inside the triangle).} \emph{Sides.} The angles at $E$ and $F$ are right, so $E,F$ lie on the circle
 with diameter $AP$; the chord $EF$ subtends the angle $A$ at $A$, so $EF=AP\sin A$. Likewise $FD=BP\sin B$, $DE=CP\sin C$.
 \emph{Angle.} The quadrilaterals $PDCE$ and $PDBF$ are cyclic, so $\angle EDF=\angle EDP+\angle PDF=\angle ECP+\angle PBF=\angle ACP+\angle ABP$. Let $BP$ meet the
@@ -691,7 +698,7 @@ $a^2+b^2+c^2\le9R^2$ (Example~\ref{ex:leibniz}). Equality iff $G=O$, i.e.\ the t
 \subsection*{Exercises}
 \exer{e3-08}\level{$\star$} Show that $[DEF]=\frac14\Delta$ when $u=v=w=\frac12$, and that $[DEF]\ge\frac14\Delta$ whenever $u=v=w$.
 \exer{e3-09}\level{$\star\star$} With $u=v=w=t$, show that every corner triangle has area at most $[DEF]$.
-\exer{e3-10}\level{$\star\star$} Verify the formula $a\cos A+b\cos B+c\cos C=\frac{2\Delta}{R}$ and deduce that the orthic triangle's perimeter is at most $s$.
+\exer{e3-10}\level{$\star\star$} Verify the formula $a\cos A+b\cos B+c\cos C=\frac{2\Delta}{R}$ and deduce that in an acute triangle the orthic triangle's perimeter is at most $s$.
 \exer{e3-34}\level{$\star$} If $u+v+w=\frac32$, prove $[DEF]\le\frac14\Delta$.
 \exer{e3-35}\level{$\star\star$} Prove that
 \[ \frac{[DEF]}{\Delta}=uvw+(1-u)(1-v)(1-w), \]
@@ -740,8 +747,8 @@ with equality iff the triangle is equilateral and $P$ is its centre.
 \begin{insight}
 The proof has two halves of different natures. The lemma is pure geometry: an area computed in two ways, with the projection of $BC$ onto a
 line bounded by $BC$ itself. The reflection in the bisector swaps the roles of $AB$ and $AC$ so that the large side multiplies the
-right distance. The second half is pure algebra: $\frac cb+\frac bc\ge2$. Equality needs equality in both halves: $a=b=c$ and $PA\perp$ the
-projected side, which pins $P$ to the centre.
+right distance. The second half is pure algebra: $\frac cb+\frac bc\ge2$. Equality needs equality in both halves: $a=b=c$, and $AP'\perp BC$ in each lemma. The reflection of the altitude from $A$ in the
+bisector is the line $AO$, so $P$ lies on $AO$, $BO$ and $CO$, which pins $P$ to the centre.
 \end{insight}
 
 \begin{history}
@@ -749,9 +756,10 @@ Paul Erd\H{o}s posed the inequality in 1935 as a problem in the \emph{American M
 published in 1937.
 \end{history}
 
-\begin{strategy}[Weighted versions]
-The lemma is stronger than the theorem. From it one also gets, for $P$ inside:
-\[ \sum a\,PA\ \ge\ 4\Delta,\qquad PA\cdot PB\cdot PC\ \ge\ 8\,p_ap_bp_c,\qquad IA+IB+IC\ge6r. \]
+\begin{strategy}[Relatives of Erd\H{o}s--Mordell]
+The lemma, the area identity $ap_a+bp_b+cp_c=2\Delta$ and the bound $PA+p_a\ge h_a$ give several companions, for $P$ inside:
+\[ \sum a\,PA\ \ge\ 4\Delta,\qquad PA\cdot PB\cdot PC\ \ge\ 8\,p_ap_bp_c,\qquad IA+IB+IC\ge6r \]
+(Exercises~\exref{e3-12}, \exref{e3-13} and \exref{e3-11}). The product bound comes from the lemma and AM--GM; the first uses $PA+p_a\ge h_a$ instead.
 \end{strategy}
 
 \textbf{The Fermat point.}\index{Fermat point}\index{Fermat--Torricelli problem} If all angles are less than $120^\circ$, $PA+PB+PC$ is minimised at the unique point $F$ seeing each side at $120^\circ$.

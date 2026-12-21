@@ -52,6 +52,11 @@ A7 = x/y; B7 = y/z; C7 = z/x
 ident("E2.b07 identity", 1/(1+A7+A7*B7) + 1/(1+B7+B7*C7) + 1/(1+C7+C7*A7) - 1)
 chk("E2.b08 IMO 1995", lambda a, b, c: 1/(a**3*(b+c)) + 1/(b**3*(c+a)) + 1/(c**3*(a+b)) - 1.5, norm_prod(pos3()))
 ident("E2.b08 term", (1/(a**3*(b+c))).subs({a: 1/x, b: 1/y, c: 1/z}) - x**3*y*z/(y+z))
+chk("E2.26 (1+1/a)(1+1/b)(1+1/c) >= 64", lambda a, b, c: (1+1/a)*(1+1/b)*(1+1/c) - 64, norm_sum(pos3(), 1))
+ident("E2.26 homogenised product on a+b+c=1", ((1+1/a)*(1+1/b)*(1+1/c) - (2*a+b+c)*(a+2*b+c)*(a+b+2*c)/(a*b*c)).subs(c, 1-a-b))
+chk("E2.26 AM-GM 2a+b+c >= 4(a^2bc)^(1/4)", lambda a, b, c: 2*a+b+c - 4*(a*a*b*c)**0.25, pos3())
+chk("E2.b08 term bound x^2/(y+z) >= x-(y+z)/4", lambda x, y, z: x*x/(y+z) - x + (y+z)/4, pos3())
+ident("E2.b08 term bound as square", x**2/(y+z) - x + (y+z)/4 - (2*x-(y+z))**2/(4*(y+z)))
 ident("E2.b09 identity", 2*P_**3 + 9*R_ - 7*P_*Q_ - (2*S3 - SYM2))
 chk("E2.b09", lambda a, b, c: 2 + 9*a*b*c - 7*(a*b+b*c+c*a), norm_sum(nonneg3(), 1))
 
@@ -86,6 +91,8 @@ k1, k2, k3 = sp.symbols('k1 k2 k3')
 Fg = k1*(x**3+y**3+z**3) + k2*TT.subs({a: x, b: y, c: z}) + k3*x*y*z
 Fv = lambda u, v, w: Fg.subs({x: u, y: v, z: w}, simultaneous=True)
 ident("three-point decomposition (generic cubic)", Fg - (Fv(1, 0, 0)*SX + Fv(1, 1, 0)/2*TX + Fv(1, 1, 1)*UX))
+ident("Stolarsky equality: G(1,1,1)=8F(1,1,1)", Fg.subs({x: 2, y: 2, z: 2}, simultaneous=True) - 8*Fv(1, 1, 1))
+chk("T = sum z(x-y)^2 > 0 off the diagonal", lambda a, b, c: np_sym2(a, b, c) - 6*a*b*c, pos3())
 Fk4 = P_**3 - 4*S3
 G4 = Fk4.subs({a: y+z, b: z+x, c: x+y}, simultaneous=True)
 ident("k=4: G = 12T + 120U", G4 - (12*TX + 120*UX))
@@ -172,6 +179,10 @@ ident("mixing raises product", ((a+b)/2)**2 - a*b - (a-b)**2/4)
 ident("EV example tangent factor", t**3 - t**2 - (t-1) - (t-1)**2*(t+1))
 chk("EV example n=5", lambda *X: sum(u**3 for u in X) - sum(u**2 for u in X), norm_sum(pos(5), 5))
 ident("EV example n=2 test", (x**3 + (2-x)**3) - (x**2 + (2-x)**2) - 4*(x-1)**2)
+nn = sp.symbols('n', positive=True)
+ident("EV example general n", sp.expand((nn-1)*(x**3-x**2) + (nn-(nn-1)*x)**3 - (nn-(nn-1)*x)**2
+      - nn*(nn-1)*(x-1)**2*(nn-(nn-2)*x)))
+ident("EV example last factor at x=n/(n-1)", nn - (nn-2)*nn/(nn-1) - nn/(nn-1))
 # ---------------- symmetric-section exercises ----------------
 chk("E2.32 cyclic", lambda a, b, c: 4 - (a*a*b+b*b*c+c*c*a+a*b*c), norm_sum(nonneg3(), 3))
 chk("E2.33", lambda a, b, c: (a+b+c)**3 - 27*a*b*c, nonneg3())
@@ -226,4 +237,6 @@ def cheb(trials=20000, n=7):
     return worst
 true("E2.b30 Chebyshev", cheb() >= -1e-9)
 
+close("review: Schur brackets at (1,1,0)", (2/3 + 0) - 2*(1/3), 0)
+ident("review: Schur = 3([300]+[111]-2[210])", SCHUR - (S3 + 3*R_ - SYM2))
 finish()

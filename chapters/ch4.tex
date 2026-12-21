@@ -135,7 +135,8 @@ Find the minimum of $a^2+b^2$ over real $a,b$ for which $x^4+ax^3+bx^2+ax+1=0$ h
 A real root $x\ne0$; divide by $x^2$ and let $t=x+\frac1x$, so $|t|\ge2$ and $t^2+at+b-2=0$. Then by Cauchy--Schwarz
 \[(t^2-2)^2=(at+b)^2\le(a^2+b^2)(t^2+1),\qquad a^2+b^2\ge\frac{(u-2)^2}{u+1},\ u=t^2\ge4.\]
 $g(u)=\frac{(u-2)^2}{u+1}$ has $g'(u)=\frac{(u-2)(u+4)}{(u+1)^2}>0$ for $u>2$, so $g(u)\ge g(4)=\frac45$.
-Attained at $t=2$ (root $x=1$) with $(a,b)\propto(t,1)$: $a=-\frac45$, $b=-\frac25$. Minimum $\frac45$.
+Equality needs $u=4$ and $(a,b)\propto(t,1)$: at $t=2$ (root $x=1$) this gives $a=-\frac45$, $b=-\frac25$, and at
+$t=-2$ (root $x=-1$) it gives $a=\frac45$, $b=-\frac25$. The minimum is $\frac45$.
 \end{solution}
 \end{example}
 
@@ -174,7 +175,8 @@ Fix one of the numbers, $x_1$ say. By Cauchy--Schwarz (or QM--AM) on the other $
 Rearranged, $nx_1^2-2Sx_1+S^2-(n-1)Q\le0$, a quadratic inequality whose roots are
 $\frac Sn\pm\frac1n\sqrt{(n-1)(nQ-S^2)}$. For $n=4$, $S=6$, $Q=12$ the largest value is
 $\frac64+\frac14\sqrt{3\cdot12}=3$. Equality needs the other three numbers equal: $a=b=c=1$, $d=3$, which indeed satisfies
-both conditions. Applied to the roots of a polynomial, this bounds every real root in terms of the first two coefficients.
+both conditions. Applied to the roots of a polynomial whose roots are all real, this bounds every root in terms of the first three
+coefficients.
 \end{solution}
 \end{example}
 
@@ -728,7 +730,7 @@ H\"older & \pref{p49}\\
 Rearrangement, Chebyshev & \pref{p25}; Example~\ref{ex:c4-chebint}\\
 Jensen and convexity & \pref{p30}, \pref{p33}, \pref{p40}, \pref{p43}, \pref{p58}; Examples~\ref{ex:c4-c4free}, \ref{ex:c4-tournament}, \ref{ex:c4-speed}\\
 Tangent line / local estimate & \pref{p21}, \pref{p35}, \pref{p36}, \pref{p49}\\
-Sum of squares, quadratic forms & \pref{p24}, \pref{p52}, \pref{p51}\\
+Sum of squares, quadratic forms & \pref{p24}, \pref{p51}, \pref{p52}\\
 Substitution (Ravi, $\tan$, $\frac x{x-1}$) & \pref{p19}, \pref{p20}, \pref{p45}\\
 Telescoping, integral comparison & \pref{p12}, \pref{p31}, \pref{p37}, \pref{p38}; Examples~\ref{ex:c4-sqrtsum}, \ref{ex:c4-basel}\\
 Vieta, symmetric functions & \pref{p11}, \pref{p39}, \pref{p50}; Examples~\ref{ex:c4-vieta}, \ref{ex:c4-newton}\\
@@ -754,7 +756,7 @@ Integer part of a long sum & Telescoping bounds & Ex.~\ref{ex:c4-sqrtsum}\\
 Recursion $a_{n+1}=a_n+g(a_n)$ & Square, or invert, and telescope & Ex.~\ref{ex:recursion}\\
 Size of $n!$, $\binom{2n}n$, $\prod p$ & Pairing, induction on ratio & Ex.~\ref{ex:c4-central}\\
 Largest graph avoiding $H$ & Double count, then Jensen & Ex.~\ref{ex:c4-mantel}\\
-Integral of a product & Integral C--S or Chebyshev & Thm.~\ref{thm:c4-integral}\\
+Integral of a product & Integral Cauchy--Schwarz or Chebyshev & Thm.~\ref{thm:c4-integral}\\
 Average of a convex function & Jensen / Hermite--Hadamard & Thm.~\ref{thm:c4-hh}\\
 $\sum\frac{x_{k-1}^2}{x_k}$, $\sum\frac{a^2}{a+b}$ & Engel, or $\frac{x^2}y\ge2x-y$ & \pref{p26}, \pref{p47}\\
 Cyclic, constraint $a+b+c=3$ & Tangent line at $a=b=c=1$ & \pref{p35}\\

@@ -11,5 +11,5 @@ clean:
 
 # Publish the PDF: GitHub Pages (opens in the browser) and the v1.0 release (download).
 # https://aacharya-cs.github.io/inequalities/Mastering-Inequalities.pdf
-release: pdf
+release: check pdf
 	tools/publish.sh

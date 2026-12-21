@@ -232,4 +232,18 @@ close("E1.74 3*16-8*7 = -8", 3*16 - 8*7, -8)
 chk("E1.75 prod(a+b) >= 8 when q=3", lambda a, b, c: (a + b)*(b + c)*(c + a) - 8, Xq)
 close("E1.75 equality a=b=c=1", 2*2*2, 8)
 
+# ---------------- Revision pass (2026-12-21) ----------------
+pp, qq, rr = pqr(a, b, c)
+ident("E1.30 pqr form: 4(LHS-RHS)/3 = p^3-4pq+12r", sp.Rational(4, 3)*(a**3 + b**3 + c**3 + 6*a*b*c - (a + b + c)**3/4) - (pp**3 - 4*pp*qq + 12*rr))
+chk("E1.30 p^3-4pq+12r >= 3r (Schur deg 1)", lambda a, b, c: (lambda p, q, r: p**3 - 4*p*q + 9*r)(*pqr(a, b, c)), nonneg3())
+chk("E1.30 strict for positives: LHS-RHS >= 9abc/4", lambda a, b, c: a**3 + b**3 + c**3 + 6*a*b*c - (a + b + c)**3/4 - 9*a*b*c/4, pos3())
+close("E1.30 a=b=c=1: LHS 9", 3 + 6, 9); close("E1.30 a=b=c=1: RHS 27/4", 27/4, 6.75)
+close("E1.30 equality at (1,1,0) for non-negatives", 1 + 1 + 0 + 0 - 8/4, 0)
+true("E1.30 no other boundary equality: (1,0,0) strict", 1 - 1/4 > 0)
+ident("Fig CS right-angle mark legs perpendicular", sp.Rational(-485, 10000)*sp.Rational(194, 1000) + sp.Rational(194, 1000)*sp.Rational(485, 10000))
+close("Fig CS mark leg along a is parallel to (4,1)", 0.194/0.0485, 4)
+true("Rearr equality: (a,b),(b,c),(c,a) similarly ordered only if a=b=c (grid)",
+     all((x1 == x2 == x3) or any((u[0] - v[0])*(u[1] - v[1]) < 0 for u, v in itertools.combinations([(x1, x2), (x2, x3), (x3, x1)], 2))
+         for x1 in range(4) for x2 in range(4) for x3 in range(4)))
+
 finish()

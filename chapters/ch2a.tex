@@ -235,7 +235,7 @@ Equality iff $a=b=c$.
 \end{solution}
 \end{example}
 
-\begin{example}{APMO 2004}{apmo04}
+\begin{example}{A strengthening of APMO 2004}{apmo04}
 For $a,b,c>0$ prove $(a^2+2)(b^2+2)(c^2+2)\ge3(a+b+c)^2$.
 \tcblower
 \begin{solution}
@@ -304,7 +304,7 @@ Equality iff $a=b=c=1$.
 \exer{e2-a09}\level{$\star\star$} For $x,y\ge0$ with $x+y=2$, prove $x^2y^2(x^2+y^2)\le2$.
 \exer{e2-a10}\level{$\star\star$} For $a,b,c>0$ with $abc=1$, prove $\displaystyle\cyc\frac{a^2+1}{a+1}\ge3$.
 \emph{(Hint: compare each term with $1+\frac12\ln a$.)}
-\exer{e2-a11}\level{$\star$} Deduce from Example~\ref{ex:apmo04} that $(a^2+2)(b^2+2)(c^2+2)\ge9(ab+bc+ca)$ for $a,b,c>0$.
+\exer{e2-a11}\level{$\star$} (APMO 2004) Deduce from Example~\ref{ex:apmo04} that $(a^2+2)(b^2+2)(c^2+2)\ge9(ab+bc+ca)$ for $a,b,c>0$.
 \exer{e2-a12}\level{$\star$} Prove $a^4+b^4+c^4\ge abc(a+b+c)$ (Example~\ref{ex:group}) a second way, by weighted
 AM--GM: find weights with $a^2bc\le\frac{2a^4+b^4+c^4}{4}$.
 
@@ -339,7 +339,7 @@ necessary: the tangent only needs to stay below $f$ on the domain the variables 
   xtick={-2,-1,1,2,3},ytick={0.5,1},xlabel={$x$},ylabel={$y$},clip=false,ticklabel style={font=\small}]
 \addplot[fill=Plum!12,draw=none,domain=-0.5774:0.5774,samples=60] {1/(1+x^2)} \closedcycle;
 \addplot[domain=-2.2:3.3,samples=200,very thick,NavyBlue] {1/(1+x^2)};
-\addplot[domain=-1.3:3.2,thick,BrickRed,dashed] {(2-x)/2};
+\addplot[domain=-1.2:3.2,thick,BrickRed,dashed] {(2-x)/2};
 \fill (axis cs:1,0.5) circle (2pt);
 \fill[Plum] (axis cs:0.5774,0.75) circle (1.8pt);
 \fill[Plum] (axis cs:-0.5774,0.75) circle (1.8pt);
@@ -408,8 +408,10 @@ At $a=b=c=1$ both sides equal $1$. The tangent line of $f(x)=\frac1{x^2+2}$ at $
 $T(x)=\frac{5-2x}{9}$, and
 \[ f(x)-T(x)=\frac{(x-1)^2(2x-1)}{9(x^2+2)}, \]
 which is \emph{negative} for $0<x<\frac12$. The factorisation does more than block the proof: it
-points to where a counterexample should live. Take $a\to0$, $b=c=\frac32$:
-$\frac12+\frac{2}{17/4}=\frac{33}{34}<1$. So the inequality is false. (It is not reversed either:
+points to where a counterexample should live: one variable near $0$. As $a\to0^+$ with
+$b=c=\frac{3-a}{2}$, the sum tends to $\frac12+\frac{2}{17/4}=\frac{33}{34}<1$; for instance
+$(a,b,c)=\left(\frac1{10},\frac{29}{20},\frac{29}{20}\right)$ gives $\frac{100}{201}+\frac{800}{1641}=\frac{36100}{36649}<1$.
+So the inequality is false. (It is not reversed either:
 $(a,b,c)\to(3,0,0)$ gives $\frac1{11}+1>1$.) There is no equality case to name, because no inequality
 holds.
 \end{solution}
@@ -434,8 +436,8 @@ on $(1,\infty)$, so $g(x)\ge g(1)=0$. Summing, $\sum(a^2-a)\ge\ln(abc)=0$. Equal
 \end{example}
 
 \begin{warning}
-$\ln x\to-\infty$ as $x\to0^+$, which helps the inequality $f\ge L$ near $0$, but $L$ is unbounded
-\emph{above} as $x\to0$ when $k<0$. For $f(x)=\frac1{x^2+x+1}$ one has $k=-\frac13$ and
+As $x\to0^+$, $L(x)=f(1)+k\ln x$ tends to $-\infty$ when $k>0$, which only helps $f\ge L$; but
+when $k<0$ it tends to $+\infty$, and $f\ge L$ must fail near $0$ whenever $f$ is bounded there. For $f(x)=\frac1{x^2+x+1}$ one has $k=-\frac13$ and
 $L(0.1)=\frac13+\frac{\ln10}{3}>1>f(0.1)$, so the logarithmic tangent fails, even though
 $\sum\frac1{a^2+a+1}\ge1$ is true under $abc=1$. Such problems need another route (a substitution, or
 SOS later in the chapter).
@@ -506,7 +508,10 @@ Let $A,B,C$ be the angles of a triangle.
 \textit{Why (1).} Put $x=\tan\alpha$, etc., with $\alpha,\beta,\gamma\in(0,\frac\pi2)$. The identity
 $\tan(\alpha+\beta+\gamma)=\frac{\sum\tan-\prod\tan}{1-\sum\tan\alpha\tan\beta}$ shows the numerator is $0$,
 so $\alpha+\beta+\gamma\equiv0\pmod\pi$; as $0<\alpha+\beta+\gamma<\frac{3\pi}{2}$, it equals $\pi$.
-(2) follows from (1) applied to $\frac1x,\frac1y,\frac1z$.
+For (2), divide $xy+yz+zx=1$ by $xyz$: the numbers $\frac1x,\frac1y,\frac1z$ satisfy the constraint of (1), so
+$\frac1x=\tan\alpha$, etc., with $\alpha+\beta+\gamma=\pi$ and all three acute. Then
+$x=\cot\alpha=\tan\left(\frac\pi2-\alpha\right)$, and $A=\pi-2\alpha$, $B=\pi-2\beta$, $C=\pi-2\gamma$ are positive with
+$A+B+C=\pi$ and $x=\tan\frac A2$, etc.
 
 \textit{Why (3).} As $x^2<1$ and $y^2<1$, put $x=\cos A$, $y=\cos B$ with $A,B\in(0,\frac\pi2)$. Solve the
 constraint as a quadratic in $z$: $z^2+2xyz+(x^2+y^2-1)=0$, whose positive root is
@@ -609,12 +614,13 @@ triangle (the first for non-right triangles).
 %=====================================================
 \section{Properties of Quadratic Polynomials}\index{discriminant}
 A quadratic $ax^2+bx+c$ with $a>0$ is non-negative everywhere exactly when it has no two distinct
-real roots. This turns a two-sided question (an inequality for \emph{all} $x$) into a single
-inequality between its coefficients, and conversely turns ``some real $x$ exists'' into a bound.
+real roots. This turns a statement about infinitely many values (an inequality for \emph{all} $x$)
+into a single inequality between the coefficients, and conversely turns ``some real $x$ exists'' into a bound.
 
 \begin{theorem}{Discriminant criterion}{disc}
 For $a>0$, $ax^2+bx+c\ge0$ for all real $x$ iff $b^2-4ac\le0$.
-Conversely, if real numbers $u,v$ exist with $u+v=s$, $uv=p$, then $s^2\ge4p$.
+Equality $b^2=4ac$ holds iff the quadratic has a (double) real root.
+Conversely, if real numbers $u,v$ exist with $u+v=s$, $uv=p$, then $s^2\ge4p$, with equality iff $u=v$.
 \end{theorem}
 
 \begin{insight}
@@ -760,7 +766,8 @@ Equality throughout iff $a=b=c$ and $x=y=z$: the equilateral triangle.
 Let $a,b,c>0$ with $abc=1$. Prove $\left(a-1+\frac1b\right)\left(b-1+\frac1c\right)\left(c-1+\frac1a\right)\le1$.
 \tcblower
 \begin{solution}
-A product constraint is removed by $a=\frac xy$, $b=\frac yz$, $c=\frac zx$ with $x,y,z>0$. Then
+A product constraint is removed by $a=\frac xy$, $b=\frac yz$, $c=\frac zx$ with $x,y,z>0$ (possible
+because $abc=1$: take $x=1$, $y=\frac1a$, $z=c$). Then
 $a-1+\frac1b=\frac{x-y+z}{y}$, and the claim becomes
 \[ (x-y+z)(y-z+x)(z-x+y)\le xyz. \]
 Any two of the three factors have positive sum (e.g.\ $(x-y+z)+(y-z+x)=2x$), so at most one is
@@ -811,10 +818,10 @@ t=2:&\quad p^4-5p^2q+4q^2+6pr\ge0;\\
 so the degree-4 Schur holds for \emph{all real} $a,b,c$.
 
 \begin{insight}[Why Schur has two equality cases]
-Restrict to the plane $a+b+c=3$ and to the line $a=b=t$, $c=3-2t$ (which contains every equality
-candidate, up to order). The Schur expression for $t=1$ becomes $9(3-2t)(1-t)^2$: a \emph{double}
-zero at $t=1$ (the centre, where AM--GM-type inequalities are tight) and a \emph{simple} zero at
-$t=\frac32$, where $c=0$. Squares of differences can only produce the first kind of zero; the factor
+Restrict to the plane $a+b+c=3$ and to the line $a=b=u$, $c=3-2u$, $0\le u\le\frac32$ (which contains
+every equality candidate, up to order). The Schur expression with exponent $1$ becomes $9(3-2u)(1-u)^2$:
+a \emph{double} zero at $u=1$ (the centre, where AM--GM-type inequalities are tight) and a
+\emph{simple} zero at $u=\frac32$, where $c=0$. Squares of differences can only produce the first kind of zero; the factor
 $c$ that vanishes on the boundary is what an inequality of AM--GM type cannot imitate.
 \end{insight}
 
@@ -822,13 +829,13 @@ $c$ that vanishes on the boundary is what an inequality of AM--GM type cannot im
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=5cm,axis lines=left,xmin=0,xmax=1.62,ymin=-1,ymax=28,
   xtick={0,0.5,1,1.5},xticklabels={$0$,$\frac12$,$1$,$\frac32$},ytick={0,9,27},
-  xlabel={$t$ \ (with $a=b=t$, $c=3-2t$)},ylabel={},clip=false]
+  xlabel={$u$ \ (with $a=b=u$, $c=3-2u$)},ylabel={},clip=false]
 \addplot[domain=0:1.5,samples=150,very thick,NavyBlue] {9*(3-2*x)*(1-x)^2};
 \fill[BrickRed] (axis cs:1,0) circle (2pt);
 \fill[BrickRed] (axis cs:1.5,0) circle (2pt);
 \node[font=\small,align=center] at (axis cs:1,6) {$(1,1,1)$\\double zero};
 \node[font=\small,align=center] at (axis cs:1.42,12) {$(\frac32,\frac32,0)$\\simple zero};
-\node[NavyBlue,font=\small] at (axis cs:0.55,22) {$9(3-2t)(1-t)^2$};
+\node[NavyBlue,font=\small] at (axis cs:0.55,22) {$9(3-2u)(1-u)^2$};
 \end{axis}
 \end{tikzpicture}
 \end{center}
@@ -892,7 +899,7 @@ equality case $(\frac12,\frac12,0)$ gives only $\frac14<\frac7{27}$, because the
 \subsection*{Exercises}
 \exer{e2-18}\level{$\star$} For $a,b,c\ge0$ prove $(a+b+c)^3+9abc\ge4(a+b+c)(ab+bc+ca)$.
 \exer{e2-19}\level{$\star\star$} If $a,b,c>0$ and $a+b+c=1$, prove $5(a^2+b^2+c^2)\le6(a^3+b^3+c^3)+1$.
-\exer{e2-20}\level{$\star\star\star$} (APMO 2004 lemma) For $a,b,c>0$ prove $a^2+b^2+c^2+2abc+1\ge2(ab+bc+ca)$.
+\exer{e2-20}\level{$\star\star\star$} For $a,b,c>0$ prove $a^2+b^2+c^2+2abc+1\ge2(ab+bc+ca)$.
 \exer{e2-a35}\level{$\star$} (IMO 1964) For triangle sides prove $a^2(b+c-a)+b^2(c+a-b)+c^2(a+b-c)\le3abc$.
 \exer{e2-a36}\level{$\star$} Prove the identity $abc-(a+b-c)(b+c-a)(c+a-b)=\cyc a(a-b)(a-c)$, so that Padoa's inequality
 (Example~\ref{ex:padoa}) is Schur's inequality for $t=1$, valid for \emph{all} $a,b,c\ge0$.
@@ -925,7 +932,7 @@ Take two entries $x_i>x_j$ of $\mathbf x$ and move an amount $\delta\le\frac{x_i
 to the smaller (a ``Robin Hood'' transfer). The total is unchanged, and every sorted partial sum
 either stays the same or decreases, so the new vector is majorised by the old one. A theorem of
 Hardy, Littlewood and P\'olya gives the converse: $\mathbf x\succ\mathbf y$ iff $\mathbf y$ can be
-reached from $\mathbf x$ by finitely many such transfers. For a convex $f$ each transfer lowers
+reached from $\mathbf x$ by finitely many such transfers. For a convex $f$ no transfer increases
 $f(x_i)+f(x_j)$, because a convex function's increments grow with the argument. Karamata's
 inequality is the sum of these single-transfer facts.
 \end{insight}
@@ -963,7 +970,7 @@ Assume $x\ge y\ge z$. Then $(2x,2y,2z)$ and $(x+y,\ x+z,\ y+z)$ are both sorted,
 $2x\ge x+y$, $\ 2x+2y\ge(x+y)+(x+z)\iff y\ge z$, and the totals agree. So $(2x,2y,2z)\succ(x+y,x+z,y+z)$; apply Karamata.
 Equality (for strictly convex $f$) iff $x=y=z$.
 
-Specialisations: $f(t)=\frac1t$ on $t>0$ gives $\frac1a+\frac1b+\frac1c\ge\frac2{a+b}+\frac2{b+c}+\frac2{c+a}$;
+Specialisations, with $a,b,c>0$ in place of $x,y,z$: $f(t)=\frac1t$ on $t>0$ gives $\frac1a+\frac1b+\frac1c\ge\frac2{a+b}+\frac2{b+c}+\frac2{c+a}$;
 $f(t)=-\ln t$ gives $(a+b)(b+c)(c+a)\ge8abc$; $f(t)=t^n$ gives $2^{n}(a^n+b^n+c^n)\ge\sum(a+b)^n$.
 \end{solution}
 \end{example}

@@ -31,17 +31,17 @@ Equality iff $a+b+c=abc$ (for example $a=b=c=\sqrt3$, where both sides equal $64
 %-- AM--GM section
 \sol{e1-01} $a+b\ge2\sqrt{ab}$, $b+c\ge2\sqrt{bc}$, $c+a\ge2\sqrt{ca}$; multiply: $\ge8abc$. Equality $a=b=c$.
 
-\sol{e1-02} AM--GM on three terms: $\frac ab+\frac bc+\frac ca\ge3\sqrt[3]{\frac ab\cdot\frac bc\cdot\frac ca}=3$.
+\sol{e1-02} AM--GM on three terms: $\frac ab+\frac bc+\frac ca\ge3\sqrt[3]{\frac ab\cdot\frac bc\cdot\frac ca}=3$. Equality iff $\frac ab=\frac bc=\frac ca$, i.e.\ $a=b=c$.
 
 \sol{e1-03} Equality expected at $x=1$ ($f'(x)=2x-2/x^2$). There $x^2=1$, $\frac2x=2$; split $\frac2x=\frac1x+\frac1x$:
 $x^2+\frac1x+\frac1x\ge3\sqrt[3]{1}=3$. Minimum $3$ at $x=1$.
 
 \sol{e1-04} $\frac1a-1=\frac{1-a}{a}=\frac{b+c}{a}$. So the product is $\frac{(b+c)(c+a)(a+b)}{abc}\ge8$ by \exref{e1-01}. Equality $a=b=c=\frac13$.
 
-\sol{e1-05} $\frac{a^3+a^3+b^3}{3}\ge a^2b$, $\frac{b^3+b^3+c^3}{3}\ge b^2c$, $\frac{c^3+c^3+a^3}{3}\ge c^2a$. Add.
+\sol{e1-05} $\frac{a^3+a^3+b^3}{3}\ge a^2b$, $\frac{b^3+b^3+c^3}{3}\ge b^2c$, $\frac{c^3+c^3+a^3}{3}\ge c^2a$. Add. Equality iff $a=b=c$.
 
 \sol{e1-06} $a^2+1\ge2a$ gives $\sum a^2\ge2\sum a-3$. Also $\sum a\ge3\sqrt[3]{abc}=3$, so
-$2\sum a-3=\sum a+(\sum a-3)\ge\sum a$.
+$2\sum a-3=\sum a+(\sum a-3)\ge\sum a$. Equality iff $a=b=c=1$.
 
 \sol{e1-07} Apply AM--GM to the $n+1$ numbers $1+\frac1n$ ($n$ times) and $1$:
 \[\frac{n(1+\frac1n)+1}{n+1}=\frac{n+2}{n+1}=1+\frac1{n+1}>\sqrt[n+1]{\left(1+\tfrac1n\right)^n},\]
@@ -65,11 +65,11 @@ AM--GM gives $x\cdot\frac y2\cdot\frac y2\le1$, i.e.\ $xy^2\le4$. Equality iff $
 Cyclically, $\frac{2b}{c}+\frac ca\ge\frac{3b}{\sqrt[3]{abc}}$ and $\frac{2c}{a}+\frac ab\ge\frac{3c}{\sqrt[3]{abc}}$.
 Adding, $3\left(\frac ab+\frac bc+\frac ca\right)\ge\frac{3(a+b+c)}{\sqrt[3]{abc}}$. Equality iff $\frac ab=\frac bc=\frac ca$, i.e.\ $a=b=c$.
 
-\sol{e1-41} Bernoulli with $x=-\frac1{n^2}>-1$ and $r=n\ge1$ gives $\left(1-\frac1{n^2}\right)^n\ge1-\frac1n$. Since
+\sol{e1-41} For $n=1$ both sides are $0$. For $n\ge2$, Bernoulli with $x=-\frac1{n^2}>-1$ and $r=n$ gives
+$\left(1-\frac1{n^2}\right)^n\ge1-\frac1n$, strictly since $x\ne0$ and $r>1$. Since
 $1-\frac1{n^2}=\left(1-\frac1n\right)\left(1+\frac1n\right)$, for $n\ge2$ we may divide by $\left(1-\frac1n\right)^n>0$:
-\[\left(1+\tfrac1n\right)^n\ge\left(1-\tfrac1n\right)^{1-n}=\left(\tfrac{n}{n-1}\right)^{n-1}=\left(1+\tfrac1{n-1}\right)^{n-1}.\]
-For $n\ge2$ we have $x\ne0$ and $r>1$, so Bernoulli is strict, and the sequence is strictly increasing (as in \exref{e1-07}).
-For $n=1$ both sides of the first inequality are $0$.
+\[\left(1+\tfrac1n\right)^n>\left(1-\tfrac1n\right)^{1-n}=\left(\tfrac{n}{n-1}\right)^{n-1}=\left(1+\tfrac1{n-1}\right)^{n-1},\]
+so the sequence is strictly increasing (as in \exref{e1-07}).
 
 \sol{e1-42} Weighted AM--GM with weights $r,1-r$ on the numbers $x$ and $1$: $x^r\cdot1^{1-r}\le rx+(1-r)=1+r(x-1)$, with
 equality iff $x=1$. Put $x=\frac ab$ and multiply by $b>0$: $a^rb^{-r}\cdot b\le b+r(a-b)$, i.e.\ $a^rb^{1-r}\le ra+(1-r)b$,
@@ -84,15 +84,15 @@ $q-2r\le\frac14\left(1+\frac1{27}\right)=\frac7{27}$, with equality iff $x=y=z=\
 $q=0$, i.e.\ two of the variables are $0$: $(x,y,z)=(1,0,0)$ and permutations.
 
 %-- Cauchy--Schwarz section
-\sol{e1-09} Engel: $\sum\frac{1^2}{a}\ge\frac{(1+1+1)^2}{a+b+c}=9$.
+\sol{e1-09} Engel: $\sum\frac{1^2}{a}\ge\frac{(1+1+1)^2}{a+b+c}=9$. Equality iff $a=b=c=\frac13$.
 
-\sol{e1-10} Cauchy--Schwarz with $(1,1,1)$ and $(\sqrt a,\sqrt b,\sqrt c)$: $(\sum\sqrt a)^2\le3\sum a$.
+\sol{e1-10} Cauchy--Schwarz with $(1,1,1)$ and $(\sqrt a,\sqrt b,\sqrt c)$: $(\sum\sqrt a)^2\le3\sum a$. Equality iff $a=b=c$.
 
-\sol{e1-11} $\displaystyle\cyc\frac{a^2}{ab+2ac}\ge\frac{(a+b+c)^2}{3(ab+bc+ca)}\ge1$.
+\sol{e1-11} $\displaystyle\cyc\frac{a^2}{ab+2ac}\ge\frac{(a+b+c)^2}{3(ab+bc+ca)}\ge1$, the last step being $(a+b+c)^2\ge3(ab+bc+ca)$. Equality iff $a=b=c$.
 
-\sol{e1-12} Engel: $\sum\frac{a^2}{b}\ge\frac{(a+b+c)^2}{a+b+c}=a+b+c$. (Or: $\frac{a^2}b\ge2a-b$ since $(a-b)^2\ge0$; sum.)
+\sol{e1-12} Engel: $\sum\frac{a^2}{b}\ge\frac{(a+b+c)^2}{a+b+c}=a+b+c$. (Or: $\frac{a^2}b\ge2a-b$ since $(a-b)^2\ge0$; sum.) Equality iff $a=b=c$.
 
-\sol{e1-13} Engel: $\displaystyle\cyc\frac{a^4}{ab+ac}\ge\frac{(a^2+b^2+c^2)^2}{2(ab+bc+ca)}\ge\frac{(a^2+b^2+c^2)^2}{2(a^2+b^2+c^2)}=\frac{a^2+b^2+c^2}{2}$.
+\sol{e1-13} Engel: $\displaystyle\cyc\frac{a^4}{ab+ac}\ge\frac{(a^2+b^2+c^2)^2}{2(ab+bc+ca)}\ge\frac{(a^2+b^2+c^2)^2}{2(a^2+b^2+c^2)}=\frac{a^2+b^2+c^2}{2}$, using $ab+bc+ca\le a^2+b^2+c^2$. Equality iff $a=b=c$.
 
 \sol{e1-14} $(3x+4y+12z)^2\le(9+16+144)(x^2+y^2+z^2)=169$, so the maximum is $13$, attained when
 $(x,y,z)\propto(3,4,12)$, i.e.\ $(x,y,z)=\left(\frac3{13},\frac4{13},\frac{12}{13}\right)$.
@@ -122,14 +122,14 @@ By Cauchy--Schwarz, $(a^2+b^2+1)(1+1+c^2)\ge(a+b+c)^2$. Hence
 Equality iff $a=b=c=1$.
 
 %-- Chebyshev section
-\sol{e1-15} The sequences $(a_i)$ and $(a_i^k)$ are similarly ordered; apply Chebyshev.
+\sol{e1-15} The sequences $(a_i)$ and $(a_i^k)$ are similarly ordered; apply Chebyshev. Equality iff all $a_i$ are equal.
 
 \sol{e1-16} Take logarithms: we need $a\ln a+b\ln b+c\ln c\ge\frac{a+b+c}{3}(\ln a+\ln b+\ln c)$.
-$(a,b,c)$ and $(\ln a,\ln b,\ln c)$ are similarly ordered; this is Chebyshev.
+$(a,b,c)$ and $(\ln a,\ln b,\ln c)$ are similarly ordered; this is Chebyshev. Equality iff $a=b=c$.
 
 \sol{e1-17} WLOG $a\ge b\ge c$; then $a^2\ge b^2\ge c^2$ and $\frac1{b+c}\ge\frac1{c+a}\ge\frac1{a+b}$. Chebyshev:
 $\sum\frac{a^2}{b+c}\ge\frac13(a^2+b^2+c^2)\sum\frac1{b+c}\ge\frac13\cdot3\cdot\frac{9}{6}=\frac32$,
-using $a^2+b^2+c^2\ge\frac{(a+b+c)^2}{3}=3$ and $\sum\frac1{b+c}\ge\frac9{2(a+b+c)}=\frac32$.
+using $a^2+b^2+c^2\ge\frac{(a+b+c)^2}{3}=3$ and $\sum\frac1{b+c}\ge\frac9{2(a+b+c)}=\frac32$. Equality iff $a=b=c=1$.
 
 
 \sol{e1-50} $(a,b,c)$ and $(a^2,b^2,c^2)$ are similarly ordered, so Chebyshev gives $3(a^3+b^3+c^3)\ge(a+b+c)(a^2+b^2+c^2)$.
@@ -149,10 +149,10 @@ $\sum\frac1{2-a_i}\ge\frac{n^2}{\sum(2-a_i)}=\frac{n^2}{2n-1}$. Hence the sum is
 
 %-- Rearrangement section
 \sol{e1-18} Whatever the order of $a,b,c$, the triples $(a^2,b^2,c^2)$ and $(a,b,c)$ are similarly ordered.
-So the same-order sum $a^3+b^3+c^3=a^2\cdot a+b^2\cdot b+c^2\cdot c$ is at least the sum for any other pairing, in particular $a^2\cdot b+b^2\cdot c+c^2\cdot a$.
+So the same-order sum $a^3+b^3+c^3=a^2\cdot a+b^2\cdot b+c^2\cdot c$ is at least the sum for any other pairing, in particular $a^2\cdot b+b^2\cdot c+c^2\cdot a$. Equality iff $a=b=c$, by the equality case of rearrangement.
 
 \sol{e1-19} Write the LHS as $\sum\frac{a^2}{2c}+\sum\frac{b^2}{2c}$ and regroup as $\frac12\left(\frac{a^2}{c}+\frac{b^2}{a}+\frac{c^2}{b}\right)+\frac12\left(\frac{b^2}{c}+\frac{c^2}{a}+\frac{a^2}{b}\right)$.
-Each bracket is $\ge a+b+c$ by \exref{e1-12} (applied in two orders). So LHS $\ge a+b+c$. (Rearrangement view: $(a^2,b^2,c^2)$ and $(\frac1a,\frac1b,\frac1c)$ are oppositely ordered, so each bracket is at least $a^2\cdot\frac1a+b^2\cdot\frac1b+c^2\cdot\frac1c$.)
+Each bracket is $\ge a+b+c$ by \exref{e1-12} (applied in two orders). So LHS $\ge a+b+c$. (Rearrangement view: $(a^2,b^2,c^2)$ and $(\frac1a,\frac1b,\frac1c)$ are oppositely ordered, so each bracket is at least $a^2\cdot\frac1a+b^2\cdot\frac1b+c^2\cdot\frac1c$.) Equality iff $a=b=c$.
 
 
 \sol{e1-54} $(a^3,b^3,c^3)$ and $(a,b,c)$ are similarly ordered and $(b,c,a)$ is a permutation of $(a,b,c)$, so
@@ -177,7 +177,7 @@ two of them are equal, with values $x\ne y$, the difference reduces to $(x-y)(\l
 $2\cyc a\ln a-\cyc(b+c)\ln a=\cyc(a-b)(\ln a-\ln b)$, a sum of non-negative terms, so equality holds iff $a=b=c$.
 
 %-- Hoelder and Minkowski section
-\sol{e1-20} H\"older with sequences $(1,a)$, $(1,b)$, $(1,c)$: $(1+a)(1+b)(1+c)\ge(1+\sqrt[3]{abc})^3$.
+\sol{e1-20} H\"older with sequences $(1,a)$, $(1,b)$, $(1,c)$: $(1+a)(1+b)(1+c)\ge(1+\sqrt[3]{abc})^3$. Equality iff the sequences are proportional, i.e.\ $a=b=c$.
 
 \sol{e1-21} Minkowski: $\sum\sqrt{a^2+(1/a)^2}\ge\sqrt{(a+b+c)^2+\left(\frac1a+\frac1b+\frac1c\right)^2}\ge\sqrt{1+81}$,
 using $\sum\frac1a\ge9$ (\exref{e1-09}). Equality at $a=b=c=\frac13$.
@@ -214,15 +214,15 @@ Equality iff $a=b=c=1$.
 
 %-- Jensen section
 \sol{e1-23} $\sqrt x$ is concave: $\frac1n\sum\sqrt{x_i}\le\sqrt{\frac1n}$, i.e.\ $\sum\sqrt{x_i}\le\sqrt n$.
-$x\ln x$ is convex: $\frac1n\sum x_i\ln x_i\ge\frac1n\ln\frac1n$, i.e.\ $\sum x_i\ln x_i\ge-\ln n$.
+$x\ln x$ is convex: $\frac1n\sum x_i\ln x_i\ge\frac1n\ln\frac1n$, i.e.\ $\sum x_i\ln x_i\ge-\ln n$. Since $\sqrt x$ is strictly concave and $x\ln x$ strictly convex, equality holds in each iff all $x_i=\frac1n$.
 
-\sol{e1-24} $f(x)=(x+1/x)^2=x^2+2+x^{-2}$ has $f''(x)=2+6x^{-4}>0$. Jensen: $\sum f(a)\ge3f(\frac13)=3\left(\frac{10}{3}\right)^2=\frac{100}{3}$.
+\sol{e1-24} $f(x)=(x+1/x)^2=x^2+2+x^{-2}$ has $f''(x)=2+6x^{-4}>0$. Jensen: $\sum f(a)\ge3f(\frac13)=3\left(\frac{10}{3}\right)^2=\frac{100}{3}$. Equality iff $a=b=c=\frac13$.
 
-\sol{e1-25} For $x,y>0$: $\frac1p x^p+\frac1q y^q\ge (x^p)^{1/p}(y^q)^{1/q}=xy$ by weighted AM--GM with weights $\frac1p,\frac1q$.
+\sol{e1-25} For $x,y>0$: $\frac1p x^p+\frac1q y^q\ge (x^p)^{1/p}(y^q)^{1/q}=xy$ by weighted AM--GM with weights $\frac1p,\frac1q$, with equality iff $x^p=y^q$. If $x=0$ or $y=0$ the claim is clear.
 
-\sol{e1-26} $\tan$ is convex on $(0,\frac\pi2)$; Jensen: $\sum\tan A\ge3\tan\frac\pi3=3\sqrt3$.
+\sol{e1-26} $\tan$ is convex on $(0,\frac\pi2)$; Jensen: $\sum\tan A\ge3\tan\frac\pi3=3\sqrt3$. Equality iff the triangle is equilateral.
 
-\sol{e1-27} We need $\sum a\ln a\ge0$. $f(x)=x\ln x$ is convex, so $\sum f(a)\ge3f(1)=0$.
+\sol{e1-27} We need $\sum a\ln a\ge0$. $f(x)=x\ln x$ is convex, so $\sum f(a)\ge3f(1)=0$. Equality iff $a=b=c=1$.
 
 
 \sol{e1-65} The power-mean inequality $M_4\ge M_1=1$ gives $\frac{a^4+b^4+c^4}3\ge1$. Equality iff $a=b=c=1$.
@@ -247,13 +247,16 @@ $a\cdot\frac1a+b\cdot\frac1b+c\cdot\frac1c\ge a^{-a}b^{-b}c^{-c}$, i.e.\ $3\ge\f
 Equality in either iff $a=b=c=\frac13$, where all three expressions equal $\frac13$.
 
 %-- Symmetric functions section
-\sol{e1-28} With $x+y+z=3$: $3(xy+yz+zx)\le(x+y+z)^2=9$, and $xyz\le\left(\frac{x+y+z}{3}\right)^3=1$.
+\sol{e1-28} With $x+y+z=3$: $3(xy+yz+zx)\le(x+y+z)^2=9$, and $xyz\le\left(\frac{x+y+z}{3}\right)^3=1$. Equality in each iff $x=y=z=1$.
 
-\sol{e1-29} $p^2\ge3q$ and $q^2\ge3pr$ were shown above. $pq\ge9r$: $p\ge3r^{1/3}$, $q\ge3r^{2/3}$ by AM--GM; multiply.
+\sol{e1-29} $p^2\ge3q$ and $q^2\ge3pr$ were shown above. $pq\ge9r$: $p\ge3r^{1/3}$, $q\ge3r^{2/3}$ by AM--GM; multiply. Equality in each iff the three roots are equal.
 
 \sol{e1-30} With $p,q,r$: $a^3+b^3+c^3=p^3-3pq+3r$, so the claim is $p^3-3pq+9r\ge\frac{p^3}{4}$, i.e.\
-$3p^3-12pq+36r\ge0$, i.e.\ $p^3-4pq+9r\ge0$. That is exactly Schur's inequality of degree~1 (Theorem~\ref{thm:schur}).
-Equality at $a=b=c$ \emph{and} at $(a,b,c)=(1,1,0)$ up to scaling: indeed $1+1+0+0=2=\frac{8}{4}$.
+$3p^3-12pq+36r\ge0$, i.e.\ $p^3-4pq+12r\ge0$. Schur's inequality of degree~1 (Theorem~\ref{thm:schur}) is
+$p^3-4pq+9r\ge0$, so $p^3-4pq+12r\ge3r>0$. The inequality is therefore strict for positive $a,b,c$ (at $a=b=c=1$ the
+two sides are $9$ and $\frac{27}4$). The constant $\frac14$ is nevertheless best possible: for non-negative variables
+equality holds exactly at $(t,t,0)$ and its permutations, since it needs $r=0$ and equality in Schur;
+indeed $1+1+0+0=2=\frac{8}{4}$.
 
 
 \sol{e1-71} $pq=(a+b+c)(ab+bc+ca)=\sym a^2b+3abc$, so $\sym a^2b=pq-3r\ge9r-3r=6r$ by $pq\ge9r$. Equality iff $a=b=c$.

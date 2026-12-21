@@ -20,7 +20,8 @@ positive $a,b,c$ (and in any number of variables). Equality iff $\alpha=\beta$ o
 \textit{Proof sketch.} If $\alpha\succ\beta$, $\beta$ is reachable from $\alpha$ by finitely many ``Robin Hood'' moves
 that transfer exponent from a larger entry to a smaller one without reversing their order. One move,
 say $(\alpha_1,\alpha_2)\to(\alpha_1-\delta,\alpha_2+\delta)$, changes $[\cdot]$ by a sum of terms of the form
-$(ab)^{\alpha_2}c^{\alpha_3}(a^{u}-b^{u})(a^{v}-b^{v})\cdot\tfrac{1}{6}\ge0$, with $u,v$ of the same sign. \qed
+$\tfrac16(ab)^{\alpha_2}c^{\alpha_3}(a^{u}-b^{u})(a^{v}-b^{v})$ with $u=\alpha_1-\alpha_2-\delta\ge0$ and $v=\delta>0$
+(and their images under permuting $a,b,c$). Since $a^u-b^u$ and $a^v-b^v$ have the same sign, each term is $\ge0$. \qed
 
 \begin{figure}[ht]
 \centering
@@ -119,7 +120,7 @@ For $a,b,c>0$ with $abc=1$, prove $a^2+b^2+c^2\ge a+b+c$.
 The two sides have degrees $2$ and $1$; multiply the right side by $(abc)^{1/3}=1$. Then $a\cdot(abc)^{1/3}$ has exponent
 vector $(\frac43,\frac13,\frac13)$, and the claim reads $3[2,0,0]\ge3[\frac43,\frac13,\frac13]$. Since $2\ge\frac43$,
 $2\ge\frac53$ and the totals are both $2$, $(2,0,0)\succ(\frac43,\frac13,\frac13)$, and Muirhead applies.
-Equality at $a=b=c=1$.
+Equality at $a=b=c=1$. (Example~\ref{ex:c2-logtan} proved the same inequality with a logarithmic tangent line.)
 \end{solution}
 \end{example}
 
@@ -128,8 +129,9 @@ Equality at $a=b=c=1$.
 \exer{e2-24}\level{$\star\star$} For $a,b,c>0$ with $abc=1$, prove $a^3+b^3+c^3\ge ab+bc+ca$.
 \exer{e2-25}\level{$\star$} Compute $D=a^3b+b^3c+c^3a-(a^2b^2+b^2c^2+c^2a^2)$ at $(1,2,3)$, at $(3,2,1)$ and at $(2,\frac15,1)$. What can be concluded?
 \exer{e2-b01}\level{$\star$} For $a,b,c>0$ prove $a^4+b^4+c^4\ge a^2bc+b^2ca+c^2ab$.
-\exer{e2-b02}\level{$\star$} Show that $(4,1,1)$ and $(3,3,0)$ are not comparable under majorisation. Evaluate
-$[4,1,1]-[3,3,0]$ at $(1,1,0)$ and at $(2,1,1)$, and conclude that neither inequality between the two brackets holds in general.
+\exer{e2-b02}\level{$\star$} Exercise~\exref{e2-a41} shows that $(4,1,1)$ and $(3,3,0)$ are not comparable under
+majorisation. Evaluate $[4,1,1]-[3,3,0]$ at $(1,1,0)$ and at $(2,1,1)$, and conclude that neither inequality between the
+two brackets holds for all positive $a,b,c$.
 \exer{e2-b03}\level{$\star$} For $a,b,c>0$ prove $(a+b+c)(a^2+b^2+c^2)\le3(a^3+b^3+c^3)$.
 \exer{e2-b04}\level{$\star\star$} For $a,b,c>0$ with $abc=1$ prove $a^5+b^5+c^5\ge a^2+b^2+c^2$.
 \exer{e2-b05}\level{$\star\star$} (USAMO 1997) For $a,b,c>0$ prove
@@ -155,11 +157,13 @@ class. Homogenising therefore loses nothing and gains a great deal: the inequali
 \emph{shapes} of triples, and the standard symmetric tools apply.
 \end{insight}
 
-\begin{example}{IMO 1984, Problem 1}{imo84}
+\begin{example}{IMO 1984, Problem 1, homogenised}{imo84}
 $a,b,c\ge0$ with $a+b+c=1$. Prove $0\le ab+bc+ca-2abc\le\frac7{27}$.
 \tcblower
 \begin{solution}
-Homogenise: $ab+bc+ca-2abc=pq-2r$ with $p=1$, and $\frac7{27}=\frac7{27}p^3$. So we need $27pq-54r\le7p^3$.
+Example~\ref{ex:c2-imo84} substituted $p=1$ into Schur's inequality. Homogenising shows why that works: every
+step becomes an inequality between cubics. Write $ab+bc+ca-2abc=pq-2r$ with $p=1$ and $\frac7{27}=\frac7{27}p^3$; so
+we need $27pq-54r\le7p^3$.
 By Schur, $9r\ge4pq-p^3$, so $27pq-54r\le27pq-6(4pq-p^3)=3pq+6p^3\le p^3+6p^3=7p^3$, using $q\le\frac{p^2}{3}$.
 For the left inequality, $pq\ge9r\ge2r$. Equality on the right at $a=b=c=\frac13$; on the left at $(1,0,0)$ and its permutations.
 \end{solution}
@@ -183,17 +187,18 @@ The constraint $abc=1$ can also be removed altogether. Every positive triple wit
 it has no constraint at all. Variants such as $a=\frac{x^2}{yz}$, $b=\frac{y^2}{zx}$, $c=\frac{z^2}{xy}$ also satisfy
 $abc=1$ and are useful when the problem is symmetric rather than cyclic.
 
-\begin{example}{IMO 2000, Problem 2}{c2b-imo2000}
+\begin{example}{IMO 2000, Problem 2, without cases}{c2b-imo2000}
 Let $a,b,c>0$ with $abc=1$. Prove $\displaystyle\Big(a-1+\frac1b\Big)\Big(b-1+\frac1c\Big)\Big(c-1+\frac1a\Big)\le1$.
 \tcblower
 \begin{solution}
-Write $a=\frac xy$, $b=\frac yz$, $c=\frac zx$. Then $a-1+\frac1b=\frac xy-1+\frac zy=\frac{x-y+z}{y}$, and similarly
-for the other factors, so the claim becomes
+Example~\ref{ex:c2-imo2000} solved this with the same substitution followed by a case split on the signs of the factors.
+The split can be avoided. With $a=\frac xy$, $b=\frac yz$, $c=\frac zx$ we get $a-1+\frac1b=\frac xy-1+\frac zy=\frac{x-y+z}{y}$,
+and similarly $b-1+\frac1c=\frac{y-z+x}{z}$, $c-1+\frac1a=\frac{z-x+y}{x}$, so the claim becomes
 \[ (x-y+z)(y-z+x)(z-x+y)\ \le\ xyz. \]
-At most one factor on the left is negative: if, say, $x-y+z<0$ and $y-z+x<0$, adding gives $2x<0$. If exactly one is
-negative, the left side is negative and we are done. If none is negative, this is the classical inequality
-$xyz\ge(x+y-z)(y+z-x)(z+x-y)$, which is Schur's inequality with $t=1$ (Theorem~\ref{thm:schur}) after expanding.
-Equality holds when $x=y=z$, that is, at $a=b=c=1$.
+By the identity of Exercise~\exref{e2-a36},
+\[ xyz-(x-y+z)(y-z+x)(z-x+y)=\cyc x(x-y)(x-z), \]
+which is Schur's expression for $t=1$ (Theorem~\ref{thm:schur}), non-negative for \emph{all} $x,y,z\ge0$, whatever the
+signs of the three factors. Equality in Schur with $x,y,z>0$ needs $x=y=z$, that is, $a=b=c=1$.
 \end{solution}
 \end{example}
 
@@ -209,11 +214,14 @@ which is Nesbitt's inequality\index{Nesbitt's inequality}. Equality at $u=v=w$, 
 \end{example}
 
 \subsection*{Exercises}
-\exer{e2-26}\level{$\star\star$} $a,b,c>0$ with $a+b+c=1$. Prove $\displaystyle a^2+b^2+c^2+9abc\ \ge\ 2(ab+bc+ca)$.
+\exer{e2-26}\level{$\star$} $a,b,c>0$ with $a+b+c=1$. Prove $\displaystyle\Big(1+\frac1a\Big)\Big(1+\frac1b\Big)\Big(1+\frac1c\Big)\ge64$
+by homogenising each factor.
 \exer{e2-27}\level{$\star\star$} $a,b,c>0$ with $abc=1$. Prove $\displaystyle\cyc\frac{ab}{a^5+b^5+ab}\le1$ (IMO shortlist 1996).
 \exer{e2-b06}\level{$\star$} $a,b,c>0$ with $a+b+c=1$. Prove $\big(\frac1a-1\big)\big(\frac1b-1\big)\big(\frac1c-1\big)\ge8$.
 \exer{e2-b07}\level{$\star$} $a,b,c>0$ with $abc=1$. Prove the identity $\displaystyle\frac1{1+a+ab}+\frac1{1+b+bc}+\frac1{1+c+ca}=1$.
-\exer{e2-b08}\level{$\star\star$} (IMO 1995) $a,b,c>0$ with $abc=1$. Prove $\displaystyle\cyc\frac1{a^3(b+c)}\ge\frac32$.
+\exer{e2-b08}\level{$\star\star$} (IMO 1995) $a,b,c>0$ with $abc=1$. Prove $\displaystyle\cyc\frac1{a^3(b+c)}\ge\frac32$
+without Cauchy--Schwarz (Example~\ref{ex:c2-imo95} used it): after $x=\frac1a$, $y=\frac1b$, $z=\frac1c$, show
+$\frac{x^2}{y+z}\ge x-\frac{y+z}4$ and sum.
 \exer{e2-b09}\level{$\star\star$} $a,b,c\ge0$ with $a+b+c=1$. Prove $7(ab+bc+ca)\le2+9abc$.
 
 %=====================================================
@@ -223,7 +231,7 @@ which is Nesbitt's inequality\index{Nesbitt's inequality}. Equality at $u=v=w$, 
 Normalisation is homogenisation run backwards. If $f$ is homogeneous, $f(a,b,c)\ge0$ for all positive triples iff it holds
 on any convenient ``slice'': $a+b+c=3$, or $abc=1$, or $a^2+b^2+c^2=3$, or $\max=1$, or one variable equal to $1$.
 Choose the slice that makes the expression simplest; with $a+b+c=3$, terms like $b+c$ become $3-a$, turning a cyclic
-sum into $\sum f(a)$. Examples~\ref{ex:usamo03} (USAMO 2003) and Exercise~\exref{e2-09} (Japan 1997) are typical.
+sum into $\sum f(a)$. Example~\ref{ex:usamo03} (USAMO 2003) and Exercise~\exref{e2-09} (Japan 1997) are typical.
 
 \begin{figure}[ht]
 \centering
@@ -233,7 +241,7 @@ sum into $\sum f(a)$. Examples~\ref{ex:usamo03} (USAMO 2003) and Exercise~\exref
   \foreach \ang in {12,30,45,60,75} \draw[gray!70] (0,0)--(\ang:4.4);
   \draw[NavyBlue!80!black,very thick] (2.6,0)--(0,2.6) node[left] {\small$a+b=2.6$};
   \draw[BrickRed,very thick,domain=0.36:3.8,samples=60] plot (\x,{1.3/\x});
-  \node[BrickRed] at (3.6,0.7) {\small$ab=1.3$};
+  \node[BrickRed,fill=white,inner sep=1.5pt] at (3.6,0.75) {\small$ab=1.3$};
   \fill (45:1.84) circle (1.8pt);
   \fill (45:1.61) circle (1.8pt);
   \node[gray!60!black] at (60:4.0) [right] {\small ray $\{\lambda(a,b)\}$};
@@ -251,11 +259,11 @@ variable, turn a cyclic sum into a sum of one-variable functions, or make a tang
 \end{insight}
 
 \begin{strategy}[Choosing the slice]
-\begin{tabular}{@{}p{4.3cm}p{10.6cm}@{}}
+\begin{tabular}{@{}p{3.6cm}p{10.6cm}@{}}
 $a+b+c=3$ & denominators $b+c$, $2a+b+c$; tangent line trick at $a=1$\\
 $abc=1$ & AM--GM, products, the substitution $a=\frac xy$ \\
 $a^2+b^2+c^2=3$ & terms involving $\sqrt{a^2+b^2+c^2}$ or power means\\
-one variable $=1$ & two-variable homogeneous inequalities become one-variable polynomials
+one variable $=1$ & two-variable homogeneous inequalities become one-variable ones
 \end{tabular}
 \end{strategy}
 
@@ -314,6 +322,8 @@ The reason is a dimension count, explained after the proof.
 Let $F(a,b,c)$ be a symmetric homogeneous polynomial of degree $3$. Then $F(a,b,c)\ge0$ for
 the sides of \emph{every} triangle if and only if
 \[ F(1,1,1)\ge0,\qquad F(1,1,0)\ge0,\qquad F(2,1,1)\ge0. \]
+In that case, unless $F\equiv0$, equality for a genuine triangle can occur only for the equilateral triangle, and only
+when $F(1,1,1)=0$.
 \end{theorem}
 \textit{Proof.} The three conditions are necessary: $(1,1,1)$ is a triangle and $(1,1,0)$, $(2,1,1)$ are limits of triangles.
 For sufficiency, put $G(x,y,z)=F(y+z,z+x,x+y)$, a symmetric cubic in $x,y,z\ge0$ (Ravi). Then
@@ -322,7 +332,9 @@ Symmetric cubics form a 3-dimensional space with basis
 \[ S=\cyc x(x-y)(x-z),\qquad T=\sym x^2y-6xyz,\qquad U=xyz, \]
 whose values at $(1,0,0),(1,1,0),(1,1,1)$ are $(1,0,0)$, $(0,2,0)$, $(0,0,1)$. Hence
 \[ G=G(1,0,0)\,S+\tfrac12G(1,1,0)\,T+G(1,1,1)\,U, \]
-a non-negative combination of non-negative functions (Schur, AM--GM, product). \qed
+a non-negative combination of non-negative functions (Schur, AM--GM, product). For a genuine triangle
+$x,y,z>0$, so $U>0$, while $S$ and $T$ vanish only at $x=y=z$; hence $G=0$ forces $G(1,1,1)=0$ and $x=y=z$ (or all
+three coefficients $0$). \qed
 
 The same argument, applied directly to $F$ instead of $G$, gives a version without any triangle condition.
 
@@ -385,7 +397,8 @@ $(t,t,0)$ and its permutations, exactly the equality cases of Schur.
 \end{example}
 
 \subsection*{Exercises}
-\exer{e2-29}\level{$\star\star$} (IMO 1964) For triangle sides prove $a^2(b+c-a)+b^2(c+a-b)+c^2(a+b-c)\le3abc$, using Stolarsky.
+\exer{e2-29}\level{$\star$} (IMO 1964) For triangle sides prove $a^2(b+c-a)+b^2(c+a-b)+c^2(a+b-c)\le3abc$, using
+Stolarsky's theorem. (Exercise~\exref{e2-a35} asks for a proof by Schur.)
 \exer{e2-30}\level{$\star$} Use the three-point test to decide whether $a^3+b^3+c^3+5abc\ge \sym a^2b$ holds for (a) all non-negative reals, (b) all triangles.
 \exer{e2-b15}\level{$\star$} For triangle sides prove $\sym a^2b\ge a^3+b^3+c^3+2abc$ by the three-point test, and identify the
 difference as a product of three linear factors.
@@ -431,8 +444,8 @@ Criterion (3) is Exercise~\exref{e2-b19}.
   \draw[|-|,thick,ForestGreen!60!black] (1,0.3)--(3.2,0.3) node[midway,above] {$b-c$};
   \draw[|-|,thick,ForestGreen!60!black] (3.2,0.3)--(7.2,0.3) node[midway,above] {$a-b$};
   \draw[|-|,thick,BrickRed] (1,-0.7)--(7.2,-0.7) node[midway,below] {$a-c=(a-b)+(b-c)$};
-  \node[align=left,anchor=west] at (0,1.6) {\small long gap dominates: $(a-c)^2\ge(a-b)^2+(b-c)^2$,\quad
-     $(a-c)^2\le2\big((a-b)^2+(b-c)^2\big)$,\quad $\dfrac{a-c}{b-c}\ge\dfrac ab$};
+  \node[align=center,font=\small] at (4.1,1.75) {$(a-b)^2+(b-c)^2\ \le\ (a-c)^2\ \le\ 2\big((a-b)^2+(b-c)^2\big)$,\qquad
+     $\dfrac{a-c}{b-c}\ge\dfrac ab$\ \ (if $c>0$)};
 \end{tikzpicture}
 \caption{The SOS criteria all rest on comparing the long gap $a-c$ with the two short gaps when $a\ge b\ge c$. A
 negative coefficient $S_b$ attached to the long gap can be absorbed by the other two terms.}
@@ -563,7 +576,7 @@ which is why checking ``two equal'' and ``one zero'' is enough.
 \end{insight}
 
 \begin{example}{$uvw$ in action}{uvw-ex}
-$a,b,c\ge0$, $a+b+c=3$. Prove $a^2+b^2+c^2+abc\ge4$.
+$a,b,c\ge0$, $a+b+c=3$. Prove $a^2+b^2+c^2+abc\ge4$. (Exercise~\exref{e2-a37} does this with Schur.)
 \tcblower
 \begin{solution}
 LHS $=9-2q+r$ is linear in $r$, so check the two cases.
@@ -639,9 +652,11 @@ is completed by one of the methods above.
 Let $x_1,\dots,x_n\ge0$ with $x_1+\dots+x_n=n$. Prove $\sum x_i^3\ge\sum x_i^2$.
 \tcblower
 \begin{solution}
-\textit{Exploration.} With $n-1$ variables equal to $x$ and one equal to $y=n-(n-1)x$, the difference
-$\sum x_i^3-\sum x_i^2$ vanishes only at $x=y=1$ (for $n=2$ it equals $4(x-1)^2$), so
-equality should be at $x_i=1$ and the tangent line trick is a natural proof.
+\textit{Exploration.} With $n-1$ variables equal to $x$ and one equal to $y=n-(n-1)x$ (so $0\le x\le\frac n{n-1}$), a
+direct expansion gives
+\[ \sum x_i^3-\sum x_i^2=n(n-1)(x-1)^2\big(n-(n-2)x\big), \]
+and the last factor is at least $n-\frac{n(n-2)}{n-1}=\frac n{n-1}>0$. So the difference vanishes only at $x=y=1$:
+equality should be at $x_i=1$, and the tangent line trick is a natural proof.
 \textit{Proof.} For $f(x)=x^3-x^2$ we have $f(1)=0$, $f'(1)=1$, and $f(x)-(x-1)=x^3-x^2-x+1=(x-1)^2(x+1)\ge0$ for $x\ge0$.
 Summing, $\sum f(x_i)\ge\sum(x_i-1)=0$. Equality at $x_1=\dots=x_n=1$.
 \end{solution}
@@ -650,7 +665,7 @@ Summing, $\sum f(x_i)\ge\sum(x_i-1)=0$. Equality at $x_1=\dots=x_n=1$.
 \subsection*{Exercises}
 \exer{e2-31}\level{$\star$} Prove the first four SOS identities above (the fifth was derived in the text).
 \exer{e2-32}\level{$\star\star$} For $a,b,c\ge0$ with $a+b+c=3$, prove $ab+bc+ca\le 3$ and $a^2b+b^2c+c^2a+abc\le4$.
-\exer{e2-33}\level{$\star\star$} Use the $uvw$ principle to prove $(a+b+c)^3\ge 27abc$ and identify all equality cases.
+\exer{e2-33}\level{$\star\star$} For $a,b,c\ge0$, use the $uvw$ principle to prove $(a+b+c)^3\ge 27abc$ and identify all equality cases.
 \exer{e2-b19}\level{$\star\star$} Prove SOS criterion (3): if $a\ge b\ge c$, $S_a\ge0$, $S_c\ge0$, $S_a+2S_b\ge0$ and $S_c+2S_b\ge0$,
 then $S_a(b-c)^2+S_b(c-a)^2+S_c(a-b)^2\ge0$.
 \exer{e2-b20}\level{$\star\star$} For $a,b,c>0$ prove $\displaystyle\frac{(a-b)(a-c)}{a}+\frac{(b-c)(b-a)}{b}+\frac{(c-a)(c-b)}{c}\ge0$.
@@ -708,7 +723,8 @@ appeared in the proof of Karamata's inequality (Theorem~\ref{thm:karamata}).
 Let $B_k=b_1+\dots+b_k$. Then
 \[ \sum_{i=1}^na_ib_i=\sum_{k=1}^{n-1}(a_k-a_{k+1})B_k+a_nB_n. \]
 Consequently, if $a_1\ge a_2\ge\dots\ge a_n\ge0$ and $m\le B_k\le M$ for all $k$, then $a_1m\le\sum a_ib_i\le a_1M$
-(Abel's inequality). Equality in the lemma is an identity; in the consequence, it holds e.g.\ when all $B_k$ equal $m$ (or $M$).
+(Abel's inequality). The first statement is an identity; in Abel's inequality equality holds, for example, when every
+$B_k$ equals $m$ (respectively $M$).
 \end{lemma}
 \textit{Proof.} Substitute $b_i=B_i-B_{i-1}$ ($B_0=0$) and regroup. For the consequence, the coefficients $a_k-a_{k+1}$ and
 $a_n$ are non-negative and add up to $a_1$. \qed
@@ -740,28 +756,34 @@ $n\sum a_ib_i\ge\big(\sum a_i\big)\big(\sum b_i\big)$.
 
 This chapter is about \emph{preparing} an inequality so that a standard tool applies. The moves, in the order of the chapter:
 \begin{itemize}
+\item \textbf{Equality first}: locate the equality cases (all equal, one variable $0$, boundary) before choosing a
+method (Example~\ref{ex:c2-diagnose}).
 \item \textbf{Induction} (Example~\ref{ex:bernoulli}): often succeeds only after the statement is \emph{strengthened}
-(Example~\ref{ex:strengthen}).
-\item \textbf{Known inequalities}: AM--GM, Cauchy--Schwarz, H\"older applied after grouping terms well
-(Examples~\ref{ex:group}, \ref{ex:apmo04}).
+(Example~\ref{ex:strengthen}). \textbf{Telescoping} and \textbf{integral comparison} produce bounds for sums
+directly (Examples~\ref{ex:c2-harmonic}, \ref{ex:c2-telescope}).
+\item \textbf{Known inequalities}: AM--GM, Cauchy--Schwarz, H\"older applied after grouping terms well, adding a
+missing term or choosing weights (Examples~\ref{ex:group}, \ref{ex:apmo04}, \ref{ex:c2-addterm}, \ref{ex:c2-weighted}).
 \item \textbf{Calculus and the tangent line trick}: for $\sum f(a_i)$ under a linear constraint, compare $f$ with its tangent
-at the equality point (Examples~\ref{ex:tlt1}, \ref{ex:usamo03}).
-\item \textbf{Trigonometric substitutions}: constraints like $xy+yz+zx=1$ or $x+y+z=xyz$ become angle conditions
-(Theorem~\ref{thm:trigsub}, Example~\ref{ex:korea98}).
+at the equality point (Examples~\ref{ex:tlt1}, \ref{ex:usamo03}); under $\prod a_i=1$, compare with $f(1)+f'(1)\ln x$
+(Example~\ref{ex:c2-logtan}). Lagrange multipliers locate candidates for equality but prove nothing
+(Example~\ref{ex:c2-lagrange}).
+\item \textbf{Trigonometric substitutions}: constraints like $xy+yz+zx=1$, $x+y+z=xyz$ or $x^2+y^2+z^2+2xyz=1$ become
+angle conditions (Theorem~\ref{thm:trigsub}, Example~\ref{ex:korea98}).
 \item \textbf{Quadratics}: a quadratic with a non-negative leading coefficient is non-negative iff its discriminant
 is $\le0$ (Theorem~\ref{thm:disc}).
 \item \textbf{Ravi substitution}: triangle sides $a=y+z$, $b=z+x$, $c=x+y$ remove the triangle condition (Theorem~\ref{thm:ravi}).
 \item \textbf{Schur}: the inequality with equality at both $(1,1,1)$ and $(1,1,0)$ (Theorem~\ref{thm:schur}).
-\item \textbf{Majorisation and Karamata}: convex functions prefer spread-out arguments (Theorem~\ref{thm:karamata}).
+\item \textbf{Majorisation and Karamata}: convex functions prefer spread-out arguments (Theorem~\ref{thm:karamata}); with
+the variables in $[m,M]$ and the sum fixed, the extreme admissible vector majorises all others (Example~\ref{ex:c2-maj-box}).
 \item \textbf{Muirhead}: symmetric sums with more spread-out exponents are larger (Theorem~\ref{thm:muirhead}).
 \item \textbf{Homogenisation and normalisation}: two directions of one idea; a constraint carries the scale of a
 homogeneous inequality (Sections~\ref{sec:c2b-homog}, \ref{sec:c2b-normal}); for $abc=1$, put $a=\frac xy$, $b=\frac yz$, $c=\frac zx$.
 \item \textbf{Stolarsky / three-point test}: symmetric cubics are decided by three values (Theorems~\ref{thm:stolarsky},
 \ref{thm:c2b-cubic3}).
-\item \textbf{SOS}: write $f=\sum S_a(b-c)^2$ and check one of the four criteria.
+\item \textbf{SOS}: write $f=\sum S_a(b-c)^2$ and check one of the four criteria (Section~\ref{sec:c2b-symmetric}).
 \item \textbf{$pqr$/$uvw$}: rewrite in $p,q,r$; if linear in $r$, check two-equal and one-zero cases (Theorem~\ref{thm:uvw}).
 \item \textbf{Mixing variables} and the \textbf{$n-1$ equal variable principle}: move variables together; extremes
-tend to have equal variables.
+tend to have equal variables (Examples~\ref{ex:c2b-smv-imo84}, \ref{ex:c2b-ev-test}).
 \item \textbf{Isolated fudging}: a term bound $f\ge\frac{a^r}{\sum a^r}$ with $r$ fixed by tangency (Example~\ref{ex:c2b-imo2001}).
 \item \textbf{Abel summation}: move differences onto the monotone factor (Lemma~\ref{lem:c2b-abel}).
 \end{itemize}
@@ -775,16 +797,20 @@ tend to have equal variables.
 \toprule
 Shape of the statement & First technique & Reference\\
 \midrule
+equality case not obvious & test cases; Lagrange as a guide & Ex.~\ref{ex:c2-diagnose}, \ref{ex:c2-lagrange}\\
 depends on an integer $n$ & induction, strengthened & Ex.~\ref{ex:bernoulli}, \ref{ex:strengthen}\\
+$\sum_{k=1}^ng(k)$ bounded by a closed form & telescoping; integrals & Ex.~\ref{ex:c2-harmonic}, \ref{ex:c2-telescope}\\
 $\sum f(a_i)\ge\dots$ with $\sum a_i$ fixed & tangent line trick, Jensen & Ex.~\ref{ex:tlt1}, \ref{ex:usamo03}\\
+$\sum f(a_i)$ with $\prod a_i=1$ & logarithmic tangent line & Ex.~\ref{ex:c2-logtan}\\
 $xy+yz+zx=1$, $x+y+z=xyz$ & trigonometric substitution & Thm.~\ref{thm:trigsub}, Ex.~\ref{ex:korea98}\\
 a quadratic in one variable & discriminant & Thm.~\ref{thm:disc}\\
 triangle sides $a,b,c$ & Ravi substitution & Thm.~\ref{thm:ravi}, Ex.~\ref{ex:padoa}\\
 symmetric cubic, triangle sides & Stolarsky (three points) & Thm.~\ref{thm:stolarsky}, Ex.~\ref{ex:c2b-stol-k4}\\
 equality at $(1,1,1)$ and $(1,1,0)$ & Schur & Thm.~\ref{thm:schur}, Ex.~\ref{ex:c2b-stol-schur}\\
-convex $f$, sorted arguments & Karamata & Thm.~\ref{thm:karamata}\\
+convex $f$, sorted arguments & Karamata & Thm.~\ref{thm:karamata}, Ex.~\ref{ex:karamata-pair}\\
+$\sum f(a_i)$, $f$ convex, $a_i\in[m,M]$ & extreme vector majorises & Ex.~\ref{ex:c2-maj-box}\\
 symmetric sums of monomials & Muirhead & Thm.~\ref{thm:muirhead}, Ex.~\ref{ex:c2b-muir-expand}\\
-non-homogeneous with $a+b+c=1$ & homogenise, then Schur & Ex.~\ref{ex:imo84}\\
+non-homogeneous with $a+b+c=1$ & homogenise, then Schur & Ex.~\ref{ex:imo84}, \ref{ex:c2b-pqr-split}\\
 $abc=1$ & $a=\frac xy,\ b=\frac yz,\ c=\frac zx$ or $(abc)^{k}$ & Ex.~\ref{ex:c2b-imo2000}, \ref{ex:abc1}\\
 homogeneous, fractions in $b+c$ & normalise $a+b+c=3$ & Ex.~\ref{ex:c2b-norm-nesbitt}, \ref{ex:japan}\\
 symmetric, equality at $a=b=c$ & SOS & Ex.~\ref{ex:c2b-sos-weighted}, \ref{ex:c2b-sos-mixed}\\
@@ -797,7 +823,7 @@ $\sum a_ib_i$, $a_i$ monotone, partial sums known & Abel summation & Lem.~\ref{l
 \end{center}
 
 \begin{review}
-\begin{enumerate}[leftmargin=*]
+\begin{enumerate}[leftmargin=*,itemsep=0pt,parsep=0pt,topsep=2pt]
 \item Why can Muirhead not prove $a^3b+b^3c+c^3a\ge a^2b^2+b^2c^2+c^2a^2$?
 \item What does the convex-hull picture of Figure~\ref{fig:c2b-simplex} have to do with weighted AM--GM?
 \item What is lost by normalising a homogeneous inequality to $a+b+c=3$?
@@ -807,19 +833,25 @@ $\sum a_ib_i$, $a_i$ monotone, partial sums known & Abel summation & Lem.~\ref{l
 \item In the $uvw$ principle, which geometric event corresponds to ``two variables equal''?
 \item What is the tangency condition that fixes the exponent in isolated fudging?
 \item Which earlier proof in this chapter already used Abel summation?
+\item Why is the tangent line replaced by $f(1)+f'(1)\ln x$ under the constraint $abc=1$?
+\item Why is a Lagrange-multiplier computation not a proof?
 \end{enumerate}
 \medskip\textbf{Answers.}
 (1) The sums are cyclic, not symmetric; the inequality is in fact false (\exref{e2-25}).
 (2) A point in the hull of the permutations of $\alpha$ is a convex combination of them; weighted AM--GM turns that
 combination into a monomial inequality, and symmetrising gives Muirhead.
 (3) Nothing: each ray from the origin meets the slice exactly once, and the sign is constant on rays.
-(4) It has equality at $(1,1,0)$ as well as $(1,1,1)$; Muirhead and AM--GM give equality only at $a=b=c$.
+(4) It reads $[3,0,0]+[1,1,1]\ge2[2,1,0]$; as $(2,1,0)\succ(1,1,1)$, no Muirhead pairing works, and at $(1,1,0)$ Schur is
+tight while $[3,0,0]>[2,1,0]$.
 (5) Symmetric cubics form a 3-dimensional space with a non-negative basis matched to the three points; quartics need
 four coefficients (\exref{e2-b17}).
 (6) $(c-a)^2$ is the square of the longest gap and dominates $(a-b)^2+(b-c)^2$.
 (7) The horizontal line $y=r$ touching the cubic $y=t^3-pt^2+qt$ at a turning point: a double root.
 (8) The term bound and the original term must have the same derivative in $a$ at $(1,1,1)$.
 (9) Karamata's inequality (Theorem~\ref{thm:karamata}).
+(10) Under $abc=1$, $a+b+c$ is not fixed but $\ln a+\ln b+\ln c=0$ is.
+(11) $\nabla F=\lambda\nabla G$ is only necessary at an \emph{interior} extremum, and says nothing about the boundary or
+existence; it locates equality, and the proof comes from elsewhere.
 \end{review}
 
 \clearpage
@@ -830,8 +862,10 @@ $\alpha\succ\beta$: sorted partial sums of $\alpha$ dominate those of $\beta$, e
 
 \textbf{Key results.}
 \begin{itemize}[nosep]
-\item Bernoulli: $(1+x)^n\ge1+nx$ for $x\ge-1$. Strengthen the hypothesis when induction stalls.
-\item Tangent line: $f(a)\ge f(1)+f'(1)(a-1)$ on the relevant range $\Rightarrow\sum f(a_i)\ge nf(1)$ when $\sum a_i=n$.
+\item Bernoulli: $(1+x)^n\ge1+nx$ for $x\ge-1$ and integers $n\ge1$. Strengthen the hypothesis when induction stalls.
+\item Sums: telescope $g(k)\le G(k)-G(k-1)$; for decreasing $g$, $\int_1^{n+1}g\le\sum_{k=1}^ng(k)\le g(1)+\int_1^ng$.
+\item Tangent line: $f(a)\ge f(1)+f'(1)(a-1)$ on the relevant range $\Rightarrow\sum f(a_i)\ge nf(1)$ when $\sum a_i=n$;
+under $\prod a_i=1$ use $f(1)+f'(1)\ln a$ instead.
 \item Ravi: triangle sides $a=y+z$, $b=z+x$, $c=x+y$ with $x,y,z>0$.
 \item Schur ($t=1$): $\sum a(a-b)(a-c)\ge0\iff p^3-4pq+9r\ge0$; equality $(1,1,1)$, $(1,1,0)$.
 \item Karamata: $\mathbf x\succ\mathbf y$, $f$ convex $\Rightarrow\sum f(x_i)\ge\sum f(y_i)$.

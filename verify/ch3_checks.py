@@ -112,6 +112,13 @@ chk("E sum 1/a >= sqrt3/R", lambda v: v, np.column_stack([(1/a+1/b+1/c)*R - sq3]
 chk("s <= 3sqrt3 R/2", lambda v: v, np.column_stack([1.5*sq3 - s/R]))
 chk("Euler R>=2r", lambda v: v, np.column_stack([R/r - 2]))
 
+# revision pass: Weitzenbock proof in Ravi variables
+xs, ys_, zs = sp.symbols('x y z', positive=True)
+ar_, br_, cr_ = ys_+zs, zs+xs, xs+ys_
+ident("Ravi: 2 sum ab - sum a^2 = 4(xy+yz+zx)", 2*(ar_*br_+br_*cr_+cr_*ar_) - (ar_**2+br_**2+cr_**2) - 4*(xs*ys_+ys_*zs+zs*xs))
+ident("Ravi: sum a^2 - sum (a-b)^2 = 2 sum ab - sum a^2", (ar_**2+br_**2+cr_**2) - ((ar_-br_)**2+(br_-cr_)**2+(cr_-ar_)**2) - (2*(ar_*br_+br_*cr_+cr_*ar_) - (ar_**2+br_**2+cr_**2)))
+chk("(xy+yz+zx)^2 >= 3xyz(x+y+z)", lambda u, v, w: (u*v+v*w+w*u)**2 - 3*u*v*w*(u+v+w), pos3())
+
 # ---------------------------------------------------------------- Section: Leibniz, medians, bisectors
 Pt = np.column_stack([rng.uniform(-3, 3, len(a)) * s, rng.uniform(-3, 3, len(a)) * s])   # arbitrary points
 dA, dB, dC = nrm(Pt-VA), nrm(Pt-VB), nrm(Pt-VC)
@@ -239,7 +246,19 @@ D1 = 2*foot(Dp, VA, VB) - Dp; D2 = 2*foot(Dp, VA, VC) - Dp
 zero("D1D2 = 2 AD sin A", nrm(D1-D2) - 2*nrm(Dp-VA)*np.sin(A), s)
 chk("orthic perimeter <= s", lambda v: v, np.column_stack([1 - (2*D/R)/s]))
 
+# revision pass: Fagnano proof (orthic sides via similar triangles), E3.35 equality examples
+Eo, Fo = foot(VB, VC, VA), foot(VC, VA, VB)
+zero("orthic: AE = c cos A, AF = b cos A (acute)", (np.abs(nrm(Eo-VA) - c*np.cos(A)) + np.abs(nrm(Fo-VA) - b*np.cos(A)))[ac], s[ac])
+zero("orthic: EF = a cos A (acute)", (nrm(Eo-Fo) - a*np.cos(A))[ac], s[ac])
+chk("Fagnano: 2 AD sin A >= 2Delta/R for D on BC", lambda v: v, np.column_stack([(2*nrm(Dp-VA)*np.sin(A) - 2*D/R)/s]))
+ident("E3.35 equality: u=1-v, w=1/2", (uu*vv*ww - (1-uu)*(1-vv)*(1-ww)).subs({vv: 1-uu, ww: sp.Rational(1, 2)}))
+ident("E3.35 equality: u=v=w=1/2", (uu*vv*ww - (1-uu)*(1-vv)*(1-ww)).subs({uu: sp.Rational(1, 2), vv: sp.Rational(1, 2), ww: sp.Rational(1, 2)}))
+
 # ---------------------------------------------------------------- Section: let P be a point
+# revision pass: E-M equality, the reflection of the altitude from A in the bisector is AO
+bis = (VB-VA)/c[:, None] + (VC-VA)/b[:, None]; bis /= nrm(bis)[:, None]
+Ha = foot(VA, VB, VC) - VA; refl_ = 2*(Ha*bis).sum(1)[:, None]*bis - Ha
+zero("isogonal of altitude is AO", refl_[:, 0]*(O-VA)[:, 1] - refl_[:, 1]*(O-VA)[:, 0], nrm(refl_)*nrm(O-VA))
 fermat_val = np.sqrt((a*a+b*b+c*c)/2 + 2*sq3*D)
 sumP = nrm(Pt-VA) + nrm(Pt-VB) + nrm(Pt-VC)
 chk("sum PA >= Fermat value (any P)", lambda v: v, np.column_stack([(sumP - fermat_val)/s]))

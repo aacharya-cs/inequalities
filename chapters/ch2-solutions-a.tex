@@ -9,9 +9,11 @@ The inequality is strict for every $n$.
 $\le\frac1{\sqrt{3n+4}}$, i.e.\ $(2n+1)^2(3n+4)\le(2n+2)^2(3n+1)$. Expanding: $12n^3+28n^2+19n+4\le12n^3+28n^2+20n+4$, i.e.\ $0\le n$. \emph{(The weaker
 bound $\frac1{\sqrt{3n}}$ cannot be proved by induction directly; this is the strengthening trick.)} Equality only at $n=1$.
 
-\sol{e2-03} With $u=a_n\le A\le a_{n+1}=v$, replacing $u,v$ by $A$ and $u+v-A$ keeps the sum, and $A(u+v-A)-uv=(A-u)(v-A)\ge0$
-increases the product. The new list contains $A$; the other $n$ numbers have mean $A$, so by hypothesis their product is $\le A^n$.
-Hence $\prod a_i\le A^{n}\cdot A=A^{n+1}$. Equality forces $(A-u)(v-A)=0$ at every stage, i.e.\ all numbers equal.
+\sol{e2-03} The case $n=1$ is trivial. The required pair exists, since the smallest number is at most the mean $A$ and the
+largest is at least $A$; relabel so that they are $a_n$ and $a_{n+1}$. With $u=a_n\le A\le a_{n+1}=v$, replacing $u,v$ by $A$ and $u+v-A$ keeps the sum, keeps every number non-negative ($u+v-A\ge u$), and $A(u+v-A)-uv=(A-u)(v-A)\ge0$
+shows that the product does not decrease. The new list contains $A$; the other $n$ numbers have mean $A$, so by hypothesis their product is $\le A^n$.
+Hence $\prod a_i\le A^{n}\cdot A=A^{n+1}$. Equality forces $(A-u)(v-A)=0$ and equality in the hypothesis, so $a_1,\dots,a_{n-1}$ and $u+v-A$ all equal $A$; then
+$u+v=2A$ with $u=A$ or $v=A$, so all $n+1$ numbers equal $A$.
 
 \sol{e2-a01} Let $P_n$ be the product and $S_n$ the sum. $P_1=1+x_1$. If $P_n\ge1+S_n$, then, as $1+x_{n+1}>0$,
 $P_{n+1}\ge(1+S_n)(1+x_{n+1})=1+S_{n+1}+S_nx_{n+1}\ge1+S_{n+1}$. Equality iff $S_kx_{k+1}=0$ at every step, i.e.\ at most one $x_i$ is non-zero.
@@ -65,7 +67,7 @@ If $0<x<1$, then $x-1<0$ and $\frac x{x+1}<\frac12$, so again it is $>\frac{x-1}
 $\frac{x^2+1}{x+1}\ge1+\frac12\ln x$. Summing, the left side is $\ge3+\frac12\ln(abc)=3$. Equality iff $a=b=c=1$.
 
 \sol{e2-a11} By Example~\ref{ex:apmo04} and $(a+b+c)^2\ge3(ab+bc+ca)$: $(a^2+2)(b^2+2)(c^2+2)\ge3(a+b+c)^2\ge9(ab+bc+ca)$.
-Equality iff $a=b=c=1$.
+Equality iff $a=b=c=1$. (This is \exref{e1-49}, now with a two-line proof.)
 
 \sol{e2-a12} The exponent vector $(2,1,1)$ is $\frac12(4,0,0)+\frac14(0,4,0)+\frac14(0,0,4)$, so by AM--GM
 $\frac{a^4+a^4+b^4+c^4}{4}\ge\sqrt[4]{a^8b^4c^4}=a^2bc$. Adding the three cyclic versions, $a^4+b^4+c^4\ge a^2bc+b^2ca+c^2ab=abc(a+b+c)$.
@@ -140,7 +142,7 @@ $\cos^2(\alpha+\beta+\gamma)+\sin^2(\alpha+\beta+\gamma)=1$ divided by $\cos^2\a
 $\cos^2A+\cos^2B+\cos^2C=1-2\cos A\cos B\cos C\ge1-\frac28=\frac34$, using Example~\ref{ex:c2-cos-xyz} (the cosines satisfy its
 constraint). Equality iff the triangle is equilateral: $x=y=z=\sqrt3$.
 
-\sol{e2-13} As a quadratic in $x$: $x^2+(y-3)x+(y^2-3y+3)$; discriminant $(y-3)^2-4(y^2-3y+3)=-3(y-1)^2\le0$. Equality at $x=y=1$.
+\sol{e2-13} As a quadratic in $x$: $x^2+(y-3)x+(y^2-3y+3)$; discriminant $(y-3)^2-4(y^2-3y+3)=-3(y-1)^2\le0$. Equality iff $y=1$ and $x=-\frac{y-3}2=1$.
 
 \sol{e2-14} Cauchy--Schwarz: $(a+b+c+d)^2\le4(a^2+b^2+c^2+d^2)$, i.e.\ $(8-e)^2\le4(16-e^2)$, i.e.\ $5e^2-16e\le0$, so $e\le\frac{16}{5}$, attained at $a=b=c=d=\frac65$.
 

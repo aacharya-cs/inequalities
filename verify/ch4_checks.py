@@ -450,4 +450,39 @@ true("p48 example a_k=k+1 gives equality at n=1", 2 < (1+2)/1 <= 3)
 true("p54 n=3 bound 3.8 > 3", 3 < 3*(1+math.sqrt(17))/4 < 3.9, f"{3*(1+math.sqrt(17))/4:.3f}")
 true("p37 infinite sum ~2.612", abs(np.sum(k**-1.5) + 2/math.sqrt(1e6) - 2.612) < 1e-3)
 true("p24 min ~0.028 at 4^(-1/3)", abs((4**(-1/3))**4 - 4**(-1/3) + 0.5 - 0.0275) < 1e-3)
+# =============================== Revision pass: equality cases and new claims ===============================
+close("imo73: root x=-1 at a=4/5,b=-2/5", 1 - 0.8 - 0.4 - 0.8 + 1, 0, 1e-12)
+close("p01 equality a=b=1/2", (1 + 2) * (1 + 2), 9)
+close("p05 equality a=b=c=1/3", 3 * math.sqrt(2 / 3), math.sqrt(6))
+ident("p06 equality factorisation", a_*(b_**2 + 2*c_*a_) - b_*(a_**2 + 2*b_*c_) - (a_ - b_)*(2*c_*(a_ + b_) - a_*b_))
+close("p07 equality a=b=c=1", 3 / 2, 1.5)
+close("p09 equality a=b=c=1", 3, 3)
+close("p17 equality x=y=z=3/2", math.sqrt(4.5), 3 * math.sqrt(0.5))
+xe, ye, ze = -1, -2 - sp.sqrt(5), sp.sqrt(5) - 2
+ident("p20 equality example xyz=1", xe * ye * ze - 1)
+ident("p20 equality example sum = 1", sum(t**2 / (t - 1)**2 for t in (xe, ye, ze)) - 1)
+ident("p20 equality example a+b+c=1", sum(t / (t - 1) for t in (xe, ye, ze)) - 1)
+ident("p21 key estimate", (x_**5 - x_**2) / (x_**5 + y_**2 + z_**2) - (x_**5 - x_**2) / (x_**3 * (x_**2 + y_**2 + z_**2))
+      - (x_ - 1)**2 * (x_**2 + x_ + 1)**2 * (y_**2 + z_**2) / (x_ * (x_**2 + y_**2 + z_**2) * (x_**5 + y_**2 + z_**2)))
+q1 = a_*a_ - 2*a_*b_ + b_*c_ - c_*c_ + c_*a_
+q2 = q1.subs({a_: b_, b_: c_, c_: a_}, simultaneous=True); q3 = q2.subs({a_: b_, b_: c_, c_: a_}, simultaneous=True)
+ident("p52 q1+q2+q3 = 0", q1 + q2 + q3)
+bb = (a_**2 + a_ - 1) / (2*a_ - 1)
+ident("p52 q1 = 0 at b(a), c=1", q1.subs({b_: bb, c_: 1}))
+ident("p52 q2 at b(a), c=1", q2.subs({b_: bb, c_: 1}) + (a_ - 1)*(a_**3 - 6*a_**2 + 5*a_ - 1) / (2*a_ - 1)**2)
+true("p52 c=0 forces a=b=0", sp.solve([q1.subs(c_, 0), q2.subs(c_, 0)], [a_, b_], dict=True) == [{a_: 0, b_: 0}], "")
+u_ = sp.Symbol('u'); cub = 8*u_**3 + 4*u_**2 - 4*u_ - 1
+true("p52 cos(2pi/7) root of 8u^3+4u^2-4u-1", sp.minimal_polynomial(sp.cos(2*sp.pi/7), u_) == cub, "")
+trp = {a_: (1 - 4*u_**3 + 3*u_) / 2, b_: 1 - u_**2, c_: (1 - u_) / 2}
+true("p52 sin^2 triple kills q1,q2 exactly", all(sp.rem(sp.expand(q.subs(trp, simultaneous=True)), cub, u_) == 0 for q in (q1, q2)), "")
+rts = sorted(np.roots([1, -6, 5, -1]).real)
+true("p52 cubic roots real ~0.308,0.643,5.049", np.allclose(rts, [0.308, 0.643, 5.049], atol=1e-3), str(np.round(rts, 4)))
+sv2 = [math.sin(kk*pi/7)**2 for kk in (4, 2, 1)]
+true("p52 shifts of triple give the cubic roots", np.allclose(sorted([sv2[0]/sv2[2], sv2[1]/sv2[0], sv2[2]/sv2[1]]), rts), "")
+def carl_ratio(n):
+    kk = np.arange(1, n + 1); G = np.exp(-np.cumsum(np.log(kk)) / kk); return G.sum() / (1 / kk).sum()
+close("p53 ratio a_k=1/k, n=100 ~ 1.94", carl_ratio(100), 1.94, 3e-3)
+close("p53 ratio a_k=1/k, n=10^6 ~ 2.43", carl_ratio(10**6), 2.43, 3e-3)
+true("p53 ratio increasing towards e", carl_ratio(10**4) < carl_ratio(10**6) < e, "")
+
 finish()

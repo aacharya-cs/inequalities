@@ -2,52 +2,61 @@
 \addcontentsline{toc}{chapter}{Preface}
 \markboth{Preface}{}
 Inequalities are the part of olympiad mathematics where a little theory goes a very long way. A dozen classical
-results (AM--GM, Cauchy--Schwarz, rearrangement, Jensen, H\"older, Schur, Muirhead) and a handful of techniques for
-\emph{preparing} a problem (substitution, homogenisation, normalisation, the tangent line trick, sums of squares) settle
-most of the inequalities that appear in competitions. What separates a strong solver from a weak one is rarely
-knowledge of an obscure theorem; it is the habit of locating the equality case first, recognising the shape of a
+results (AM--GM, Cauchy--Schwarz, rearrangement, Jensen, H\"older, Schur, Muirhead and a few more) and a handful of
+techniques for \emph{preparing} a problem (substitution, homogenisation, normalisation, the tangent line trick, sums of
+squares) settle most of the inequalities that appear in competitions. What separates a strong solver from a weak one is
+rarely knowledge of an obscure theorem; it is the habit of locating the equality case first, recognising the shape of a
 statement, and choosing a step that loses nothing where equality holds.
 
 This book is organised around that habit. Part~I develops the classical inequalities, each with its proof, its
 equality case and an explanation of why it is true. Part~II is a toolkit of techniques, each introduced through the
-kind of problem that calls for it. Part~III translates geometry into algebra and back: triangle identities,
-Euler's and Weitzenb\"ock's inequalities, Erd\H{o}s--Mordell and the problems around them. Part~IV applies everything to
-optimisation, polynomials, sequences, number theory and combinatorics, and closes with a graded collection of mixed
-problems with hints and full solutions.
+kind of problem that calls for it. Part~III translates geometry into algebra and back: triangle identities, Euler's and
+Weitzenb\"ock's inequalities, Leibniz's formula and the $R,r,s$ method, Erd\H{o}s--Mordell, Ptolemy and the
+isoperimetric theme. Part~IV applies everything to optimisation, polynomials, sequences, number theory, combinatorics,
+integrals and expectation, and closes with a graded collection of mixed problems with hints and full solutions.
 
-Every chapter opens with what it sets out to teach and closes with a summary, a table of problem types, review
-questions and a one-page revision sheet. Every inequality, identity, extremum and counterexample in the book was
+Every chapter opens with a statement of what it sets out to teach and closes with a summary, a table of problem types,
+review questions and a one-page revision sheet. Every inequality, identity, extremum and counterexample in the book was
 checked by computer; Appendix~B describes how.
 
 \chapter*{How to use this book}
 \addcontentsline{toc}{chapter}{How to use this book}
 \markboth{How to use this book}{}
-Inequalities are learned the way a language is: by a small core of ``grammar'' (the classical
+Inequalities are learned the way a language is: through a small core of ``grammar'' (the classical
 inequalities of Part~I) and a large vocabulary of ``idioms'' (the techniques of Part~II). The book
 is designed around that.
 
 \begin{itemize}
-\item \textbf{Theory boxes} (blue) state a result precisely, with the equality case. The equality case should
-always be learned with the statement: it is the single most useful piece of information when attacking a new problem.
-\item \textbf{Examples} (green) are fully worked. The best use of an example is to cover the solution, attempt
-the problem for ten minutes, and only then read on.
-\item \textbf{Strategy boxes} (gold) distil the reusable idea. \textbf{Pitfall boxes} (red) record the
-common errors. \textbf{Why it works} boxes (purple) give the intuition behind a result, and
-\textbf{historical notes} (grey) say where it came from.
-\item \textbf{Exercises} are graded \level{$\star$} (routine), \level{$\star\star$} (olympiad-standard),
-\level{$\star\star\star$} (hard). Full solutions are at the end of each chapter; the exercise number in a
-solution links back to the statement.
-\item \textbf{Review questions} (teal) test understanding rather than technique; short answers follow each set.
-The \textbf{revision sheet} at the end of each chapter fits the chapter on one page for quick review.
+\item \textbf{Chapter openings.} Each chapter begins with a short paragraph on its purpose and an \textbf{In this
+chapter} box listing what it teaches.
+\item \textbf{Theorems and lemmas} (blue) state a result precisely, with its equality case. The equality case should
+always be learned with the statement: it is the most useful single piece of information when attacking a new problem.
+\item \textbf{Examples} (green) are fully worked, and each ends by naming where equality holds. The best use of an
+example is to cover the solution, attempt the problem for ten minutes, and only then read on.
+\item \textbf{Strategy} boxes (gold) distil the reusable idea; \textbf{Pitfall} boxes (red) record the common errors;
+\textbf{Why it works} boxes (purple) give the intuition behind a result; \textbf{Historical notes} (grey) say where it
+came from.
+\item \textbf{Exercises} are graded \level{$\star$} (routine), \level{$\star\star$} (olympiad standard) and
+\level{$\star\star\star$} (hard). Full solutions follow each chapter; the number at the head of a solution links back
+to the exercise.
+\item \textbf{Problems.} Chapter~4 ends with a graded set of mixed problems in three groups (Warm-up, Olympiad, Hard). A section of
+one-line hints, each naming the first idea, comes before the full solutions, so a hint can be read without seeing the
+solution.
+\item \textbf{Chapter closings.} A \textbf{Summary}; a \textbf{Problem Types} table that matches the shape of a
+statement to the first technique to try, with a reference; \textbf{Review questions} (teal) that test understanding
+rather than technique, each followed by a short answer; and a one-page \textbf{revision sheet} for quick review.
+\item \textbf{At the back:} a summary sheet of the named inequalities and the $pqr$ toolkit (Appendix~A), an account
+of how every result was checked, with an eight-week study plan (Appendix~B), and an index of named inequalities and
+techniques.
 \end{itemize}
 
 \textbf{A first-question checklist for any inequality.}
 \begin{enumerate}
-\item Where is equality? Test $a=b=c$, then boundary cases ($c\to0$, $a\to\infty$, $a=b$, $c=0$).
-\item Is it homogeneous? If not, is there a constraint that allows it to be homogenised or normalised?
+\item Where is equality? Test $a=b=c$, then two variables equal, then the boundary ($c=0$, $c\to0$, $a\to\infty$).
+\item Is it homogeneous? If not, does a constraint allow it to be homogenised or normalised?
 \item Is it symmetric, cyclic, or neither? May an ordering $a\ge b\ge c$ be assumed?
-\item What is the ``shape'': sums of fractions (Cauchy--Schwarz/Engel), products (AM--GM),
-a single function summed (Jensen/tangent line), polynomial symmetric (Schur/Muirhead/SOS)?
+\item What is its shape? Sums of fractions suggest Cauchy--Schwarz in Engel form; products, AM--GM; one function
+summed, Jensen or the tangent line trick; a symmetric polynomial, Schur, Muirhead or SOS.
 \item Is it \emph{tight} (equality inside the domain, possibly at a non-symmetric point)? Tight
 inequalities forbid lossy steps.
 \end{enumerate}
@@ -57,15 +66,17 @@ inequalities forbid lossy steps.
 \begin{tabular}{ll}
 \toprule
 $\cyc f(a,b,c)$ & $f(a,b,c)+f(b,c,a)+f(c,a,b)$\\
-$\sym f(a,b,c)$ & sum over all $3!$ permutations of $a,b,c$\\
+$\sym f(a,b,c)$ & sum over all $3!=6$ permutations of $a,b,c$\\
 $p,\ q,\ r$ & $a+b+c,\ ab+bc+ca,\ abc$\\
-$[\alpha]$ & symmetric mean of $a^{\alpha_1}b^{\alpha_2}c^{\alpha_3}$ (Muirhead)\\
-$\AM,\ \GM,\ \HM,\ \QM$;\ $M_p$ & the classical means; the power mean of order $p$\\
+$e_k$;\ $S_k$ & elementary symmetric polynomials;\ symmetric means $S_k=e_k/\binom nk$\\
+$[\alpha]$ & $\frac16\sym a^{\alpha_1}b^{\alpha_2}c^{\alpha_3}$ (Muirhead's theorem)\\
+$\AM,\ \GM,\ \HM,\ \QM$;\ $M_p$ & the classical means;\ the power mean of order $p$\\
 $\mathbf x\succ\mathbf y$ & $\mathbf x$ majorises $\mathbf y$\\
-$a,b,c$;\ $A,B,C$ & sides and angles of a triangle\\
+$a,b,c$;\ $A,B,C$ & in Chapter~3: sides and angles of a triangle\\
 $s,\ \Delta,\ R,\ r$ & semiperimeter, area, circumradius, inradius\\
 $x,\ y,\ z$ & $s-a,\ s-b,\ s-c$ (Ravi variables)\\
-WLOG & without loss of generality\\
+$h_a,\ m_a,\ r_a,\ \dots$ & altitudes, medians, exradii, \dots: see the table opening Chapter~3\\
+iff;\ WLOG & if and only if;\ without loss of generality\\
 \bottomrule
 \end{tabular}
 \end{center}
