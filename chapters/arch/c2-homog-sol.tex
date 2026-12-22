@@ -138,3 +138,114 @@ using Nesbitt. With $a+b+c=1$ this is the claim. Equality iff $a=b=c=\frac13$.
 $\big(\sum\frac1{b+c}\big)\big(\sum(b+c)\big)\ge9$, and $\sum(b+c)=2(a+b+c)$. Equality iff $a=b=c=\frac23$.
 \Lesson{Homogenise both sides: the constant on the right is $\frac9{2(a+b+c)}$ in disguise, and the claim is the
 classical $\sum\frac1{b+c}\ge\frac9{2(a+b+c)}$.}
+
+\asol{c2homog-o1} \textit{Signal:} a one-sided linear constraint $x+y\le1$ and constants $1$ inside the terms on the larger
+side. Replacing $1$ by the smaller quantity $x+y$ can only lower the right side, so this is the safe direction:
+\[ 5x(1-x)\ \ge\ 5x\big((x+y)-x\big)=5xy,\qquad 5y(1-y)\ \ge\ 5xy, \]
+using $x,y\ge0$. Hence the right side is at least $10xy\ge8xy$. Equality needs $xy=0$ and both padding steps tight. If $x=0$
+the difference is $5y(1-y)$, which vanishes iff $y\in\{0,1\}$; symmetrically for $y=0$. So equality holds iff
+$(x,y)\in\{(0,0),(1,0),(0,1)\}$. The padding shows more: $10xy$ is the best constant, with equality along the whole segment
+$x+y=1$.
+\Lesson{Under $g\le k$, pad a constant on the side that is being bounded from below and never on the other; the
+homogeneous bound that results also exposes the best constant (Pattern~\ref{pat:c2homog-oneside}).}
+
+\asol{c2homog-o2} \textit{Signal:} degrees $2$ and $3$ on the slice $p=x+y+z=1$; pad with $p$. Write $q=xy+yz+zx$ and $r=xyz$.
+(a) The homogeneous form is $pq\ge9r$, and AM--GM gives $p\ge3r^{1/3}$, $q\ge3r^{2/3}$. Equality iff $x=y=z=\frac13$.
+(b) Padding $\frac14$ by $p^3$ and $q$ by $p$ gives $4pq<p^3+12r$. Schur's inequality (Theorem~\ref{thm:schur}, $t=1$) in the
+form $p^3-4pq+9r\ge0$ gives
+\[ p^3+12r-4pq\ \ge\ 3r\ >\ 0 . \]
+The bound is sharp: at the Schur point $(\frac12,\frac12,0)$ both sides equal $\frac14$, so as $z\to0$ with $x=y$ the gap tends
+to $0$; the strict sign comes from $r>0$.
+\Lesson{A constant like $\frac14$ next to $q$ on the slice $p=1$ is $\frac{p^2}4$, the value of $q$ at $(\frac12,\frac12,0)$:
+that boundary point, not the centre, tells which homogeneous inequality is hiding (compare Test bed~\aref{c2homog-01}).}
+
+\asol{c2homog-o3} \textit{Signal:} $abc=1$ with constants $1$ mixed into the denominators. Multiply by
+$4(a+1)(b+1)(c+1)>0$. With $p=a+b+c$, $q=ab+bc+ca$, the left side becomes $4\big(a(c+1)+b(a+1)+c(b+1)\big)=4(p+q)$ and the
+right side $3(1+p+q+abc)=3(p+q+2)$. So the claim is $p+q\ge6$. The constraint turns each constant into a power of
+$abc$: $p\ge3(abc)^{1/3}=3$ and $q\ge3(abc)^{2/3}=3$ by AM--GM. Equality iff $a=b=c=1$.
+\Lesson{With $abc=1$, clearing denominators leaves $p$, $q$ and constants; read the constants as $(abc)^{1/3}$ and $(abc)^{2/3}$
+and each degree closes by AM--GM separately (Pattern~\ref{pat:c2homog-abc}).}
+
+\asol{c2homog-o4} \textit{Signal:} degree $6$ against a constant under a quadratic constraint: pad $\frac3{32}$ to
+$\frac3{32}(a^2+b^2+c^2+d^2)^3$. The left side factors as $abcd\,e_2$, where $e_2=ab+ac+ad+bc+bd+cd$. Let $S=a^2+b^2+c^2+d^2$.
+AM--GM gives $abcd\le\big(\frac S4\big)^2$, and $3S-2e_2=\sum_{i<j}(x_i-x_j)^2\ge0$ gives $e_2\le\frac32S$. Hence
+\[ abcd\,e_2\ \le\ \frac{S^2}{16}\cdot\frac{3S}2=\frac3{32}S^3=\frac3{32}. \]
+Both steps are sharp iff $a=b=c=d$, so equality holds iff $a=b=c=d=\frac12$.
+\Lesson{Factor first: the padded target splits into blocks of degrees $4$ and $2$, and each block is bounded by the power of
+$S$ of its own degree.}
+
+\asol{c2homog-o5} \textit{Signal:} constants inside the cube roots under a linear constraint. Homogenise inside each term:
+$1+b-c=(a+b+c)+b-c=a+2b$, which is positive. By AM--GM on $a+2b,1,1$,
+\[ a\sqrt[3]{a+2b}\ \le\ a\cdot\frac{a+2b+2}3 . \]
+Summing cyclically, $\sum a(a+2b)=a^2+b^2+c^2+2(ab+bc+ca)=(a+b+c)^2=1$, so the sum is at most $\frac{1+2}3=1$. Equality
+needs $a+2b=b+2c=c+2a=1$, that is $a=b=c=\frac13$.
+\Lesson{A constant inside a root is a block of the constraint; once it is spent ($1+b-c=a+2b$), the weights $a,b,c$ and the
+inner terms recombine into a power of $a+b+c$ (Pattern~\ref{pat:c2homog-term}).}
+
+\asol{c2homog-o6} \textit{Signal:} $abc=1$ and a quadratic denominator whose degrees do not match. First lower the degree
+with the tangent at the equality point: $a^2+2\ge2a+1$, that is $(a-1)^2\ge0$. Then
+\[ \sum\frac a{a^2+2}\ \le\ \sum\frac a{2a+1}=\sum\Big(\frac12-\frac1{2(2a+1)}\Big)=\frac32-\frac12\sum\frac1{1+2a}\ \le\ \frac32-\frac12=1, \]
+because $\sum\frac1{1+2a}\ge1$ under $abc=1$. That is Test bed~\aref{c2homog-09}, proved with $a=\frac{yz}{x^2}$ and so on; in the
+reciprocal variables it is \aref{c2calculus-18}. Equality needs $a=1$ in the first step, so it holds iff $a=b=c=1$.
+\Lesson{When the denominator has the wrong degree for any substitution, first replace it by its tangent at the equality
+point; the linear denominator that remains is the shape the $abc=1$ substitutions were built for.}
+
+\asol{c2homog-o7} \textit{Signal:} a product constraint and terms $p^n+q^n+1$ whose degrees do not match. Put $x=p^{n/3}$,
+$y=q^{n/3}$, $z=r^{n/3}$, so $xyz=1$ and the terms are $\frac1{x^3+y^3+1}$: the substitution $a=x^3$ of
+Pattern~\ref{pat:c2homog-abc}, for every $n$ at once. Since $x^3+y^3-xy(x+y)=(x+y)(x-y)^2\ge0$ and $1=xyz$,
+\[ \frac1{x^3+y^3+1}\ \le\ \frac1{xy(x+y)+xyz}=\frac1{xy(x+y+z)}=\frac z{x+y+z}. \]
+Summing the three bounds gives $1$. Equality needs $x=y=z$, so $p=q=r=1$. (The case $abc\ge1$ of the same shape is
+\aref{c2homog-19}.)
+\Lesson{A free exponent $n$ is absorbed by the substitution: choose the new variables so that the constraint becomes
+$xyz=1$ and the terms become cubes, and the exponent disappears from the problem.}
+
+\asol{c2homog-o8} \textit{Signal:} $xyz=1$ and cube roots of ratios. On the constraint, $\frac1x=yz$, so a ratio is a monomial
+in two ways:
+\[ \frac yx=y^2z=\Big(\frac1x\Big)^2\frac1z . \]
+AM--GM on each form gives $\sqrt[3]{y/x}\le\frac{2y+z}3$ and $\sqrt[3]{y/x}\le\frac13\big(\frac2x+\frac1z\big)$. Adding the two and
+summing cyclically, $2\sum\sqrt[3]{y/x}\le\sum x+\sum\frac1x$. On the other hand, expanding and using $xy=\frac1z$,
+\[ (1+x)(1+y)(1+z)=1+\sum x+\sum xy+xyz=2+\sum x+\sum\frac1x . \]
+So the claim follows. Equality needs $y=z$ and $\frac1x=\frac1z$ in each AM--GM, hence $x=y=z=1$.
+\Lesson{Under $xyz=1$ every ratio is a monomial of degree $1$ and also of degree $-1$; when the other side has terms of both
+degrees, write each ratio both ways and let AM--GM spend half of it on each.}
+
+\asol{c2homog-o9} \textit{Signal:} terms of degrees $-1$, $0$ and $3$ under a linear constraint: pad every term, and the
+inequality becomes homogeneous in two variables. Replace each $1$ by $x+2y$:
+\[ \frac{x+2y}x+\frac{2(x+2y)}y=5+\frac{2y}x+\frac{2x}y,\qquad \frac{25(x+2y)^3}{(x+2y)^3+48xy^2}. \]
+With $t=\frac xy>0$ the left side is $\frac{(2t+1)(t+2)}t$ and the right side is $\frac{25(t+2)^3}{(t+2)^3+48t}$. Their difference is
+\[ \frac{2(t+2)(t-1)^2(t-2)^2}{t\big((t+2)^3+48t\big)}\ \ge\ 0 . \]
+Equality holds iff $t=1$ or $t=2$, that is $(x,y)=(\frac13,\frac13)$ or $(\frac12,\frac14)$. As a check, both sides equal $9$ at the first point and $10$ at the second.
+\Lesson{After padding, a two-variable problem is a polynomial in the ratio, and every equality case is a double root; two
+equality cases mean the numerator is the square of a quadratic, which is the factorisation to look for.}
+
+\asol{c2homog-o10} \textit{Signal:} a one-sided product constraint $xyz\ge1$ and constants on both sides. Collapse to the
+scale variables $p=x+y+z$ and $q=xy+yz+zx$: AM--GM and $xyz\ge1$ give $p\ge3$ and $q\ge3$, and nothing else is used.
+(a) By the QM--AM inequality, $\sum(1+x+y)^2\ge\frac13\big(\sum(1+x+y)\big)^2=\frac{(3+2p)^2}3\ge\frac{81}3=27$, an increasing
+function of $p$ evaluated at its least value. (b) Expanding, $\sum(1+x+y)^2=3+4p+p^2+(x^2+y^2+z^2)$, and
+$x^2+y^2+z^2=p^2-2q$, so
+\[ 3p^2-\sum(1+x+y)^2=p^2-4p+2q-3=(p-2)^2+2q-7\ \ge\ 1+6-7=0, \]
+using $p\ge3$ and $q\ge3$. In both parts equality needs $p=3$ (and $q=3$ in (b)), which with $xyz\ge1$ forces $x=y=z=1$; and
+$x=y=z=1$ gives equality in both.
+\Lesson{With $xyz\ge1$ the constraint supplies only $p\ge3$ and $q\ge3$; reduce each side to $p$ and $q$, and check that the
+reduced expression is monotone in the direction the constraint allows (Pattern~\ref{pat:c2homog-oneside}).}
+
+\asol{c2homog-o11} \textit{Signal:} degrees $-1$, $1$ and $-3$ under the quadratic constraint $q=ab+bc+ca=1$; the padding
+factors are powers of $q$, and every step below is the constraint written homogeneously. Let $p=a+b+c$ and $r=abc$. The cube
+root is concave, so by the power-mean inequality
+\[ \sum\sqrt[3]{\tfrac1a+6b}\ \le\ 3\sqrt[3]{\tfrac13\textstyle\sum\big(\tfrac1a+6b\big)}=3\sqrt[3]{\tfrac13\big(\tfrac qr+6p\big)} . \]
+Now $q^2\ge3pr$ gives $6p\le\frac{2q^2}r=\frac2r$, so the sum is at most $3\sqrt[3]{1/r}$. Finally $3r^{-1/3}\le\frac1r$ is
+$27r^2\le1=q^3$, which is AM--GM for $ab,bc,ca$. Equality needs $a=b=c$, so $a=b=c=\frac1{\sqrt3}$, where each root is $\sqrt3$
+and both sides equal $3\sqrt3$.
+\Lesson{When the constants are of several degrees, write each use of the constraint as a homogeneous inequality
+($q^2\ge3pr$, $q^3\ge27r^2$), all sharp at the centre; the padding is then spread over the steps instead of done once.}
+
+\asol{c2homog-o12} \textit{Signal:} a one-sided quadratic constraint and the constant $1$ in each numerator of a lower bound:
+padding the numerator down is the safe direction. The constraint is $2(a^2+b^2+c^2+ab+bc+ca)\le4$, so
+$1\ge\frac12(a^2+b^2+c^2+ab+bc+ca)$, and
+\[ 2(ab+1)\ \ge\ 2ab+a^2+b^2+c^2+ab+bc+ca=(a+b)^2+(c+a)(c+b). \]
+Hence, with $u=b+c$, $v=c+a$, $w=a+b$,
+\[ \sum\frac{ab+1}{(a+b)^2}\ \ge\ \frac32+\frac12\Big(\frac{uv}{w^2}+\frac{vw}{u^2}+\frac{wu}{v^2}\Big)\ \ge\ \frac32+\frac32=3, \]
+by AM--GM, since the three fractions have product $1$. Equality needs $u=v=w$ and the constraint to be tight, so
+$a=b=c$ with $12a^2=4$, that is $a=b=c=\frac1{\sqrt3}$.
+\Lesson{Under $g\le k$, a constant in a numerator of a lower bound may be replaced by $g/k$; choose the split so that the
+padded numerator factors into the denominators that are already present.}

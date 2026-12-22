@@ -146,4 +146,51 @@ true("T19 sampled convex pentagons <= 1+sqrt2", conv.sum() > 1000 and ar.max() <
 close("T19 regular octagon side 1 area", 64/(32*math.tan(math.pi/8)), 2*(1 + math.sqrt(2)))
 mt = np.array([m*math.tan(math.pi/m) for m in range(3, 60)]); true("T19 m tan(pi/m) decreasing", np.all(np.diff(mt) < 0))
 close("T19 2/(sqrt2-1)", 2/(math.sqrt(2) - 1), 2*(1 + math.sqrt(2)))
+# ==== Olympiad problems ====
+# o1 (India 2012 P1)
+close("o1 R = 1 from AB", math.sqrt(2*(1 - math.cos(math.radians(135)))), math.sqrt(2 + math.sqrt(2)))
+best = 0.5*math.sin(math.radians(135)) + 1.5*math.sin(math.radians(75))
+close("o1 max area closed form", best, (5 + 3*math.sqrt(3))/(4*math.sqrt(2)))
+close("o1 sqrt2/4 + 3(sqrt6+sqrt2)/8", math.sqrt(2)/4 + 3*(math.sqrt(6) + math.sqrt(2))/8, best)
+# random inscribed quadrilaterals with |AB| as given: vertices on unit circle, A,B fixed, C,D anywhere (convex order A,B,C,D)
+Aang, Bang = 0.0, math.radians(135)
+ok = True; mx = 0
+for sgn in (1, -1):
+    tC = rng.uniform(0, 2*math.pi, (400000, 2)); tC.sort(1)
+    Bv = sgn*Bang
+    # order A, B, C, D around the circle: angles measured from B in direction sgn
+    th = np.column_stack([np.full(len(tC), Aang), np.full(len(tC), Bv), Bv + sgn*tC[:, 0]*(2*math.pi - Bang)/(2*math.pi), Bv + sgn*tC[:, 1]*(2*math.pi - Bang)/(2*math.pi)])
+    Z = np.exp(1j*th); x, y = Z.real, Z.imag
+    area = 0.5*np.abs(sum(x[:, i]*y[:, (i+1) % 4] - x[:, (i+1) % 4]*y[:, i] for i in range(4)))
+    mx = max(mx, area.max()); ok &= area.max() <= best + 1e-12
+true("o1 sampled areas <= max", ok, f"max {mx:.6f} vs {best:.6f}")
+th = [0, 135, 210, 285]; Z = np.exp(1j*np.radians(th)); x, y = Z.real, Z.imag
+close("o1 equality configuration", 0.5*abs(sum(x[i]*y[(i+1) % 4] - x[(i+1) % 4]*y[i] for i in range(4))), best)
+true("o1 short-arc case below max", 0.5*math.sin(math.radians(225)) + 1.5*math.sin(math.radians(45)) < best and 2*math.sin(math.radians(22.5)) < 3*math.sin(math.radians(75)))
+# o2 (Vietnam 1997 P1)
+def quad_from(R, d, phi, N):
+    # perpendicular chords through P=(0,0), O=(p,q); returns perimeter
+    p, q = d*np.cos(phi), d*np.sin(phi)
+    al, be = np.sqrt(R*R - q*q), np.sqrt(R*R - p*p)
+    A = np.stack([p - al, 0*p], -1); C = np.stack([p + al, 0*p], -1); B = np.stack([0*p, q + be], -1); D = np.stack([0*p, q - be], -1)
+    n = lambda U, V: np.linalg.norm(U - V, axis=-1)
+    return n(A, B) + n(B, C) + n(C, D) + n(D, A), A, B, C, D, np.stack([p, q], -1)
+okmax = okmin = okcyc = True
+for _ in range(60):
+    R = rng.uniform(0.5, 3); d = R*rng.uniform(0, 0.999)
+    phi = rng.uniform(0, 2*math.pi, 20000)
+    L, A, B, C, D, O = quad_from(R, d, phi, 20000)
+    okcyc &= all(np.abs(np.linalg.norm(X - O, axis=-1) - R).max() < 1e-9 for X in (A, B, C, D))
+    Lmax = 2*math.sqrt(2)*R + 2*math.sqrt(2*R*R - d*d); Lmin = 4*math.sqrt(R*(R + math.sqrt(R*R - d*d)))
+    okmax &= L.max() <= Lmax + 1e-9 and L.max() >= Lmax - 1e-4*R
+    okmin &= L.min() >= Lmin - 1e-9 and L.min() <= Lmin + 1e-4*R
+true("o2 configurations are inscribed", okcyc)
+true("o2 max perimeter 2sqrt2 R + 2sqrt(2R^2-d^2)", okmax); true("o2 min perimeter 4sqrt(R(R+sqrt(R^2-d^2)))", okmin)
+al = rng.uniform(0, math.pi, M); be_ = rng.uniform(0, math.pi, M)
+chkv("o2 d^2 formula", -np.abs(np.cos((al+be_)/2)**2 + np.sin((al-be_)/2)**2 - (1 - np.sin(al)*np.sin(be_))) + 1e-12)
+chkv("o2 sin(a/2)+cos(a/2) = sqrt(1+sin a)", -np.abs(np.sin(al/2) + np.cos(al/2) - np.sqrt(1 + np.sin(al))) + 1e-12)
+k = rng.uniform(0.01, 1, M); x = rng.uniform(k**2, 1); y = k**2/x
+Lr = np.sqrt(1 + x) + np.sqrt(1 + y)
+chkv("o2 sqrt(1+x)+sqrt(1+y) >= 2sqrt(1+k)", Lr - 2*np.sqrt(1 + k)); chkv("o2 <= sqrt2 + sqrt(1+k^2)", math.sqrt(2) + np.sqrt(1 + k**2) - Lr)
+chkv("o2 L^2 formula", -np.abs(Lr**2 - (2 + x + y + 2*np.sqrt(1 + x + y + k**2))) + 1e-12)
 finish()

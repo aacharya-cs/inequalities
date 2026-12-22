@@ -147,9 +147,6 @@ O = np.sort(S1n, 1)[:, ::-1]
 chk("T20 mixing step", lambda x,y,z: (x+z/2)**2*(y+z/2)**2-(x*x*y*y+y*y*z*z+z*z*x*x), O)
 
 # Olympiad problems
-R1o = norm_prod(pos3())
-chk("O1 ISL1998 A3", lambda x,y,z: x**3/((1+y)*(1+z))+y**3/((1+z)*(1+x))+z**3/((1+x)*(1+y))-0.75, R1o)
-close("O1 step", 0.75*3-(6+2*3)/8, 0.75)
 P2 = rng.uniform(0, 2, (N, 2)); P2 = P2[P2[:,0]**2+P2[:,1]**3 >= P2[:,0]**3+P2[:,1]**4]
 chk("O2 Russia1999", lambda x,y: 2-(x**3+y**3), P2)
 for ex_, rhs in [(t**4-t**3-(t**3-t**2), t**2*(t-1)**2), (t**3-t**2-(t**2-t), t*(t-1)**2), (t**2-t-(t-1), (t-1)**2)]:

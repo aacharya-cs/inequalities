@@ -125,3 +125,116 @@ and the sum is at most $\frac32$ by Lemma~\ref{lem:cos32}, with equality iff $x=
 (c) Each cosine is at most $1$, so the sum is at most $3$, attained at $x=y=z=0$.
 The case $xy+yz+zx=1$ cannot occur (it would give $\sin\sigma=\cos\sigma=0$).
 \Lesson{The identity behind Pattern~\ref{pat:c2trig-angle} fixes the angle sum only modulo $\pi$; the sign of $1-(xy+yz+zx)$ decides whether the angles form a triangle at all.}
+
+\asol{c2trig-o1} \textit{Signal:} the angles enter only through their sines, and each is acute, so $\cos=\sqrt{1-\sin^2}$:
+Pattern~\ref{pat:c2trig-circle} read backwards. Put $u=\sin\alpha$, $v=\sin\beta$, $w=\sin\gamma\in(0,1)$, so $u+v+w=1$ and
+$\tan^2\alpha=\frac{u^2}{1-u^2}$. The equality case $u=v=w=\frac13$ suggests the tangent line at $\frac13$:
+\[ \frac{u^2}{1-u^2}-\frac18-\frac{27}{32}\Big(u-\frac13\Big)=\frac{(3u-1)^2(3u+5)}{32(1-u^2)}\ \ge\ 0\qquad(0<u<1). \]
+Adding the three copies, $\sum\tan^2\alpha\ge\frac38+\frac{27}{32}(1-1)=\frac38$. Equality iff $u=v=w=\frac13$, i.e.\
+$\alpha=\beta=\gamma=\arcsin\frac13$.
+\Lesson{When acute angles enter only through one trigonometric function, make that function the variable and replace its partner by $\sqrt{1-u^2}$; the problem becomes an algebraic tangent-line bound.}
+
+\asol{c2trig-o2} \textit{Signal:} $(\cos\theta,\sin\theta)$ runs over the unit circle and enters linearly. Expanding,
+\[ |z|^2=(a+\cos\theta)^2+(2a-\sin\theta)^2=5a^2+1+2a(\cos\theta-2\sin\theta). \]
+Since $\cos\theta-2\sin\theta=\sqrt5\cos(\theta+\varphi)$ takes every value in $[-\sqrt5,\sqrt5]$, the minimum of $|z|^2$ over
+$\theta$ is $5a^2+1-2\sqrt5\,|a|$. The condition is $5a^2-2\sqrt5\,|a|-3\ge0$, i.e.\ $(\sqrt5|a|-3)(\sqrt5|a|+1)\ge0$, i.e.\
+$|a|\ge\frac{3}{\sqrt5}$. Answer: $a\le-\frac{3\sqrt5}5$ or $a\ge\frac{3\sqrt5}5$; at the two endpoints the minimum of $|z|$ is exactly $2$.
+\Lesson{A condition ``for every $\theta$'' on a linear combination of $\cos\theta$ and $\sin\theta$ is one inequality at the worst angle, where the combination equals $-\sqrt{a^2+b^2}$.}
+
+\asol{c2trig-o3} \textit{Signal:} $(1+x^2)^4$ under a numerator of degree $8$. Put $x=\tan\theta$, $\theta\in(-\frac\pi2,\frac\pi2)$, and
+multiply numerator and denominator by $\cos^8\theta$:
+\[ E=(\cos\theta+\sin\theta)^8+16\sin^4\theta\cos^4\theta=(1+\sin2\theta)^4+\sin^42\theta. \]
+With $s=\sin2\theta$, which takes every value in $[-1,1]$, $E=\varphi(s)=(1+s)^4+s^4$. This is convex, and
+$\varphi'(s)=4\big((1+s)^3+s^3\big)$ vanishes only where $1+s=-s$, i.e.\ $s=-\frac12$. So the minimum is $\varphi(-\frac12)=\frac18$ and the
+maximum is $\max(\varphi(1),\varphi(-1))=17$. The maximum $17$ is attained at $\theta=\frac\pi4$, i.e.\ $x=1$; the minimum $\frac18$ at
+$2\theta=-\frac\pi6$ or $-\frac{5\pi}6$, i.e.\ $x=\sqrt3-2$ or $x=-2-\sqrt3$.
+\Lesson{After $x=\tan\theta$, look for a single combination such as $\sin2\theta$ that carries the whole expression; its range $[-1,1]$ turns the problem into a one-variable polynomial on an interval (Pattern~\ref{pat:c2trig-sec}).}
+
+\asol{c2trig-o4} \textit{Signal:} a right triangle is a point of the circle $a^2+b^2=c^2$. The expression is symmetric, so let $c$ be the
+hypotenuse and scale to $c=1$: $a=\cos\theta$, $b=\sin\theta$, $\theta\in(0,\frac\pi2)$. Put $s=\cos\theta+\sin\theta\in(1,\sqrt2]$, so
+$\sin\theta\cos\theta=\frac{s^2-1}2$ and $\cos^3\theta+\sin^3\theta=s\big(1-\frac{s^2-1}2\big)=\frac{s(3-s^2)}2$. Then
+\[ \frac{a^3+b^3+c^3}{(a+b+c)^3}=\frac{2+3s-s^3}{2(1+s)^3}=\frac{(2-s)(1+s)^2}{2(1+s)^3}=\frac{2-s}{2(1+s)}, \]
+which decreases in $s$. Its minimum is at $s=\sqrt2$, the isosceles right triangle: $\frac{2-\sqrt2}{2(1+\sqrt2)}=\frac{3\sqrt2-4}2$.
+So the largest $k$ is $\frac{3\sqrt2-4}2$, with equality exactly for isosceles right triangles.
+\Lesson{On a circle, every symmetric function of $\cos\theta$ and $\sin\theta$ is a function of $s=\cos\theta+\sin\theta$ alone, and the range of $s$ is read off from $s=\sqrt2\cos(\theta-\frac\pi4)$.}
+
+\asol{c2trig-o5} \textit{Signal:} $\sin\theta+\cos\theta$, $\sin2\theta$ and $\cos(\theta-\frac\pi4)$ together. Put
+$t=\sin\theta+\cos\theta=\sqrt2\cos(\theta-\frac\pi4)$, which runs over $[1,\sqrt2]$ for $\theta\in[0,\frac\pi2]$, and $\sin2\theta=t^2-1$.
+The condition becomes $(2a+3)t+\frac6t-2(t^2-1)<3a+6$, i.e.
+\[ a\,(2t-3)\ <\ 2t^2-3t+4-\frac6t=\frac{(t^2+2)(2t-3)}{t}\qquad\text{for all }t\in[1,\sqrt2]. \]
+As $t\le\sqrt2<\frac32$, the factor $2t-3$ is negative, and dividing by it gives $a>t+\frac2t$. On $[1,\sqrt2]$ the function $t+\frac2t$
+decreases (its derivative $1-\frac2{t^2}$ is $\le0$), so its maximum is $3$, at $t=1$. Answer: $a>3$. (For $a=3$ the two sides are
+equal at $\theta=0$.)
+\Lesson{An expression in $\sin\theta\pm\cos\theta$ and $\sin2\theta$ is a function of one variable $t$; after the substitution, check the sign of the coefficient before dividing.}
+
+\asol{c2trig-o6} \textit{Signal:} $\sqrt{3-3x^2}=\sqrt3\sqrt{1-x^2}$ with $|x|<1$: a cosine--sine pair. Write $x_n=\cos\theta_n$ with
+$\theta_n\in[0,\pi]$, so $\sqrt{1-x_n^2}=\sin\theta_n$ and
+\[ x_{n+1}=\frac{\sqrt3}2\sin\theta_n-\frac12\cos\theta_n=\cos\Big(\theta_n-\frac{2\pi}3\Big),\qquad\text{so}\qquad \theta_{n+1}=\Big|\theta_n-\frac{2\pi}3\Big|\in\Big[0,\frac{2\pi}3\Big]. \]
+For $n\ge2$ we have $\theta_n\le\frac{2\pi}3$, hence $\theta_{n+1}=\frac{2\pi}3-\theta_n$ and $\theta_{n+2}=\theta_n$: the sequence is periodic with
+period $2$ from the second term on (and from the first term when $a\ge-\frac12$, since then also $\theta_3=\theta_1$).
+For positivity, $x_1=a>0$ is needed, i.e.\ $\theta_1\in(0,\frac\pi2)$. Then $\theta_2=\frac{2\pi}3-\theta_1$, and the terms are
+$\cos\theta_1,\cos(\frac{2\pi}3-\theta_1)$ repeated. The second is positive iff $\frac{2\pi}3-\theta_1<\frac\pi2$, i.e.\ $\theta_1>\frac\pi6$,
+i.e.\ $a<\frac{\sqrt3}2$. Answer: all terms are positive iff $0<a<\frac{\sqrt3}2$.
+\Lesson{A recursion built from $x$ and $\sqrt{1-x^2}$ is a rotation in disguise; with $x=\cos\theta$ the dynamics become arithmetic on the angle (Pattern~\ref{pat:c2trig-circle}).}
+
+\asol{c2trig-o7} \textit{Signal:} powers of $\sin x$ and $\cos x$ only: pass back to the circle $u+v=1$ with $u=\sin^2x$, $v=\cos^2x$, and
+put $w=\sin x\cos x$. Since $\sin^n2x=2^nw^n$,
+\[ \sin^n2x+(\sin^nx-\cos^nx)^2=u^n+v^n+(2^n-2)\,w^n. \]
+If $w^n\le0$, this is at most $u^n+v^n\le(u+v)^n=1$. If $w^n>0$, then $w^n=(uv)^{n/2}$, and pairing the terms $k$ and $n-k$ of the
+binomial expansion with AM--GM,
+\[ (u+v)^n-u^n-v^n=\frac12\sum_{k=1}^{n-1}\binom nk\big(u^kv^{n-k}+u^{n-k}v^k\big)\ \ge\ \sum_{k=1}^{n-1}\binom nk(uv)^{n/2}=(2^n-2)(uv)^{n/2}, \]
+so again the left side is at most $1$. Equality: for $n=1,2$ always (the expression is $1$ identically); for $n\ge3$ iff
+$\sin2x=0$, or $\sin2x=1$, or ($n$ even and $\sin2x=-1$).
+\Lesson{An inequality in $\sin^nx$ and $\cos^nx$ is usually the binomial expansion of $(\sin^2x+\cos^2x)^n=1$ in disguise; de-trigonometrise to $u+v=1$ and compare term by term.}
+
+\asol{c2trig-o8} \textit{Signal:} $q=xy+yz+zx=1$, so $x=\tan\frac A2$, etc.; and $1-y^2$ is the denominator of $\tan B=\frac{2y}{1-y^2}$.
+Expanding with $p=x+y+z$, $r=xyz$: $\sum x(y^2+z^2)=pq-3r$ and $\sum xy^2z^2=rq$, so
+\[ \sum x(1-y^2)(1-z^2)=p-(pq-3r)+rq=4r\qquad(q=1). \]
+(In the triangle this is $4xyz\sum\cot B\cot C=4xyz$.) By AM--GM, $r^2=(xy)(yz)(zx)\le(\frac q3)^3=\frac1{27}$, so the sum is
+$4r\le\frac4{3\sqrt3}=\frac{4\sqrt3}9$. Equality iff $xy=yz=zx$, i.e.\ $x=y=z=\frac1{\sqrt3}$ (the equilateral triangle).
+\Lesson{Under $\sum xy=1$, expand before estimating: the identity of the half-angle tangents often collapses the expression to a function of $r=xyz$ alone (Pattern~\ref{pat:c2trig-angle}).}
+
+\asol{c2trig-o9} \textit{Signal:} a mixed-degree constraint that becomes the cosine identity after a change of variables. With
+$u=\sqrt{bc}$, $v=\sqrt{ca}$, $w=\sqrt{ab}$,
+\[ u^2+v^2+w^2+2uvw=bc+ca+ab+2abc=1, \]
+so $u=\cos A$, $v=\cos B$, $w=\cos C$ for an acute triangle (Theorem~\ref{thm:trigsub}). Then $abc=uvw\le(\frac{u+v+w}3)^3\le\frac18$ by
+Lemma~\ref{lem:cos32}, and $ab+bc+ca=u^2+v^2+w^2=1-2uvw\ge\frac34$, so $(a+b+c)^2\ge3(ab+bc+ca)\ge\frac94$. Hence
+$2(a+b+c)+1\ge4\ge32abc$. Equality iff the triangle is equilateral, i.e.\ $a=b=c=\frac12$.
+\Lesson{The constraint $\sum ab+2abc=1$ is the cosine identity for $\sqrt{bc},\sqrt{ca},\sqrt{ab}$; it gives $abc\le\frac18$ and $\sum ab\ge\frac34$ at once.}
+
+\asol{c2trig-o10} \textit{Signal:} $x+y+z=xyz$ (tangents of an acute triangle), and a factor $yz-1$. Rewrite it with the constraint:
+\[ yz-1=\frac{x+y+z}{x}-1=\frac{y+z}x, \]
+the identity $\tan B\tan C-1=\frac{\tan B+\tan C}{\tan A}$. So the expression is $\sum x^6(y+z)$, a sum of six terms. By AM--GM,
+$\sum x^6(y+z)\ge6\,(x^{14}y^{14}z^{14})^{1/6}=6(xyz)^{7/3}$. Also $xyz=x+y+z\ge3(xyz)^{1/3}$ gives $xyz\ge3\sqrt3$. Hence the
+expression is at least $6\cdot3^{7/2}=162\sqrt3$, with equality iff $x=y=z=\sqrt3$. The minimum is $162\sqrt3$.
+\Lesson{Before estimating, rewrite each factor with the constraint; under $x+y+z=xyz$ the factor $yz-1$ is $\frac{y+z}x$, the tangent addition formula.}
+
+\asol{c2trig-o11} \textit{Signal:} $\cos2x$ and $\sin2x$ given through $t=\cot x$, a bijection from $(0,\pi)$ onto $\R$:
+the double-angle formulas are rational in $t$, $\cos2x=\frac{t^2-1}{t^2+1}$ and $\sin2x=\frac{2t}{t^2+1}$. Hence
+$f(t)=\frac{t^2+2t-1}{t^2+1}$ for every real $t$. With $y=1-x$ and $p=xy$ (so $x+y=1$, $x^2+y^2=1-2p$),
+\[ g(x)=\frac{(x^2+2x-1)(y^2+2y-1)}{(x^2+1)(y^2+1)}=\frac{p^2+8p-2}{p^2-2p+2}=:h(p), \]
+and $p=x(1-x)$ runs over $[-2,\frac14]$ as $x$ runs over $[-1,1]$. Now $h'(p)=\frac{-2(5p^2-4p-6)}{(p^2-2p+2)^2}$, whose only zero in
+$[-2,\frac14]$ is $p_0=\frac{2-\sqrt{34}}5$; $h$ decreases before $p_0$ and increases after it. So the maximum is
+$\max(h(-2),h(\frac14))=\max(-\frac75,\frac1{25})=\frac1{25}$, at $x=\frac12$. At a critical point $h=\frac{N'}{D'}=\frac{p+4}{p-1}$, so the
+minimum is $\frac{p_0+4}{p_0-1}=4-\sqrt{34}$, attained where $x(1-x)=p_0$, i.e.\ $x=\frac12\big(1-\sqrt{1-4p_0}\big)\approx-0.51$.
+\Lesson{A function given through $\cot x$ or $\tan x$ of double angles is a rational function of $t$; recover it first, then the symmetric pair $x,1-x$ reduces to one variable $p=x(1-x)$.}
+
+\asol{c2trig-o12} \textit{Signal:} tangents of an acute triangle: run the substitution backwards with $x=\tan A$, etc., and
+$x+y+z=xyz=:p$ (Theorem~\ref{thm:trigsub}). Then $\frac{x^2}{yz}=\frac{x^3}{p}$, and by the power mean $x^3+y^3+z^3\ge\frac{p^3}9$, so
+the first term is at least $\frac{p^2}{27}$. Also $p=xyz\le(\frac p3)^3$ gives $p\ge3\sqrt3$. With $u=p^{2/3}\ge3$ the left side is at least
+\[ \varphi(u)=\frac{u^3}{27}+\frac3u,\qquad \varphi'(u)=\frac{u^2}9-\frac3{u^2}\ge0\ \text{ for }u^4\ge27, \]
+so $\varphi(u)\ge\varphi(3)=2$. Equality needs $x=y=z$ and $p=3\sqrt3$: the equilateral triangle.
+\Lesson{In an acute triangle replace the tangents by algebra with $\sum x=\prod x$ (Pattern~\ref{pat:c2trig-detrig}); the expression then depends on $p$ and one power sum, and $p\ge3\sqrt3$ fixes the domain.}
+
+\asol{c2trig-o13} \textit{Signal:} products of $1+a^2$, and the hypothesis $ab>1$. With $a=\tan\alpha$, $b=\tan\beta$ the numerators
+$a+b$ and $ab-1$ are the addition formulas, and
+\[ (1+a^2)(1+b^2)=(a+b)^2+(ab-1)^2. \]
+\emph{Lemma.} If $a,b>0$ and $ab>1$, then $(1+a^2)(1+b^2)\le(m^2+1)^2$ with $m=\frac{a+b}2$, equality iff $a=b$. Indeed
+$(m^2+1)^2-(a+b)^2-(ab-1)^2=(m^2-1)^2-(ab-1)^2\ge0$, because $m^2\ge ab>1$.
+
+Now let $c=\max(a,b,c)$ and $m=\frac{a+b+c}3$. Then $c\ge m$ and $cm\ge m^2\ge\frac{ab+bc+ca}3>1$, and
+$\frac{a+b}2\cdot\frac{c+m}2\ge\sqrt{ab}\sqrt{cm}>1$. Applying the lemma to $(a,b)$, to $(c,m)$, and then to their means,
+\[ \begin{aligned}(1+a^2)(1+b^2)(1+c^2)(1+m^2)&\le\Big(\Big(\frac{a+b}2\Big)^2+1\Big)^2\Big(\Big(\frac{c+m}2\Big)^2+1\Big)^2\\
+&\le\Big(\Big(\frac{a+b+c+m}4\Big)^2+1\Big)^4=(m^2+1)^4,\end{aligned} \]
+since $\frac{a+b+c+m}4=m$. Dividing by $1+m^2$ gives the claim. Equality needs $a=b$, $c=m$ and $a+b=c+m$, i.e.\ $a=b=c$.
+\Lesson{The identity $(1+a^2)(1+b^2)=(a+b)^2+(ab-1)^2$ behind Pattern~\ref{pat:c2trig-sec} turns a product of secants into a two-variable lemma; three variables follow by padding with the mean as a fourth.}

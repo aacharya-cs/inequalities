@@ -204,4 +204,108 @@ prod_p = (pa + pb)*(pb + pc)*(pc + pa)
 chkv("T18 PA PB PC >= R/(2r) prod", (Ra*Rb*Rc - R/(2*r)*prod_p)/(Ra*Rb*Rc))
 chkv("T18 R/(2r) prod >= 8 papbpc", (R/(2*r)*prod_p - 8*pa*pb*pc)/prod_p)
 nd = r/R > 1e-3; chkv("T18 prod sin(A/2) = r/(4R)", (1e-6 - np.abs(np.sin(Aa/2)*np.sin(Bb/2)*np.sin(Cc/2)*4*R/r - 1))[nd])
+
+# ================= Olympiad problems (c3point-o*) =================
+np.seterr(all='ignore')  # degenerate auxiliary triangles are masked out below
+T = triangles(M); Q = pos3(M//4); Q[:, 0] *= 1e-4
+T = np.vstack([T, np.column_stack([Q[:, 1] + Q[:, 2], Q[:, 2] + Q[:, 0], Q[:, 0] + Q[:, 1]]), [[1, 1, 1], [3, 4, 5], [2, 2, 3]]])
+a, b, c, A, B, C, s, Dl, r, R = coords(T)
+Aa = np.arccos(np.clip((b*b + c*c - a*a)/(2*b*c), -1, 1)); Bb = np.arccos(np.clip((c*c + a*a - b*b)/(2*c*a), -1, 1)); Cc = math.pi - Aa - Bb
+wt = rng.dirichlet([1, 1, 1], len(a)); k = len(a)//10; wt[:k] = rng.dirichlet([0.1, 0.1, 0.1], k); wt = np.clip(wt, 1e-12, None); wt /= wt.sum(1, keepdims=True)
+P = wt[:, :1]*A + wt[:, 1:2]*B + wt[:, 2:3]*C
+al, be, ga = wt.T
+Ra, Rb, Rc = nrm(P - A), nrm(P - B), nrm(P - C); pa, pb, pc = dline(P, B, C), dline(P, C, A), dline(P, A, B)
+nd = r/R > 1e-3
+def ang(U, V, W):  # angle at V between VU and VW
+    x1 = U - V; x2 = W - V
+    return np.arccos(np.clip((x1*x2).sum(1)/(nrm(x1)*nrm(x2)), -1, 1))
+def lineint(P1, d1, P2, d2):
+    det = d1[:, 0]*(-d2[:, 1]) - d1[:, 1]*(-d2[:, 0]); w = P2 - P1
+    tt = (w[:, 0]*(-d2[:, 1]) - w[:, 1]*(-d2[:, 0]))/det
+    return P1 + tt[:, None]*d1
+# O1 Mediterranean 2006: hexagon >= 2/3 area
+A1 = lineint(P, B - A, B, C - B); B2 = lineint(P, B - A, C, A - C)       # through P parallel to AB
+B1 = lineint(P, C - B, C, A - C); C2 = lineint(P, C - B, A, B - A)       # parallel to BC
+C1 = lineint(P, A - C, A, B - A); A2 = lineint(P, A - C, B, C - B)       # parallel to CA
+H = [A1, A2, B1, B2, C1, C2]
+def poly_area(Ps):
+    x = np.stack([q[:, 0] for q in Ps], 1); y = np.stack([q[:, 1] for q in Ps], 1)
+    return 0.5*np.abs((x*np.roll(y, -1, 1) - np.roll(x, -1, 1)*y).sum(1))
+hx = poly_area(H)
+chkv("O1 Med2006 hexagon >= 2/3 area", (hx - 2*Dl/3)/Dl)
+chkv("O1 Med2006 stated bound: hexagon > 1/2 area", (hx - Dl/2)/Dl - 1e-9)
+chkv("O1 hexagon = (1 - sum alpha beta) Delta", (1e-5 - np.abs(hx/Dl - (1 - (al*be + be*ga + ga*al))))[nd])
+G = (A + B + C)/3
+close("O1 equality at G", poly_area([lineint(G[-3:-2], (B - A)[-3:-2], B[-3:-2], (C - B)[-3:-2]), lineint(G[-3:-2], (A - C)[-3:-2], B[-3:-2], (C - B)[-3:-2]),
+      lineint(G[-3:-2], (C - B)[-3:-2], C[-3:-2], (A - C)[-3:-2]), lineint(G[-3:-2], (B - A)[-3:-2], C[-3:-2], (A - C)[-3:-2]),
+      lineint(G[-3:-2], (A - C)[-3:-2], A[-3:-2], (B - A)[-3:-2]), lineint(G[-3:-2], (C - B)[-3:-2], A[-3:-2], (B - A)[-3:-2])])[0]/Dl[-3], 2/3)
+# O2 IMO 1991 P5: min of angles PAB, PBC, PCA <= 30 deg
+m2 = np.minimum(np.minimum(ang(P, A, B), ang(P, B, C)), ang(P, C, A))
+chkv("O2 IMO1991P5 min angle <= 30", (math.pi/6 + 1e-9 - m2))
+chkv("O2 Erdos-Mordell used", Ra + Rb + Rc - 2*(pa + pb + pc))
+# O4 Austrian-Polish 2003: (GA+GB+GC)^2 >= (a^2+b^2+c^2)/2 + 2 sqrt3 Delta, equality iff equilateral
+g4 = (nrm(G - A) + nrm(G - B) + nrm(G - C))**2 - ((a*a + b*b + c*c)/2 + 2*math.sqrt(3)*Dl)
+chkv("O4 AusPol2003 centroid sum >= Fermat bound", g4/(a*a + b*b + c*c))
+close("O4 equality equilateral", g4[-3], 0)
+true("O4 strict for non-equilateral (sampled)", (g4[:-3][np.ptp(T[:-3], 1)/T[:-3].max(1) > 1e-2] > 0).all())
+# O5 ISL 1996 G7: acute, OA'.OB'.OC' >= 8R^3; OA' = R^2/OD
+def circumcentre(P1, Q1, S1):
+    ax, ay = P1[:, 0], P1[:, 1]; bx, by = Q1[:, 0], Q1[:, 1]; cx, cy = S1[:, 0], S1[:, 1]
+    dd = 2*(ax*(by - cy) + bx*(cy - ay) + cx*(ay - by))
+    ux = ((ax**2 + ay**2)*(by - cy) + (bx**2 + by**2)*(cy - ay) + (cx**2 + cy**2)*(ay - by))/dd
+    uy = ((ax**2 + ay**2)*(cx - bx) + (bx**2 + by**2)*(ax - cx) + (cx**2 + cy**2)*(bx - ax))/dd
+    return np.column_stack([ux, uy])
+acute = (Aa < math.pi/2 - 1e-3) & (Bb < math.pi/2 - 1e-3) & (Cc < math.pi/2 - 1e-3) & nd
+O = circumcentre(A, B, C)
+def second(Aq, Bq, Cq):
+    # second intersection of line AO with circle BOC
+    K = circumcentre(Bq, O, Cq); rad = nrm(Bq - K); dvec = O - Aq; dvec = dvec/nrm(dvec)[:, None]
+    # O + t d on circle: |O - K + t d|^2 = rad^2 ; t=0 is a root, other t = -2 (O-K).d
+    tq = -2*((O - K)*dvec).sum(1); return O + tq[:, None]*dvec
+Ap, Bp, Cp = second(A, B, C), second(B, C, A), second(C, A, B)
+prod5 = nrm(Ap - O)*nrm(Bp - O)*nrm(Cp - O)
+chkv("O5 ISL1996G7 product >= 8R^3", ((prod5 - 8*R**3)/R**3)[acute])
+Dd = lineint(A, O - A, B, C - B)
+chkv("O5 OA'.OD = R^2", (1e-6 - np.abs(nrm(Ap - O)*nrm(Dd - O) - R*R)/(R*R))[acute])
+alO = 0.5*np.abs((B - O)[:, 0]*(C - O)[:, 1] - (B - O)[:, 1]*(C - O)[:, 0])/Dl
+chkv("O5 OD/AD = alpha_O", (1e-6 - np.abs(nrm(Dd - O)/nrm(Dd - A) - alO))[acute])
+# O6 ISL 2001 G4: p(M) = pa pb pc/(PA PB PC) <= prod sin(A/2) = r/(4R) <= 1/8, max at I
+p6 = pa*pb*pc/(Ra*Rb*Rc)
+chkv("O6 ISL2001G4 p(M) <= r/(4R)", (r/(4*R) - p6)*R/r)
+Iv = (a[:, None]*A + b[:, None]*B + c[:, None]*C)/(2*s)[:, None]
+pI = r**3/(nrm(Iv - A)*nrm(Iv - B)*nrm(Iv - C))
+chkv("O6 value at I = r/(4R)", (1e-6 - np.abs(pI*4*R/r - 1))[nd])
+chkv("O6 EF >= (pb+pc) cos(A/2)", nrm(foot(P, C, A) - foot(P, A, B)) - (pb + pc)*np.cos(Aa/2))
+chkv("O6 r/(4R) <= 1/8", 0.125 - r/(4*R))
+# O7 ISL 2002 G2: Fermat point F, AB + AC >= 4 DE
+ok7 = (Aa < 2*math.pi/3 - 1e-2) & (Bb < 2*math.pi/3 - 1e-2) & (Cc < 2*math.pi/3 - 1e-2) & nd
+# Fermat point via apex construction: line from C to apex of equilateral on AB (outside) meets line from A to apex on BC
+def apex(U, V, W):  # apex of equilateral triangle on UV, on the side opposite to W
+    mid = (U + V)/2; dv = V - U; nrmv = np.column_stack([-dv[:, 1], dv[:, 0]])*math.sqrt(3)/2
+    sgn = np.sign(((W - mid)*nrmv).sum(1)); return mid - sgn[:, None]*nrmv
+Xc = apex(A, B, C); Xa = apex(B, C, A)
+Fp = lineint(C, Xc - C, A, Xa - A)
+chkv("O7 Fermat angles 120", (1e-5 - np.abs(ang(A, Fp, B) - 2*math.pi/3))[ok7])
+D7 = lineint(B, Fp - B, A, C - A); E7 = lineint(C, Fp - C, A, B - A)
+chkv("O7 ISL2002G2 AB + AC >= 4DE", ((b + c - 4*nrm(D7 - E7))/(b + c))[ok7])
+xF, yF, zF = nrm(Fp - A), nrm(Fp - B), nrm(Fp - C)
+chkv("O7 FD = xz/(x+z)", (1e-6 - np.abs(nrm(D7 - Fp) - xF*zF/(xF + zF))/(xF + zF))[ok7])
+close("O7 equality equilateral", (b + c - 4*nrm(D7 - E7))[-3], 0)
+# O8 Bulgaria TST 2008: max(PA,PB,PC) >= sqrt(pa^2+pb^2+pc^2); equality right triangle, P = midpoint of hypotenuse
+mx = np.maximum(np.maximum(Ra, Rb), Rc)
+chkv("O8 BulTST2008 interior", (mx**2 - (pa**2 + pb**2 + pc**2))/mx**2)
+# boundary points
+tb = rng.uniform(0, 1, len(a)); Pb = B + tb[:, None]*(C - B)
+mxb = np.maximum(np.maximum(nrm(Pb - A), nrm(Pb - B)), nrm(Pb - C))
+chkv("O8 boundary", (mxb**2 - (dline(Pb, B, C)**2 + dline(Pb, C, A)**2 + dline(Pb, A, B)**2))/mxb**2)
+# equality: 3-4-5 right triangle (row -2), midpoint of hypotenuse
+i = -2; Arr = np.vstack([A[i], B[i], C[i]])
+hyp = np.argmax([a[i], b[i], c[i]]); ends = [(1, 2), (2, 0), (0, 1)][hyp]
+Mh = ((Arr[ends[0]] + Arr[ends[1]])/2)[None, :]
+vals = [nrm(Mh - Arr[[j]])[0] for j in range(3)]
+dsq = dline(Mh, B[[i]], C[[i]])**2 + dline(Mh, C[[i]], A[[i]])**2 + dline(Mh, A[[i]], B[[i]])**2
+close("O8 equality at midpoint of hypotenuse", max(vals)**2, dsq[0])
+th1, th2 = sp.symbols('th1 th2')
+ident("O8 identity: sum sin^2 + 2 prod sin = 1 when sum = pi/2",
+      sp.expand_trig(sp.sin(th1)**2 + sp.sin(th2)**2 + sp.sin(sp.pi/2 - th1 - th2)**2 + 2*sp.sin(th1)*sp.sin(th2)*sp.sin(sp.pi/2 - th1 - th2) - 1))
 finish()

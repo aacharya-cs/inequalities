@@ -93,4 +93,36 @@ close("20 point", 1/(np.sqrt(2)-1)+1/((2-np.sqrt(2))/2), 3+2*np.sqrt(2)); close(
 # 21
 T = pos3(); T = T*rng.uniform(0, 1.5, (T.shape[0], 1))/T.sum(1, keepdims=True)
 true("21 >= 15/2", (T.sum(1)+(1/T).sum(1)).min() >= 7.5-1e-9); close("21 attained", 1.5+6, 7.5)
+# Olympiad problems
+# o1 ISL 2010 A3 : random feasible points (scale down to feasibility) never beat 25/2
+best = 0
+for trial in range(4000):
+    xs = rng.uniform(0, 1, 100)**rng.uniform(0.2, 3)
+    if trial % 3 == 0: xs[1::2] *= rng.uniform(0, 0.1)
+    tr = xs + np.roll(xs, -1) + np.roll(xs, -2); xs = xs/tr.max()
+    best = max(best, (xs*np.roll(xs, -2)).sum())
+true("o1 ISL2010A3 samples <= 25/2", best <= 12.5+1e-9, f"best={best:.4f}")
+xs = np.array([0.5 if i % 2 == 0 else 0 for i in range(100)])
+true("o1 extremal feasible", (xs+np.roll(xs, -1)+np.roll(xs, -2)).max() <= 1+1e-12)
+close("o1 extremal value", (xs*np.roll(xs, -2)).sum(), 12.5)
+chk("o1 u(1-u)<=1/4", lambda u, v, w: 0.25-u*(1-u), rng.uniform(0, 1, (N, 3)))
+# o2 ISL 2020 A3 : sample a,b,c>0, solve the constraint (linear in d)
+Z = np.exp(rng.uniform(-3, 3, (N, 3))); a_, b_, c_ = Z.T
+# (a+c)(b+d) = ac + bd  ->  d(a+c-b) = ac - b(a+c)
+den = a_+c_-b_; d_ = (a_*c_-b_*(a_+c_))/den; ok = (d_ > 0) & (np.abs(den) > 1e-9)
+a_, b_, c_, d_ = a_[ok], b_[ok], c_[ok], d_[ok]
+true("o2 constraint", np.max(np.abs((a_+c_)*(b_+d_)-a_*c_-b_*d_)/(a_*c_+b_*d_)) < 1e-8, f"{ok.sum()} samples")
+val = a_/b_+b_/c_+c_/d_+d_/a_
+true("o2 ISL2020A3 >= 8", val.min() >= 8-1e-9, f"min={val.min():.6f}")
+aa = 2+np.sqrt(3); close("o2 equality constraint", (2*aa)*2, aa*aa+1); close("o2 equality value", 2*(aa+1/aa), 8)
+# o3 ISL 2018 A7
+Xd = rng.dirichlet([1, 1, 1, 1], N)*100; Xd[:N//5] = np.abs(np.array([49, 1, 49, 1])+rng.normal(0, 1, (N//5, 4)))
+Xd[:N//5] *= 100/Xd[:N//5].sum(1, keepdims=True)
+S7 = lambda A: sum(np.cbrt(A[:, i]/(A[:, (i+1) % 4]+7)) for i in range(4))
+true("o3 ISL2018A7 <= 8/cbrt7", S7(Xd).max() <= 8/np.cbrt(7)+1e-12, f"max={S7(Xd).max():.6f}")
+close("o3 attained", S7(np.array([[49.0, 1, 49, 1]]))[0], 8/np.cbrt(7))
+U2 = rng.uniform(0, 100, (N, 2)); U2[:N//10] = np.abs(np.array([49, 1])+rng.normal(0, 0.5, (N//10, 2)))
+chk("o3 two-term lemma", lambda u, v: np.cbrt((u+v+14)/7)-np.cbrt(u/(v+7))-np.cbrt(v/(u+7)), U2)
+close("o3 lemma tight at (49,1)", np.cbrt(49/8)+np.cbrt(1/56), np.cbrt(64/7))
+close("o3 symmetric point", 4*np.cbrt(25/32), 3.6840, tol=1e-4)
 finish()

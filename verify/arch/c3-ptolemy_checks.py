@@ -285,4 +285,70 @@ th = rng.uniform(0, 2*math.pi, 5000); Pq = cen + Rr*np.exp(1j*th)
 v = np.abs(Pq-1) + np.abs(Pq-(0.5+1j*math.sqrt(3)/2)) - np.abs(Pq); hp = math.sqrt(3)*Pq.real + Pq.imag >= math.sqrt(3) - 1e-12
 true("T16 equality iff half-plane (on circle)", np.all((np.abs(v) < 1e-9) == hp))
 e = 1e-2; close("T17 ratio formula", ((1+e*e) + 4*e)/(1+e*e), 1 + 4*e/(1+e*e))
+# ==== Olympiad problems ====
+# o1 (China Second Round 2008 P1): f(P) >= AC*BD for convex ABCD with B+D<180; min attained at BD cap arc
+def ang(X, Y, Z):  # angle at Y
+    u, v = X - Y, Z - Y; return np.abs(np.angle(u / v))
+cnt = 0; worst = 1e9
+for _ in range(400):
+    t = np.sort(rng.uniform(0, 2*math.pi, 3)); Av, Bv, Cv = np.exp(1j*t)
+    # D outside the circle, beyond AC from B, keeping ABCD convex
+    mid = (Av + Cv)/2; nrm = (mid - Bv)/abs(mid - Bv)
+    Dv = mid + nrm*rng.uniform(0.01, 3) + (Cv - Av)*rng.uniform(-0.4, 0.4)
+    quad = [Av, Bv, Cv, Dv]
+    cr = [((quad[(i+1)%4]-quad[i]).conjugate()*(quad[(i+2)%4]-quad[(i+1)%4])).imag for i in range(4)]
+    if not (all(c > 0 for c in cr) or all(c < 0 for c in cr)): continue
+    if ang(Av, Bv, Cv) + ang(Cv, Dv, Av) >= math.pi: continue
+    cnt += 1
+    P = cplx(2000, 4)
+    f = dist(P, Av)*dist(Bv, Cv) + dist(P, Dv)*dist(Cv, Av) + dist(P, Cv)*dist(Av, Bv)
+    m = dist(Av, Cv)*dist(Bv, Dv); worst = min(worst, (f - m).min())
+    # P0 = intersection of BD with the circle other than B
+    d = Dv - Bv; s_ = -2*(Bv.conjugate()*d).real/abs(d)**2; P0 = Bv + s_*d
+    f0 = abs(P0-Av)*abs(Bv-Cv) + abs(P0-Dv)*abs(Cv-Av) + abs(P0-Cv)*abs(Av-Bv)
+    if abs(f0 - m) > 1e-9 or not (0 < s_ < 1): worst = -1; break
+true("o1 f(P) >= AC*BD, attained on BD cap circle", cnt > 100 and worst > -1e-9, f"{cnt} quads, min gap {worst:.2e}")
+th = math.radians(30); close("o1 sin2t = (sqrt3/2) sin3t at 30deg", math.sin(2*th), math.sqrt(3)/2*math.sin(3*th))
+tt = np.radians(np.linspace(0.1, 59.9, 2000)); true("o1 sin2t/sin3t increasing on (0,60)", np.all(np.diff(np.sin(2*tt)/np.sin(3*tt)) > 0))
+A_ = math.radians(45); close("o1 sinA=(sqrt3-1)sin(150-A) at 45", math.sin(A_), (math.sqrt(3)-1)*math.sin(math.radians(150)-A_))
+Av, Bv, Cv, Dv = -1+0j, 1+0j, 1j, -1+1j
+# E on minor arc AB with angle ECB = 30: check the three conditions
+E = np.exp(1j*np.linspace(-math.pi+1e-4, -1e-4, 200001)); g = np.abs(ang(E, Cv, Bv) - math.pi/6); Ee = E[g.argmin()]
+close("o1 AE = (sqrt3/2) AB", abs(Ee-Av), math.sqrt(3)/2*2, 1e-4); close("o1 BC = (sqrt3-1) EC", abs(Bv-Cv), (math.sqrt(3)-1)*abs(Ee-Cv), 1e-4)
+close("o1 ECA = 2 ECB", ang(Ee, Cv, Av), 2*ang(Ee, Cv, Bv), 1e-4)
+true("o1 DA, DC tangent", abs(((Dv-Av)*Av.conjugate()).real) < 1e-12 and abs(((Dv-Cv)*Cv.conjugate()).real) < 1e-12)
+P = cplx(400000, 3); f = dist(P, Av)*dist(Bv, Cv) + dist(P, Dv)*dist(Cv, Av) + dist(P, Cv)*dist(Av, Bv)
+true("o1 min f = sqrt10 (sampled)", f.min() >= math.sqrt(10) - 1e-9 and f.min() < math.sqrt(10) + 0.02, f"min {f.min():.5f}")
+close("o1 AC*BD", abs(Av-Cv)*abs(Bv-Dv), math.sqrt(10))
+# o2 (APMO 1997 P3)
+T = triangle_angles(M); Aa, Bb, Cc = T.T; a_, b_, c_ = np.sin(Aa), np.sin(Bb), np.sin(Cc)
+def termA(a, b, c, A):
+    AX = 2*b*c*np.cos(A/2)/(b + c); AY = (b + c)/(2*np.cos(A/2)); return (AX/AY)/np.sin(A)**2
+S = termA(a_, b_, c_, Aa) + termA(b_, c_, a_, Bb) + termA(c_, a_, b_, Cc)
+chkv("o2 sum r_A/sin^2A >= 3", S - 3)
+xA = 2*b_*c_/(a_*(b_ + c_)); chkv("o2 term >= x_A^2", termA(a_, b_, c_, Aa) - xA**2)
+chkv("o2 sin^2(A/2) <= a^2/(4bc)", a_**2/(4*b_*c_) - np.sin(Aa/2)**2)
+close("o2 equilateral sum", 3*termA(1, 1, 1, math.pi/3), 3)
+for _ in range(100):  # bisector chord lengths from coordinates
+    t = np.sort(rng.uniform(0, 2*math.pi, 3)); Av, Bv, Cv = np.exp(1j*t)
+    a, b, c = abs(Bv-Cv), abs(Cv-Av), abs(Av-Bv); X = (b*Bv + c*Cv)/(b + c)
+    d = X - Av; s_ = -2*(Av.conjugate()*d).real/abs(d)**2; Y = Av + s_*d
+    Aang = ang(Bv, Av, Cv)
+    if abs(abs(X-Av)/abs(Y-Av) - 4*b*c*math.cos(Aang/2)**2/(b+c)**2) > 1e-9: break
+true("o2 r_A = 4bc cos^2(A/2)/(b+c)^2 (coordinates)", abs(abs(X-Av)/abs(Y-Av) - 4*b*c*math.cos(Aang/2)**2/(b+c)**2) < 1e-9)
+# o3 (China 1998): D inside acute triangle with equality iff D = H
+okH = True; okOnly = True; n_in = 0
+for _ in range(300):
+    t = np.sort(rng.uniform(0, 2*math.pi, 3)); u, v, w = np.exp(1j*t)
+    if max(ang(v, u, w), ang(u, v, w), ang(u, w, v)) >= math.pi/2: continue
+    a, b, c = abs(v-w), abs(w-u), abs(u-v); H = u + v + w  # circumcentre 0
+    L = lambda z: (c*np.abs(z-u)*np.abs(z-v) + a*np.abs(z-v)*np.abs(z-w) + b*np.abs(z-w)*np.abs(z-u)) - a*b*c
+    okH &= abs(L(H)) < 1e-9
+    # random interior points: strictly positive gap away from H
+    l = rng.dirichlet([1, 1, 1], 3000); Z = l[:, 0]*u + l[:, 1]*v + l[:, 2]*w
+    far = np.abs(Z - H) > 0.05; n_in += far.sum()
+    okOnly &= L(Z[far]).min() > 0
+true("o3 equality at orthocentre (acute)", okH); true("o3 strict elsewhere inside (sampled)", okOnly, f"{n_in} points")
+T = triangle_angles(M, acute=True); Aa, Bb, Cc = T.T
+chkv("o3 sum sinA cosB cosC = prod sin (identity)", -np.abs(np.sin(Aa)*np.cos(Bb)*np.cos(Cc) + np.sin(Bb)*np.cos(Cc)*np.cos(Aa) + np.sin(Cc)*np.cos(Aa)*np.cos(Bb) - np.sin(Aa)*np.sin(Bb)*np.sin(Cc)) + 1e-9)
 finish()

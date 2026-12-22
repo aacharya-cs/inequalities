@@ -109,3 +109,58 @@ iff two of the variables are equal and the third is $0$. The equality point is o
 sum is $\frac3{\sqrt2}>2$.
 \Lesson{After normalising the block, bound each term by a multiple of the normalised quantity ($a^2$ here); the equality
 case of that termwise bound, not the centre, decides where the inequality is sharp.}
+
+\asol{c2normal-o2} \textit{Signal:} each term depends on one variable and the fixed sum: $a+b=3-c$, so the $c$-term is
+$f(c)=\frac{3-c}{c+2}$ on $(0,3)$. The tangent at $c=1$ is $T(c)=\frac23-\frac59(c-1)$, and
+\[ f(c)-T(c)=\frac{5(c-1)^2}{9(c+2)}\ \ge\ 0 . \]
+Summing, $\sum f\ge2-\frac59\big(a+b+c-3\big)=2$. Equality iff $a=b=c=1$.
+\Lesson{When the constraint lets each numerator be rewritten through its own variable ($a+b=3-c$), the sum is a sum of
+one-variable functions on the slice, and the tangent line at the centre finishes it (Pattern~\ref{pat:c2normal-tangent}).}
+
+\asol{c2normal-o3} \textit{Signal:} homogeneous of degree $-1$, and the awkward block is $\sqrt{x^2+y^2}$: normalise it.
+Since $x^2-xy+y^2>0$, the claim is trivial when $x+y\le0$. Otherwise scale so that $x^2+y^2=2$; the right side becomes $2$.
+With $s=x+y\in(0,2]$ (as $s^2\le2(x^2+y^2)=4$) we have $xy=\frac{s^2-2}2$ and $x^2-xy+y^2=\frac{6-s^2}2$, so the claim is
+\[ \frac{2s}{6-s^2}\le2\iff s^2+s-6\le0\iff(s+3)(s-2)\le0, \]
+which holds. Equality iff $s=2$, that is $x=y>0$.
+\Lesson{Normalise the block that carries the root; the rest of a two-variable symmetric problem is then a function of the
+single quantity $x+y$ on a known interval (Pattern~\ref{pat:c2normal-block}).}
+
+\asol{c2normal-o4} \textit{Signal:} two variables, homogeneous of degree $2$; symmetric, so centre, and for the general case
+use the ratio. (a) Both sides are unchanged by $(a,b)\to(-a,-b)$, so take $a,b>0$ and normalise $a+b=2$, $a=1+t$, $b=1-t$. With
+$u=ab=1-t^2\in(0,1]$ the claim is $u^{2/3}\le\frac{4+8u}{12}=\frac{1+2u}3$, which is AM--GM for $1,u,u$. Equality iff $u=1$, that is
+$a=b$. (b) If $b=0$ the claim is $0\le\frac{a^2}3$, with equality iff $a=0$. Otherwise put $t=\frac ab$; after cubing, the claim
+is $27t^2(t+1)^2\le4(t^2+t+1)^3$, and
+\[ 4(t^2+t+1)^3-27t^2(t+1)^2=(t-1)^2(t+2)^2(2t+1)^2\ \ge\ 0 . \]
+So equality holds iff $a=b$, $a=-2b$ or $b=-2a$ (these include $a=b=0$). For $ab>0$, (b) also follows from (a), because
+$\frac{a^2+ab+b^2}3-\frac{a^2+10ab+b^2}{12}=\frac{(a-b)^2}4$.
+\Lesson{For a two-variable homogeneous claim the ratio turns it into one polynomial whose double roots are all the
+equality ratios; when the domain allows negative values, look for equality ratios such as $-2$ and $-\frac12$ off the
+diagonal.}
+
+\asol{c2normal-o5} \textit{Signal:} two variables, symmetric, homogeneous of degree $5$: normalise $x+y=2$ and centre. With
+$u=t^2\in[0,1)$, $xy=1-u$ and $x^3+y^3=8-6(1-u)=2+6u$, so
+\[ (x+y)^5-12xy(x^3+y^3)=32-24(1-u)(1+3u)=8(3u-1)^2\ \ge\ 0 . \]
+This proves (a), with equality iff $u=\frac13$, that is $\frac xy=\frac{1+1/\sqrt3}{1-1/\sqrt3}=2+\sqrt3$ or its reciprocal.
+(b) At $x=2+\sqrt3$, $y=1$ the two sides of (a) are equal and positive, so $(x+y)^5=12xy(x^3+y^3)<Kxy(x^3+y^3)$ for every $K>12$.
+Unlike \aref{c2normal-06}, the equality point is not the centre.
+\Lesson{After centring, the best constant is read off where the one-variable polynomial in $u=t^2$ has a double root;
+that root may lie inside $(0,1)$, and then equality holds off the diagonal.}
+
+\asol{c2normal-o6} \textit{Signal:} the block $\sqrt[3]{a^2b^2c^2}$ in a homogeneous inequality of degree $2$. Since
+$\sum(a-b)^2=2(\sum a^2-\sum ab)$, the left inequality is $3g^2\le\frac13(a+b+c)^2$ with $g=\sqrt[3]{abc}$, which is AM--GM;
+equality iff $a=b=c$. For the right inequality we need $2(ab+bc+ca)\le a^2+b^2+c^2+3g^2$. If $abc=0$, say $c=0$, it reads
+$2ab\le a^2+b^2$. Otherwise normalise the block, $abc=1$, and put $a=x^3$, $b=y^3$, $c=z^3$ with $xyz=1$: the claim is
+$x^6+y^6+z^6+3x^2y^2z^2\ge2\sum x^3y^3$. Schur's inequality for $x^2,y^2,z^2$ gives
+$\sum x^6+3x^2y^2z^2\ge\sum x^2y^2(x^2+y^2)$, and $x^2y^2(x^2+y^2)\ge2x^3y^3$. (This is the key step of
+Exercise~\exref{e2-20}.) Equality on the right holds iff $a=b=c$ or two variables are equal and the third is $0$.
+\Lesson{Normalising a cube-root block to $1$ (or substituting cubes) turns a mean inequality with a root into a polynomial
+one, where Schur and AM--GM apply (Pattern~\ref{pat:c2normal-block}).}
+
+\asol{c2normal-o7} \textit{Signal:} homogeneous of degree $3$, with $c$ the largest variable: normalise $c=1$, so that
+$a,b\in(0,1]$, a box. Weighted AM--GM with the weights read off the coefficients gives
+\[ a+10b\ge11a^{1/11}b^{10/11},\qquad b+22\ge23\,b^{1/23},\qquad 1+7a\ge8a^{7/8} . \]
+Since $11\cdot23\cdot8=2024$, the product is at least $2024\,a^{85/88}b^{241/253}$. Both exponents are below $1$ and
+$a,b\le1$, so $a^{85/88}\ge a$ and $b^{241/253}\ge b$. Hence the product is at least $2024ab$. Equality needs $a=b$ and $b=1$ and
+$a=1$, that is $a=b=c$. The box is essential: without it, $(a,b,c)=(3,4,2)$ gives $43\cdot48\cdot23=47472<2024\cdot24=48576$.
+\Lesson{In a box $[0,1]$ a power with exponent below $1$ dominates the variable, so AM--GM may be applied with weights that
+do not add up to the degree; the slack is paid for by the hypothesis that $c$ is the largest (Pattern~\ref{pat:c2normal-max}).}

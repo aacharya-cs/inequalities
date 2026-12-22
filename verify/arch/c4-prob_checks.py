@@ -270,4 +270,94 @@ for nv in (8, 10, 12):   # Monte Carlo: random colourings average about C(n,4)/3
     if abs(vals.mean() - comb(nv, 4) / 32) > 4 * vals.std() / sqrt(4000) + 1e-9 or vals.min() > floor(comb(nv, 4) / 32): ok = False
 true("T20 Monte Carlo n=8,10,12: mean C(n,4)/32 and some colouring below it", ok)
 
+# ================= Olympiad problems (c4prob-o1 .. o6) =================
+# o1 ISL 2019 A2: ab <= -1/n for normalised data; equality with two values
+ok = True
+for _ in range(20000):
+    nn = int(rng.integers(2, 60)); u = rng.normal(size=nn) * rng.uniform(0.1, 3, nn)
+    u -= u.mean(); u /= np.sqrt((u * u).sum())
+    if u.min() * u.max() > -1 / nn + 1e-12: ok = False
+true("o1 ISL 2019 A2: min*max <= -1/n (n random, incl. 2019)", ok)
+nn = 2019; k_ = 700; bb = sqrt((nn - k_) / (nn * k_)); aa = -k_ * bb / (nn - k_)
+u = np.array([bb] * k_ + [aa] * (nn - k_))
+close("o1 equality: two-valued data sum 0", u.sum(), 0, 1e-9); close("o1 equality: sum squares 1", (u * u).sum(), 1, 1e-9)
+close("o1 equality: ab = -1/2019", aa * bb, -1 / 2019, 1e-12)
+_u, _a, _b = sp.symbols("_u _a _b", real=True)
+ident("o1 (u-a)(u-b) = u^2 - (a+b) u + ab", sp.expand((_u - _a) * (_u - _b)) - (_u**2 - (_a + _b) * _u + _a * _b))
+
+# o2 CGMO 2012 P1: sum = 1 - prod a/(1+a) <= 1
+ok = True; ok2 = True
+for _ in range(20000):
+    nn = int(rng.integers(1, 15)); a = rng.exponential(rng.uniform(0.1, 5), nn)
+    if rng.random() < 0.2: a[int(rng.integers(nn))] = 0.0
+    s = 0.0; pr = 1.0
+    for i in range(nn): s += pr / (1 + a[i]); pr *= a[i] / (1 + a[i])
+    if s > 1 + 1e-12: ok = False
+    if abs(s - (1 - pr)) > 1e-12: ok2 = False
+true("o2 CGMO 2012: sum <= 1", ok); true("o2 sum = 1 - prod a_i/(1+a_i)", ok2)
+
+# o3 Romania 2012 G12 P3
+aa_ = sp.symbols('a_', positive=True)
+v = (1 - aa_**3) / 3 - (1 - aa_**2)**2 / 4
+ident("o3 v'(a) = a(1-a-a^2)", sp.diff(v, aa_) - aa_ * (1 - aa_ - aa_**2))
+al = (sp.sqrt(5) - 1) / 2
+ident("o3 v(alpha) = 5(3-sqrt5)/24", sp.nsimplify(v.subs(aa_, al) - 5 * (3 - sp.sqrt(5)) / 24))
+vmax = float(5 * (3 - sp.sqrt(5)) / 24)
+grid = np.linspace(0, 1, 200001); vg = (1 - grid**3) / 3 - (1 - grid**2)**2 / 4
+close("o3 max over grid of V(f_a)", vg.max(), vmax, 1e-9); close("o3 V(f_1) = 0", vg[-1], 0, 1e-12)
+xs = (np.arange(4000) + 0.5) / 4000; ok = True
+for _ in range(3000):
+    kind = rng.integers(3)
+    if kind == 0: f = xs * rng.uniform(0, 1, xs.size)
+    elif kind == 1: f = xs * (rng.uniform(0, 1, 20)[np.minimum((xs * 20).astype(int), 19)])
+    else: f = xs * (xs > rng.uniform(0, 1)) * rng.uniform(0.5, 1)
+    V = (f * f).mean() - f.mean()**2
+    if V > vmax + 1e-6 or V < -1e-12: ok = False
+true("o3 random f with 0<=f<=x: 0 <= V(f) <= 5(3-sqrt5)/24", ok)
+
+# o4 USAMO 2012 P2: averages and a simulated greedy run on random colourings
+true("o4 108^2/431 > 27, 28*108/431 > 7, 8*108/431 > 2", 108**2 / 431 > 27 and 28 * 108 / 431 > 7 and 8 * 108 / 431 > 2)
+ok = True
+for _ in range(30):
+    col = rng.permutation(np.repeat(np.arange(4), 108)); R = np.where(col == 0)[0]
+    cur = R
+    for target, keep in ((1, 28), (2, 8), (3, 3)):
+        best = max(range(1, 432), key=lambda r: int((col[(cur + r) % 432] == target).sum()))
+        hit = cur[col[(cur + best) % 432] == target]
+        if len(hit) < keep: ok = False; break
+        cur = hit[:keep]
+    if len(cur) != 3: ok = False
+true("o4 simulated: rotations give 28, then 8, then 3 red points", ok)
+
+# o5 USAMO 2012 P6: brute force over all subsets for random data
+ok = True
+for _ in range(400):
+    nn = int(rng.integers(2, 11)); xv = rng.normal(size=nn); xv -= xv.mean(); xv /= np.sqrt((xv * xv).sum())
+    sub = np.array([[(msk >> i) & 1 for i in range(nn)] for msk in range(1 << nn)]); S = sub @ xv
+    if abs((S * S).sum() - 2**(nn - 2)) > 1e-9: ok = False
+    for lam_ in rng.uniform(0.05, 1.5, 5):
+        if (S >= lam_ - 1e-12).sum() > 2**(nn - 3) / lam_**2 + 1e-9: ok = False
+true("o5 USAMO 2012 P6: sum S_A^2 = 2^(n-2) and count <= 2^(n-3)/lam^2", ok)
+ok = True
+for nn in range(2, 11):
+    xv = np.zeros(nn); xv[0] = 1 / sqrt(2); xv[1] = -1 / sqrt(2)
+    sub = np.array([[(msk >> i) & 1 for i in range(nn)] for msk in range(1 << nn)]); S = sub @ xv
+    if (S >= 1 / sqrt(2) - 1e-12).sum() != 2**(nn - 2): ok = False
+true("o5 equality: x=(1/sqrt2,-1/sqrt2,0..), lam=1/sqrt2 gives exactly 2^(n-2) = 2^(n-3)/lam^2", ok)
+
+# o6 ISL 1999 C4: exhaustive n=2,3 (A containing 0, by translation), and (1-1/n)^n < 1/e
+true("o6 (1-1/n)^n < 1/e < 1/2 for n=1..10^4", all((1 - 1 / k_)**k_ < exp(-1) < 0.5 for k_ in range(1, 10001)))
+ok = True
+for nn in (2, 3):
+    M = nn * nn
+    for A in combinations(range(M), nn):
+        if 0 not in A: continue
+        if not any(len({(a + b2) % M for a in A for b2 in B}) * 2 >= M for B in combinations(range(M), nn)): ok = False
+true("o6 exhaustive n=2,3: a good B exists for every A", ok)
+ok = True
+for _ in range(200):     # n=4: random A, random search for B
+    M = 16; A = rng.choice(M, 4, replace=False)
+    if not any(len({(a + b2) % M for a in A for b2 in rng.choice(M, 4, replace=False)}) * 2 >= M for _ in range(200)): ok = False
+true("o6 n=4: random A, a good B found by random search", ok)
+
 finish()

@@ -127,4 +127,44 @@ true("T19 u_n increasing, < gamma", (np.diff(un) > 0).all() and (un < g).all() a
 # T20
 ok = all((1+F(1, n))**(n+1) < (1+F(1, n-1))**n for n in range(2, 200)); true("T20 decreasing (exact, n<200)", ok)
 ident("T20 ratio identity", sp.simplify(x**(2*7+1)/((x-1)**7*(x+1)**8) - (1+1/(x**2-1))**7*x/(x+1)))
+# ---- Olympiad problems ----
+# o1 ISL 1994 A1 (exact rationals would be huge; use high-precision floats, error budget tiny)
+import decimal
+decimal.getcontext().prec = 60
+xx = decimal.Decimal(1994); ok = True
+for n_ in range(0, 999):
+    ok &= int(xx) == 1994 - n_
+    xx = xx*xx/(xx + 1)
+true("o1 floor(x_n) = 1994-n for n<=998", ok)
+true("o1 error budget sum_{998}^{1995} 1/j < 1", sum(F(1, j_) for j_ in range(998, 1996)) < 1)
+ident("o1 step identity", x**2/(x + 1) - (x - 1 + 1/(x + 1)))
+# o2 Vietnam 1998
+gfun = lambda v: v*(v*v + 3)/(3*v*v + 1)
+ident("o2 g-1", x*(x**2 + 3)/(3*x**2 + 1) - 1 - (x - 1)**3/(3*x**2 + 1))
+ident("o2 (ln g)'", sp.diff(sp.log(x*(x**2 + 3)/(3*x**2 + 1)), x) - 3*(x**2 - 1)**2/(x*(x**2 + 3)*(3*x**2 + 1)))
+Xs = 1 + np.exp(rng.uniform(-12, 5, (200000, 1)))
+chk("o2 h(x) = x-1-ln g(x) >= 0 on x>=1", lambda v: v - 1 - np.log(gfun(v)), Xs)
+xv = 7.0
+for _ in range(4000): xv = 1 + math.log(gfun(xv))
+close("o2 limit 1", xv, 1, 1e-3)
+# o3 Vietnam 1993
+an, bn = 2.0, 1.0; ok = True
+for n_ in range(40):
+    ok &= bn < an or abs(an - bn) < 1e-15
+    th = math.pi/(3*2**n_); c_ = 2/math.sqrt(3)
+    ok &= abs(an - c_*2**n_*math.tan(th)) < 1e-9 and abs(bn - c_*2**n_*math.sin(th)) < 1e-9
+    an1 = 2*an*bn/(an + bn); bn = math.sqrt(an1*bn); an = an1
+true("o3 monotone pair and closed form", ok)
+close("o3 common limit 2pi/(3sqrt3)", an, 2*math.pi/(3*math.sqrt(3)), 1e-12)
+TT = rng.uniform(0.01, 1.5, 1000)
+true("o3 half-angle", np.allclose(np.tan(TT)*np.sin(TT)/(np.tan(TT) + np.sin(TT)), np.tan(TT/2)) and np.allclose(2*np.tan(TT/2)*np.sin(TT), 4*np.sin(TT/2)**2))
+# o4 ISL 2001 A2
+Hs = np.cumsum(1/np.arange(1, 10**6 + 1))
+true("o4 2^-H_k >= 1/(2k)", (2.0**(-Hs) >= 0.5/np.arange(1, 10**6 + 1)).all())
+bb = 3.0; M_ = 3000; H0 = np.concatenate([[0.0], np.cumsum(1/np.arange(1, M_ + 1))])   # H0[n] = H_n
+w = bb**(-H0); c_ = np.concatenate([np.cumsum(w[::-1])[::-1][1:], [0.0]])      # c_n = sum_{k=n+1}^{M} b^{-H_k}
+a_seq = bb**H0*c_
+nn = np.arange(1, M_)
+true("o4 counterexample for b=3>e: a_n>0 and 1+a_n = a_{n-1} b^(1/n)", (a_seq[:M_] > 0).all() and np.allclose(1 + a_seq[nn], a_seq[nn - 1]*bb**(1/nn), rtol=1e-9))
+true("o4 sum k^(-ln 3) converges (tail tiny)", sum(k_**(-math.log(3)) for k_ in range(10**6, 10**6 + 10)) < 1e-5)
 finish()

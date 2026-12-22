@@ -168,4 +168,86 @@ true("T21 prod (r_a - r) = 4Rr^2", rel((ra-r)*(rb-r)*(rc-r), 4*R*r*r).max() < 1e
 true("T21 prod (r_a + r_b) = 4Rs^2", rel((ra+rb)*(rb+rc)*(rc+ra), 4*R*s*s).max() < 1e-6)
 ident("T21 r_a - r = r a/x", Dl/X - Dl/S_ - r_*a_/X)
 chk("T21 ratio s^2/r^2 >= 27", lambda a,b,c: (lambda e: e['s']**2/e['r']**2 - 27)(tri(np.column_stack([a,b,c]))), T)
+
+# ---- Olympiad problems o1..o10 ----
+acute = (np.maximum(np.maximum(A, B), C) < np.pi/2)
+true("O: samples include acute and obtuse", acute.sum() > 1000 and (~acute).sum() > 1000)
+cotA, cotB, cotC = 1/np.tan(A), 1/np.tan(B), 1/np.tan(C)
+# o1 Baltic Way 1997: 2b^2=a^2+c^2 => cot^2 B >= cot A cot C
+th = rng.uniform(0, np.pi/2, 200000); a1 = np.cos(th)*np.sqrt(2); c1 = np.sin(th)*np.sqrt(2); b1 = np.ones_like(th)
+ok = (a1 + c1 > b1) & (b1 + c1 > a1) & (a1 + b1 > c1)
+E1 = tri(np.column_stack([a1, b1, c1])[ok])
+true("O1 constraint 2b^2=a^2+c^2", np.allclose(2*E1['b']**2, E1['a']**2 + E1['c']**2))
+true("O1 cot^2B >= cotA cotC", (1/np.tan(E1['B'])**2 - 1/np.tan(E1['A'])/np.tan(E1['C']) > -1e-9).all())
+true("O1 cot A = (b^2+c^2-a^2)/(4 Delta)", rel(cotA, (b*b + c*c - a*a)/(4*D)).max() < 1e-6)
+aa, bb, cc = sp.symbols('aa bb cc', positive=True)
+ident("O1 algebra", (2*cc**2 - bb**2)*(2*aa**2 - bb**2) - (4*aa**2*cc**2 - 2*bb**2*(aa**2 + cc**2) + bb**4))
+close("O1 equality (equilateral)", (1/math.tan(math.pi/3))**2 - (1/math.tan(math.pi/3))**2, 0)
+# o2 Italy TST 1999: DE = a(s-a)/s <= s/4, via coordinates
+k_ = x/s
+def cr2(U, V): return U[:, 0]*V[:, 1] - U[:, 1]*V[:, 0]
+Dp = E['P']['A'] + k_[:, None]*(E['P']['B'] - E['P']['A']); Ep = E['P']['A'] + k_[:, None]*(E['P']['C'] - E['P']['A'])
+true("O2 DE is tangent to the incircle (distance from I = r)", (np.abs(np.abs(cr2(Ep - Dp, E['I'] - Dp))/dist(Dp, Ep) - r)/r)[r/R > 1e-3].max() < 1e-6)
+true("O2 DE = a(s-a)/s", rel(dist(Dp, Ep), a*x/s).max() < 1e-8)
+chk("O2 DE <= perimeter/8", lambda a,b,c: (a+b+c)/8 - a*(b+c-a)/(a+b+c), T)
+close("O2 equality at b+c=3a (a=1, s=2)", 1*(2-1)/2, 2/4)
+# o3 Sharygin 2008
+true("O3 1/sqrt(2 sinA) = sqrt(bc)/(2 sqrt Delta)", rel(1/np.sqrt(2*np.sin(A)), np.sqrt(b*c)/(2*np.sqrt(D))).max() < 1e-6)
+chk("O3 sum 1/sqrt(2 sin) <= sqrt(s/r)", lambda a,b,c: (lambda e: np.sqrt(e['s']/e['r']) - (1/np.sqrt(2*np.sin(e['A'])) + 1/np.sqrt(2*np.sin(e['B'])) + 1/np.sqrt(2*np.sin(e['C'])))) (tri(np.column_stack([a,b,c]))), T)
+close("O3 equilateral equality", 3/math.sqrt(math.sqrt(3)), math.sqrt(3*math.sqrt(3)))
+# o4 Iran 1997
+true("O4 a/(b+c) = sin(A/2)/cos((B-C)/2)", rel(a/(b+c), np.sin(A/2)/np.cos((B-C)/2)).max() < 1e-6)
+v4 = a*b*c/((a+b)*(b+c)*(c+a)) - np.sin(A/2)*np.sin(B/2)*np.sin(C/2)
+true("O4 prod sin(A/2) <= abc/prod(a+b)", (v4 > -1e-12).all(), f"min={v4.min():.2e}")
+ident("O4 Gerretsen remark: 8R^2-2Rr-r^2-(4R^2+4Rr+3r^2) = 2(2R+r)(R-2r)", 8*Rs**2 - 2*Rs*rs - rs**2 - (4*Rs**2 + 4*Rs*rs + 3*rs**2) - 2*(2*Rs + rs)*(Rs - 2*rs))
+ident("O4 dictionary RHS", a_*b_*c_/((a_+b_)*(b_+c_)*(c_+a_)) - 2*R_*r_/(S_**2 + r_**2 + 2*R_*r_))
+# o5 Morocco 2011
+true("O5 1+cot^2 A = 4R^2/a^2", rel(1 + cotA**2, 4*R*R/(a*a)).max() < 1e-6)
+v5 = cotA**2 + cotB**2 + cotC**2 - 3*(9*R*R/(s*s) - 1)
+true("O5 inequality", (v5 / np.maximum(1, np.abs(v5)) > -1e-9).all(), f"min={v5.min():.2e}")
+close("O5 equilateral equality", 3*(1/3) - 3*(9/(1.5*math.sqrt(3))**2 - 1), 0)
+# o6 INMO 2004
+true("O6 r_a + r_b = 4R cos^2(C/2)", rel(ra + rb, 4*R*np.cos(C/2)**2).max() < 1e-6)
+true("O6 r_a - r_b = Delta(a-b)/(xy)", (np.abs(ra - rb - D*(a - b)/(x*y)) / np.maximum(1, ra)).max() < 1e-6)
+m6 = 2*R <= ra
+true("O6 2R<=r_a => a>b, a>c, 2R>r_b, 2R>r_c", m6.sum() > 1000 and ((a > b) & (a > c) & (2*R > rb) & (2*R > rc))[m6].all(), f"{m6.sum()} samples")
+# o7 INMO 2009 (acute)
+O_, H_ = E['O'], E['H']
+AH, BH, CH = dist(E['P']['A'], H_), dist(E['P']['B'], H_), dist(E['P']['C'], H_)
+hmax = np.maximum(np.maximum(ha, hb), hc)
+true("O7 AH = 2 d_a = 2R cos A (acute)", rel(AH[acute], 2*R[acute]*np.cos(A[acute])).max() < 1e-6)
+true("O7 AH+BH+CH <= 2 h_max (acute)", ((2*hmax - AH - BH - CH)/R)[acute & (r/R > 1e-3)].min() > -1e-7)
+true("O7 sum a d_a = 2 Delta (acute)", rel((a*R*np.cos(A) + b*R*np.cos(B) + c*R*np.cos(C))[acute], 2*D[acute]).max() < 1e-6)
+true("O7 can fail for obtuse (sanity of hypothesis)", ((2*hmax - AH - BH - CH) < 0)[~acute].any())
+# o8 ISL 1990: GH^2 - IG^2 - IH^2 = (4/3) r (R-2r)
+G_ = (E['P']['A'] + E['P']['B'] + E['P']['C'])/3; I_ = E['I']
+IG2, IH2, GH2 = dist(I_, G_)**2, dist(I_, H_)**2, dist(G_, H_)**2
+good = r/R > 1e-3
+true("O8 identity GH^2-IG^2-IH^2 = 4r(R-2r)/3", (np.abs(GH2 - IG2 - IH2 - 4*r*(R - 2*r)/3)/R**2)[good].max() < 1e-7)
+GH2s = sp.Rational(4, 9)*(9*Rs**2 - 2*(ss**2 - rs**2 - 4*Rs*rs)); IG2s = (ss**2 + 5*rs**2 - 16*Rs*rs)/9; IH2s = 4*Rs**2 + 4*Rs*rs + 3*rs**2 - ss**2
+ident("O8 symbolic", GH2s - IG2s - IH2s - sp.Rational(4, 3)*rs*(Rs - 2*rs))
+cosGIH = ((G_ - I_)*(H_ - I_)).sum(1) / (dist(G_, I_)*dist(H_, I_))
+scal = (np.abs(a - b) + np.abs(b - c)) / s > 1e-3
+true("O8 angle GIH > 90 for unequal sides", (cosGIH[good & scal] < 0).all())
+# o9 Moldova TST 2006
+L9 = a*np.sqrt(y*z/(b*c)) + b*np.sqrt(z*x/(c*a)) + c*np.sqrt(x*y/(a*b))
+true("O9 sqrt((s-b)(s-c)/bc) = sin(A/2)", rel(np.sqrt(y*z/(b*c)), np.sin(A/2)).max() < 1e-6)
+true("O9 sum >= s", ((L9 - s)/s > -1e-12).all(), f"min={((L9-s)/s).min():.2e}")
+sg = X*Y + Y*Z + Z*X
+Pp = 3*(X**3*Y + X*Y**3 + Y**3*Z + Y*Z**3 + Z**3*X + Z*X**3) - 4*(X**2*Y**2 + Y**2*Z**2 + Z**2*X**2) - 2*X*Y*Z*(X + Y + Z)
+ident("O9 sum of HM bounds minus s", 2*Y*Z*(Y+Z)/(sg + Y*Z) + 2*Z*X*(Z+X)/(sg + Z*X) + 2*X*Y*(X+Y)/(sg + X*Y) - (X+Y+Z) - X*Y*Z*Pp/((sg+Y*Z)*(sg+Z*X)*(sg+X*Y)))
+ident("O9 P as a sum of squares", Pp - (3*(X*Y*(X-Y)**2 + Y*Z*(Y-Z)**2 + Z*X*(Z-X)**2) + (X*Y-Y*Z)**2 + (Y*Z-Z*X)**2 + (Z*X-X*Y)**2))
+ident("O9 HM form", 2/((X+Y)/Y + (X+Z)/Z) - 2*Y*Z/(sg + Y*Z))
+Qv = rng.exponential(1, (200000, 3)); xq, yq, zq = Qv.T
+true("O9 HM bound termwise", (np.sqrt(yq/(xq+yq)*zq/(xq+zq)) - 2*yq*zq/(xq*yq+yq*zq+zq*xq+yq*zq) > -1e-12).all())
+# o10 China 2000: sign of a+b-2R-2r for a<=b<=c
+srt = np.sort(T, 1); E10 = tri(srt)
+f10 = E10['a'] + E10['b'] - 2*E10['R'] - 2*E10['r']
+C10 = E10['C']; ok10 = np.abs(C10 - np.pi/2) > 1e-6
+true("O10 sign f = sign(90-C)", (np.sign(f10[ok10]) == np.sign(np.pi/2 - C10[ok10])).all())
+fac = (np.cos(C10/2) - np.sin(C10/2))*(2*np.cos((E10['B'] - E10['A'])/2) - np.cos(C10/2) - np.sin(C10/2))
+true("O10 factorisation", (np.abs(f10/(2*E10['R']) - fac)).max() < 1e-7)
+true("O10 second factor > 0", ((2*np.cos((E10['B'] - E10['A'])/2) - np.cos(C10/2) - np.sin(C10/2)) > 0).all())
+close("O10 right triangle 3-4-5: f=0", 3 + 4 - 5 - 2*1, 0)
+
 finish()

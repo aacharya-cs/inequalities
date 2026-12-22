@@ -190,4 +190,67 @@ true("T22 n<=2000, equality only n=1", ok)
 ident("T22 increment", 3*(n+1)/(2*n+3) - 3*n/(2*n+1) - 3/((2*n+1)*(2*n+3)))
 ident("T22 reduces", (2*n+1)*(2*n+3) - 3*(n+1)**2 - (n**2+2*n))
 
+# ---- Olympiad problems (c2induction-o*) ----
+from fractions import Fraction as _Fr
+_m = sp.symbols('m', positive=True)
+# O1 Poland 1995: S_n = 1-(2n-1)x_n exactly, and < 1
+_x = _Fr(1, 2); _S = _Fr(1, 2); _ok = (_S == 1 - (2*1-1)*_x)
+for _k in range(2, 400):
+    _x = _x*_Fr(2*_k-3, 2*_k); _S += _x
+    _ok = _ok and (_S == 1 - (2*_k-1)*_x) and _S < 1
+true("O1 Poland1995 slack identity n<400", _ok)
+ident("O1 step", (2*_m-1)*sp.Rational(1,1) - (2*_m+2)*(2*(_m+1)-3)/(2*(_m+1)))
+# O2 APMO 1997
+_S = sum(_Fr(1, k*(k+1)//2) for k in range(1, 10)); true("O2 S_9 = 2*9/10", _S == _Fr(18, 10))
+_tot = sum(1/(2*k/(k+1)) for k in range(1, 1997)); _H = sum(1/k for k in range(1, 1997))
+true("O2 sum > 1001", _tot > 1001, f"{_tot:.4f}"); close("O2 sum = 998+H/2", _tot, 998 + _H/2)
+true("O2 H_1024 >= 6", sum(1/k for k in range(1, 1025)) >= 6)
+# O3 Poland 1994: sample tuples with sum = prod, raise entries
+_okc = True
+for _n in [2, 3, 4, 5]:
+    Z = np.exp(rng.uniform(-1.5, 1.5, (20000, _n-1)))
+    _P = np.prod(Z, 1); _Sg = Z.sum(1); _m1 = _P > 1          # last entry t with S+t = P t  => t = S/(P-1)
+    t_ = _Sg[_m1]/(_P[_m1]-1); A_ = np.column_stack([Z[_m1], t_])
+    Bm = A_ + rng.exponential(1.0, A_.shape)*(rng.uniform(0, 1, A_.shape) < 0.6)
+    _okc = _okc and np.allclose(A_.sum(1), np.prod(A_, 1)) and np.all(np.prod(Bm, 1) - Bm.sum(1) >= -1e-9*np.prod(Bm, 1))
+true("O3 Poland1994 sum b <= prod b (samples)", _okc)
+# O4 ISL 2015 A1: equality-case sequence and random admissible sequences
+_okc = True
+for _trial in range(2000):
+    a_ = [math.exp(rng.uniform(-2, 2))]; s_ = a_[0]
+    for k in range(1, 30):
+        lo = k*a_[-1]/(a_[-1]**2 + k - 1); a_.append(lo*(1 + rng.exponential(0.3)*(rng.uniform() < 0.5))); s_ += a_[-1]
+        if k >= 1 and s_ < (k+1) - 1e-9: _okc = False
+true("O4 ISL2015A1 partial sums >= n", _okc)
+A_ = sp.Symbol('A', positive=True)
+ident("O4 inversion", (A_**2 + _m - 1)/(_m*A_) - (A_/_m + (_m-1)/(_m*A_)))
+# O5 ISL 2001 A3
+for _n in [1, 2, 5, 20]:
+    X = reals(_n, 50000, 5); Sk = 1 + np.cumsum(X**2, 1)
+    chk(f"O5 ISL2001A3 n={_n}", lambda *c: math.sqrt(_n) - (np.column_stack(c)/Sk).sum(1), X)
+# O6 USAMO 1994: worst case s_k = sqrt k exactly, plus random admissible
+for _n in [1, 2, 10, 200]:
+    xk = np.sqrt(np.arange(1, _n+1)) - np.sqrt(np.arange(0, _n)); H = sum(1/k for k in range(1, _n+1))
+    true(f"O6 USAMO1994 extremal n={_n}", (xk**2).sum() > H/4, f"{(xk**2).sum():.4f} > {H/4:.4f}")
+    true(f"O6 abel bound n={_n}", (xk/np.sqrt(np.arange(1, _n+1))).sum() >= (1+H)/2 - 1e-12)
+# O7 ISL 2021 A5
+for _n in [2, 3, 6, 30]:
+    X = rng.exponential(1.0, (50000, _n)); X[:5000, 0] *= 50; X = X/X.sum(1, keepdims=True)
+    S0 = np.cumsum(X, 1) - X
+    chk(f"O7 ISL2021A5 n={_n}", lambda *c: 1/3 - (X/(1-X)*S0**2).sum(1), X)
+_s, _a = sp.symbols('s a_k', positive=True)
+ident("O7 cube increment", ((_s+_a)**3 - _s**3)/3 - _a*(_s**2 + _s*_a + _a**2/3))
+# O8 ISL 2020 A1
+_N = sp.symbols('N', positive=True)
+ident("O8 doubling step", (_N*(x-1)**2 + x)**2 - _N/2*(x**2-1)**2 - x**2 - _N*(_N-sp.Rational(1, 2))*(x-1)**4)
+xx = np.concatenate([rng.uniform(-5, 5, 100000), 1 + 1e-3*rng.standard_normal(20000)])
+for _k in [1, 2, 4, 8]:
+    with np.errstate(all="ignore"):
+        L = ((xx**(2*_k) + 1)/2)**(1/_k)
+    true(f"O8 bound N={_k}", np.all(_k/2*(xx-1)**2 + xx - L >= -1e-9*np.maximum(1, L)))
+    _xs = sp.symbols('xs', real=True)
+    close(f"O8 L''(1)=N, N={_k}", sp.diff(((_xs**(2*_k)+1)/2)**sp.Rational(1, _k), _xs, 2).subs(_xs, 1), _k)
+    _e = 1e-3; _x0 = 1 + _e
+    true(f"O8 smaller constant fails N={_k}", (_k/2 - 0.01)*_e**2 + _x0 - ((_x0**(2*_k)+1)/2)**(1/_k) < 0)
+
 finish()

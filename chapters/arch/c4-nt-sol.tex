@@ -161,3 +161,184 @@ product of such numbers is $1$ or at least $2$.
 Hence $n\in\{1,3,8,10,18,24,30\}$, all of which satisfy $\varphi(n)=d(n)$ (for instance $\varphi(30)=8=d(30)$).
 \Lesson{For an equation $f(n)=g(n)$ between multiplicative functions, list the few prime powers where $\frac fg<1$; each
 of them must be compensated exactly, which leaves a finite case analysis.}
+
+\paragraph{Olympiad problems}
+
+\asol{c4nt-o1} \textit{Signal:} one polynomial expression must divide another of comparable size; eliminate the top terms
+to get a small non-zero multiple, then use the gap. Put $D=ab^2+b+7$. Then $D$ divides
+\[ b\,(a^2b+a+b)-a\,(ab^2+b+7)=b^2-7a . \]
+If $b^2-7a>0$, then $D\le b^2-7a<ab^2<D$, impossible. If $b^2-7a<0$, then $D\le7a-b^2<7a$, so $ab^2<7a$ and $b\in\{1,2\}$.
+For $b=1$, $a+8\mid a^2+a+1=(a+8)(a-7)+57$, so $a+8\mid57$ and $a+8\in\{19,57\}$: $a=11$ or $a=49$. For $b=2$, $4a+9\mid7a-4$,
+hence $4a+9\mid4(7a-4)-7(4a+9)=-79$, so $4a+9=79$, which has no integer solution. Finally, if $b^2=7a$, then $7\mid b$; with
+$b=7k$, $a=7k^2$ we get $a^2b+a+b=343k^5+7k^2+7k=k\,(343k^4+7k+7)=k\,D$, so every such pair works. The solutions are
+$(11,1)$, $(49,1)$ and $(7k^2,7k)$ for $k\ge1$.
+\Lesson{When $D$ divides two expressions, a combination that kills the leading terms is a much smaller multiple of $D$;
+it is either $0$, which gives a family of solutions, or at least $D$ in size, which bounds the variables
+(Pattern~\ref{pat:c4nt-gap}).}
+
+\asol{c4nt-o2} \textit{Signal:} a quotient that must be an integer, with a residue condition that pins it. First, the
+condition is symmetric: $m^3(n^3+1)=(mn)^3+m^3\equiv1+m^3\pmod{mn-1}$ and $\gcd(m^3,mn-1)=1$, so
+$mn-1\mid n^3+1$ iff $mn-1\mid m^3+1$. If $n=1$, then $m-1\mid2$ and $m\in\{2,3\}$; by symmetry $m=1$ gives $n\in\{2,3\}$.
+If $m=n\ge2$, then $n^2-1\mid n^3+1=n(n^2-1)+(n+1)$, so $n-1\mid1$ and $n=2$. Now let $m>n\ge2$ and
+$k=\frac{n^3+1}{mn-1}$. Modulo $n$, $k(mn-1)\equiv1$ gives $k\equiv-1$. And $mn-1\ge n^2+n-1$, so
+\[ 0<k\le\frac{n^3+1}{n^2+n-1}<n,\qquad\text{since }n(n^2+n-1)-(n^3+1)=n^2-n-1>0 . \]
+The only positive integer below $n$ that is $\equiv-1\pmod n$ is $n-1$; so $k=n-1$, and $n^3+1=(n-1)(mn-1)$ simplifies to
+$m(n-1)=n^2+1$, that is $m=n+1+\frac2{n-1}$. Hence $n\in\{2,3\}$ and $m=5$. Together with symmetry, the pairs are
+\[ (1,2),\ (1,3),\ (2,1),\ (3,1),\ (2,2),\ (2,5),\ (3,5),\ (5,2),\ (5,3), \]
+and each one works.
+\Lesson{A quotient known modulo $n$ and bounded by $n$ is determined exactly: the gap between consecutive admissible
+integers is $n$ (Pattern~\ref{pat:c4nt-gap}).}
+
+\asol{c4nt-o3} \textit{Signal:} divisors of $s_A$ among sums of pairs; a divisor larger than half of $s_A$ but smaller than
+$s_A$ cannot exist. Let $a<b<c<d$ and $s=s_A$. Each pair sum is less than $s$, and a divisor of $s$ below $s$ is at most
+$\frac s2$. Since $c+d>a+b$ and $b+d>a+c$, both $c+d$ and $b+d$ exceed $\frac s2$, so neither divides $s$ and $n_A\le4$.
+If $n_A=4$, the four pairs $(a,b),(a,c),(a,d),(b,c)$ all work. As $a+d$ and $b+c$ divide $s=(a+d)+(b+c)$, each divides the
+other, so $a+d=b+c=\frac s2$. Next $a+c<\frac s2$, while $a+c>c>\frac{b+c}2=\frac s4$, so $a+c=\frac s3$. Then
+$a+b=a+(\frac s2-c)=\frac s6+2a>\frac s6$ and $a+b<a+c$, so $a+b=\frac s4$ or $\frac s5$. With $m=\frac s2$:
+\[ a+b=\tfrac m2:\ (a,b,c,d)=\tfrac m{12}(1,5,7,11);\qquad a+b=\tfrac{2m}5:\ (a,b,c,d)=\tfrac m{30}(1,11,19,29). \]
+Both work (sums $24$ and $60$ with pair sums $6,8,12,12$ and $12,20,30,30$), so the maximum is $4$, attained exactly by
+$\{k,5k,7k,11k\}$ and $\{k,11k,19k,29k\}$ for positive integers $k$.
+\Lesson{A proper divisor of $N$ is at most $\frac N2$; ordering the candidates and comparing each with $\frac N2$,
+$\frac N3,\dots$ turns divisibility into a short list of exact equalities (Pattern~\ref{pat:c4nt-gap}).}
+
+\asol{c4nt-o4} \textit{Signal:} a sum over consecutive divisors, and divisors are distinct integers, so consecutive ones
+differ by at least $1$. Pair each divisor with its complement: $d_i=n/e_i$ with $e_1>e_2>\cdots>e_k$ the same divisors in
+reverse order. Then, since $e_i-e_{i+1}\ge1$,
+\[ d=\sum_{i=1}^{k-1}\frac{n^2}{e_ie_{i+1}}\le n^2\sum_{i=1}^{k-1}\frac{e_i-e_{i+1}}{e_ie_{i+1}}
+=n^2\Big(\frac1{e_k}-\frac1{e_1}\Big)=n^2\Big(1-\frac1n\Big)<n^2 . \]
+If $n=p$ is prime, $d=p$ divides $p^2$. If $n$ is composite, let $p$ be its least prime factor; then $d_{k-1}=\frac np$, and
+$k\ge3$, so $d>d_{k-1}d_k=\frac{n^2}p$. If $d\mid n^2$, then $\frac{n^2}d$ is a divisor of $n^2$ with $1<\frac{n^2}d<p$;
+but every divisor of $n^2$ greater than $1$ has a prime factor of $n$, so it is at least $p$. Contradiction. Hence $d\mid n^2$
+iff $n$ is prime.
+\Lesson{Between distinct integers the gap $1$ turns $\frac1{xy}$ into the telescoping $\frac1y-\frac1x$, and a co-divisor
+squeezed strictly between $1$ and the least prime factor cannot exist (Pattern~\ref{pat:c4nt-gap}).}
+
+\asol{c4nt-o5} \textit{Signal:} an exponential divides a polynomial, and the divisor is non-zero ($7^k$ is never a power of
+$3$); so $|7^k-3^n|\le k^4+n^2$, and exponentials beat polynomials. First, $7^k-3^n$ is even, so $k^4+n^2$ is even and
+$k\equiv n\pmod2$. If both are odd, then $7^k-3^n\equiv3-3\equiv0\pmod4$ while $k^4+n^2\equiv2\pmod4$: impossible. So
+$k=2a$, $n=2b$, and $7^k-3^n=(7^a-3^b)(7^a+3^b)$, where $7^a-3^b$ is even. Hence $2(7^a+3^b)\mid k^4+n^2$, and
+\[ 7^a+3^b\ \le\ 8a^4+2b^2 . \]
+Now $7^a>8a^4$ for $a\ge4$ (true at $a=4$, and then the left side grows by the factor $7$, the right by at most
+$(\frac54)^4<7$), so $a\le3$; and $3^b-2b^2$ is non-decreasing, so $3^b\le2b^2+8a^4-7^a$ leaves: $a=1$, $b\le2$;
+$a=2$, $b\le4$; $a=3$, $b\le5$. Checking these pairs: $(k,n)=(2,2)$ gives $40\nmid20$; $(2,4)$
+gives $-32\mid32$; for $k=4$, $|2401-3^n|\in\{2392,2320,1672,4160\}$ exceeds $256+n^2\le320$; for $k=6$, $|7^6-3^n|\ge58600$
+exceeds $1296+n^2\le1396$. The only pair is $(k,n)=(2,4)$.
+\Lesson{A non-zero divisor is at most the dividend in size; when the divisor is exponential and the dividend polynomial,
+this alone leaves a finite check (Pattern~\ref{pat:c4nt-gap}).}
+
+\asol{c4nt-o6} \textit{Signal:} a product divides a product, with ordered unknowns; the ratio is an integer squeezed by
+$\prod\frac a{a-1}$. Put $k=\frac{abc-1}{(a-1)(b-1)(c-1)}$, an integer, and $k>1$ because $abc-1>(a-1)(b-1)(c-1)$. Also
+\[ k<\frac a{a-1}\cdot\frac b{b-1}\cdot\frac c{c-1}. \]
+If $a\ge4$, the right side is at most $\frac43\cdot\frac54\cdot\frac65=2$: impossible. If $a=2$, the bound is at most
+$2\cdot\frac32\cdot\frac43=4$, so $k\le3$; and $abc-1=2bc-1$ is odd, so $k$ is odd and $k=3$. Then $2bc-1=3(b-1)(c-1)$, that
+is $(b-3)(c-3)=5$, so $(b,c)=(4,8)$. If $a=3$, the bound is at most $\frac32\cdot\frac43\cdot\frac54=\frac52$, so $k=2$, and
+$3bc-1=4(b-1)(c-1)$ gives $(b-4)(c-4)=11$, so $(b,c)=(5,15)$. Both $(2,4,8)$ (ratio $3$) and $(3,5,15)$ (ratio $2$) work.
+\Lesson{After ordering, bound the integer ratio by the product of $\frac x{x-1}$ at the smallest admissible values; the
+smallest variable is trapped first, then each case factors as $(b-\alpha)(c-\alpha)=\text{const}$
+(Pattern~\ref{pat:c4nt-size}).}
+
+\asol{c4nt-o7} \textit{Signal:} cubes against a square of a product, symmetric: order and let the largest dominate. Let
+$a\ge b\ge c$. Since $a^2$ divides $(abc)^2-a^3=b^3+c^3>0$, we get $a^2\le b^3+c^3\le2b^3$; and $(abc)^2\le3a^3$ gives
+$b^2c^2\le3a$. Squaring the second and using the first, $b^4c^4\le9a^2\le18b^3$, so $bc^4\le18$; with $b\ge c$, $c^5\le18$ and
+$c=1$. Now $a^2b^2=a^3+b^3+1>a^3$, so $j=b^2-a\ge1$, and $a^2j=b^3+1$. From $a\ge b$, $j\le\frac{b^3+1}{b^2}<b+1$, so $j\le b$
+and $a=b^2-j\ge b^2-b$. Then $b^2(b-1)^2\le a^2\le a^2j=b^3+1$, which fails for $b\ge3$, since
+$b^2(b-1)^2-b^3-1=b^2(b^2-3b+1)-1>0$ there. For $b=1$, $j\le1$ forces $a=0$; for $b=2$, $a^2j=9$ with
+$a\ge2$ gives $a=3$, $j=1$, consistent with $a=b^2-j$. The solutions are the permutations of $(3,2,1)$:
+$27+8+1=36=6^2$.
+\Lesson{Two inequalities from the ordered equation, one from a divisibility and one from size, multiply to a bound on the
+smallest variable; then a new integer unknown ($j=b^2-a$) repeats the trick one level down (Pattern~\ref{pat:c4nt-size}).}
+
+\asol{c4nt-o8} \textit{Signal:} a prime power plus a fourth power equals a square: factor the difference of squares, then
+compare sizes. Let $p^a+a^4=m^2$. Then $(m-a^2)(m+a^2)=p^a$, so $m-a^2=p^x$ and $m+a^2=p^y$ with $x<y$, $x+y=a$, and
+\[ 2a^2=p^y-p^x=p^x\big(p^{y-x}-1\big). \]
+If $p=2$, write $a=2^tu$ with $u$ odd; then $2a^2=2^{2t+1}u^2$, so $x=2t+1$ and $2^{y-x}-1=u^2$. As $2^e-1\equiv3\pmod4$
+for $e\ge2$ is not a square, $y-x=1$ and $u=1$; then $a=x+y=4t+3$ is odd, so $t=0$ and $a=3$, while $a=2^tu=1$:
+impossible. So $p\ge3$. Since $x\le y-1$,
+$p^y=2a^2+p^x\le2a^2+\frac{p^y}3$, so $p^y\le3a^2$. Also $y>\frac a2$, so $y\ge\frac{a+1}2$ and
+$3^{(a+1)/2}\le p^y\le3a^2$, that is $3^{(a-1)/2}\le a^2$, which forces $a\le9$. For each $a\le9$ the bound
+$p^{\lceil(a+1)/2\rceil}\le3a^2$ leaves only $p=3$ (and $p=5$ for $a=3$); direct substitution gives squares exactly for
+\[ (a,p)=(1,3),\ (2,3),\ (6,3),\ (9,3):\qquad 4=2^2,\ 25=5^2,\ 2025=45^2,\ 26244=162^2 . \]
+\Lesson{Factor first, then let the exponential side dominate: one factor $p^y$ is at least $p^{a/2}$ yet at most about
+$2a^2$, and that mismatch bounds $a$ (Pattern~\ref{pat:c4nt-size}).}
+
+\asol{c4nt-o9} \textit{Signal:} a factorial equals a product of powers of $2$ times odd numbers: count the $2$s with
+Legendre. Each factor is $2^n-2^i=2^i(2^{n-i}-1)$, so the right side $R$ has
+$v_2(R)=0+1+\cdots+(n-1)=\binom n2$. By \aref{c4nt-14}, $v_2(k!)<k$, so $k>\binom n2$. Also $R<2^{n^2}$. Put
+$m_n=\binom n2$; we claim $m_n!\ge2^{n^2}$ for $n\ge6$. For $n=6$, $15!>1.3\cdot10^{12}>2^{36}$; and
+$m_{n+1}!=m_n!\,(m_n+1)\cdots(m_n+n)\ge2^{n^2}\cdot16^n\ge2^{(n+1)^2}$. So for $n\ge6$, $k!>m_n!\ge2^{n^2}>R$, a
+contradiction. For $n\le5$, $R=1,6,168,20160,9999360$; only $1=1!$ and $6=3!$ are factorials. The pairs are $(1,1)$ and
+$(3,2)$.
+\Lesson{Legendre gives a lower bound for $k$ from the power of $2$; size then gives an upper bound, and the two cross for
+all but a few small cases (Pattern~\ref{pat:c4nt-legendre}).}
+
+\asol{c4nt-o10} \textit{Signal:} integrality of a ratio of factorials. By Legendre it suffices that for every prime power
+$q=p^e$,
+\[ \Big\lfloor\frac{k^2}q\Big\rfloor+\sum_{j=0}^{k-1}\Big\lfloor\frac jq\Big\rfloor\ \ge\ \sum_{j=0}^{k-1}\Big\lfloor\frac{j+k}q\Big\rfloor . \]
+Write $\lfloor x\rfloor=x-\{x\}$. The non-fractional parts cancel exactly, because $\sum_{j=0}^{k-1}\frac{(j+k)-j}q=\frac{k^2}q$,
+and it is enough to show
+\[ \sum_{j=0}^{k-1}\Big\{\frac jq\Big\}\ \le\ \sum_{j=0}^{k-1}\Big\{\frac{j+k}q\Big\} . \]
+Indeed, the left side of the floor inequality minus the right side is an integer equal to
+$\sum\{\frac{j+k}q\}-\sum\{\frac jq\}-\{\frac{k^2}q\}$; as $\{\frac{k^2}q\}<1$, the displayed claim makes it greater than $-1$,
+hence at least $0$. So it suffices that the residues of $0,\dots,k-1$ modulo $q$ have sum at most that of the residues of
+$k,\dots,2k-1$. Write $k=tq+r$ with $0\le r<q$. Each block of $q$ consecutive integers
+contributes $0+1+\cdots+(q-1)$, so both sums contain $t$ full blocks; the leftover residues are $0,\dots,r-1$ in the first case
+and $r$ distinct residues in the second, whose sum is at least $0+1+\cdots+(r-1)$. Done.
+\Lesson{For integrality of factorial ratios, compare $\sum\lfloor\cdot\rfloor$ prime power by prime power; when the linear
+parts cancel exactly, only fractional parts remain, and a difference smaller than $1$ between integers is $0$
+(Pattern~\ref{pat:c4nt-legendre}).}
+
+\asol{c4nt-o11} \textit{Signal:} a symmetric-looking divisibility with no obvious size bound: reduce it, then descend, the
+size argument of \aref{c4nt-08}. Since $4a(a-b)=4a^2-4ab\equiv4a^2-1\pmod{4ab-1}$ and $\gcd(4a,4ab-1)=1$, the hypothesis is
+equivalent to $4ab-1\mid(a-b)^2$. Suppose some pair with $a\ne b$ satisfies $(a-b)^2=k(4ab-1)$, so $k\ge1$; choose one with
+$a+b$ least, and $a>b$. As a quadratic in $a$,
+\[ a^2-(2b+4kb)\,a+(b^2+k)=0, \]
+whose other root is $a'=2b+4kb-a=\frac{b^2+k}a$, a positive integer, and $(a',b)$ satisfies the same relation with the same
+$k$, so $a'\ne b$ (else $k=0$). Moreover $a'<a$ iff $b^2+k<a^2$, which holds because
+$k=\frac{(a-b)^2}{4ab-1}<(a-b)(a+b)$. So $(a',b)$ has a smaller sum: contradiction. Hence $a=b$.
+\Lesson{When an equation is quadratic in one unknown, Vieta's second root is a new solution; showing it is smaller is a pure
+size estimate, and minimality then forbids every solution outside the trivial family (Pattern~\ref{pat:c4nt-size}).}
+
+\asol{c4nt-o12} \textit{Signal:} a divisibility between factorial expressions, and a linear inequality as conclusion: find a
+divisor relation and compare the sizes of the two products. If $a\ge b$, then $3a\ge2b+2$ iff $a\ge2$, and $a=b=1$ fails
+($2\nmid1$). Let $a<b$, $c=b-a$, and $M=\frac{b!}{a!}=(a+1)(a+2)\cdots(a+c)$. The hypothesis is $a!\,(1+M)\mid a!\,b!$, so
+$1+M\mid a!\,M$, and since $\gcd(1+M,M)=1$, $1+M\mid a!$. Suppose $a\le2c+1$. Then $c<a$ (otherwise $1+M>a!$). Since $c!$
+divides the product $M$ of $c$ consecutive integers, $\gcd(1+M,c!)=1$, so
+\[ 1+M\ \Big|\ \frac{a!}{c!}=(c+1)(c+2)\cdots a . \]
+If $a\le2c$, the right side is a product of $a-c\le c$ integers each at most $a$, while $M$ is a product of $c$ integers each
+greater than $a$; so $1+M$ exceeds it, contradicting $1+M\mid\frac{a!}{c!}$. If $a=2c+1$, then $a+1=2(c+1)$ is a factor of
+$M$, so $\gcd(1+M,c+1)=1$ and $1+M\mid(c+2)\cdots a$, a product of $c$ integers at most $a$: again too small. Hence
+$a\ge2c+2$, that is $3a\ge2b+2$. Equality is possible: $a=4$, $b=5$ gives $4!\,5!=2880=20\cdot144$.
+\Lesson{A positive multiple is at least the divisor: once coprimality strips away the factors that cannot help, compare a
+product of large factors with a product of fewer small ones (Pattern~\ref{pat:c4nt-gap}).}
+
+\asol{c4nt-o13} \textit{Signal:} exponents of primes in $n!$: Legendre, in the form $v_p(n!)=\frac{n-s_p(n)}{p-1}$, where
+$s_p(n)$ is the digit sum of $n$ in base $p$. Since $v_2(n!)\ge v_5(n!)$, $E_{10}(n)=v_5(n!)=\frac{n-s_5(n)}4$, and
+$E_9(n)=\big\lfloor\frac{v_3(n!)}2\big\rfloor=\big\lfloor\frac{n-s_3(n)}4\big\rfloor$. Hence
+\[ s_3(n)>s_5(n)\ \Rightarrow\ E_{10}(n)>E_9(n),\qquad s_5(n)\ge s_3(n)+4\ \Rightarrow\ E_{10}(n)<E_9(n), \]
+the second because $\frac{n-s_5}4\le\frac{n-s_3}4-1$ puts the integer $E_{10}$ below the integer part of $\frac{n-s_3}4$.
+For $n=5^j$ ($j\ge1$), $s_5(n)=1$ while $s_3(n)\ge2$, as $5^j$ is not a power of $3$. For $m=5^j-1$, $s_5(m)=4j$, while $m$ has
+at most $1+j\log_35$ digits in base $3$, each at most $2$, so $s_3(m)\le2+2j\log_35<2+2.93j\le4j-4$ for $j\ge6$. Both families
+are infinite.
+\Lesson{Legendre's formula in digit-sum form turns a comparison of prime exponents in $n!$ into a comparison of digit sums,
+which is easy to steer with numbers like $p^j$ and $p^j-1$ (Pattern~\ref{pat:c4nt-legendre}).}
+
+\asol{c4nt-o14} \textit{Signal:} a power against a factorial: compare $a$ with $p$ and let size and $p$-adic counting
+decide each case. Clearly $a>1$.
+\begin{itemize}
+\item $a<p$. If $a\le b$, then $a\mid b!$ and $a\mid a^p$, so $a\mid p$, impossible for $1<a<p$. If $a>b$, then
+$b!<a!\le a^a\le a^{p-1}\le a^p-p$ (as $a^{p-1}(a-1)\ge2^{p-1}\ge p$), contradicting $b!=a^p-p$.
+\item $a>p$. Then $b!=a^p-p>p^p-p\ge p!$, so $b>p$, $p\mid b!$, $p\mid a$ and $p^p\mid a^p$. As $p\ge2$, $p^2\mid b!+p$, so
+$v_p(b!)=1$ and $b<2p$. If $a<p^2$, then $1<\frac ap<p\le b$, so $\frac ap$ divides both $a^p$ and $b!$, hence divides $p$:
+impossible. If $a\ge p^2$, then, pairing $i(2p-i)\le p^2$,
+$a^p\ge p^{2p}>p^{2p-1}+p\ge(2p-1)!+p\ge b!+p$: impossible.
+\item $a=p$. Then $b!=p\,(p^{p-1}-1)$. For $p=2$, $b!=2$, $b=2$; for $p=3$, $b!=24$, $b=4$; for $p=5$, $3120$ is not a
+factorial. Let $p\ge7$. As before $b>p$ and $v_p(b!)=1$, so $p+1\le b$. By lifting the exponent
+($x=p^2\equiv1\pmod8$, $v_2(x^t-1)=v_2(x-1)+v_2(t)$),
+\[ v_2(p^{p-1}-1)=v_2(p-1)+v_2(p+1)+v_2(p-1)-1 . \]
+But $(p+1)!$ contains $p-1$, $p+1$ and the even numbers $2,4,\dots,p-3$, so
+$v_2(b!)\ge v_2(p-1)+v_2(p+1)+\frac{p-3}2$, and $\frac{p-3}2>v_2(p-1)-1$ since $2^{(p-1)/2}>p-1$. Contradiction.
+\end{itemize}
+The solutions are $(a,b,p)=(2,2,2)$ and $(3,4,3)$.
+\Lesson{Split by the size of the base against the prime; in each range either divisibility forces a contradiction or the
+power and the factorial have different orders of growth, and the last case is settled by counting powers of $2$
+(Patterns~\ref{pat:c4nt-size} and~\ref{pat:c4nt-legendre}).}

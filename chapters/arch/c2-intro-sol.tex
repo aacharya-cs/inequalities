@@ -130,14 +130,6 @@ and the left side at most $\frac1{16}$. Equality needs $v=0$, so $z=0$, and then
 permutation of $(\frac12,\frac12,0)$.
 \Lesson{When the hunt puts the maximum on the boundary, move the smallest variable onto the others in a way that can only increase the expression, then optimise the two that remain.}
 
-\asol{c2intro-o1} \textit{Hunt:} equality at $x=y=z=1$, where each term is $\frac14$ and $\frac{1+y}8=\frac{1+z}8=\frac14$. So AM--GM on
-the three numbers $\frac{x^3}{(1+y)(1+z)}$, $\frac{1+y}8$, $\frac{1+z}8$ is tight there, and it removes the denominators:
-\[ \frac{x^3}{(1+y)(1+z)}+\frac{1+y}8+\frac{1+z}8\ \ge\ \frac{3x}4. \]
-Summing the three versions, with $p=x+y+z$,
-\[ \sum\frac{x^3}{(1+y)(1+z)}\ \ge\ \frac{3p}4-\frac{6+2p}8=\frac p2-\frac34\ \ge\ \frac32-\frac34=\frac34, \]
-since $p\ge3\sqrt[3]{xyz}=3$. Equality iff $x=y=z=1$.
-\Lesson{Choose the companion terms of an AM--GM step so that all of them are equal at the equality case found by the hunt; then the step is tight where it must be (Pattern~\ref{pat:c2intro-tight}).}
-
 \asol{c2intro-o2} \textit{Signal:} mixed degrees (two and three against three and four) and no homogeneity; the hypothesis compares
 adjacent degrees, and so does every step of a ladder. Each rung uses a square: for $t>0$,
 \[ t^3-t^2\le t^4-t^3,\qquad t^2-t\le t^3-t^2,\qquad t-1\le t^2-t, \]

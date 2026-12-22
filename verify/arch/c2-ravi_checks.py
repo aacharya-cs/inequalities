@@ -136,4 +136,64 @@ chk("19", lambda A, B, C: A/np.sqrt(B+C-A) + B/np.sqrt(C+A-B) + C/np.sqrt(A+B-C)
 close("19 equality", 3*2/math.sqrt(2), math.sqrt(3*6))
 ident("19 sum a(b+c-a) = 4q in Ravi", rv(a*(b+c-a) + b*(c+a-b) + c*(a+b-c)) - 4*q_)
 
+# ======== Olympiad problems (c2ravi-o*) ========
+# o2 Romania 2004
+chk("o2 (a) sqrt sides triangle", lambda A, B, C: np.sqrt(A)+np.sqrt(B)-np.sqrt(C), TRI)
+chk("o2 (b) left", lambda A, B, C: A+B+C - np.sqrt(A*B) - np.sqrt(B*C) - np.sqrt(C*A), TRI)
+true("o2 (b) right strict", (2*(np.sqrt(TRI[:, 0]*TRI[:, 1]) + np.sqrt(TRI[:, 1]*TRI[:, 2]) + np.sqrt(TRI[:, 2]*TRI[:, 0])) - TRI.sum(1) > 0).all())
+ident("o2 Ravi on roots", sp.expand(2*((y+z)*(z+x)+(z+x)*(x+y)+(x+y)*(y+z)) - ((y+z)**2+(z+x)**2+(x+y)**2) - 4*(x*y+y*z+z*x)))
+close("o2 constant 2 sharp at (1,1,0)", (1+1+1e-12)/(2*(1+2*1e-6)), 1, 1e-5)
+# o3 China Northern 2007: a+b+c=3 triangle, min a^2+b^2+c^2+4abc/3 = 13/3
+T3 = per(TRI, 3)
+chk("o3 >= 13/3", lambda A, B, C: A*A+B*B+C*C + 4*A*B*C/3 - 13/3, T3)
+s3 = sp.Rational(3, 2)
+ident("o3 collapse", sp.expand(((s3-x)**2+(s3-y)**2+(s3-z)**2 + sp.Rational(4, 3)*(s3-x)*(s3-y)*(s3-z)).subs(z, s3-x-y) - (sp.Rational(9, 2) - sp.Rational(4, 3)*x*y*(s3-x-y))))
+close("o3 equilateral", 3 + 4/3, 13/3)
+# o4 APMO 1992: differences preserved, perimeter halves
+A_, B_, C_ = sp.symbols('A B C', real=True)
+X_, Y_, Z_ = (-A_+B_+C_)/2, (A_-B_+C_)/2, (A_+B_-C_)/2
+ident("o4 Y-X = A-B", Y_ - X_ - (A_ - B_)); ident("o4 perimeter halves", X_ + Y_ + Z_ - (A_+B_+C_)/2)
+def step4(v): A0, B0, C0 = v; return ((-A0+B0+C0)/2, (A0-B0+C0)/2, (A0+B0-C0)/2)
+v = (1.0, 1.01, 1.0); k4 = 0
+while min(v) > 0 and k4 < 100: v = step4(v); k4 += 1
+true("o4 non-equilateral dies", k4 < 100, f"{k4} steps")
+# o5 Romania TST 2001
+chk("o5 RomaniaTST2001", lambda A, B, C: np.sqrt(A*B*C)*(np.sqrt(A)+np.sqrt(B)+np.sqrt(C)) - ((-A+B+C)*(A-B+C) + (A-B+C)*(A+B-C) + (A+B-C)*(-A+B+C)), TRI)
+chk("o5 also for all positive reals", lambda A, B, C: np.sqrt(A*B*C)*(np.sqrt(A)+np.sqrt(B)+np.sqrt(C)) - ((-A+B+C)*(A-B+C) + (A-B+C)*(A+B-C) + (A+B-C)*(-A+B+C)), POS)
+ident("o5 LHS = 2q - sum a^2", sp.expand((-a+b+c)*(a-b+c) + (a-b+c)*(a+b-c) + (a+b-c)*(-a+b+c) - (2*(a*b+b*c+c*a) - a*a-b*b-c*c)))
+ident("o5 Heron factorisation", sp.expand(2*(x**2*y**2+y**2*z**2+z**2*x**2) - x**4-y**4-z**4 - (x+y+z)*(-x+y+z)*(x-y+z)*(x+y-z)))
+# o6 Greece 2007
+g6 = lambda A, B, C: (C+A-B)**4/(A*(A+B-C)) + (A+B-C)**4/(B*(B+C-A)) + (B+C-A)**4/(C*(C+A-B)) - (A*B+B*C+C*A)
+chk("o6 Greece2007", g6, TRI)
+ident("o6 Ravi first term", sp.simplify(rv((c+a-b)**4/(a*(a+b-c))) - 8*y**4/(z*(y+z))))
+ident("o6 RHS", rv(a*b+b*c+c*a) - ((x+y+z)**2 + (x*y+y*z+z*x)))
+chk("o6 final step", lambda p, q, r: 8*(p*p+q*q+r*r)**2 - ((p*p+q*q+r*r) + (p*q+q*r+r*p))*((p*p+q*q+r*r) + 3*(p*q+q*r+r*p)), POS)
+close("o6 equality", g6(2.0, 2.0, 2.0), 0)
+# o7 INMO 2003: sides a+b/2, b+c/2, c+a/2, area >= 9/4 area
+def heron(A, B, C):
+    s_ = (A+B+C)/2; return np.sqrt(np.maximum(s_*(s_-A)*(s_-B)*(s_-C), 0))
+chk("o7 new triangle exists", lambda A, B, C: np.minimum.reduce([(A+B/2)+(B+C/2)-(C+A/2), (B+C/2)+(C+A/2)-(A+B/2), (C+A/2)+(A+B/2)-(B+C/2)]), TRI)
+chk("o7 area >= 9/4 S", lambda A, B, C: heron(A+B/2, B+C/2, C+A/2) - 2.25*heron(A, B, C), TRI)
+ident("o7 Ravi -x+y+z = 2x+y", rv((-(a+b/2) + (b+c/2) + (c+a/2))) - (2*x + y))
+chk("o7 AM-GM", lambda p, q, r: (2*p+q)*(2*q+r)*(2*r+p) - 27*p*q*r, POS)
+close("o7 equilateral ratio", heron(1.5, 1.5, 1.5)/heron(1.0, 1.0, 1.0), 2.25)
+# o8 Korea 2009: AB >= 9
+def AB8(A, B, C):
+    AA = (A*A+B*C)/(B+C) + (B*B+C*A)/(C+A) + (C*C+A*B)/(A+B)
+    BB = 1/np.sqrt((A+B-C)*(B+C-A)) + 1/np.sqrt((B+C-A)*(C+A-B)) + 1/np.sqrt((C+A-B)*(A+B-C))
+    return AA*BB
+chk("o8 Korea2009", lambda A, B, C: AB8(A, B, C) - 9, TRI)
+chk("o8 A >= a+b+c (all positive)", lambda A, B, C: (A*A+B*C)/(B+C) + (B*B+C*A)/(C+A) + (C*C+A*B)/(A+B) - (A+B+C), POS)
+ident("o8 A - sum a", sp.simplify((a*a+b*c)/(b+c) - a - (a-b)*(a-c)/(b+c)))
+close("o8 equality", AB8(1.0, 1.0, 1.0), 9)
+# o9 ISL 2006 A5
+def isl06(A, B, C):
+    sa, sb, sc = np.sqrt(A), np.sqrt(B), np.sqrt(C)
+    return np.sqrt(B+C-A)/(sb+sc-sa) + np.sqrt(C+A-B)/(sc+sa-sb) + np.sqrt(A+B-C)/(sa+sb-sc)
+chk("o9 ISL2006A5", lambda A, B, C: 3 - isl06(A, B, C), TRI)
+X9, Y9, Z9 = sp.symbols('X Y Z', positive=True)
+ident("o9 q^2+r^2-p^2", sp.expand((((Z9+X9)/2)**2 + ((X9+Y9)/2)**2 - ((Y9+Z9)/2)**2) - (X9**2 - (X9-Y9)*(X9-Z9)/2)))
+chk("o9 Schur t=-2", lambda p, q, r: (p-q)*(p-r)/p**2 + (q-r)*(q-p)/q**2 + (r-p)*(r-q)/r**2, POS)
+chk("o9 sqrt(1+2u) <= 1+u", lambda s: 1 + s - np.sqrt(1 + 2*s), rng.uniform(-0.5, 50, (N, 1)))
+
 finish()

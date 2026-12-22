@@ -122,6 +122,105 @@ $\sum PA^2=4PO^2+4\cdot\frac{p^2+q^2}{4}$, so the minimum is $p^2+q^2$, attained
 \asol{c3leibniz-20} \emph{Signal:} the fixed vectors $\overrightarrow{GA}$, $\overrightarrow{GB}$, $\overrightarrow{GC}$ sum to zero, the identity behind Leibniz's formula (Pattern~\ref{pat:c3leibniz-centre}), but the distances are not squared. By Cauchy--Schwarz for vectors, $PA\cdot GA\ge(\vec P-\vec A)\cdot(\vec G-\vec A)$. Summing and writing $\vec P-\vec A=(\vec P-\vec G)+(\vec G-\vec A)$,
 \[ \sum PA\cdot GA\ \ge\ (\vec P-\vec G)\cdot\sum(\vec G-\vec A)+\sum GA^2=\sum GA^2=\frac{a^2+b^2+c^2}3, \]
 since $\sum(\vec G-\vec A)=\vec0$, and by Exercise~\exref{e3-23}. Equality needs $\vec P-\vec A$ to be a non-negative multiple of $\vec G-\vec A$ for each vertex, so $P$ lies
-on the rays from $A$, $B$ and $C$ through $G$; two of these rays meet only at $G$. So equality holds iff $P=G$.
+on the rays from $A$, $B$ and $C$ through $G$; two of these rays meet only at $G$. So equality holds iff $P=G$: the minimiser is the centroid, and the minimum is $\frac{a^2+b^2+c^2}3$.
 \Lesson{A product of a variable length and a fixed length is at least a dot product, and $\sum(\vec G-\vec A)=\vec0$ removes the variable point;
 this is the same cancellation that proves Leibniz's formula.}
+
+\asol{c3leibniz-o1} \textit{Signal:} a distance from $O$ to a named centre. With $O$ at the origin, $\vec H=\vec A+\vec B+\vec C=3\vec G$, and the
+centre with weights $(1:1:1)$ seen from $P=O$ gives $OG^2=R^2-\frac{a^2+b^2+c^2}9$ (Theorem~\ref{thm:c3-lagrange}). Hence
+\[ OH^2=9\,OG^2=9R^2-(a^2+b^2+c^2)\ <\ 9R^2, \]
+because the triangle is non-degenerate. The constant $3$ is best possible: when $A,B,C$ crowd together on a fixed circle, $a^2+b^2+c^2\to0$ and
+$OH\to3R$.
+\Lesson{Every centre is a weighted mean of the vertices, so its distance from $O$ is $R^2$ minus a positive constant; that constant is the
+whole content of $OH<3R$.}
+
+\asol{c3leibniz-o2} \textit{Signal:} an altitude to be compared with a symmetric expression in $b+c$: the altitude, bisector and $\sqrt{s(s-a)}$ chain.
+Since $(b+c)^2-a^2=(b+c-a)(b+c+a)=4s(s-a)$, the claim is $h_a^2\le s(s-a)$, which is the chain $h_a\le w_a\le\sqrt{s(s-a)}$ of
+Example~\ref{ex:c3-chain}. Equality iff $b=c$.
+\Lesson{$(b+c)^2-a^2$ is $4s(s-a)$, the square of the bound for the bisector, so any inequality between it and $h_a$ or $w_a$ is one link of the chain.}
+
+\asol{c3leibniz-o3} \textit{Signal:} a sum over bisectors, to be bounded below, with equality at the equilateral triangle; trade each bisector
+for its Ravi bound. Here $s=3$, and $w_a^2\le s(s-a)=3x$ (Example~\ref{ex:c3-chain}), with $x+y+z=s=3$. So
+\[ \frac1{w_a^2}+\frac1{w_b^2}+\frac1{w_c^2}\ \ge\ \frac13\Big(\frac1x+\frac1y+\frac1z\Big)\ \ge\ \frac13\cdot\frac9{x+y+z}=1. \]
+Equality iff $x=y=z=1$: the equilateral triangle with side $2$.
+\Lesson{An upper bound on $w_a$ is a lower bound on $\frac1{w_a}$; for sums of reciprocals the Ravi bound $w_a^2\le sx$ followed by AM--HM is enough.}
+
+\asol{c3leibniz-o4} \textit{Signal:} each term is $\frac{\text{sum of the squares of two sides}}{\text{median to the third}}$, exactly the shape of the
+lower bound of Example~\ref{ex:c3-medR}: $m_c\ge\frac{a^2+b^2}{4R}$, from extending the median to a chord of the circumcircle. Hence each term is at
+most $4R$, and the sum is at most $12R=6D$. Equality would need each median to pass through $O$, that is ($a=b$ or $C=90^\circ$), ($b=c$ or
+$A=90^\circ$) and ($c=a$ or $B=90^\circ$). A right angle at $C$ would force $b=c$ and $c=a$, impossible for a hypotenuse $c$, so no angle is right and
+$a=b=c$. Equality holds exactly for the equilateral triangle.
+\Lesson{A median beside a sum of two squared sides is a chord of the circumcircle through the midpoint: the power of the midpoint and the
+diameter bound give $m_c\ge\frac{a^2+b^2}{4R}$.}
+
+\asol{c3leibniz-o5} \textit{Signal:} squared medians over the cosine-rule numerators, so translate everything into those numerators. Put
+$u=b^2+c^2-a^2$, $v=c^2+a^2-b^2$, $w=a^2+b^2-c^2$, all positive because the triangle is acute. Then $a^2=\frac{v+w}2$ and
+\[ 4m_a^2=2(b^2+c^2-a^2)+a^2=2u+\frac{v+w}2,\qquad\text{so}\qquad \frac{m_a^2}{u}=\frac12+\frac{v+w}{8u}. \]
+Summing, the left side is $\frac32+\frac18\big(\frac vu+\frac uv+\frac wv+\frac vw+\frac uw+\frac wu\big)\ge\frac32+\frac68=\frac94$. Equality iff $u=v=w$,
+the equilateral triangle. (Acuteness is needed: as an angle tends to $90^\circ$ one denominator tends to $0$ and the sum blows up.)
+\Lesson{When medians meet the numerators of the cosines, use those numerators as the variables: the median formula becomes linear in them.}
+
+\asol{c3leibniz-o6} \textit{Signal:} products of two bisectors and $s$; summing, so trade each bisector for $\sqrt{s(s-a)}$. By
+Example~\ref{ex:c3-chain}, $w_aw_b\le s\sqrt{xy}$, and by Cauchy--Schwarz
+\[ \sum w_aw_b\ \le\ s\big(\sqrt{xy}+\sqrt{yz}+\sqrt{zx}\big)\ \le\ s\sqrt{3(xy+yz+zx)}=s\sqrt{3(r^2+4Rr)}, \]
+using $xy+yz+zx=r^2+4Rr$ (Theorem~\ref{thm:Rrs}). Equality iff the triangle is equilateral. Since $3r^2+12Rr\le16Rr-5r^2\le s^2$ by Euler
+and Gerretsen, this sharpens \aref{c3leibniz-10}.
+\Lesson{After $w_a\le\sqrt{sx}$ the bisectors are Ravi monomials, and a sum of $\sqrt{xy}$ is bounded by $\sqrt{3\sum xy}$, which the dictionary
+turns into $R$ and $r$.}
+
+\asol{c3leibniz-o7} \textit{Signal:} medians against altitudes, and a median ends at a midpoint: distances from a midpoint to a line are averages.
+Let $M$ be the midpoint of $AB$. Its distance to the line $BC$ is half that of $A$ (as $B$ is on the line), so
+$m_c=CM\ge\operatorname{dist}(M,BC)=\frac{h_a}2$. In the same way $m_c\ge\frac{h_b}2$, and $m_c\ge h_c$ trivially. So every median is at least half of
+every altitude, and $\alpha=2$ works. It is the least: with $C=(0,0)$, $B=(1,0)$, $A=(-1,2)$ the midpoint of $AB$ is $(0,1)$, so $m_c=1$, while
+$h_a=2$ is the largest altitude ($a=1$ is the shortest side) and $m_a=\frac52$, $m_b=\frac{\sqrt{13}}2$. Here $\max h=2\min m$, so no
+$\alpha<2$ works, and the smallest value is $\alpha=2$. (Equality comes from a median perpendicular to a side at its end vertex, here
+$CM\perp BC$.)
+\Lesson{The midpoint of a side is the mean of two vertices, so its distance to a line through one of them is half the other's; this bounds
+every median below by half of an altitude.}
+
+\asol{c3leibniz-o8} \textit{Signal:} weights $\sin2A:\sin2B:\sin2C$, which are the barycentric coordinates of the circumcentre: the signed area of
+$OBC$ is $\frac12R^2\sin2A$ (negative when $A$ is obtuse). With $O$ at the origin this says $\sum\sin2A\,\vec A=\vec0$, so
+\[ \sum\sin2A\,PA^2=\sum\sin2A\big(|\vec P|^2-2\vec P\cdot\vec A+R^2\big)=W\big(OP^2+R^2\big),\qquad W=\sin2A+\sin2B+\sin2C. \]
+Now $W=4\sin A\sin B\sin C>0$ even when one weight is negative, and $\Delta=2R^2\sin A\sin B\sin C$, so $WR^2=2\Delta$. Hence the left side is
+$W\cdot OP^2+2\Delta\ge2\Delta$, with equality iff $P=O$.
+\Lesson{Recognise the weights as a centre ($\sin2A$ for $O$, $a$ for $I$, $a^2$ for $K$); then the weighted sum is the total weight times $PX^2$
+plus a constant, whatever the signs of the individual weights.}
+
+\asol{c3leibniz-o9} \textit{Signal:} a weighted sum of squared distances, with weights $a,b,c$: the weighted centre is $I$. Describe a line as
+$\{X:\vec n\cdot\vec X=t\}$ with $|\vec n|=1$; then $d_A=|\vec n\cdot\vec A-t|$ and, since squares ignore the sign,
+\[ E=\sum a(\vec n\cdot\vec A-t)^2=2s\Big(t-\vec n\cdot\vec I\Big)^2+\sum a(\vec n\cdot\vec A)^2-2s(\vec n\cdot\vec I)^2,\qquad \vec I=\frac{a\vec A+b\vec B+c\vec C}{2s}. \]
+For a fixed direction $\vec n$ this is minimal exactly at $t=\vec n\cdot\vec I$, the line through $I$. If $E(\ell)$ is minimal over all lines, it is
+minimal among the lines parallel to $\ell$, so $\ell$ passes through $I$.
+\Lesson{Distances to a line are linear in the point, so a weighted sum of their squares obeys the same parallel axis theorem as $\sum\lambda_iPA_i^2$:
+among parallel lines, the one through the weighted centre wins.}
+
+\asol{c3leibniz-o10} \textit{Signal:} $G$ and the circumcircle, so the power of $G$, which Leibniz gives: $GA\cdot GD=R^2-OG^2=\frac{a^2+b^2+c^2}9$ (Theorem~\ref{thm:c3-lagrange}
+with $P=O$). With $GA=\frac23m_a$, this is $\frac1{GD}=\frac{6m_a}{a^2+b^2+c^2}$, so
+\[ \frac1{GD}+\frac1{GE}+\frac1{GF}=\frac{6(m_a+m_b+m_c)}{a^2+b^2+c^2}. \]
+Lower bound: by Example~\ref{ex:c3-medR}, $\sum m_a\ge\sum\frac{b^2+c^2}{4R}=\frac{a^2+b^2+c^2}{2R}$, so the sum is at least $\frac3R$. Upper bound: by
+Cauchy--Schwarz and $\sum m_a^2=\frac34\sum a^2$, $\sum m_a\le\sqrt{3\sum m_a^2}=\frac32\sqrt{\sum a^2}$, so the sum is at most $\frac9{\sqrt{\sum a^2}}$;
+and $\sqrt3\sum\frac1a\ge\frac{9\sqrt3}{a+b+c}\ge\frac{9\sqrt3}{\sqrt{3\sum a^2}}=\frac9{\sqrt{\sum a^2}}$. Both bounds are equalities iff the triangle is
+equilateral (for the lower one, as in \aref{c3leibniz-o4}).
+\Lesson{A second intersection of a line through a centre with the circumcircle is the power of that centre divided by a known length, and
+Leibniz computes the power.}
+
+\asol{c3leibniz-o11} \textit{Signal:} a median with $R$, and the longest side: the median chord of Example~\ref{ex:c3-medR}. Since
+$h_a=\frac{2\Delta}a=\frac{2rs}a$, the claim $\frac R{2r}\ge\frac{a\,m_a}{2rs}$ is $Rs\ge a\,m_a$. By Example~\ref{ex:c3-medR}, $R\ge\frac{b^2+c^2}{4m_a}$, so it
+suffices that $s(b^2+c^2)\ge4a\,m_a^2=a(2b^2+2c^2-a^2)$, that is
+\[ f=2a^3-(3a-u)\,v\ \ge\ 0,\qquad u=b+c\in(a,2a],\quad v=b^2+c^2. \]
+As $3a-u>0$, $f$ decreases in $v$. For fixed $u$, $v$ grows with $|b-c|$, and with $b,c\le a$ it is largest when one of them equals $a$:
+$v\le a^2+(u-a)^2$. With $w=u-a\in(0,a]$,
+\[ f\ \ge\ 2a^3-(2a-w)(a^2+w^2)=w(a-w)^2\ \ge\ 0. \]
+Equality needs $w=a$, i.e.\ $b=c=a$ (the case $w=0$ is degenerate): the claim is an equality exactly for the equilateral triangle.
+\Lesson{To compare a median with $R$, use $m_a\ge\frac{b^2+c^2}{4R}$ to remove $R$; the hypothesis ``$a$ is the longest side'' then bounds the
+remaining polynomial at the edge of the region $b,c\le a$.}
+
+\asol{c3leibniz-o12} \textit{Signal:} medians and sides mixed linearly, so work with the centroid, where $BG=\frac23m_b$ and $GM_a=\frac13m_a$.
+In triangle $BGM_a$, $BG\le BM_a+M_aG=\frac a2+\frac{m_a}3$, so $m_b\le\frac{3a}4+\frac{m_a}2$. In triangle $AM_aC$ (non-degenerate),
+$b<m_a+\frac a2$. Hence
+\[ 2(b+m_b)\ <\ 2m_a+a+\frac{3a}2+m_a=\frac{5a}2+3m_a\ <\ 3(a+m_a), \]
+so $\frac{a+m_a}{b+m_b}>\frac23$ for every triangle, and exchanging $a$ and $b$ gives $\frac{a+m_a}{b+m_b}<\frac32$. Both constants are best: for $a=\varepsilon$,
+$b=c=1$ we have $m_a=\frac12\sqrt{4-\varepsilon^2}\to1$ and $m_b=\frac12\sqrt{1+2\varepsilon^2}\to\frac12$, so the ratio tends to $\frac{0+1}{1+1/2}=\frac23$, and the
+reciprocal configuration gives $\frac32$. So $p=\frac23$ and $q=\frac32$; neither is attained.
+\Lesson{Linear combinations of sides and medians are handled at the centroid, where the median splits $2:1$ and the triangle inequality applies to
+short segments; best constants come from the degenerate limits.}

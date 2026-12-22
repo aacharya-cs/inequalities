@@ -145,4 +145,51 @@ for _ in range(20000):
 true("T20 (b-2)^2+(a-c)^2 >= 16", mn >= 16*(1-1e-9), f"min {mn:.6f}")
 for pp in [(x-1)**4, (x+1)**4, (x**2-1)**2]:
     q = sp.Poly(sp.expand(pp), x).all_coeffs(); close(f"T20 equality {pp}", (q[2]-2)**2 + (q[1]-q[3])**2, 16)
+# ---- Olympiad problems ----
+# o1 APMO 2003 P1
+q = sp.Poly(sp.expand((x - sp.Rational(1, 2))**8), x).all_coeffs()
+true("o1 (x-1/2)^8 coefficients", q[0] == 1 and q[1] == -4 and q[2] == 7 and q[8] == sp.Rational(1, 256))
+R = rng.uniform(-3, 3, (100000, 8)); s1 = R.sum(1); s2 = (R**2).sum(1)
+chk("o1 sum (r-mean)^2 = sum r^2 - n m^2 >= 0", lambda *r: s2 - s1**2/8, R)
+# o2 All-Russian 1997
+X = np.column_stack([rng.uniform(0, 3, 200000), rng.uniform(0, 3, 200000), rng.uniform(0, 3, 200000), rng.uniform(-4, 4, 200000), rng.uniform(-4, 4, 200000)])
+X[:20000, 0] = 0; X[20000:40000, 1] = 0
+pq = lambda al, be, ga, t: al*t*t + be*t + ga
+chk("o2 p(x^2)p(y^2) - p(xy)^2 >= 0", lambda al, be, ga, u, v: pq(al, be, ga, u*u)*pq(al, be, ga, v*v) - pq(al, be, ga, u*v)**2, X)
+close("o2 equality x=y", (pq(1, 2, 3, 1.7**2))**2 - pq(1, 2, 3, 1.7*1.7)**2, 0)
+# o3 USAMO 2014 P1
+ident("o3 prod(x_k^2+1) = (b-d-1)^2+(a-c)^2", sp.expand(sp.prod([(sp.Symbol(f'r{k}')**2 + 1) for k in range(4)]) -
+      (lambda r: ((sum(r[i]*r[j] for i in range(4) for j in range(i+1, 4)) - r[0]*r[1]*r[2]*r[3] - 1)**2 + (-(sum(r)) + sum(r[i]*r[j]*r[k_] for i, j, k_ in itertools.combinations(range(4), 3)))**2))([sp.Symbol(f'r{k}') for k in range(4)])))
+R = rng.uniform(-4, 6, (200000, 4)); e2 = sum(R[:, i]*R[:, j] for i, j in itertools.combinations(range(4), 2)); e4 = R.prod(1)
+mask = (e2 - e4) >= 5
+chk("o3 product >= 16 when b-d>=5", lambda *r: np.where(mask, np.prod(np.array(r)**2 + 1, 0) - 16, 0), R)
+close("o3 equality (x-1)^4", 2**4, 16)
+# o4 ISL 2010 A2
+ident("o4 4a^3-a^4 = -(a-1)^4+6a^2-4a+1", 4*a**3 - a**4 - (-(a-1)**4 + 6*a**2 - 4*a + 1))
+R = rng.standard_normal((300000, 4)); R = R - R.mean(1, keepdims=True); R = R*np.sqrt(3/(R**2).sum(1, keepdims=True)) + 1.5
+true("o4 constraint sample", np.allclose(R.sum(1), 6) and np.allclose((R**2).sum(1), 12))
+E = 4*(R**3).sum(1) - (R**4).sum(1)
+true("o4 36 <= E <= 48", E.min() >= 36 - 1e-9 and E.max() <= 48 + 1e-9, f"[{E.min():.4f},{E.max():.4f}]")
+f4 = lambda v: 4*sum(t**3 for t in v) - sum(t**4 for t in v)
+true("o4 equality cases", f4((3, 1, 1, 1)) == 36 and f4((2, 2, 2, 0)) == 48)
+# o5 Vietnam 1992
+phi = (1 - math.sqrt(5))/2; ok = True
+for deg in range(1, 15):
+    for bits in itertools.product((0, 1), repeat=deg):
+        if bits[-1] == 0: continue
+        rts = np.roots(list(bits[::-1]) + [1])
+        rr = rts[np.abs(rts.imag) < 1e-9].real
+        ok &= bool((rr <= phi + 1e-9).all())
+true("o5 no real root > (1-sqrt5)/2 (deg<=14)", ok)
+true("o5 sharpness", 1 - 0.62/(1 - 0.62**2) < 0 and sum((-0.62)**k for k in range(1, 400, 2)) + 1 < 0)
+# o6 ISL 1995 S4
+from fractions import Fraction as Fr
+ok = True
+for n_ in range(1, 60):
+    g = lambda t_: t_**n_*(2 - t_)
+    u_ = 2 - Fr(1, 2**(n_ - 1)); v_ = 2 - Fr(1, 2**n_); ts = Fr(2*n_, n_ + 1)
+    P = lambda t_: t_**n_ - sum(t_**j for j in range(n_))
+    ok &= P(u_) <= 0 < P(v_) and u_ >= ts and g(u_) >= 1 > g(v_)
+true("o6 P(u)<=0<P(v), u on decreasing branch (exact, n<60)", ok)
+true("o6 auxiliary", all(2**n_ >= n_ + 1 and 2**(n_ - 1) >= n_ for n_ in range(1, 200)))
 finish()

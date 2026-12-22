@@ -117,3 +117,15 @@ equilateral. (Directly: with $x=s-a$ and so on, the claim is $8xyz\le\frac{8(x+y
 link in the chain $(b+c-a)(c+a-b)(a+b-c)\le abc\le\big(\frac{a+b+c}3\big)^3$.
 \Lesson{When Ravi turns an inequality into AM--GM, the test and the substitution agree; prefer whichever needs less
 writing.}
+
+\asol{c2stolarsky-o1} \textit{Signal:} two symmetric cubics in the sides of a triangle, given in product form: evaluate
+instead of expanding. For the left inequality let $F=(a+b+c)(a^2+b^2+c^2)-2(a^3+b^3+c^3)$:
+\[ F(1,1,1)=3,\qquad F(1,1,0)=0,\qquad F(2,1,1)=4 . \]
+All three are $\ge0$, and the decomposition is $G=0\cdot S+2T+24U$. Since $U=xyz>0$ for a non-degenerate triangle, $F>0$; the
+bound is approached by the flat triangles of shape $(1,1,0)$. Here $F(1,0,0)=-1<0$, so the triangle hypothesis is needed. For
+the right inequality let $H=3(a^3+b^3+c^3)-(a+b+c)(a^2+b^2+c^2)=2\sum a^3-\sym a^2b$:
+\[ H(1,1,1)=0,\qquad H(1,1,0)=2,\qquad H(2,1,1)=6, \]
+so $G=2S+3T$, which vanishes only at $x=y=z$: equality iff the triangle is equilateral. As $H(1,0,0)=2\ge0$, the right
+inequality holds for all $a,b,c\ge0$ (it is Muirhead's $[3,0,0]\succ[2,1,0]$).
+\Lesson{For a two-sided cubic bound, test each side separately and also at $(1,0,0)$: the point decides which half really
+uses the triangle, and the zero test value decides whether the bound is attained or only approached.}

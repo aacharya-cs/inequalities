@@ -116,3 +116,49 @@ AM--GM with weights $a,b$:
 weighted AM--GM requires the two values to be equal, so $a=b=\frac12$, where the sum is $\frac12+\frac12=1$.
 \Lesson{Variable exponents that add up to $1$ are weights; read the inequality as weighted AM--GM before reaching for
 logarithms.}
+
+\asol{c1amgm-o1} \textit{Signal:} the constraint is a product, and the denominators are partial products of the blocks $1+a_k$.
+Put $P_0=1$ and $P_k=(1+a_1)\cdots(1+a_k)$. Since $a_k=(1+a_k)-1$,
+\[ \frac{a_k}{P_k}=\frac{1}{P_{k-1}}-\frac1{P_k},\qquad\text{so}\qquad \sum_{k=1}^n\frac{a_k}{P_k}=1-\frac1{P_n}. \]
+It remains to bound the product of the blocks: $1+a_k\ge2\sqrt{a_k}$ for each $k$, and multiplying,
+$P_n\ge2^n\sqrt{a_1\cdots a_n}=2^n$ (this is \pref{p04}). Hence the sum is at least $1-2^{-n}=\frac{2^n-1}{2^n}$, with
+equality iff every $a_k=1$.
+\Lesson{Denominators that are partial products of $1+a_k$ make the sum telescope; what remains is the product of the
+blocks, which AM--GM ties to the product constraint.}
+
+\asol{c1amgm-o2} \textit{Signal:} each denominator is a partial sum, and the constraint fixes the last one: write each term as
+a ratio of consecutive partial sums, whose product telescopes. Put $S_0=1$ and $S_k=1+a_1+\dots+a_k$, so $S_n=2^n$ and
+$\frac{a_k}{S_{k-1}}=\frac{S_k}{S_{k-1}}-1$. By AM--GM on the $n$ ratios, whose product is $\frac{S_n}{S_0}=2^n$,
+\[ \sum_{k=1}^n\frac{a_k}{S_{k-1}}=\sum_{k=1}^n\frac{S_k}{S_{k-1}}-n\ \ge\ n\sqrt[n]{2^n}-n=n . \]
+Equality needs all ratios equal to $2$, that is $S_k=2^k$, or $a_k=2^{k-1}$; these are positive and add up to $2^n-1$. The
+minimum is $n$.
+\Lesson{If the terms are increments divided by running totals, pass to the ratios of consecutive totals; their product
+is fixed by the constraint, and AM--GM finishes.}
+
+\asol{c1amgm-o3} \textit{Signal:} a product of $2m$ consecutive integers to be compared with $m$-th powers: group the factors into
+$m$ blocks with a common sum. The product is $\prod_{j=n-m+1}^{n+m}j=\prod_{k=1}^m(n+k)(n+1-k)$, and every block has sum
+$2n+1$. Since
+\[ (n+k)(n+1-k)=n(n+1)-k(k-1)\ \le\ n(n+1), \]
+the product is at most $n^m(n+1)^m$; equality needs $k(k-1)=0$ for all $k\le m$, that is $m=1$. For the lower bound,
+$n+k\ge2k$ (as $k\le m\le n$) and $n+1-k\ge1$, so each block is at least $2k$ and the product is at least
+$\prod_{k=1}^m2k=2^mm!$; equality needs $n=k$ for every $k\le m$, so it holds iff $n=m=1$.
+\Lesson{Pair the factors of a long product symmetrically about its centre: the pairs have a common sum, so the central
+pair has the largest product, and each pair is bounded on both sides.}
+
+\asol{c1amgm-o4} \textit{Signal:} pairwise products are bounded and the whole product is wanted, so group the variables into
+disjoint pairs. \emph{Upper bound.} The pairs $(2k-1,2k)$ for $k=1,\dots,1005$ give $a_{2k-1}a_{2k}\le4k-1$, so
+\[ a_1a_2\cdots a_{2010}\ \le\ 3\cdot7\cdot11\cdots4019=\prod_{k=1}^{1005}(4k-1). \]
+\emph{Construction.} Each pair must be tight, $a_{2k-1}a_{2k}=4k-1$, and heuristically $a_i\approx\sqrt{2i}$. Take
+\[ a_{2k}=\sqrt{4k},\qquad a_{2k-1}=\frac{4k-1}{\sqrt{4k}}\qquad(k=1,\dots,1005), \]
+so the product is $\prod(4k-1)$. We check $a_ia_j\le i+j$ for $i\ne j$.
+\emph{Two even indices.} $a_ia_j=\sqrt{2i}\sqrt{2j}=2\sqrt{ij}\le i+j$ by AM--GM.
+\emph{Two odd indices,} $d=j-i\ge2$. Here $a_i^2=\frac{(2i+1)^2}{2i+2}=2i+\frac1{2i+2}$, so
+\[ (i+j)^2-a_i^2a_j^2=d^2-\frac{j}{i+1}-\frac{i}{j+1}-\frac1{4(i+1)(j+1)}\ \ge\ d^2-d-1-\tfrac1{16}\ >\ 0, \]
+using $\frac j{i+1}=\frac{i+d}{i+1}\le d$ and $\frac i{j+1}<1$.
+\emph{An odd index $p$ and an even index $q$.} Let $m=p+1$ (even) and $r=\sqrt{q/m}$. Then $a_pa_q=(2m-1)r$ and
+\[ p+q-a_pa_q=m-1+mr^2-(2m-1)r=(r-1)\,(mr-m+1). \]
+If $q\ge m$, both factors are non-negative. If $q\le m-2$, then $r\le\sqrt{1-\frac2m}\le1-\frac1m$, so both factors are
+non-positive. Either way $a_pa_q\le p+q$, with equality only for $q=p+1$. So the maximum is
+$3\cdot7\cdot11\cdots4019$.
+\Lesson{When pairwise products are bounded, the bound for the whole product comes from a perfect matching into tight
+pairs; the work lies in a construction in which every pair outside the matching is slack.}

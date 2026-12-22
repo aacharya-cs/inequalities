@@ -300,4 +300,104 @@ mm = sp.Symbol('mm', positive=True)
 ident("T20 equality: m=C(n,2) lines, I=2m", sp.simplify((mm/2 + sp.sqrt(mm**2/4 + 8*mm**2/4)) - 2*mm))
 close("T20 equality: triangle n=3, m=3, I=6", 1.5 + sqrt(2.25 + 3 * 3 * 2), 6)
 
+# ================= Olympiad problems (c4comb-o1 .. o7) =================
+from math import exp as _exp
+# o1 Canada 2009 P2: some rotation has >= 100 matches; sharp example
+ok = True
+for _ in range(300):
+    big = rng.permutation([1]*100 + [0]*100); small = rng.permutation([1]*100 + [0]*100)
+    m_ = [int((np.roll(small, r) == big).sum()) for r in range(200)]
+    if max(m_) < 100 or sum(m_) != 200 * 100: ok = False
+true("o1 Canada 2009: max over rotations >= 100, total = 200*100", ok)
+big = np.array([1]*100 + [0]*100); small = np.array([1, 0] * 100)
+true("o1 sharp: every rotation has exactly 100 matches", all(int((np.roll(small, r) == big).sum()) == 100 for r in range(200)))
+
+# o2 IMO 1994 P1: brute force all admissible sets for n <= 14
+ok = True; seen_eq = False
+for nn in range(1, 15):
+    for mask in range(1, 1 << nn):
+        S = [i + 1 for i in range(nn) if mask >> i & 1]; Ss = set(S)
+        if all((a + b2 > nn) or (a + b2 in Ss) for a in S for b2 in S):
+            if 2 * sum(S) < len(S) * (nn + 1): ok = False
+            if 2 * sum(S) == len(S) * (nn + 1) and len(S) == nn: seen_eq = True
+true("o2 IMO 1994 P1: brute force n<=14, mean >= (n+1)/2", ok)
+true("o2 equality for {1..n}", seen_eq)
+
+# o3 USAMO 2000 P4: on k x k boards the maximum without a right triangle is 2k-2 (k=2..4), and the L-construction
+def has_rt(cells):
+    cs = set(cells)
+    for (r, c) in cells:
+        if any((r, c2) in cs for c2 in range(K_) if c2 != c) and any((r2, c) in cs for r2 in range(K_) if r2 != r): return True
+    return False
+ok = True
+for K_ in (2, 3, 4):
+    allc = [(r, c) for r in range(K_) for c in range(K_)]; best = 0
+    for mask in range(1 << (K_ * K_)):
+        cells = [allc[i] for i in range(K_ * K_) if mask >> i & 1]
+        if len(cells) > best and not has_rt(cells): best = len(cells)
+    if best != 2 * K_ - 2: ok = False
+true("o3 USAMO 2000 P4: max coloured without right triangle = 2k-2 for k=2,3,4", ok)
+K_ = 1000
+Lc = [(0, c) for c in range(1, 1000)] + [(r, 0) for r in range(1, 1000)]
+rows = {}; cols = {}
+for (r, c) in Lc: rows[r] = rows.get(r, 0) + 1; cols[c] = cols.get(c, 0) + 1
+true("o3 construction: 1998 squares, none has both a row-mate and a column-mate",
+     len(Lc) == 1998 and all(rows[r] == 1 or cols[c] == 1 for (r, c) in Lc))
+
+# o4 USAMO 2001 P1: chord bound, n >= 23, and the explicit 23-colour arrangement
+true("o4 C(m,2) >= 2m-3 at all integers m in [0,50]", all(comb(m_, 2) >= 2 * m_ - 3 for m_ in range(51)))
+true("o4 96-3n <= 28 forces n >= 23", min(n_ for n_ in range(1, 60) if 96 - 3 * n_ <= 28) == 23)
+# brute force over count vectors: for n<=22 colours, balanced split of 48 has sum C(m,2) > 28
+def min_pairs(ncol, tot=48):
+    q, r = divmod(tot, ncol); return r * comb(q + 1, 2) + (ncol - r) * comb(q, 2)
+true("o4 balanced minimum > 28 for n=1..22 and <= 28 for n=23", all(min_pairs(n_) > 28 for n_ in range(8, 23)) and min_pairs(23) <= 28)
+BOX = [{1,4,10,11,15,19},{1,9,17,18,20,23},{2,3,4,9,14,21},{2,5,8,10,16,23},{3,5,6,11,13,18},{6,9,12,15,16,22},{7,10,13,14,20,22},{8,12,13,17,19,21}]
+true("o4 arrangement: 8 boxes of 6 colours, 23 colours used, two boxes share <= 1 colour",
+     all(len(b_) == 6 for b_ in BOX) and len(set().union(*BOX)) == 23 and all(len(p & q) <= 1 for p, q in combinations(BOX, 2)))
+
+# o5 IMO 2001 P3: the counting
+true("o5 2*6 = 12 < 21 (a contestant cannot cover everyone with rare problems)", 2 * 6 < 21)
+true("o5 21*10 + 21*10 = 420 < 441 = 21^2", 21 * 10 * 2 < 21 ** 2)
+
+# o6 Iran TST 2008: exact comparison and the estimate
+true("o6 799*C(399,7) > 6*C(799,7)", 799 * comb(399, 7) > 6 * comb(799, 7))
+ratio = comb(799, 7) / comb(399, 7)
+true("o6 ratio C(799,7)/C(399,7) < 128 e^{28/786} < 133 < 799/6", ratio <= 128 * _exp(28 / 786) < 128 * (1 + 1/28 + 1/28**2) < 133 < 799 / 6)
+true("o6 mean wins = 399 exactly", comb(799, 2) == 799 * 399)
+true("o6 C(x,7) convex on integers: above the line through x=399,400",
+     all(comb(x_, 7) >= comb(399, 7) + (x_ - 399) * comb(399, 6) for x_ in range(0, 800)))
+# small analogue of the statement: random tournaments on 7 teams contain disjoint A, B of size 2 with A beating B
+ok = True
+pairs7 = list(combinations(range(7), 2))
+for _ in range(3000):
+    beat = {}
+    for (i, j) in pairs7:
+        if rng.random() < 0.5: beat[(i, j)] = True; beat[(j, i)] = False
+        else: beat[(i, j)] = False; beat[(j, i)] = True
+    found = any(sum(1 for T in range(7) if T not in S and all(beat[(T, s)] for s in S)) >= 2 for S in combinations(range(7), 2))
+    if not found: ok = False
+true("o6 analogue sampled tournaments on 7 teams contain A,B of size 2", ok)
+
+# o7 IMO 2005 P6: exhaustive for n <= 4 contestants, and the residue argument for all n <= 200
+P6 = list(combinations(range(6), 2))
+sets = [s for s in range(64) if s != 63]
+pairmask = np.array([[1 if (s >> a & 1 and s >> b_ & 1) else 0 for (a, b_) in P6] for s in sets])
+five = np.array([bin(s).count('1') == 5 for s in sets])
+ok = True
+from itertools import combinations_with_replacement as _cwr
+for nn in range(1, 5):
+    need = 2 * nn // 5 + 1   # strictly more than 2n/5
+    for combo in _cwr(range(len(sets)), nn):
+        cnt = pairmask[list(combo)].sum(0)
+        if cnt.min() >= need and five[list(combo)].sum() < 2: ok = False; break
+true("o7 IMO 2005 P6: exhaustive for n<=4 contestants", ok)
+# residue step: for 2n+1=5c, the five Q != P share epsilon and differ from epsilon_P
+ok = True
+for c_ in range(1, 200):
+    eQ = [e_ for e_ in (0, 1) if (5 * c_ + e_ - 4) % 3 == 0]; eP = [e_ for e_ in (0, 1) if (5 * c_ + e_) % 3 == 0]
+    counts = {5 * a_ + b2 for a_ in eQ for b2 in eP}
+    if 2 in counts: ok = False
+true("o7 residue argument: number of problems with epsilon=1 is never 2", ok)
+true("o7 deficits 6-C(k,2) for k<=4 lie in {0,3,5,6}", {6 - comb(k_, 2) for k_ in range(5)} == {0, 3, 5, 6})
+
 finish()

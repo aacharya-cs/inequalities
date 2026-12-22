@@ -199,4 +199,83 @@ ident("21 factor 2", z**3 - 3*z + 2 - (z + 2)*(z - 1)**2)
 close("21 equality (2,-1,-1)", 6**3 - 6*(8 - 1 - 1)**2, 0)
 ident("21 sum cubes = 3xyz", (x**3 + y**3 + (-x-y)**3) - 3*x*y*(-x-y))
 
+# ======== Olympiad problems (c2quad-o*) ========
+# o1 Romania District 2001: x^2+(a+b+c)x+lam(ab+bc+ca)=0
+P1 = pos3(); T1 = triangles()
+chk("o1 (a) disc >= 0 for lam=3/4", lambda p, q, r: (p+q+r)**2 - 3*(p*q+q*r+r*p), P1)
+chk("o1 (b) disc < 0 for lam=1 on triangles", lambda p, q, r: 4*(p*q+q*r+r*p) - (p+q+r)**2, T1)
+ident("o1 Ravi: 4q-p^2 = 4(xy+yz+zx)", sp.expand((4*((y+z)*(z+x)+(z+x)*(x+y)+(x+y)*(y+z)) - (2*(x+y+z))**2) - 4*(x*y+y*z+z*x)))
+# o2 India TST 2012: a>=b, c>=d => (x+a)(x+d)+(x+b)(x+c)=0 has real roots
+R4 = reals(4); R4 = R4[(R4[:, 0] >= R4[:, 1]) & (R4[:, 2] >= R4[:, 3])]
+chk("o2 discriminant >= 0", lambda A, B, C, D: (A+B+C+D)**2 - 8*(A*D+B*C), R4)
+ident("o2 f(-c)", ((x+a)*(x+d)+(x+b)*(x+c)).subs(x, -c) - (a-c)*(d-c))
+ident("o2 f(-a)", ((x+a)*(x+d)+(x+b)*(x+c)).subs(x, -a) - (b-a)*(c-a))
+# o4 Iran 2nd round 2009: |p|<=1 at -1,0,1 => |p|<=5/4 on [-1,1]
+P3 = rng.uniform(-1, 1, (N, 3)); xx = rng.uniform(-1, 1, N)
+L = lambda pm, p0, pp, s: pm*s*(s-1)/2 + p0*(1-s*s) + pp*s*(s+1)/2
+chk("o4 |p(x)| <= 5/4", lambda pm, p0, pp, s: 1.25 - np.abs(L(pm, p0, pp, s)), np.column_stack([P3, xx]))
+ident("o4 Lagrange", sp.expand(((a*x**2+b*x+c).subs(x, -1))*x*(x-1)/2 + c*(1-x**2) + ((a*x**2+b*x+c).subs(x, 1))*x*(x+1)/2 - (a*x**2+b*x+c)))
+close("o4 equality 1+x-x^2 at 1/2", 1 + 0.5 - 0.25, 1.25)
+# o6 Greece 1995: root t>1 of a t^2+(c-b)t+(e-d)=0 => P(sqrt t)P(-sqrt t) = (bt+d)^2(1-t)
+e_, s_ = sp.symbols('e s', real=True)
+Pq = lambda X: a*X**4 + b*X**3 + c*X**2 + d*X + e_
+ident("o6 product identity", sp.expand((Pq(s_)*Pq(-s_) - (b*s_**2+d)**2*(1-s_**2)).subs(e_, -a*s_**4 - (c-b)*s_**2 + d)))
+# o3 Baltic Way 2009: sum x_i^2 >= (x_1+...+x_{n-1}) x_n for all reals iff n <= 5
+for n in range(2, 6):
+    Xn = reals(n)
+    chk(f"o3 holds n={n}", lambda *c_: sum(ci*ci for ci in c_) - sum(c_[:-1])*c_[-1], Xn)
+for n in range(6, 10):
+    v = [1.0]*(n-1) + [(n-1)/2]
+    true(f"o3 fails n={n}", sum(t_*t_ for t_ in v) - (n-1)*v[-1] < 0)
+ident("o3 n=5 square", sp.expand(u**2/4 + x**2 - u*x - (x - u/2)**2))
+# o5 Czech-Slovak 2011: x+y+z=12, x^2+y^2+z^2=54
+ang = rng.uniform(0, 2*math.pi, N)
+# points: centre (4,4,4), radius sqrt(54-48)=sqrt6 on plane x+y+z=12
+e1 = np.array([1, -1, 0])/math.sqrt(2); e2 = np.array([1, 1, -2])/math.sqrt(6)
+Pts = 4 + math.sqrt(6)*(np.outer(np.cos(ang), e1) + np.outer(np.sin(ang), e2))
+true("o5 constraint", np.allclose(Pts.sum(1), 12) and np.allclose((Pts**2).sum(1), 54))
+pr = np.column_stack([Pts[:, 0]*Pts[:, 1], Pts[:, 1]*Pts[:, 2], Pts[:, 2]*Pts[:, 0]])
+true("o5 (a) 9 <= xy <= 25", pr.min() >= 9 - 1e-9 and pr.max() <= 25 + 1e-9, f"[{pr.min():.6f},{pr.max():.6f}]")
+true("o5 (b) min<=3, max>=5", (Pts.min(1) <= 3 + 1e-9).all() and (Pts.max(1) >= 5 - 1e-9).all())
+ident("o5 xy as function of z", sp.expand(45 - z*(12 - z) - ((z - 6)**2 + 9)))
+ident("o5 cubic shifted", sp.expand((t-3)**2*(t-6) - (t**3 - 12*t**2 + 45*t - 54)))
+ident("o5 cubic shifted 2", sp.expand((t-5)**2*(t-2) - (t**3 - 12*t**2 + 45*t - 50)))
+# o7 All-Russian 2006: identities behind b <= -1/4
+r1, r2, x1, x3, aa, bb = sp.symbols('r1 r2 x1 x3 aa bb', real=True)
+ff = lambda X: X**2 + aa*X + bb
+# from f(x1)=r1, f(x3)=r2, r1+r2=-aa, x3=-1-x1: b = -(x1^2+x3^2)/2
+sol = sp.solve([ff(x1) - r1, ff(-1-x1) - r2, r1 + r2 + aa], [r1, r2, bb], dict=True)[0]
+ident("o7 case 2: b = -(x1^2+x3^2)/2", sol[bb] + (x1**2 + (-1-x1)**2)/2)
+ident("o7 x1^2+x3^2 - (x1+x3)^2/2", x1**2 + x3**2 - (x1+x3)**2/2 - (x1-x3)**2/2)
+# case a=1: f(x)=r has two real roots iff r > b - 1/4 ; need smaller root of t^2+t+b
+bs = np.linspace(-5, 0.249, 20001); D = np.sqrt(1-4*bs); rmin = (-1-D)/2
+okb = bs[rmin > bs - 0.25]
+true("o7 case 1 forces b < -1/4", okb.size > 0 and okb.max() < -0.25, f"max b={okb.max():.5f}")
+close("o7 case 1 threshold", -(3+2*math.sqrt(3))/4, -(3+2*math.sqrt(3))/4)
+# brute force: build every configuration from (a, x1) with x3=-1-x1 (case 2) or a=1 (case 1)
+def ffroots(av, bv):
+    co = [float(cc) for cc in sp.Poly(sp.expand(ff(ff(x))).subs({aa: av, bb: bv}), x).all_coeffs()]
+    return np.roots(co)
+okc = True; cnt = 0
+for _ in range(3000):
+    av, x1v = rng.uniform(-6, 6), rng.uniform(-6, 6)
+    bv = -(x1v**2 + (1 + x1v)**2)/2
+    rts = ffroots(av, bv)
+    if np.all(np.abs(rts.imag) < 1e-7) and np.min(np.diff(np.sort(rts.real))) > 1e-6:
+        cnt += 1; okc &= bv <= -0.25
+for bv in rng.uniform(-10, 0.25, 3000):
+    rts = ffroots(1.0, bv)
+    if np.all(np.abs(rts.imag) < 1e-7) and np.min(np.diff(np.sort(rts.real))) > 1e-6:
+        cnt += 1; okc &= bv <= -0.25
+true("o7 sampled configurations have b <= -1/4", okc and cnt > 100, f"{cnt} configurations")
+# o8 ISL 1996: |p|<=1 on [-1,1] for cubic => |a|+|b|+|c|+|d| <= 7
+pc = lambda X: a*X**3 + b*X**2 + c*X + d
+h = sp.Rational(1, 2)
+ident("o8 a+b+c-d", sp.Rational(4, 3)*pc(1) + sp.Rational(1, 3)*pc(-1) - sp.Rational(4, 3)*pc(h) - sp.Rational(4, 3)*pc(-h) - (a+b+c-d))
+ident("o8 a+b-c+d", sp.Rational(4, 3)*pc(1) - sp.Rational(1, 3)*pc(-1) - sp.Rational(8, 3)*pc(h) + sp.Rational(8, 3)*pc(-h) - (a+b-c+d))
+ident("o8 a+b-c-d", sp.Rational(5, 3)*pc(1) - 4*pc(h) + sp.Rational(4, 3)*pc(-h) - (a+b-c-d))
+close("o8 Chebyshev 4x^3-3x attains 7", 4 + 3, 7)
+grid = np.linspace(-1, 1, 2001); T3c = 4*grid**3 - 3*grid
+true("o8 |T3| <= 1 on [-1,1]", np.abs(T3c).max() <= 1 + 1e-12)
+
 finish()

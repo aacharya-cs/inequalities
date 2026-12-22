@@ -136,3 +136,77 @@ $h(x)=\tan x-x-\frac{x^3}3$, with $h(0)=0$. Then
 because $\tan x>x$ on $(0,\frac\pi2)$ (its difference has derivative $\tan^2x>0$). So $h>0$ there, with no equality case.
 \Lesson{Differentiate until a known inequality appears; here $h'$ factors as a difference of squares whose sign is the
 previous inequality.}
+
+\asol{c2calculus-o1} \textit{Signal:} one function $f(x)=\frac x{x^2+1}$ summed under a linear constraint, equality at $x=\frac13$, and a
+domain that reaches into the region where $f$ is convex. The tangent at $\frac13$ is $T(x)=\frac{36x+3}{50}$, and
+\[ T(x)-f(x)=\frac{(3x-1)^2(4x+3)}{50(x^2+1)} . \]
+The factor $R(x)=4x+3$ is non-negative exactly for $x\ge-\frac34$, which is the hypothesis. So $f(a)\le T(a)$ for each variable, and
+summing, $\cyc f(a)\le\frac{36+9}{50}=\frac9{10}$. Equality holds iff $a=b=c=\frac13$. The bound $-\frac34$ is no accident: it is the
+root of $R$, so it marks exactly where the one-line tangent proof stops working. (Sampling suggests that the inequality survives below
+$-\frac34$, but there the tangent line alone no longer proves it.)
+\Lesson{The lower limit of the domain in a tangent-line problem is often the root of the factor $R$; read it as a hint that the
+tangent line is the intended method (Pattern~\ref{pat:c2calculus-tangent}).}
+
+\asol{c2calculus-o2} \textit{Signal:} the constraint is not linear, but it is a sum of one function $g(x)=x^2-x$ of each variable,
+with $\sum g(x_i)\ge0$. The tangent line trick works with $g$ in place of $x$: we look for $\lambda$ with
+$x^{t+1}-x^t\ge\lambda(x^2-x)$, tangent at $x=1$, where both sides vanish. Matching derivatives at $1$ gives $\lambda=1$, and then
+\[ (x^{t+1}-x^t)-(x^2-x)=(x-1)(x^t-x)=x(x-1)\big(x^{t-1}-1\big)\ \ge0\qquad(x>0,\ t>1), \]
+because $x-1$ and $x^{t-1}-1$ have the same sign. Summing, $\sum(x_i^{t+1}-x_i^t)\ge\sum(x_i^2-x_i)\ge0$. Equality holds iff every
+$x_i=1$.
+\Lesson{If the constraint is $\sum g(x_i)\ge0$, compare $f$ with $\lambda g$ instead of with a line; the multiplier $\lambda$ comes from
+tangency at the equality point (Pattern~\ref{pat:c2calculus-tangent}).}
+
+\asol{c2calculus-o3} \textit{Signal:} the inequality is homogeneous of degree $a+1$, so it reduces to one variable $t=\frac xy>0$:
+\[ F(t)=c-t-(c-1)t^{a+1}\ \ge\ 0\qquad\text{for all }t>0 . \]
+Since $F(1)=0$, the point $t=1$ must be a minimum of $F$, so $F'(1)=-1-(c-1)(a+1)=0$ is necessary; otherwise $F$ changes sign at
+$t=1$. This forces $c=\frac a{a+1}$. Conversely, for this $c$,
+\[ F(t)=\frac{t^{a+1}-(a+1)t+a}{a+1},\qquad h(t)=t^{a+1}-(a+1)t+a,\quad h'(t)=(a+1)(t^a-1), \]
+so $h$ decreases on $(0,1]$, increases on $[1,\infty)$, and $h\ge h(1)=0$. Hence the only value is $c=\frac a{a+1}$, with equality iff
+$x=y$.
+\Lesson{A ``for all'' inequality with an equality point inside the domain forces the derivative to vanish there; that condition
+picks the constant, and differentiating the difference confirms it (Pattern~\ref{pat:c2calculus-monotone}).}
+
+\asol{c2calculus-o4} \textit{Signal:} for fixed $a,b,c$ the right side is \emph{linear} in $(p,q,r)$, which ranges over a polygon; a
+linear function attains its minimum at a vertex. The set $\{p+q+r=1,\ 0\le p,q,r\le\frac12\}$ is the triangle with vertices
+$(\frac12,\frac12,0)$, $(\frac12,0,\frac12)$, $(0,\frac12,\frac12)$. So $pa+qb+rc$ is at least the smallest of
+$\frac{a+b}2,\frac{b+c}2,\frac{c+a}2$, namely $\frac{1-m}2$ with $m=\max(a,b,c)$. Say $m=c$. Then
+\[ 8abc\ \le\ 2(a+b)^2c\ \le\ \frac{a+b}2\iff(a+b)\big(4(a+b)c-1\big)\le0, \]
+and $4(a+b)c=4(1-c)c\le1$. Equality needs $4ab=(a+b)^2$ or $a+b=0$, together with $4c(1-c)=1$ or $a+b=0$, and the minimum over the
+triangle must be attained. Up to a simultaneous permutation of $(a,b,c)$ and $(p,q,r)$, equality holds exactly for
+$(a,b,c)=(\frac14,\frac14,\frac12)$ with $(p,q,r)=(\frac12,\frac12,0)$, and for $(a,b,c)=(0,0,1)$ with $(p,q,r)=(\frac12,\frac12,0)$.
+\Lesson{A function linear in a group of variables reaches its extremum at a vertex of their feasible polytope; reduce to the vertices
+first, then prove the remaining inequality (Pattern~\ref{pat:c2calculus-corner}).}
+
+\asol{c2calculus-o5} \textit{Signal:} $\sum f(x_i)\ge0$ with $f(x)=\frac1{x^2}-x^2$, a linear constraint and equality at $1$. The tangent
+at $1$ is $-4(x-1)$, and
+\[ f(x)+4(x-1)=\frac{1-4x^2+4x^3-x^4}{x^2}=-\frac{(x-1)^2(x^2-2x-1)}{x^2}, \]
+which is $\ge0$ iff $x\le1+\sqrt2$. The interval $(1+\sqrt2,3)$ is reachable, so we split at $\frac{12}5<1+\sqrt2$. \emph{Case 1:} all
+variables are at most $\frac{12}5$; then $\sum f\ge-4\sum(x-1)=0$. \emph{Case 2:} say $a>\frac{12}5$. Then $b+c<\frac35$, and
+\[ \frac1{b^2}+\frac1{c^2}\ \ge\ \frac2{bc}\ \ge\ \frac8{(b+c)^2}\ >\ \frac{200}9>9>a^2+b^2+c^2, \]
+since $a^2+b^2+c^2<(a+b+c)^2=9$. So the inequality is strict. Equality holds only in Case 1, iff $a=b=c=1$.
+\Lesson{When the tangent fails near an end of the range, the variable there is so large that the others are small, and a crude bound
+on their reciprocals wins easily (Pattern~\ref{pat:c2calculus-split}).}
+
+\asol{c2calculus-o6} \textit{Signal:} $\sum f(x_i)$ with $f(x)=10x^3-9x^5$ under $\sum x_i=1$, equality at $\frac13$. Here $f(\frac13)=\frac13$
+and $f'(\frac13)=\frac{25}9$, so $T(x)=\frac13+\frac{25}9\big(x-\frac13\big)$, and
+\[ f(x)-T(x)=-\frac{(3x-1)^2\,R(x)}{27},\qquad R(x)=27x^3+18x^2-21x-16 . \]
+On $[0,\frac9{10}]$ we have $R<0$: $R$ is convex there (as $R''>0$), so it is at most $\max\big(R(0),R(\frac9{10})\big)=\max(-16,-0.637)<0$.
+\emph{Case 1:} all variables are at most $\frac9{10}$; then $\sum f\ge\sum T=1$. \emph{Case 2:} say $a>\frac9{10}$. As
+$f'(x)=15x^2(2-3x^2)<0$ for $x>\sqrt{2/3}$, $f$ decreases on $[\frac9{10},1]$, so $f(a)>f(1)=1$; and $f(b),f(c)>0$ because
+$10-9x^2>0$ for $x<1$. So the sum exceeds $1$. Equality holds iff $a=b=c=\frac13$. The bound is also approached at the boundary
+point $(1,0,0)$, which is why Case 2 needs the exact value $f(1)=1$ rather than a crude estimate.
+\Lesson{If the bad region of the tangent contains a near-equality point on the boundary, bound the large variable by monotonicity
+up to that endpoint, not crudely (Pattern~\ref{pat:c2calculus-split}).}
+
+\asol{c2calculus-o7} \textit{Signal:} the variables lie in a box, no variable is multiplied by itself, so the sum $Z$ is linear in each
+$x_i$: its maximum is attained at a vertex, $x\in\{-1,1\}^{2n}$. The answer is $n(n-1)$.
+
+At a vertex, let $P_k=x_1+\cdots+x_k$ and $S=P_{2n}$. Since $s-r$ counts the indices $k$ with $r\le k<s$,
+\[ \sum_{r<s}(s-r)x_rx_s=\sum_{k=1}^{2n-1}P_k(S-P_k),\qquad \sum_{r<s}x_rx_s=\frac{S^2-2n}2 . \]
+With $Q_k=P_k-\frac S2$ we have $P_k(S-P_k)=\frac{S^2}4-Q_k^2$ and $Q_{2n}^2=\frac{S^2}4$, so
+\[ Z=(2n-1)\frac{S^2}4-\sum_{k=1}^{2n-1}Q_k^2-n\,\frac{S^2-2n}2=n^2-\sum_{k=1}^{2n}Q_k^2 . \]
+$S$ is even, so every $Q_k$ is an integer, and $Q_k-Q_{k-1}=x_k=\pm1$. Hence in each pair $(Q_{2j-1},Q_{2j})$ at most one entry is $0$,
+and $\sum_{k=1}^{2n}Q_k^2\ge n$. So $Z\le n^2-n$. The alternating vector $(1,-1,1,-1,\dots)$ has $S=0$ and $Q_k\in\{1,0\}$ alternately,
+so $Z=n(n-1)$ is attained.
+\Lesson{A multilinear expression on a box is maximised at a vertex; at the vertices, rewrite it through partial sums, where the
+parity of $\pm1$ steps does the counting (Pattern~\ref{pat:c2calculus-corner}).}

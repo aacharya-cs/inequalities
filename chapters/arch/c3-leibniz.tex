@@ -102,7 +102,7 @@ median formula also gives directly; Hadwiger--Finsler on $T_m$ gives a sharper f
 
 \arch{c3leibniz-06}\level{$\star$} Prove that $m_a<m_b$ iff $a>b$. Deduce that in a triangle with $a\ge b\ge c$ we have $m_a\le m_b\le m_c$.
 
-\arch{c3leibniz-07}\level{$\star\star$} In triangle $ABC$ the medians from $B$ and $C$ are perpendicular. Prove $\cot B+\cot C\ge\frac23$, and find when equality holds.
+\arch{c3leibniz-07}\level{$\star\star$} (Canada 1993) In triangle $ABC$ the medians from $B$ and $C$ are perpendicular. Prove $\cot B+\cot C\ge\frac23$, and find when equality holds.
 
 \arch{c3leibniz-08}\level{$\star\star\star$} In a triangle with no obtuse angle, prove $m_a+m_b+m_c\le4R+r$, and compare with Example~\ref{ex:c3-medsum}.
 Where does the argument fail for an obtuse triangle?
@@ -191,11 +191,54 @@ inequality divided by $4R^2$ is \aref{c3inscribed-04}.
 
 \arch{c3leibniz-17}\level{$\star\star$} By Leibniz the centroid minimises $PA^2+PB^2+PC^2$. Prove or disprove: $PA+PB+PC\ge GA+GB+GC$ for every point $P$.
 
-\arch{c3leibniz-18}\level{$\star\star$} Prove that in every triangle the incentre is at most twice as far from the orthocentre as from the
-circumcentre, $IH\le2\,OI$, and that the constant $2$ cannot be decreased.
+\arch{c3leibniz-18}\level{$\star\star$} (Vietnam TST 1993) Prove that in every triangle the incentre is at most twice as far from the
+orthocentre as from the circumcentre, $IH\le2\,OI$, and find when equality holds. Show also that the constant $2$ cannot be decreased.
 
 \arch{c3leibniz-19}\level{$\star$} $ABCD$ is a rectangle with sides $p$ and $q$. Find the minimum of $PA^2+PB^2+PC^2+PD^2$ over all points $P$ of the plane.
 
-\arch{c3leibniz-20}\level{$\star\star\star$} For every point $P$ prove
-\[ PA\cdot GA+PB\cdot GB+PC\cdot GC\ \ge\ \frac{a^2+b^2+c^2}{3}, \]
-with equality iff $P=G$.
+\arch{c3leibniz-20}\level{$\star\star\star$} (IMO Shortlist 2001 G3) $G$ is the centroid of triangle $ABC$, with sides $a,b,c$. Find the point
+$P$ of the plane that minimises $PA\cdot GA+PB\cdot GB+PC\cdot GC$, and find the minimum in terms of $a,b,c$.
+
+\subsubsection*{Olympiad problems}
+Competition problems from 1990 onwards, each tagged with the pattern of this section that carries it.
+
+\arch{c3leibniz-o1}\level{$\star$} (APMO 1994 P2) A non-degenerate triangle $ABC$ has circumcentre $O$, orthocentre $H$ and circumradius $R$. Prove
+$OH<3R$.\hfill[Pattern~\ref{pat:c3leibniz-weights}]
+
+\arch{c3leibniz-o2}\level{$\star$} (India RMO 1996 P5) In triangle $ABC$ let $h_a$ be the altitude from $A$. Prove $(b+c)^2\ge a^2+4h_a^2$.\hfill[Pattern~\ref{pat:c3leibniz-bisector}]
+
+\arch{c3leibniz-o3}\level{$\star$} (Germany TST 2002, VAIMO 1 P2) The angle bisectors of a triangle of perimeter $6$ have lengths $x,y,z$. Prove
+$\frac1{x^2}+\frac1{y^2}+\frac1{z^2}\ge1$.\hfill[Pattern~\ref{pat:c3leibniz-bisector}]
+
+\arch{c3leibniz-o4}\level{$\star\star$} (Macedonia 2000 P3) In a triangle with sides $a,b,c$, medians $m_a,m_b,m_c$ and circumdiameter $D$, prove
+\[ \frac{a^2+b^2}{m_c}+\frac{b^2+c^2}{m_a}+\frac{c^2+a^2}{m_b}\ \le\ 6D. \]
+\hfill[Pattern~\ref{pat:c3leibniz-median}]
+
+\arch{c3leibniz-o5}\level{$\star\star$} (JBMO Shortlist 2006) For an acute triangle $ABC$ prove
+\[ \frac{m_a^2}{-a^2+b^2+c^2}+\frac{m_b^2}{-b^2+c^2+a^2}+\frac{m_c^2}{-c^2+a^2+b^2}\ \ge\ \frac94. \]
+\hfill[Pattern~\ref{pat:c3leibniz-median}]
+
+\arch{c3leibniz-o6}\level{$\star\star$} (Moldova TST 2003) Prove that in every triangle, with $w_a,w_b,w_c$ the angle bisectors,
+\[ w_aw_b+w_bw_c+w_cw_a\ \le\ s\sqrt{3r^2+12Rr}. \]
+\hfill[Pattern~\ref{pat:c3leibniz-bisector}]
+
+\arch{c3leibniz-o7}\level{$\star\star$} (Baltic Way 1995 P17) Prove that there is a number $\alpha$ such that every triangle satisfies
+$\max(h_a,h_b,h_c)\le\alpha\cdot\min(m_a,m_b,m_c)$, and find the smallest such $\alpha$.\hfill[Pattern~\ref{pat:c3leibniz-median}]
+
+\arch{c3leibniz-o8}\level{$\star\star$} (Germany TST 2007, AIMO 5 P3) $P$ is any point in the plane of triangle $ABC$. Prove
+\[ PA^2\sin2A+PB^2\sin2B+PC^2\sin2C\ \ge\ 2\Delta, \]
+and find when equality holds.\hfill[Pattern~\ref{pat:c3leibniz-weights}]
+
+\arch{c3leibniz-o9}\level{$\star\star$} (Romania District Olympiad 2007, Grade 10 P3) For a line $\ell$ let $d_A,d_B,d_C$ be the distances from $A,B,C$
+to $\ell$, and put $E(\ell)=a\,d_A^2+b\,d_B^2+c\,d_C^2$. Prove that if $E(\ell)$ is minimal, then $\ell$ passes through the incentre of $ABC$.\hfill[Pattern~\ref{pat:c3leibniz-centre}]
+
+\arch{c3leibniz-o10}\level{$\star\star\star$} (Vietnam 1991) $G$ is the centroid of triangle $ABC$ and $R$ its circumradius. The lines $GA$, $GB$, $GC$
+meet the circumcircle again at $D$, $E$, $F$. Prove
+\[ \frac3R\ \le\ \frac1{GD}+\frac1{GE}+\frac1{GF}\ \le\ \sqrt3\Big(\frac1{AB}+\frac1{BC}+\frac1{CA}\Big). \]
+\hfill[Pattern~\ref{pat:c3leibniz-weights}]
+
+\arch{c3leibniz-o11}\level{$\star\star\star$} (Germany TST 2007, AIMO 6 P3) In triangle $ABC$, $a\ge b$ and $a\ge c$. Prove $\dfrac R{2r}\ge\dfrac{m_a}{h_a}$, and
+find when equality holds.\hfill[Pattern~\ref{pat:c3leibniz-median}]
+
+\arch{c3leibniz-o12}\level{$\star\star\star$} (Czech--Slovak 2008, Round III P3) Find the greatest $p$ and the least $q$ such that every triangle
+satisfies $p<\dfrac{a+m_a}{b+m_b}<q$, where $a,b$ are two of its sides and $m_a,m_b$ the medians to them.\hfill[Pattern~\ref{pat:c3leibniz-median}]

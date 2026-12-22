@@ -145,4 +145,52 @@ for n in [1,2,3,5]:
     lx = np.diff(np.concatenate([np.zeros((50000,1)), L], 1), axis=1); Bb = Aa*np.exp(lx)
     true(f"20 n={n}", (Bb.sum(1)-Aa.sum(1)).min() >= -1e-12)
 chk("20 x-1>=ln x", lambda x,y,z: x-1-np.log(x), X)
+# Olympiad problems
+# o1 ISL 1995 A3
+B3 = rng.uniform(2, 3, (N, 3)); B3[:N//5, 0] = 2; B3[N//5:N//4, 1] = 3; B3[N//4:N//3, 2] = 2
+chk("o1 term bound", lambda a,b,c: (a+b-2) - (a*a+b*b-c*c)/(a+b-c), B3)
+ident("o1 identity", (a+b-2)*(a+b-c)-(a**2+b**2-c**2) - (2*(a-2)*(b-2)+(c-2)*(c+4-a-b)))
+for n in [3, 4, 7]:
+    Xn = rng.uniform(2, 3, (N//4, n)); Y1 = np.roll(Xn, -1, 1); Y2 = np.roll(Xn, -2, 1)
+    v = 2*Xn.sum(1)-2*n - ((Xn**2+Y1**2-Y2**2)/(Xn+Y1-Y2)).sum(1)
+    true(f"o1 ISL1995A3 n={n}", v.min() >= -1e-9, f"min={v.min():.3e}")
+close("o1 equality all 2", 2*3*2-2*3 - 3*(4+4-4)/(2+2-2), 0)
+# o2 APMO 1999: random subadditive sequences, x_n = min(random a_n, min_{i+j=n} x_i + x_j)
+okall = True; nsub = 0
+for trial in range(400):
+    nmax = 30; av = rng.normal(0, 3, nmax) + rng.uniform(-1, 1)*np.arange(1, nmax+1); xs = np.zeros(nmax)
+    for k in range(nmax):
+        xs[k] = min([av[k]] + [xs[i]+xs[k-1-i] for i in range(k)])
+    sub = all(xs[i+j+1] <= xs[i]+xs[j]+1e-12 for i in range(nmax) for j in range(nmax) if i+j+1 < nmax)
+    nsub += sub
+    T = np.cumsum(xs/np.arange(1, nmax+1))
+    okall &= bool(np.all(T >= xs-1e-9))
+true("o2 APMO1999 on subadditive samples", okall and nsub == 400, f"{nsub} sequences")
+ident("o2 swap identity n=5", sum(sum(sp.Symbol(f'x{j}')/j for j in range(1, k+1)) for k in range(1, 5))
+      - (5*sum(sp.Symbol(f'x{j}')/j for j in range(1, 5)) - sum(sp.Symbol(f'x{j}') for j in range(1, 5))))
+# o3 Russia 2000: sample x with sum x = sum x^13 by adjusting the last coordinate (bisection)
+from scipy.optimize import brentq
+good = 0; worst = np.inf
+for trial in range(3000):
+    n = int(rng.integers(2, 7)); xs = np.sort(rng.uniform(-1, 1, n-1))
+    g = lambda u: (xs-xs**13).sum() + u - u**13
+    lo = xs[-1] if n > 1 else -1
+    try:
+        u = brentq(g, lo+1e-12, 1-1e-12)
+    except ValueError:
+        continue
+    xv = np.append(xs, u)
+    if np.any(np.diff(xv) <= 0): continue
+    ys = np.sort(rng.normal(0, 3, n))
+    worst = min(worst, (xv*ys).sum() - (xv**13*ys).sum()); good += 1
+true("o3 Russia2000 strict", worst > 0, f"{good} samples, min={worst:.3e}")
+# o4 ISL 1997
+worst = np.inf
+for trial in range(20000):
+    n = int(rng.integers(1, 9)); xs = np.sort(rng.exponential(1, n))[::-1]
+    if trial % 4 == 0: m = int(rng.integers(1, n+1)); xs = np.r_[np.full(m, xs[0]), np.zeros(n-m)]
+    u = np.sqrt(np.r_[xs, 0.0]); k = np.arange(1, n+1)
+    worst = min(worst, (np.sqrt(k)*(u[:-1]-u[1:])).sum() - np.sqrt(xs.sum()))
+true("o4 ISL1997 sqrt", worst >= -1e-9, f"min={worst:.3e}")
+ident("o4 c_j^2+2c_j sqrt(j-1)=1", sp.expand((sp.sqrt(t)-sp.sqrt(t-1))**2 + 2*(sp.sqrt(t)-sp.sqrt(t-1))*sp.sqrt(t-1)) - 1)
 finish()

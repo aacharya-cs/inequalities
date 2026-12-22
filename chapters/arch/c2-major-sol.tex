@@ -129,3 +129,13 @@ equals $10$ at both ends, so $F\le10$. On $[5,6]$, $F'=\frac{(s-2)(s-6)}{(s-4)^2
 most $10$. Equality needs $s\in\{4,5\}$ and the corner vector: $(a,b,c)$ is a permutation of $(2,1,1)$ or $(2,2,1)$.
 \Lesson{When the sum is not fixed, fix it: the box pattern solves the inner problem for each sum, and a one-variable
 optimisation over the sum finishes.}
+
+\asol{c2major-o1} \textit{Signal:} the double sum collapses to a sum of one function, and that function changes convexity. Since
+$\sum_{i<j}x_ix_j(x_i+x_j)=\sum_{i\ne j}x_i^2x_j=\sum_ix_i^2(1-x_i)$, the target is $\sum f(x_i)$ with $f(t)=t^2-t^3$, a fixed sum, and
+$f''(t)=2-6t$: convex on $[0,\frac13]$, concave on $[\frac13,1]$. Smoothing predicts few values: the entries in the convex region are pushed to
+$0$, and those in the concave region are made equal. With $k$ equal entries $\frac1k$ the sum is $\frac{k-1}{k^2}$, largest at $k=2$. So the
+expected extremal values are $0$ and $\frac12$. The line through them that touches $f$ at $\frac12$ is $\frac t4$, and
+\[ \frac t4-f(t)=t\Big(t-\frac12\Big)^2\ \ge\ 0\qquad(t\ge0). \]
+Summing, $\sum f(x_i)\le\frac14\sum x_i=\frac14$. Equality needs every $x_i\in\{0,\frac12\}$, i.e.\ two entries equal to $\frac12$ and the rest $0$,
+which is admissible because $n\ge2$. The maximum is $\frac14$.
+\Lesson{When a sum over pairs collapses to $\sum f(x_i)$ with $f$ changing convexity, guess the extremal values by smoothing and certify them with the line through those values that touches $f$ in the concave region.}

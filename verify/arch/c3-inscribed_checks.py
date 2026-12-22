@@ -195,4 +195,86 @@ Ro = R[ob]; chkv("T18 tempting 2Delta/R < 2h_a", 2*(2*Do_/ao) - 2*Do_/Ro)
 # feet of altitudes from B, C outside the sides when A obtuse
 fb = foot(Bo, Co, Ao); tpar = ((fb - Co)*(Ao - Co)).sum(1)/((Ao - Co)**2).sum(1)
 true("T18 foot from B beyond A", (tpar > 1).all())
+
+# ================= Olympiad problems (c3inscribed-o*) =================
+T = tri_sample(M); a, b, c, A, B, C, s, Dl, r, R = coords(T)
+An = np.arccos(np.clip((b*b + c*c - a*a)/(2*b*c), -1, 1)); Bn = np.arccos(np.clip((c*c + a*a - b*b)/(2*c*a), -1, 1)); Cn = math.pi - An - Bn
+acute = (An < math.pi/2) & (Bn < math.pi/2) & (Cn < math.pi/2)
+nd = r/R > 1e-3
+def lineint(P1, d1, P2, d2):
+    # intersection of P1 + t d1 and P2 + u d2
+    det = d1[:, 0]*(-d2[:, 1]) - d1[:, 1]*(-d2[:, 0]); w = P2 - P1
+    tt = (w[:, 0]*(-d2[:, 1]) - w[:, 1]*(-d2[:, 0]))/det
+    return P1 + tt[:, None]*d1
+def rot90(V): return np.column_stack([-V[:, 1], V[:, 0]])
+# O1 Belarus 2019: F = meet of tangents at B, C; M, L, N feet from A on FB, FC, BC
+def circumcentre(P, Q, S):
+    ax, ay = P[:, 0], P[:, 1]; bx, by = Q[:, 0], Q[:, 1]; cx, cy = S[:, 0], S[:, 1]
+    dd = 2*(ax*(by - cy) + bx*(cy - ay) + cx*(ay - by))
+    ux = ((ax**2 + ay**2)*(by - cy) + (bx**2 + by**2)*(cy - ay) + (cx**2 + cy**2)*(ay - by))/dd
+    uy = ((ax**2 + ay**2)*(cx - bx) + (bx**2 + by**2)*(ax - cx) + (cx**2 + cy**2)*(bx - ax))/dd
+    return np.column_stack([ux, uy])
+O = circumcentre(A, B, C)
+ga = acute & nd
+Ft = lineint(B, rot90(B - O), C, rot90(C - O))
+AM_, AL_, AN_ = dline(A, Ft, B), dline(A, Ft, C), dline(A, B, C)
+chkv("O1 Belarus2019 AM = c sin C", (1e-6 - np.abs(AM_ - c*np.sin(Cn))/c)[ga])
+chkv("O1 Belarus2019 AM*AL = AN^2", (1e-6 - np.abs(AM_*AL_ - AN_**2)/AN_**2)[ga])
+chkv("O1 Belarus2019 AM+AL >= 2AN", ((AM_ + AL_ - 2*AN_)/AN_)[ga])
+# O2 Balkan 1999: pedal triangle of G, acute: 4/27 < 2/9 < ratio <= 1/4
+G = (A + B + C)/3
+Mp, Np, Pp = foot(G, A, B), foot(G, B, C), foot(G, C, A)
+rat = area(Mp, Np, Pp)/Dl
+chkv("O2 ratio = sum a^2/(36R^2)", (1e-6 - np.abs(rat - (a*a + b*b + c*c)/(36*R*R)))[nd])
+chkv("O2 ratio <= 1/4", 0.25 - rat)
+chkv("O2 acute: ratio > 2/9", (rat - 2/9)[acute])
+true("O2 2/9 > 4/27", 2/9 > 4/27)
+chkv("O2 acute: sum sin^2 = 2 + 2 prod cos", 1e-9 - np.abs(np.sin(An)**2 + np.sin(Bn)**2 + np.sin(Cn)**2 - 2 - 2*np.cos(An)*np.cos(Bn)*np.cos(Cn)))
+# O3 Korea 2003: P on AB, Q on BC, R on CA (contact points)
+x, y, z = s - a, s - b, s - c
+Pk = A + (x/c)[:, None]*(B - A); Qk = B + (y/a)[:, None]*(C - B); Rk = C + (z/b)[:, None]*(A - C)
+PQ, QR, RP = nrm(Pk - Qk), nrm(Qk - Rk), nrm(Rk - Pk)
+chkv("O3 PQ = 2y sin(B/2)", (1e-6 - np.abs(PQ - 2*y*np.sin(Bn/2))/PQ)[nd])
+S3 = a/PQ + b/QR + c/RP
+chkv("O3 Korea2003 sum >= 6", (S3 - 6)[nd])
+chkv("O3 sin(B/2) <= b/(a+c)", b/(a + c) - np.sin(Bn/2))
+X = pos3(200000); xx, yy, zz = X.T
+low = (yy+zz)*(2*yy+xx+zz)/(2*yy*(zz+xx)) + (zz+xx)*(2*zz+yy+xx)/(2*zz*(xx+yy)) + (xx+yy)*(2*xx+yy+zz)/(2*xx*(yy+zz))
+chkv("O3 Ravi lower bound >= 6", (low - 6)/low)
+X1, Y1, Z1 = sp.symbols('X1 Y1 Z1', positive=True)
+ident("O3 split", (Y1+Z1)*(2*Y1+X1+Z1)/(2*Y1*(Z1+X1)) - ((Y1+Z1)/(2*Y1) + (Y1+Z1)/(X1+Z1)))
+# O4 ISL 1996 G4: equilateral, P inside
+E3 = np.array([[0.0, 0.0], [1.0, 0.0], [0.5, math.sqrt(3)/2]])
+n4 = 100000; w4 = rng.dirichlet([1, 1, 1], n4); w4[:n4//10] = rng.dirichlet([0.05]*3, n4//10)
+Ae, Be, Ce = np.tile(E3[0], (n4, 1)), np.tile(E3[1], (n4, 1)), np.tile(E3[2], (n4, 1))
+Pe = w4[:, :1]*Ae + w4[:, 1:2]*Be + w4[:, 2:3]*Ce
+A1 = lineint(Ae, Pe - Ae, Be, Ce - Be); B1 = lineint(Be, Pe - Be, Ce, Ae - Ce); C1 = lineint(Ce, Pe - Ce, Ae, Be - Ae)
+lhs4 = nrm(A1 - B1)*nrm(B1 - C1)*nrm(C1 - A1); rhs4 = nrm(A1 - Be)*nrm(B1 - Ce)*nrm(C1 - Ae)
+chkv("O4 ISL1996G4 product inequality", (lhs4 - rhs4)/lhs4)
+chkv("O4 Ceva", 1e-7 - np.abs(nrm(A1 - Be)*nrm(B1 - Ce)*nrm(C1 - Ae) - nrm(A1 - Ce)*nrm(B1 - Ae)*nrm(C1 - Be)))
+cen = np.array([[0.5, math.sqrt(3)/6]]); A1c = lineint(E3[[0]], cen - E3[[0]], E3[[1]], E3[[2]] - E3[[1]])
+close("O4 equality at centre (midpoint)", A1c[0, 0], 0.75)
+# O5 China TST 2002: a >= b >= c, P inside AEF, PR + PQ + RQ < b
+srt = np.sort(T, 1)[:, ::-1]  # a >= b >= c
+a5, b5, c5, A5, B5, C5, s5, D5, r5, R5 = coords(srt)
+An5 = np.arccos(np.clip((b5*b5 + c5*c5 - a5*a5)/(2*b5*c5), -1, 1))
+E5 = A5 + (c5/(a5 + c5))[:, None]*(C5 - A5); F5 = A5 + (b5/(a5 + b5))[:, None]*(B5 - A5)
+P5, _ = interior(A5, E5, F5)
+f5 = dline(P5, A5, B5) + dline(P5, A5, C5) + nrm(foot(P5, A5, B5) - foot(P5, A5, C5))
+chkv("O5 ChinaTST2002 sum < b", (b5 - f5)/b5)
+chkv("O5 RQ = AP sin A", 1e-6 - np.abs(nrm(foot(P5, A5, B5) - foot(P5, A5, C5)) - nrm(P5 - A5)*np.sin(An5))/b5)
+chkv("O5 vertex E: 2 AE sinA < b", (b5 - 2*nrm(E5 - A5)*np.sin(An5))/b5)
+chkv("O5 vertex F: 2 AF sinA < b", (b5 - 2*nrm(F5 - A5)*np.sin(An5))/b5)
+# O6 ISL 1999 G1: k + PA + PB + PC < perimeter, P in the closed triangle
+P6, _ = interior(A, B, C)
+d6 = np.column_stack([nrm(P6 - A), nrm(P6 - B), nrm(P6 - C)])
+g6 = d6.min(1) + d6.sum(1)
+chkv("O6 ISL1999G1 interior", (2*s - g6)/(2*s))
+# boundary sweep: points on BC
+tb = rng.uniform(0, 1, len(a)); Pb = B + tb[:, None]*(C - B)
+db = np.column_stack([nrm(Pb - A), nrm(Pb - B), nrm(Pb - C)])
+chkv("O6 boundary", (2*s - db.min(1) - db.sum(1))/(2*s))
+Mm = (B + C)/2
+chkv("O6 m_a + a/2 < b + c", (b + c - nrm(Mm - A) - a/2)/(b + c))
+chkv("O6 acute: 2s > 4R", (2*s - 4*R)[acute])
 finish()

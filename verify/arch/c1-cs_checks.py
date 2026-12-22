@@ -141,4 +141,48 @@ ident("T20 u.w", a*w[0] + b*w[1] + c*w[2] - (sp.Rational(2, 3)*(a + b + c)*S - (
 vv = np.array([1.0, 2.0, -0.5]); ww = 2/3*vv.sum() - vv
 close("T20 equality at u=w", f20(*ww, *vv), 0)
 
+
+# ---- Olympiad problems ----
+A_, B_, C_ = sp.symbols('A_ B_ C_', positive=True)
+# O1 Canada 2008
+S1 = norm_sum(pos(3), 1.0)
+chk("O1 Canada2008", lambda a, b, c: 1.5 - ((a-b*c)/(a+b*c) + (b-c*a)/(b+c*a) + (c-a*b)/(c+a*b)), S1)
+ident("O1 complement", (A_ - B_*C_)/(A_ + B_*C_) - (1 - 2*B_*C_/(A_ + B_*C_)))
+ident("O1 (sum ab)^2 = sum a^2b^2 + 2abc(a+b+c)", (A_*B_+B_*C_+C_*A_)**2 - (A_**2*B_**2+B_**2*C_**2+C_**2*A_**2 + 2*A_*B_*C_*(A_+B_+C_)))
+chk("O1 Engel bound >= 3/4", lambda a, b, c: (a*b+b*c+c*a)**2/(3*a*b*c + a*a*b*b + b*b*c*c + c*c*a*a) - 0.75, S1)
+th = np.array([1/3])
+close("O1 equality", ((th-th*th)/(th+th*th)*3)[0], 1.5)
+# O2 USAMO 2009: sample near the boundary; any sample satisfying the hypothesis has max<=4min
+for nn in [2, 3, 5, 8]:
+    Z = np.exp(rng.uniform(-1.6, 1.6, (N, nn)))
+    hyp = Z.sum(1)*(1/Z).sum(1) <= (nn + 0.5)**2
+    r = Z.max(1)/Z.min(1)
+    true(f"O2 USAMO2009 n={nn}", np.all(r[hyp] <= 4 + 1e-9), f"{hyp.sum()} samples, max ratio {r[hyp].max() if hyp.any() else 0:.4f}")
+    ex = np.array([4.0, 1.0] + [2.0]*(nn - 2))
+    close(f"O2 sharp example n={nn}", ex.sum()*(1/ex).sum(), (nn + 0.5)**2)
+tt = sp.symbols('tt', positive=True)
+ident("O2 quadratic", 4*(tt + 1/tt - sp.Rational(17, 4))*tt - (tt - 4)*(4*tt - 1))
+# O3 ISL 2009 A4: sample a,b,c with ab+bc+ca <= 3abc, i.e. 1/a+1/b+1/c <= 3
+Q = pos(3)
+Q = Q[(1/Q).sum(1) <= 3]
+def isl09a4(a, b, c):
+    L = np.sqrt((a*a+b*b)/(a+b)) + np.sqrt((b*b+c*c)/(b+c)) + np.sqrt((c*c+a*a)/(c+a)) + 3
+    R = np.sqrt(2)*(np.sqrt(a+b) + np.sqrt(b+c) + np.sqrt(c+a))
+    return R - L
+chk("O3 ISL2009A4", isl09a4, Q)
+Qb = pos(3); Qb = Qb*((1/Qb).sum(1, keepdims=True)/3)   # scale so that sum 1/a = 3 exactly (boundary)
+chk("O3 ISL2009A4 boundary", isl09a4, Qb)
+ident("O3 partner radicands", (A_**2+B_**2)/(A_+B_) + 2*A_*B_/(A_+B_) - (A_+B_))
+close("O3 equality (1,1,1)", isl09a4(np.array([1.0]), np.array([1.0]), np.array([1.0]))[0], 0)
+# O4 USAMO 2013: LHS >= RHS always; the family gives equality
+def u13(x, y, z):
+    m = np.minimum(np.minimum(np.sqrt(x + x*y*z), np.sqrt(y + x*y*z)), np.sqrt(z + x*y*z))
+    return m - (np.sqrt(x-1) + np.sqrt(y-1) + np.sqrt(z-1))
+G = 1 + np.exp(rng.uniform(-8, 3, (N, 3)))
+chk("O4 USAMO2013 min >= sum", u13, G)
+ts = np.exp(rng.uniform(-3, 3, 2000))
+fx = 1 + ts**2/(ts**2 + 1)**2; fy = 1 + 1/ts**2; fz = 1 + ts**2
+dev = max(np.max(np.abs(u13(fx, fy, fz))), np.max(np.abs(u13(fz, fx, fy))), np.max(np.abs(u13(fy, fz, fx))))
+true("O4 solution family gives equality", dev < 1e-9, f"max dev {dev:.1e}")
+
 finish()

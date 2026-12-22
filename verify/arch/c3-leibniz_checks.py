@@ -186,4 +186,88 @@ true("T20 sum GA^2 = S/3", (np.abs(nm(G-PA_)**2 + nm(G-PB_)**2 + nm(G-PC_)**2 - 
 Pn = G + 1e-3*a[:, None]*rng.normal(0, 1, (len(a), 2))
 f20n = nm(Pn-PA_)*nm(G-PA_) + nm(Pn-PB_)*nm(G-PB_) + nm(Pn-PC_)*nm(G-PC_)
 true("T20 strict near G (P != G)", ((f20n - S/3)/S > 0)[m].mean() > 0.999)
+
+# ---- Olympiad problems o1..o12 ----
+def rel(u, w): return np.abs(u - w) / np.maximum(1, np.abs(w))
+S2 = a*a + b*b + c*c
+ha, hb, hc = 2*D/a, 2*D/b, 2*D/c
+acute = np.maximum(np.maximum(A, B), C) < np.pi/2
+H_ = PA_ + PB_ + PC_ - 2*O
+# o1 APMO 1994
+true("O1 OH^2 = 9R^2 - sum a^2", (np.abs(nm(H_ - O)**2 - (9*R*R - S2))/R**2)[m].max() < 1e-7)
+true("O1 OH < 3R", (nm(H_ - O) < 3*R)[m].all())
+th = np.array([0, 1e-3, 2e-3]); Pc = np.stack([np.cos(th), np.sin(th)], 1)
+close("O1 crowded vertices: OH -> 3R", np.linalg.norm(Pc.sum(0)), 3, tol=1e-5)
+# o2 India RMO 1996
+allge("O2 (b+c)^2 >= a^2 + 4h_a^2", ((b+c)**2 - a*a - 4*ha*ha)/(b+c)**2)
+true("O2 (b+c)^2 - a^2 = 4s(s-a)", rel((b+c)**2 - a*a, 4*s*x).max() < 1e-9)
+# o3 Germany TST 2002 (scale to perimeter 6)
+k3 = 6/(2*s)
+allge("O3 sum 1/w^2 >= 1 at perimeter 6", 1/(k3*wa)**2 + 1/(k3*wb)**2 + 1/(k3*wc)**2 - 1)
+allge("O3 w_a^2 <= s(s-a)", (s*x - wa*wa)/(s*s))
+close("O3 equilateral side 2", 3/(math.sqrt(3))**2, 1)
+# o4 Macedonia 2000
+allge("O4 sum (a^2+b^2)/m_c <= 6D", (12*R - ((a*a+b*b)/mc + (b*b+c*c)/ma + (c*c+a*a)/mb))/R)
+allge("O4 m_c >= (a^2+b^2)/(4R)", (mc - (a*a + b*b)/(4*R))/mc)
+close("O4 equilateral equality", 3*2/(math.sqrt(3)/2), 6*2/math.sqrt(3))
+# o5 JBMO SL 2006 (acute)
+L5 = ma**2/(b*b+c*c-a*a) + mb**2/(c*c+a*a-b*b) + mc**2/(a*a+b*b-c*c)
+true("O5 acute: sum >= 9/4", (L5[acute] >= 9/4 - 1e-9).all(), f"min={L5[acute].min():.6f}")
+uu, vv, ww = sp.symbols('u v w', positive=True)
+ident("O5 4m_a^2 = 2u + (v+w)/2", (2*(( uu+ww)/2) + 2*((uu+vv)/2) - (vv+ww)/2) - (2*uu + (vv+ww)/2))
+true("O5 fails without acuteness (some obtuse sum < 9/4)", (L5[~acute] < 9/4).any())
+# o6 Moldova TST 2003
+allge("O6 sum w_a w_b <= s sqrt(3r^2+12Rr)", (s*np.sqrt(3*r*r + 12*R*r) - (wa*wb + wb*wc + wc*wa))/(s*s))
+allge("O6 sharpens T10: 3r^2+12Rr <= s^2", (s*s - 3*r*r - 12*R*r)/(s*s))
+# o7 Baltic Way 1995
+hmax = np.maximum(np.maximum(ha, hb), hc); mmin = np.minimum(np.minimum(ma, mb), mc)
+allge("O7 h_max <= 2 m_min", (2*mmin - hmax)/hmax)
+Ae, Be, Ce = np.array([-1., 2.]), np.array([1., 0.]), np.array([0., 0.])
+ae, be, ce = np.linalg.norm(Be-Ce), np.linalg.norm(Ce-Ae), np.linalg.norm(Ae-Be)
+De = abs(np.cross(np.r_[Be-Ae, 0], np.r_[Ce-Ae, 0])[2])/2
+mae = np.linalg.norm(Ae-(Be+Ce)/2); mbe = np.linalg.norm(Be-(Ce+Ae)/2); mce = np.linalg.norm(Ce-(Ae+Be)/2)
+close("O7 example: max h / min m = 2", max(2*De/ae, 2*De/be, 2*De/ce)/min(mae, mbe, mce), 2)
+close("O7 example m_a = 5/2", mae, 2.5); close("O7 example m_b = sqrt13/2", mbe, math.sqrt(13)/2)
+# o8 Germany TST 2007 AIMO 5
+Pq = rnd_points(len(a))*np.maximum(a, 1)[:, None]
+w8 = np.stack([np.sin(2*A), np.sin(2*B), np.sin(2*C)], 1)
+L8 = w8[:, 0]*nm(Pq-PA_)**2 + w8[:, 1]*nm(Pq-PB_)**2 + w8[:, 2]*nm(Pq-PC_)**2
+true("O8 sum sin2A A = (sum sin2A) O", (nm(w8[:, :1]*PA_ + w8[:, 1:2]*PB_ + w8[:, 2:]*PC_ - w8.sum(1)[:, None]*O)/(a+b+c))[m].max() < 1e-7)
+allge("O8 sum PA^2 sin2A >= 2 Delta (all triangles)", ((L8 - 2*D)/S2)[m])
+true("O8 value W(OP^2+R^2)", (np.abs(L8 - w8.sum(1)*(nm(Pq-O)**2 + R*R))/S2)[m].max() < 1e-6)
+true("O8 W R^2 = 2 Delta", rel(w8.sum(1)*R*R, 2*D)[m].max() < 1e-7)
+true("O8 includes obtuse (negative weight)", (w8.min(1) < 0).sum() > 1000)
+# o9 Romania District 2007: for random directions, the best parallel line passes through I
+phi = rng.uniform(0, np.pi, len(a)); nv = np.stack([np.cos(phi), np.sin(phi)], 1)
+proj = lambda Pt: (nv*Pt).sum(1)
+def E9(t): return a*(proj(PA_) - t)**2 + b*(proj(PB_) - t)**2 + c*(proj(PC_) - t)**2
+t0 = proj(I); dt = rng.normal(0, 1, len(a))*a
+allge("O9 E(line through I) <= E(parallel line)", (E9(t0 + dt) - E9(t0))/(a*S2))
+true("O9 E(t) - E(t_I) = 2s (t - t_I)^2", (np.abs(E9(t0 + dt) - E9(t0) - 2*s*dt**2)/(a*S2)).max() < 1e-7)
+# o10 Vietnam 1991
+GA, GB, GC = nm(G-PA_), nm(G-PB_), nm(G-PC_)
+pw = R*R - nm(G-O)**2
+true("O10 power of G = sum a^2/9", (np.abs(pw - S2/9)/S2)[m].max() < 1e-8)
+Lv = GA/pw + GB/pw + GC/pw
+true("O10 sum 1/GD = 6 sum m_a / sum a^2", rel(Lv, 6*(ma+mb+mc)/S2)[m].max() < 1e-6)
+allge("O10 lower 3/R", ((Lv - 3/R)*R)[m])
+allge("O10 upper sqrt3 sum 1/a", ((np.sqrt(3)*(1/a + 1/b + 1/c) - Lv)*R)[m])
+# check D really on the circle
+Dpt = PA_ + (G - PA_)*((GA + pw/GA)/GA)[:, None]
+true("O10 D on the circumcircle", (np.abs(nm(Dpt - O) - R)/R)[m].max() < 1e-7)
+# o11 Germany TST 2007 AIMO 6
+big = (a >= b) & (a >= c)
+allge("O11 a max: R/(2r) >= m_a/h_a", (R/(2*r) - ma/ha)[big])
+allge("O11 reduced: s(b^2+c^2) >= a(2b^2+2c^2-a^2)", ((s*(b*b+c*c) - a*(2*b*b + 2*c*c - a*a))/a**3)[big])
+aw, ww_ = sp.symbols('a w', positive=True)
+ident("O11 edge polynomial", 2*aw**3 - (2*aw - ww_)*(aw**2 + ww_**2) - ww_*(aw - ww_)**2)
+true("O11 the reduced polynomial needs a largest", ((s*(b*b+c*c) - a*(2*b*b + 2*c*c - a*a)) < 0)[~big].any())
+# o12 Czech-Slovak 2008
+q12 = (a + ma)/(b + mb)
+true("O12 2/3 < ratio < 3/2", ((q12 > 2/3) & (q12 < 3/2)).all(), f"[{q12.min():.6f},{q12.max():.6f}]")
+allge("O12 m_b <= 3a/4 + m_a/2", (3*a/4 + ma/2 - mb)/(a+b+c))
+for eps in [1e-2, 1e-4]:
+    mae_, mbe_ = math.sqrt(4 - eps*eps)/2, math.sqrt(1 + 2*eps*eps)/2
+    close(f"O12 limit eps={eps}", (eps + mae_)/(1 + mbe_), 2/3, tol=2*eps)
+
 finish()

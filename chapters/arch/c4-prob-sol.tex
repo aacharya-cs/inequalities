@@ -127,3 +127,72 @@ probability $2\cdot2^{-6}=\frac1{32}$. By linearity the expected number of monoc
 most that many; being an integer, the count is then at most $\bigl\lfloor\binom n4/32\bigr\rfloor$. (For $n=6$ the bound is $0$, and indeed
 $K_6$ can be coloured with no monochromatic $K_4$.)
 \Lesson{``Some outcome is at most the average'' combined with integrality gives the floor of the expectation at no extra cost.}
+
+\asol{c4prob-o1} \textit{Signal:} mean $0$, second moment fixed, and the extreme values appear: the pointwise bound
+$(X-a)(b-X)\ge0$ of Pattern~\ref{pat:c4prob-var}. Every $u_i$ lies in $[a,b]$, so $(u_i-a)(u_i-b)\le0$. Summing over $i$,
+\[0\ \ge\ \sum_iu_i^2-(a+b)\sum_iu_i+2019\,ab\ =\ 1+2019\,ab,\]
+so $ab\le-\frac1{2019}$. Equality holds iff every $u_i$ equals $a$ or $b$; for instance $k$ values $b$ and $2019-k$ values $a$ with
+$kb+(2019-k)a=0$ and $kb^2+(2019-k)a^2=1$, which is solvable for each $1\le k\le2018$.
+\Lesson{Given $\sum x_i$ and $\sum x_i^2$, information about $\min$ and $\max$ comes from summing $(x_i-\min)(x_i-\max)\le0$: it is
+the variance bound $\operatorname{Var}X\le(b-\mathbb EX)(\mathbb EX-a)$ in coordinates.}
+
+\asol{c4prob-o2} \textit{Signal:} products of factors $\frac{a_i}{1+a_i}$ followed by one factor $\frac1{1+a_k}$; the two kinds add
+to $1$. Read them as probabilities. Run independent trials, the $i$-th succeeding with probability $p_i=\frac1{1+a_i}$ and failing
+with probability $1-p_i=\frac{a_i}{1+a_i}$. The $k$-th term is
+\[\frac{a_1\cdots a_{k-1}}{(1+a_1)\cdots(1+a_k)}=(1-p_1)\cdots(1-p_{k-1})\,p_k=\mathbb P(\text{the first success is trial }k).\]
+These events are disjoint, so the sum is $\mathbb P(\text{some success among the first }n)=1-\prod_i\frac{a_i}{1+a_i}\le1$. Equality
+holds iff $a_1a_2\cdots a_n=0$.
+\Lesson{Weights of the form $q_1\cdots q_{k-1}p_k$ with $p_i+q_i=1$ are the law of a first success; a sum of them is a probability of
+a union of disjoint events, so it is at most $1$, with the defect $\prod q_i$ visible at once.}
+
+\asol{c4prob-o3} \textit{Signal:} $V(f)$ is the variance of $f(U)$ for $U$ uniform on $[0,1]$, and $f$ is squeezed between $0$ and
+the moving bound $x$: use the pointwise inequality $f(x)\bigl(x-f(x)\bigr)\ge0$. Both sets equal
+$\bigl[0,\frac{5(3-\sqrt5)}{24}\bigr]$.
+
+(a) $V(f_a)=\frac{1-a^3}3-\frac{(1-a^2)^2}4=:v(a)$, with $v'(a)=a(1-a-a^2)$. So $v$ increases on $[0,\alpha]$ and decreases on
+$[\alpha,1]$, where $\alpha=\frac{\sqrt5-1}2$. Using $\alpha^2=1-\alpha$ and $\alpha^3=2\alpha-1$,
+$v(\alpha)=\frac{2-2\alpha}3-\frac{1-\alpha}4=\frac5{12}(1-\alpha)=\frac{5(3-\sqrt5)}{24}$, while $v(0)=\frac1{12}$ and $v(1)=0$. By
+continuity the set is $[0,v(\alpha)]$.
+
+(b) Every $V(f)\ge0$ (Cauchy--Schwarz), and the values $V(f_a)$ already fill $[0,v(\alpha)]$, so it remains to show
+$V(f)\le v(\alpha)$. Let $m=\int f\in[0,\frac12]$ and choose $a$ with $\int f_a=\frac{1-a^2}2=m$. From $f\le x$, $f^2\le xf$. Moreover
+$\int x(f_a-f)=\int(x-a)(f_a-f)\ge0$, because $f_a-f\ge0$ where $x>a$ and $f_a-f\le0$ where $x\le a$. Hence
+\[V(f)=\int f^2-m^2\ \le\ \int xf-m^2\ \le\ \int xf_a-m^2=\int f_a^2-m^2=V(f_a)\le v(\alpha).\]
+The maximum is attained by $f_\alpha$ and by every $f\in\mathcal C$ that equals $f_\alpha$ almost everywhere.
+\Lesson{For a variance under pointwise bounds $\ell(x)\le f(x)\le u(x)$, use $(f-\ell)(u-f)\ge0$ to linearise $f^2$, then push the
+mass of $f$ to where the linear weight is largest.}
+
+\asol{c4prob-o4} \textit{Signal:} existence of congruent copies, with a symmetry group (the $432$ rotations) acting: average over a
+random rotation, three times. Let $R$, $B$, $G$, $Y$ be the colour classes. A rotation $\rho$ moves each point to each of the $432$
+points exactly once as $\rho$ ranges over the rotations, so $\sum_\rho|\rho(R)\cap B|=108\cdot108$. The identity contributes $0$
+($R\cap B=\varnothing$), so for the $431$ other rotations the mean of $|\rho(R)\cap B|$ is $\frac{108^2}{431}>27$, and some $\rho_1$ has
+$|\rho_1(R)\cap B|\ge28$. Let $R_1\subseteq R$ be $28$ red points with $\rho_1(R_1)\subseteq B$. Repeating with $R_1$ and $G$: the mean
+of $|\sigma(R_1)\cap G|$ over non-identity rotations is $\frac{28\cdot108}{431}>7$, so some $\sigma$ sends a set $R_2\subseteq R_1$ of
+$8$ points into $G$. Finally $\frac{8\cdot108}{431}>2$ gives $\tau$ and $R_3\subseteq R_2$ of $3$ points with $\tau(R_3)\subseteq Y$.
+The triangles $R_3$, $\rho_1(R_3)$, $\sigma(R_3)$, $\tau(R_3)$ are congruent, with vertices red, blue, green and yellow.
+\Lesson{Pattern~\ref{pat:c4prob-method} can be iterated: each round keeps only the good part of the previous one, and integrality
+rounds the average up each time ($108\to28\to8\to3$).}
+
+\asol{c4prob-o5} \textit{Signal:} ``how many $S_A$ are at least $\lambda$'' with second-moment data: a Chebyshev tail bound for a
+uniformly random subset (Pattern~\ref{pat:c4prob-tail}). Summing over all $2^n$ sets,
+\[\sum_AS_A^2=2^{n-1}\sum_ix_i^2+2^{n-2}\sum_{i\ne j}x_ix_j=2^{n-2}\Bigl(\sum_ix_i^2+\bigl(\textstyle\sum_ix_i\bigr)^2\Bigr)=2^{n-2}.\]
+Since $\sum x_i=0$, the complement gives $S_{A^c}=-S_A$, so the number $N$ of sets with $S_A\ge\lambda$ equals the number with
+$S_A\le-\lambda$. With $\mathbf 1\{|s|\ge\lambda\}\le\frac{s^2}{\lambda^2}$,
+\[2N=\#\{A:|S_A|\ge\lambda\}\ \le\ \frac1{\lambda^2}\sum_AS_A^2=\frac{2^{n-2}}{\lambda^2},\qquad N\le\frac{2^{n-3}}{\lambda^2}.\]
+Equality needs $\frac{S_A^2}{\lambda^2}=\mathbf 1\{|S_A|\ge\lambda\}$ for every $A$, that is $S_A\in\{0,\pm\lambda\}$. Singletons give
+$x_i\in\{0,\pm\lambda\}$; two equal non-zero $x_i$ would give $S_A=\pm2\lambda$; and $\sum x_i=0$, $\sum x_i^2=1$ then force exactly
+one $x_i=\lambda$, one $x_j=-\lambda$, the rest $0$, and $\lambda=\frac1{\sqrt2}$. Conversely, for these values $S_A\ge\lambda$ iff
+$i\in A$ and $j\notin A$, which happens for $2^{n-2}=\frac{2^{n-3}}{\lambda^2}$ sets. So equality holds exactly when $\lambda=\frac1{\sqrt2}$ and
+$(x_1,\dots,x_n)$ is a permutation of $\bigl(\frac1{\sqrt2},-\frac1{\sqrt2},0,\dots,0\bigr)$.
+\Lesson{Counting subsets with a large sum is a tail bound for a random subset; the symmetry $A\mapsto A^c$ converts the two-sided
+Chebyshev bound into a one-sided one at the price of a factor $2$.}
+
+\asol{c4prob-o6} \textit{Signal:} ``there is a set $B$ such that $A+B$ is large'' with no structure on $A$: choose $B$ at random and
+compute the expected size of $A+B$. Choose $b_1,\dots,b_n$ independently and uniformly among the $n^2$ residues, and let
+$B'=\{b_1,\dots,b_n\}$. A fixed residue $x$ fails to lie in $A+B'$ iff no $b_j$ lies in the $n$-element set $x-A$, which has
+probability $\bigl(1-\frac1n\bigr)^n<e^{-1}<\frac12$. By linearity,
+\[\mathbb E|A+B'|=n^2\Bigl(1-\bigl(1-\tfrac1n\bigr)^n\Bigr)>\frac{n^2}2,\]
+so some choice has $|A+B'|>\frac{n^2}2$. If $B'$ has fewer than $n$ elements, add arbitrary residues to obtain $B$ with $|B|=n$; this
+only enlarges $A+B$.
+\Lesson{To cover many points with translates, place the translates at random: each point is missed with probability
+$(1-p)^k\le e^{-pk}$, and linearity turns this into a covering bound with no case analysis.}

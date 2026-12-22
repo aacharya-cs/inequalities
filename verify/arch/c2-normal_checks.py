@@ -101,4 +101,44 @@ chk("T18", lambda a, b, c: a/np.sqrt(b*b+c*c)+b/np.sqrt(c*c+a*a)+c/np.sqrt(a*a+b
 chk("T18 term bound", lambda u: u/np.sqrt(1-u*u) - 2*u*u, rng.uniform(0, 1, (N, 1)))
 close("T18 equality (1,1,0)", 1/1 + 1/1 + 0, 2)
 close("T18 centre", 3/math.sqrt(2), 2.1213203435596424)
+# ---- Olympiad problems (o2..o7) ----
+u_ = sp.symbols('u', nonnegative=True); tr = sp.symbols('tr', real=True)
+# o2 Ireland 2023 P8
+S3 = norm_sum(P3, 3)
+chk("o2", lambda a, b, c: (a+b)/(c+2)+(b+c)/(a+2)+(c+a)/(b+2)-2, S3)
+ident("o2 tangent", (3-c)/(c+2) - (sp.Rational(2,3)-sp.Rational(5,9)*(c-1)) - 5*(c-1)**2/(9*(c+2)))
+# o3 JBMO 2004 P1
+R2 = rng.uniform(-10, 10, (N, 2))
+chk("o3", lambda x, y: 2*math.sqrt(2)/np.sqrt(x*x+y*y)-(x+y)/(x*x-x*y+y*y), R2)
+ident("o3 slice x^2+y^2=2", (6-s**2)/2 - (2 - (s**2-2)/2))
+ident("o3 factor", 6-s**2-s - (-(s+3)*(s-2)))
+close("o3 equality x=y=1", 2/1, 2*math.sqrt(2)/math.sqrt(2))
+# o4 Ireland 2001 P5
+chk("o4a", lambda a, b: (a*a+10*a*b+b*b)/12-np.cbrt(a*a*b*b*(a+b)**2/4), P2)
+chk("o4b", lambda a, b: (a*a+a*b+b*b)/3-np.cbrt(a*a*b*b*(a+b)**2/4), rng.uniform(-10, 10, (N, 2)))
+ident("o4 centred", ((1+tr)**2*(1-tr)**2*4/4) - (1-tr**2)**2)
+ident("o4 rhs centred", ((1+tr)**2+10*(1+tr)*(1-tr)+(1-tr)**2)/12 - (1+2*(1-tr**2))/3)
+ident("o4 discriminant identity", 4*(tr**2+tr+1)**3-27*tr**2*(tr+1)**2 - (tr-1)**2*(tr+2)**2*(2*tr+1)**2)
+for (A, B) in [(1, 1), (1, -2), (-2, 1), (2, -1), (1, -0.5)]:
+    close(f"o4 equality {(A, B)}", (A*A+A*B+B*B)/3, np.cbrt(A*A*B*B*(A+B)**2/4))
+ident("o4 part2 from part1", (a*a+a*b+b*b)/3-(a*a+10*a*b+b*b)/12 - (a-b)**2/4)
+# o5 Ireland 2012 P5
+chk("o5", lambda x, y: (x+y)**5-12*x*y*(x**3+y**3), P2)
+ident("o5 centred", (2**5 - 12*(1+tr)*(1-tr)*((1+tr)**3+(1-tr)**3)) - 8*(3*tr**2-1)**2)
+rt = 2+math.sqrt(3); close("o5 equality x/y=2+sqrt3", (rt+1)**5, 12*rt*(rt**3+1))
+true("o5 K=12.01 fails at x/y=2+sqrt3", (rt+1)**5 < 12.01*rt*(rt**3+1))
+# o6 Ireland 2005 P5
+N3 = nonneg3()
+D2 = lambda a, b, c: (a-b)**2+(b-c)**2+(c-a)**2
+M6 = lambda a, b, c: a*a+b*b+c*c-3*np.cbrt(a*a*b*b*c*c)
+chk("o6 left", lambda a, b, c: M6(a, b, c)-D2(a, b, c)/3, N3)
+chk("o6 right", lambda a, b, c: D2(a, b, c)-M6(a, b, c), N3)
+ident("o6 left reduces", (a*a+b*b+c*c) - ((a-b)**2+(b-c)**2+(c-a)**2)/3 - (a+b+c)**2/3)
+close("o6 right equality (1,1,0)", D2(1, 1, 0), M6(1, 1, 0))
+# o7 Ireland 2024 P8
+B7 = rng.uniform(0, 1, (N, 2)) + 1e-9
+chk("o7 (c=1)", lambda a, b: (a+10*b)*(b+22)*(1+7*a)-2024*a*b, B7)
+close("o7 11*23*8", 11*23*8, 2024)
+close("o7 exponents", 1/11+7/8, 85/88); close("o7 exponents b", 10/11+1/23, 241/253)
+true("o7 decoy (3,4,2)", (3+40)*(4+44)*(2+21) < 2024*3*4*2, str((3+40)*(4+44)*(2+21)))
 finish()

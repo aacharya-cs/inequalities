@@ -94,3 +94,70 @@ By Cauchy--Schwarz again, $\sum\sqrt a\cdot\sqrt{a(b+c-a)}\le\sqrt{(a+b+c)\sum a
 Hence $\sum a\sqrt{b+c-a}\le\frac{(a+b+c)^{3/2}}{\sqrt3}$, and the left side is at least $\sqrt3\,(a+b+c)^{1/2}$. (In Ravi variables $\sum a(b+c-a)=4(xy+yz+zx)$.)
 Equality needs $b+c-a=c+a-b=a+b-c$ in the first step: the equilateral triangle, where equality indeed holds.
 \Lesson{For a sum of fractions over $\sqrt{b+c-a}$, Cauchy--Schwarz reduces it to $\sum a(b+c-a)$, which Ravi shows is $4(xy+yz+zx)$ and is at most $\sum ab$.}
+
+\asol{c2ravi-o2} \textit{Signal:} triangle sides, and the claim is about $\sqrt a,\sqrt b,\sqrt c$: show that these are sides too, and apply
+Ravi to them. (a) $(\sqrt a+\sqrt b)^2=a+b+2\sqrt{ab}>a+b>c$, and similarly for the other two pairs. (b) The left inequality is
+AM--GM, $\sqrt{ab}\le\frac{a+b}2$ summed, with equality iff $a=b=c$. For the right one put $u=\sqrt a$, $v=\sqrt b$, $w=\sqrt c$; by (a),
+$u=Y+Z$, $v=Z+X$, $w=X+Y$ with $X,Y,Z>0$, and
+\[ 2(uv+vw+wu)-(u^2+v^2+w^2)=4(XY+YZ+ZX)>0. \]
+The constant $2$ is best possible: the triangles $(1,1,\varepsilon)$ give a ratio $\frac{a+b+c}{\sum\sqrt{ab}}\to2$.
+\Lesson{If $a,b,c$ are sides then so are $\sqrt a,\sqrt b,\sqrt c$; Ravi can be applied to whichever triple appears in the claim.}
+
+\asol{c2ravi-o3} \textit{Signal:} triangle with a fixed perimeter (Pattern~\ref{pat:c2ravi-sides}). Write $a=p-x$, $b=p-y$, $c=p-z$ with
+$x,y,z>0$ and $p=x+y+z=\frac32$. Then $\sum a^2=2p^2-2q$ and $abc=pq-r$, so
+\[ a^2+b^2+c^2+\tfrac43abc=2p^2-2q+\tfrac43\cdot\tfrac32\,q-\tfrac43r=\tfrac92-\tfrac43r. \]
+Everything but $r$ cancels. By AM--GM $r\le(\frac p3)^3=\frac18$, so the expression is at least $\frac92-\frac16=\frac{13}3$, with
+equality iff $x=y=z=\frac12$, i.e.\ $a=b=c=1$. The minimum is $\frac{13}3$.
+\Lesson{With a fixed perimeter, test whether the constant in front of $abc$ was chosen to cancel $q$; when it was, only $r$ remains (compare the test bed \aref{c2ravi-01}).}
+
+\asol{c2ravi-o4} \textit{Signal:} the new sides are exactly the Ravi variables $x,y,z$ of the old triangle. They are positive, and
+\[ y-x=a-b,\qquad z-y=b-c,\qquad x-z=c-a,\qquad x+y+z=\tfrac12(a+b+c). \]
+So each step keeps the differences of the sides (up to order and sign) and halves the perimeter. After $k$ steps the perimeter is
+$P/2^k$, while every difference of two sides of a triangle is less than the third side, hence less than half the perimeter. So
+$|a-b|<P/2^{k+1}$ for every $k$, which forces $a=b$; likewise $b=c$. Conversely, an equilateral triangle of side $s$ becomes one of
+side $\frac s2$, so the process never stops. Answer: exactly the equilateral triangles.
+\Lesson{The map from sides to tangent lengths halves the perimeter and keeps the differences; an invariant against a shrinking quantity decides when a process can run forever.}
+
+\asol{c2ravi-o5} \textit{Signal:} products of the factors $-a+b+c$ together with square roots of the sides: put $a=u^2$, $b=v^2$, $c=w^2$
+($u,v,w>0$). Expanding, the left side is $2(ab+bc+ca)-(a^2+b^2+c^2)$, and Heron's factorisation gives
+\[ 2\textstyle\sum u^2v^2-\sum u^4=(u+v+w)(-u+v+w)(u-v+w)(u+v-w), \]
+while the right side is $uvw(u+v+w)$. Dividing by $u+v+w$, the claim is $(-u+v+w)(u-v+w)(u+v-w)\le uvw$. By
+Pattern~\ref{pat:c2ravi-signs} at most one factor is negative; then the left side is negative. Otherwise $u,v,w$ are the sides of a
+(possibly degenerate) triangle and the claim is Padoa's inequality (Example~\ref{ex:padoa}). So the inequality holds for all positive
+$a,b,c$; equality iff $a=b=c$.
+\Lesson{$2\sum a^2b^2-\sum a^4$ is Heron's product in disguise; once it is factored, the sign rule settles the claim with or without a triangle.}
+
+\asol{c2ravi-o6} \textit{Signal:} sides built linearly from $a,b,c$, and an area: Ravi plus Heron. With $a=Y+Z$, $b=Z+X$, $c=X+Y$,
+\[ -x+y+z=2X+Y,\qquad x-y+z=2Y+Z,\qquad x+y-z=2Z+X, \]
+all positive, so $x,y,z$ are the sides of a triangle; also $x+y+z=\frac32(a+b+c)=3(X+Y+Z)$. Heron's formula in the form
+$16\,\mathrm{Area}^2=(x+y+z)(-x+y+z)(x-y+z)(x+y-z)$ gives, for the new area $T$ and the old area $S$,
+\[ \frac{T^2}{S^2}=\frac{3(X+Y+Z)(2X+Y)(2Y+Z)(2Z+X)}{2(X+Y+Z)\cdot8XYZ}=\frac{3(2X+Y)(2Y+Z)(2Z+X)}{16XYZ}\ge\frac{81}{16}, \]
+by AM--GM, $2X+Y\ge3\sqrt[3]{X^2Y}$ and its cyclic copies. So $T\ge\frac94S$, with equality iff $X=Y=Z$: the equilateral triangle.
+\Lesson{For any triangle built linearly from another, express its Ravi variables in the old ones; Heron's formula then turns an area comparison into AM--GM.}
+
+\asol{c2ravi-o7} \textit{Signal:} every factor is of the form $b+c-a$. With $a=y+z$, etc., $c+a-b=2y$, $a+b-c=2z$, $b+c-a=2x$, and the
+left side is
+\[ \frac{8y^4}{z(y+z)}+\frac{8z^4}{x(z+x)}+\frac{8x^4}{y(x+y)}\ \ge\ \frac{8(x^2+y^2+z^2)^2}{\sum z(y+z)}=\frac{8S^2}{S+q} \]
+by Cauchy--Schwarz in Engel form, where $S=x^2+y^2+z^2$ and $q=xy+yz+zx$. The right side is $\sum(y+z)(z+x)=S+3q$. Since $q\le S$,
+\[ (S+q)(S+3q)\le2S\cdot4S=8S^2, \]
+which proves the claim. Equality needs $q=S$, i.e.\ $x=y=z$: the equilateral triangle.
+\Lesson{After Ravi, numerators that are powers of single variables invite Cauchy--Schwarz in Engel form; finish with $q\le S$.}
+
+\asol{c2ravi-o8} \textit{Signal:} $B$ is built from products of the factors $b+c-a$. With $a+b-c=2z$, $b+c-a=2x$, $c+a-b=2y$, AM--GM gives
+$\sqrt{(a+b-c)(b+c-a)}=2\sqrt{zx}\le z+x=b$, and similarly, so $B\ge\frac1a+\frac1b+\frac1c$. For $A$,
+\[ A-(a+b+c)=\sum\frac{a^2+bc-ab-ac}{b+c}=\sum\frac{(a-b)(a-c)}{b+c}\ \ge\ 0, \]
+a Schur-type sum: for $a\ge b\ge c$ the weights satisfy $\frac1{b+c}\ge\frac1{c+a}$, so the first two terms add to
+$(a-b)\big(\frac{a-c}{b+c}-\frac{b-c}{c+a}\big)\ge0$, and the third is $\frac{(c-a)(c-b)}{a+b}\ge0$. Hence
+$AB\ge(a+b+c)(\frac1a+\frac1b+\frac1c)\ge9$, with equality iff the triangle is equilateral.
+\Lesson{Split a product claim into two simpler bounds that meet at a classical inequality; here Ravi handles the radical factor and a Schur-type sum the other.}
+
+\asol{c2ravi-o9} \textit{Signal:} the differences $\sqrt b+\sqrt c-\sqrt a$: apply Ravi to $u=\sqrt a$, $v=\sqrt b$, $w=\sqrt c$, which are
+sides of a triangle by \aref{c2ravi-o2}. Put $X=v+w-u$, $Y=w+u-v$, $Z=u+v-w$, all positive, so $u=\frac{Y+Z}2$, $v=\frac{Z+X}2$,
+$w=\frac{X+Y}2$. Then
+\[ b+c-a=v^2+w^2-u^2=X^2-\tfrac12(X-Y)(X-Z), \]
+so the first term is $\sqrt{1-2t_X}$ with $t_X=\frac{(X-Y)(X-Z)}{4X^2}$ and $1-2t_X=\frac{b+c-a}{X^2}>0$. Since $\sqrt{1+2s}\le1+s$
+whenever $1+2s\ge0$, the first term is at most $1-t_X$, and the sum is at most
+\[ 3-\frac14\left(\frac{(X-Y)(X-Z)}{X^2}+\frac{(Y-Z)(Y-X)}{Y^2}+\frac{(Z-X)(Z-Y)}{Z^2}\right)\ \le\ 3. \]
+The bracket is Schur's sum with exponent $-2$, which is non-negative: for $X\ge Y\ge Z$ the first term is $\ge0$, and the other two
+add to $(Y-Z)\big(\frac{X-Z}{Z^2}-\frac{X-Y}{Y^2}\big)\ge0$, as $Z^{-2}\ge Y^{-2}$ and $X-Z\ge X-Y\ge0$. Equality iff $X=Y=Z$, i.e.\ $a=b=c$.
+\Lesson{When the claim is built from $\sqrt a,\sqrt b,\sqrt c$, apply Ravi to the roots; the cross term $(X-Y)(X-Z)$ that appears is a Schur sum (Pattern~\ref{pat:c2ravi-schur} explains why Schur, not AM--GM, absorbs it).}

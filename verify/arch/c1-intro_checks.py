@@ -166,4 +166,79 @@ def pred(a, b, c):
 ok = all((abs(hl(*r)) < 1e-12) == pred(*r) for r in Z)
 true("T21 equality characterisation (integer grid)", ok)
 
+
+# ---- Olympiad problems ----
+A_, B_, C_, X_, Y_, Z_, T_ = sp.symbols('A_ B_ C_ X_ Y_ Z_ T_', real=True)
+# O1 Canada 2012
+ident("O1 Canada2012 identity", X_**2 + X_*Y_**2 + X_*Y_*Z_**2 - 4*X_*Y_*Z_ + 4 - ((X_-2)**2 + X_*(Y_-2)**2 + X_*Y_*(Z_-2)**2))
+chk("O1 Canada2012", lambda x, y, z: x**2 + x*y**2 + x*y*z**2 - 4*x*y*z + 4, pos(3))
+close("O1 equality (2,2,2)", 4 + 2*4 + 2*2*4 - (4*8 - 4), 0)
+# O2 APMO 1995: sum of chain = sum (sqrt y - 1)^2 ; x_n = n works; random perturbations fail
+ident("O2 square", (T_**2 + 1 - 2*T_) - (T_ - 1)**2)
+def apmo95_ok(xs):
+    n = len(xs)
+    for i in range(1, n):          # i = n index (1-based) 1..1994
+        r = xs[i-1] - i + 1
+        if r < 0 or 2*math.sqrt(r) < xs[i] - i + 1 - 1e-12: return False
+    r = xs[n-1] - (n - 1)
+    return r >= 0 and 2*math.sqrt(r) >= xs[0] + 1 - 1e-12
+true("O2 x_n=n is a solution", apmo95_ok([float(i) for i in range(1, 1996)]))
+bad = 0
+for _ in range(2000):
+    xs = [i + rng.normal(0, 0.05) for i in range(1, 1996)]
+    bad += apmo95_ok(xs)
+true("O2 perturbed sequences fail", bad == 0, f"{bad} accepted")
+# O3 Canada 2017
+Xe = A_/(B_-C_); Ye = B_/(C_-A_); Ze = C_/(A_-B_)
+ident("O3 XY+YZ+ZX=-1", Xe*Ye + Ye*Ze + Ze*Xe + 1)
+ident("O3 numerator identity", A_*B_*(A_-B_) + B_*C_*(B_-C_) + C_*A_*(C_-A_) + (A_-B_)*(B_-C_)*(C_-A_))
+ident("O3 X+Y+Z numerator = -Schur", sp.together((Xe+Ye+Ze)*(A_-B_)*(B_-C_)*(C_-A_)) + (A_*(A_-B_)*(A_-C_) + B_*(B_-A_)*(B_-C_) + C_*(C_-A_)*(C_-B_)))
+ident("O3 two-term grouping", A_*(A_-B_)*(A_-C_) + B_*(B_-A_)*(B_-C_) - (A_-B_)**2*(A_+B_-C_))
+P = nonneg3()
+chk("O3 Canada2017 >2", lambda a, b, c: a**2/(b-c)**2 + b**2/(c-a)**2 + c**2/(a-b)**2 - 2, P)
+t = 1 + 1e-4
+close("O3 near-sharp (0,1,t)", 1/t**2 + t**2, 2, tol=1e-6)
+# O4 USAJMO 2012
+ident("O4 factor", 36*(A_**3 + 3*B_**3) - (5*A_ + B_)*(25*B_**2 - A_**2) - (A_ - B_)**2*(41*A_ + 83*B_))
+chk("O4 two-variable bound", lambda a, b: (a**3 + 3*b**3)/(5*a + b) - (25*b**2 - a**2)/36, pos(2))
+chk("O4 USAJMO2012", lambda a, b, c: (a**3+3*b**3)/(5*a+b) + (b**3+3*c**3)/(5*b+c) + (c**3+3*a**3)/(5*c+a) - sp.Rational(2,3).__float__()*(a*a+b*b+c*c), pos(3))
+# O5 USAJMO 2014
+ident("O5 (t-1)^5", T_**3*(T_**2 - 5*T_ + 10) - (10*T_**2 - 5*T_ + 1) - (T_ - 1)**5)
+G1 = 1 + np.exp(rng.uniform(-6, 3, (N, 3)))
+def j14(a, b, c):
+    f = lambda u, v: (10*u*u - 5*u + 1)/(v*v - 5*v + 10)
+    return a*b*c - np.minimum(np.minimum(f(a, b), f(b, c)), f(c, a))
+chk("O5 USAJMO2014", j14, G1)
+close("O5 equality (1,1,1)", j14(np.array([1.0]), np.array([1.0]), np.array([1.0]))[0], 0)
+# O6 USAMO 2018
+ident("O6 factor", 4*T_**3 + 2*(4*T_ - 1) + 3 - (4*T_ - 1)**2 - 4*T_*(T_ - 2)**2)
+# sample a,b>0 with c=1, then enforce constraint by scaling? constraint not scale-free in this normalised form; sample t and solve
+cnt = 0; worst = 1e9
+for tt in rng.uniform(0.3, 6, 20000):
+    s, p = 4*tt - 1, tt**3
+    disc = s*s - 4*p
+    if s <= 0 or disc < 0: continue
+    a1 = (s + math.sqrt(disc))/2; b1 = (s - math.sqrt(disc))/2
+    if b1 <= 0: continue
+    for (a, b, c) in [(a1, b1, 1.0)]:
+        lam = rng.uniform(0.1, 10)
+        a, b, c = lam*a, lam*b, lam*c
+        assert abs(a + b + c - 4*(a*b*c)**(1/3)) < 1e-8*lam
+        v = 2*(a*b + b*c + c*a) + 4*min(a*a, b*b, c*c) - (a*a + b*b + c*c)
+        worst = min(worst, v/lam**2); cnt += 1
+true("O6 USAMO2018 on constraint surface", worst >= -1e-9, f"{cnt} samples, min={worst:.3e}")
+e1, e2 = (7 + math.sqrt(17))/2, (7 - math.sqrt(17))/2
+close("O6 equality constraint", e1 + e2 + 1, 4*(e1*e2)**(1/3))
+close("O6 equality value", 2*(e1*e2 + e1 + e2) + 4 - (e1*e1 + e2*e2 + 1), 0)
+true("O6 c=1 is the minimum at equality", e2 > 1)
+# O7 ISL 2022 A1: identity and a random search for sequences
+ident("O7 rewrite", (B_**2 + A_*C_ - A_ - C_) - ((B_**2 - 1) - (1 - A_)*(C_ - 1)))
+viol = 0
+for _ in range(20000):
+    a = rng.uniform(0.01, 3, 4)  # a_{m-1}, a_m, a_{m+1}, a_{m+2}
+    if (a[2]**2 + a[1]*a[3] <= a[1] + a[3]) and (a[1]**2 + a[0]*a[2] <= a[0] + a[2]) and a[1] > 1 and a[2] > 1:
+        viol += 1
+true("O7 no consecutive pair >1 (random 4-windows)", viol == 0, f"{viol}")
+close("O7 constant sequence", 1 + 1 - 2, 0)
+
 finish()

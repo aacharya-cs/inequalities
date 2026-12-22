@@ -142,4 +142,14 @@ close("T19 (2,1,1)", 4*(0.5+2), 10); close("T19 (2,2,1)", 5*(1+1), 10)
 ident("T19 middle piece", (u_+3)*(sp.Rational(3,2) + 1/u_) - (sp.Rational(11,2) + 3*u_/2 + 3/u_))
 ident("T19 F' third piece", sp.diff(s_*(1 + 1/(s_-4)), s_) - (s_-2)*(s_-6)/(s_-4)**2)
 ident("T19 F' first piece", sp.diff(s_*(2 + 1/(s_-2)), s_) - (2 - 2/(s_-2)**2))
+# Olympiad problems
+# O1 IMO Shortlist 1991
+for n in [2, 3, 4, 6]:
+    Z = rng.dirichlet([0.5]*n, 100000)
+    pair = sum(Z[:, i]*Z[:, j]*(Z[:, i]+Z[:, j]) for i in range(n) for j in range(i+1, n))
+    true(f"O1 ISL1991 n={n} max<=1/4", pair.max() <= 0.25+1e-12, f"max={pair.max():.6f}")
+    close(f"O1 collapse n={n}", np.abs(pair - (Z**2*(1-Z)).sum(1)).max(), 0)
+ident("O1 line", x_/4 - (x_**2-x_**3) - x_*(x_-sp.Rational(1,2))**2)
+close("O1 attained", 2*(0.25*0.5), 0.25)
+close("O1 k equal entries k=2", (2-1)/4, 0.25); true("O1 k=3 smaller", (3-1)/9 < 0.25)
 finish()

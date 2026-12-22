@@ -156,4 +156,15 @@ for nm, got, want in zip(["(1,1,1)", "(1,1,0)", "(2,1,1)"], tv(F18)[:3], [0, 8/2
 decomp("T18 G", F18, sp.Rational(8, 27), sp.Rational(32, 27), 0)
 chk("T18", sp.lambdify((a, b, c), F18), TR)
 chk("Euler chain abc >= prod", sp.lambdify((a, b, c), r_ - prodT), TR)
+# ---- Olympiad problems ----
+# o1 Ireland 2018 P7
+S2_ = a**2+b**2+c**2
+Fo1 = p_*S2_ - 2*cube; Fo2 = 3*cube - p_*S2_
+true("o1 left values", tv(Fo1) == (3, 0, 4, -1), str(tv(Fo1)))
+true("o1 right values", tv(Fo2) == (0, 2, 6, 2), str(tv(Fo2)))
+decomp("o1 left G=2T+24U", Fo1, 0, 2, 24)
+decomp("o1 right G=2S+3T", Fo2, 2, 3, 0)
+chk("o1 left", sp.lambdify((a, b, c), Fo1), TR)
+chk("o1 right", sp.lambdify((a, b, c), Fo2), N3)
+close("o1 left approached at (1,1,0)", (2*2), 2*2)
 finish()

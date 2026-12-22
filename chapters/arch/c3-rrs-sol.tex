@@ -93,3 +93,82 @@ So the inequality is false in general (this triangle is obtuse). For a right tri
 because $R\ge(1+\sqrt2)r$ in a right triangle (Exercise~\exref{e3-21}). Equality iff the right triangle is isosceles. (Numerical evidence suggests that the
 inequality holds for every acute triangle; a proof needs more than Gerretsen's bounds and is beyond this section.)
 \Lesson{When Gerretsen leaves a residue of the wrong sign, test the isosceles family before attempting a proof: the residue may be a genuine counterexample.}
+
+\asol{c3rrs-o1} \textit{Signal:} a symmetric expression in the sides against a function of $R$ alone: translate. With $abc=4Rrs$,
+\[ \frac1{ab}+\frac1{bc}+\frac1{ca}=\frac{a+b+c}{abc}=\frac{2s}{4Rrs}=\frac1{2Rr}, \]
+and $\frac1{2Rr}\ge\frac1{R^2}\iff R\ge2r$, Euler's inequality. Equality iff the triangle is equilateral.
+\Lesson{When $s$ cancels in the translation, the problem is Euler's inequality in disguise; no Gerretsen bound is needed.}
+
+\asol{c3rrs-o2} \textit{Signal:} a distance between centres, which Theorem~\ref{thm:dist} turns into a symmetric function of the sides. Since
+$OG^2=R^2-\frac{a^2+b^2+c^2}9$, the claim is $a^2+b^2+c^2\ge18Rr$. Now $a^2+b^2+c^2=2(s^2-r^2-4Rr)$ increases with $s^2$, so the lower
+Gerretsen end applies:
+\[ a^2+b^2+c^2\ \ge\ 2(16Rr-5r^2-r^2-4Rr)=24Rr-12r^2=18Rr+6r(R-2r)\ \ge\ 18Rr. \]
+Equality iff the triangle is equilateral (then $O=G$). Since $OG^2\ge0$, the problem itself implies $R\ge2r$; the proof above uses Euler only to
+finish, and it can be avoided by Example~\ref{ex:c3-18Rr}, as $a^2+b^2+c^2\ge ab+bc+ca\ge18Rr$.
+\Lesson{A distance between two centres is a symmetric polynomial in disguise; translate it first, and the problem falls into one of the
+standard $R,r,s$ bounds.}
+
+\asol{c3rrs-o3} \textit{Signal:} a squared tangent length is a power of a point, and powers are products of lengths. The circle $DEF$ is the
+nine-point circle, so it also passes through the midpoint $M$ of $AB$. In an acute triangle $F$ and $M$ lie on the segment $AB$, so the power of
+$A$ is $t_a^2=AF\cdot AM=b\cos A\cdot\frac c2$. With $h_a=\frac{bc}{2R}$ this gives $\frac{t_a^2}{h_a}=R\cos A$, and
+\[ \sum\frac{t_a^2}{h_a}=R(\cos A+\cos B+\cos C)=R\Big(1+\frac rR\Big)=R+r\le\frac32R, \]
+by Euler's inequality. Equality iff the triangle is equilateral.
+\Lesson{A tangent length enters only through its square, the power of the point; once each term is a trigonometric function of one angle, the
+symmetric sum is an $R,r$ identity.}
+
+\asol{c3rrs-o4} \textit{Signal:} exradii and a perimeter, both linear in $R,r,s$. (a) Since $r_1=\frac\Delta{s-a}=s\tan\frac A2$, an angle
+$A\ge90^\circ$ would give $r_1\ge s>a$. So $a>r_1$ forces $A<90^\circ$, and likewise for $B$ and $C$. (b) By Example~\ref{ex:c3-ra},
+$r+r_1+r_2+r_3=4R+2r$, so the claim is $s>2R+r$. From the identity $\cos A\cos B\cos C=\frac{s^2-(2R+r)^2}{4R^2}$ and (a), the product of the cosines is
+positive, so $s^2>(2R+r)^2$ and $s>2R+r$. The inequality is strict, since an acute triangle has $\cos A\cos B\cos C>0$.
+\Lesson{The sign of $s-(2R+r)$ is the sign of $\cos A\cos B\cos C$: acute, right and obtuse triangles are separated by one $R,r,s$ comparison.}
+
+\asol{c3rrs-o5} \textit{Signal:} area, perimeter and $R$; translate. $K=rs$ and $P=2s$, so $\frac{KP}{R^3}=\frac{2rs^2}{R^3}$, increasing in $s^2$.
+The upper Gerretsen end gives, with $t=\frac rR\in(0,\frac12]$,
+\[ \frac{KP}{R^3}\ \le\ 2t(4+4t+3t^2),\qquad 27-8t(4+4t+3t^2)=(1-2t)(12t^2+22t+27)\ \ge\ 0. \]
+So $\frac{KP}{R^3}\le\frac{27}4$, with equality iff $t=\frac12$ and $s^2=4R^2+4Rr+3r^2$, the equilateral triangle; there $K=\frac{\sqrt3}4a^2$, $P=3a$,
+$R=\frac a{\sqrt3}$, and indeed $\frac{KP}{R^3}=\frac{27}4$. The maximum is $\frac{27}4$.
+\Lesson{For a ``find the maximum'' over all triangles, the Gerretsen end leaves a polynomial in $t=\frac rR$ whose maximum on $(0,\frac12]$ is at
+the Euler end $t=\frac12$.}
+
+\asol{c3rrs-o6} \textit{Signal:} areas of the triangles cut by the incentre are $\frac{cr}2$, $\frac{ar}2$, $\frac{br}2$. So the sum is
+$\frac{4R^4}{r^2}\big(\frac1{a^2}+\frac1{b^2}+\frac1{c^2}\big)$. By $x^2+y^2+z^2\ge xy+yz+zx$ and \aref{c3rrs-o1},
+$\sum\frac1{a^2}\ge\sum\frac1{ab}=\frac1{2Rr}$, hence
+\[ \frac{R^4}{P_1^2}+\frac{R^4}{P_2^2}+\frac{R^4}{P_3^2}\ \ge\ \frac{4R^4}{r^2}\cdot\frac1{2Rr}=2\Big(\frac Rr\Big)^3\ \ge\ 16. \]
+Equality iff $a=b=c$ (and then $R=2r$): the equilateral triangle.
+\Lesson{After translation, a homogeneous target of degree zero is a power of $\frac Rr$, and Euler finishes it.}
+
+\asol{c3rrs-o7} \textit{Signal:} the two projections of the bisector foot $D$ lie on the circle with diameter $AD$, and they subtend the angle $A$
+at $A$; so $l_a=AD\sin A=w_a\sin A$. From $w_a^2=bc\big(1-\frac{a^2}{(b+c)^2}\big)=\frac{4bc}{(b+c)^2}\,s(s-a)\le s(s-a)$ we get
+$w_aw_bw_c\le s\sqrt{s(s-a)(s-b)(s-c)}=s\Delta$, and $\sin A\sin B\sin C=\frac{abc}{8R^3}=\frac{\Delta}{2R^2}$. Hence
+\[ \frac{l_al_bl_c}{l^3}\ \le\ \frac{s\Delta\cdot\Delta}{2R^2\cdot8s^3}=\frac{r^2}{16R^2}\ \le\ \frac1{64}, \]
+using $\Delta=rs$ and Euler. Equality iff $a=b=c$.
+\Lesson{Bound each non-polynomial length (here a bisector) by a polynomial one first; the product then collapses to a power of $\frac rR$.}
+
+\asol{c3rrs-o8} \textit{Signal:} the first sum is symmetric and each term is a function of one half-angle. $A'$ is the midpoint of the arc $BC$, so
+$IA'=A'B=2R\sin\frac A2$ (the incentre lemma), while $IA=\frac r{\sin(A/2)}$. Then $\frac{IA'}{IA}=\frac{2R}r\sin^2\frac A2=\frac Rr(1-\cos A)$ and
+\[ \sum\frac{IA'}{IA}=\frac Rr\Big(3-1-\frac rR\Big)=\frac{2R}r-1\ \ge\ 3. \]
+The second claim is a decoy for the method: $\sum\sin\frac A2$ has no polynomial form in $R,r,s$. Instead compare term by term:
+$\frac{IA}{IA'}=\frac{r}{2R\sin^2(A/2)}=\frac{b+c-a}a$ and $IA'=\frac a{2\cos(A/2)}$, so
+\[ \sum IA'-\sum IA=\sum IA'\Big(1-\frac{b+c-a}a\Big)=\sum\frac{2a-b-c}{2\cos(A/2)}. \]
+The numbers $2a-b-c=3a-2s$ and $\frac1{\cos(A/2)}$ are ordered like $a$, so Chebyshev's inequality gives at least
+$\frac13\big(\sum(2a-b-c)\big)\big(\sum\frac1{2\cos(A/2)}\big)=0$. Equality in either claim iff the triangle is equilateral.
+\Lesson{A symmetric sum of squared half-angle sines is an $R,r$ identity; a sum of the half-angle sines themselves is not, and then a sorting argument
+(Chebyshev) replaces the method.}
+
+\asol{c3rrs-o9} \textit{Signal:} the inradius of the orthic triangle is area over semiperimeter, and both are products of cosines. Keep $R$
+general. A right triangle has a degenerate orthic triangle, $p=0$, and is covered by the bound for non-acute triangles below.
+
+\emph{Acute triangles.} By Exercises~\exref{e3-36} and \exref{e3-10} the orthic triangle has area $2\cos A\cos B\cos C\,\Delta$ and semiperimeter
+$\frac\Delta R$, so
+\[ p=2R\cos A\cos B\cos C=\frac{s^2-(2R+r)^2}{2R}\ \le\ \frac{4R^2+4Rr+3r^2-(2R+r)^2}{2R}=\frac{r^2}{R}, \]
+by the upper Gerretsen end. With $R=1$ it remains to show $r^2\le1-\frac13(1+r)^2$, and
+$1-\frac13(1+r)^2-r^2=-\frac23(2r-1)(r+1)\ge0$ because $r\le\frac12$.
+
+\emph{Non-acute triangles,} say $A\ge90^\circ$. First, $\cos B+\cos C=2\sin\frac A2\cos\frac{B-C}2\le2\sin\frac A2$, so with $u=\sin\frac A2\in[\frac1{\sqrt2},1)$,
+$1+\frac rR\le\cos A+2u=1+2u-2u^2\le\sqrt2$ (the quadratic decreases for $u>\frac12$). So $\frac rR\le\sqrt2-1$ and the right side is at least
+$1-\frac23=\frac13$. Second, for $A>90^\circ$ the orthic triangle of $ABC$ is the orthic triangle of the acute triangle $HBC$, whose angles are
+$90^\circ-C$, $90^\circ-B$, $180^\circ-A$ and whose circumradius is $R$. Hence, with $k=-\cos A\in(0,1)$,
+\[ \frac pR=2k\sin B\sin C=k\big(\cos(B-C)-k\big)\le k(1-k)\le\frac14<\frac13. \]
+So the inequality holds in every triangle, with equality only for the equilateral triangle.
+\Lesson{The upper Gerretsen end turns $\cos A\cos B\cos C$ into $\frac{r^2}{2R^2}$ at most; the method covers acute triangles only, and obtuse ones need a
+crude separate bound, which is enough because the target has slack there.}

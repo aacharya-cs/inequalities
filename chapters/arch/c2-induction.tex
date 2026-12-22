@@ -251,3 +251,39 @@ $\displaystyle\sum_{k=1}^n\frac{a_k}{S_k^2}<1$.
 
 \arch{c2induction-22}\level{$\star\star$} Prove that $\displaystyle\sum_{k=1}^n\frac1{k^2}\ge\frac{3n}{2n+1}$ for every $n\ge1$, and find when
 equality holds.
+
+\subsubsection*{Olympiad problems}
+Competition problems from 1990 onwards, each tagged with the pattern of this section that carries it.
+
+\arch{c2induction-o1}\level{$\star$} (Poland 1995, first round, P12) The sequence $(x_n)$ is given by $x_1=\frac12$ and
+$x_n=\dfrac{2n-3}{2n}\,x_{n-1}$ for $n\ge2$. Prove that $x_1+x_2+\cdots+x_n<1$ for every $n\ge1$.\hfill[Pattern~\ref{pat:c2induction-slack}]
+
+\arch{c2induction-o2}\level{$\star$} (APMO 1997 P1) Let $T_n=1+2+\cdots+n$ and $S_n=\dfrac1{T_1}+\dfrac1{T_2}+\cdots+\dfrac1{T_n}$.
+Prove that $\dfrac1{S_1}+\dfrac1{S_2}+\cdots+\dfrac1{S_{1996}}>1001$.\hfill[Pattern~\ref{pat:c2induction-tele}]
+
+\arch{c2induction-o3}\level{$\star\star$} (Poland 1994, second round, P2) Let $a_1,\dots,a_n$ be positive reals with
+$a_1+a_2+\cdots+a_n=a_1a_2\cdots a_n$, and let $b_1,\dots,b_n$ be reals with $a_i\le b_i$ for every $i$. Prove that
+$b_1+b_2+\cdots+b_n\le b_1b_2\cdots b_n$.\hfill[Pattern~\ref{pat:c2induction-merge}]
+
+\arch{c2induction-o4}\level{$\star\star$} (IMO Shortlist 2015 A1) A sequence $a_1,a_2,\dots$ of positive reals satisfies
+\[ a_{k+1}\ \ge\ \frac{ka_k}{a_k^2+(k-1)}\qquad\text{for every }k\ge1. \]
+Prove that $a_1+a_2+\cdots+a_n\ge n$ for every $n\ge2$.\hfill[Pattern~\ref{pat:c2induction-map}]
+
+\arch{c2induction-o5}\level{$\star\star$} (IMO Shortlist 2001 A3) Prove that for all real $x_1,\dots,x_n$,
+\[ \frac{x_1}{1+x_1^2}+\frac{x_2}{1+x_1^2+x_2^2}+\cdots+\frac{x_n}{1+x_1^2+\cdots+x_n^2}\ <\ \sqrt n. \]
+\hfill[Pattern~\ref{pat:c2induction-tele}]
+
+\arch{c2induction-o6}\level{$\star\star$} (USAMO 1994 P4) A sequence $x_1,x_2,\dots$ of positive reals satisfies
+$x_1+x_2+\cdots+x_n\ge\sqrt n$ for every $n\ge1$. Prove that for every $n\ge1$,
+\[ x_1^2+x_2^2+\cdots+x_n^2\ >\ \frac14\left(1+\frac12+\cdots+\frac1n\right). \]
+\hfill[Pattern~\ref{pat:c2induction-tele}]
+
+\arch{c2induction-o7}\level{$\star\star\star$} (IMO Shortlist 2021 A5) Let $n\ge2$ and let $a_1,\dots,a_n$ be positive reals with
+$a_1+\cdots+a_n=1$. Prove that
+\[ \sum_{k=1}^n\frac{a_k}{1-a_k}\,(a_1+a_2+\cdots+a_{k-1})^2\ <\ \frac13. \]
+\hfill[Pattern~\ref{pat:c2induction-tele}]
+
+\arch{c2induction-o8}\level{$\star\star\star$} (IMO Shortlist 2020 A1, version 1) Let $n$ be a positive integer and $N=2^n$. Determine the
+smallest real number $a_n$ such that, for all real $x$,
+\[ \sqrt[N]{\frac{x^{2N}+1}2}\ \le\ a_n(x-1)^2+x. \]
+\hfill[Pattern~\ref{pat:c2induction-fb}]

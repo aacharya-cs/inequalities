@@ -169,4 +169,45 @@ close("T15 AB+CD", m1, 20.5)
 P4c = [Ap, Bp, Cp, Dp]; true("T15 no three collinear", all(abs(cross(P4c[i], P4c[j], P4c[k])) > 1e-9 for i, j, k in itertools.combinations(range(4), 3)))
 true("T13 cube impossible", abs(3*(5/3)**2 - 7) > 1e-3)
 ident("T12 cross product", ((Bvec - Avec).cross(Cvec - Avec) - sp.Matrix([bv*cv, cv*av, av*bv])).norm())
+# ==== Olympiad problems ====
+# o1 (Vietnam 1997): max triangle area with vertices in a cube = sqrt3/2 (unit), at vertices; convexity sampled
+Vc = [np.array(v, float) for v in itertools.product((0, 1), repeat=3)]
+mt = max(np.linalg.norm(np.cross(q - p, r - p))/2 for p, q, r in itertools.combinations(Vc, 3))
+close("o1 largest vertex triangle in unit cube", mt, math.sqrt(3)/2)
+P3 = rng.uniform(0, 1, (200000, 3, 3)); ar = np.linalg.norm(np.cross(P3[:, 1] - P3[:, 0], P3[:, 2] - P3[:, 0]), axis=1)/2
+true("o1 sampled triangles in cube <= sqrt3/2", ar.max() <= math.sqrt(3)/2 + 1e-12, f"max {ar.max():.4f}")
+true("o1 sqrt3/18 < 7/72 and 75 > 2*27", math.sqrt(3)/18 < 7/72 and 75 > 2*27)
+areas = sorted({round(float(np.linalg.norm(np.cross(q - p, r - p))/2), 9) for p, q, r in itertools.combinations(Vc, 3)} - {0.0})
+true("o1 vertex triangle areas are 1/2, sqrt2/2, sqrt3/2", np.allclose(areas, [0.5, math.sqrt(2)/2, math.sqrt(3)/2]), str(areas))
+# o2 (ISL 1995 G6): random tetrahedra
+ok1 = ok2 = okpow = True; cnt = 0
+for _ in range(20000):
+    X = rng.normal(size=(4, 3))
+    if abs(np.linalg.det(X[1:] - X[0])) < 1e-2: continue
+    Mx = 2*(X[1:] - X[0]); rhs = (X[1:]**2).sum(1) - (X[0]**2).sum()
+    O = np.linalg.solve(Mx, rhs); R2 = ((X[0] - O)**2).sum(); G = X.mean(0)
+    GA = np.linalg.norm(X - G, axis=1)
+    # second intersection of line from vertex through G with the sphere
+    Ap = []
+    for V in X:
+        u = (G - V)/np.linalg.norm(G - V); t = -2*np.dot(V - O, u); Ap.append(V + t*u)
+    GAp = np.linalg.norm(np.array(Ap) - G, axis=1); rho = R2 - ((G - O)**2).sum()
+    okpow &= np.allclose(GA*GAp, rho) and abs((GA**2).sum() - 4*rho) < 1e-8*max(1, rho)
+    ok1 &= np.prod(GA) <= np.prod(GAp)*(1 + 1e-12); ok2 &= (1/GAp).sum() <= (1/GA).sum()*(1 + 1e-12); cnt += 1
+true("o2 power and sum of squares", okpow); true("o2 product inequality", ok1, f"{cnt} tetrahedra"); true("o2 reciprocal inequality", ok2)
+X = pos(4, M); chkv("o2 (sum x^2)(sum 1/x) >= 4 sum x", (X**2).sum(1)*(1/X).sum(1) - 4*X.sum(1))
+Xr = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], float); G = Xr.mean(0)
+close("o2 regular tetrahedron: G = O", np.linalg.norm(G), 0)
+# o3 (ISL 1996 G9): random polygons (not necessarily convex) and points
+okp = True; okpair = True
+for _ in range(3000):
+    n = rng.integers(3, 9); V = rng.normal(size=(n, 2))*rng.uniform(0.2, 3); O = rng.normal(size=2)*2
+    W = np.roll(V, -1, 0); a = np.linalg.norm(W - V, axis=1); dv = np.linalg.norm(V - O, axis=1); dw = np.roll(dv, -1)
+    h = np.abs((W - V)[:, 0]*(O - V)[:, 1] - (W - V)[:, 1]*(O - V)[:, 0])/a
+    okpair &= np.all(dv + dw >= np.sqrt(a**2 + 4*h**2) - 1e-9)
+    okp &= dv.sum()**2 - h.sum()**2 >= a.sum()**2/4 - 1e-9
+true("o3 pair bound d_i+d_{i+1} >= sqrt(a^2+4h^2)", okpair); true("o3 d^2 - h^2 >= p^2/4", okp)
+n = 7; V = np.column_stack([np.cos(2*np.pi*np.arange(n)/n), np.sin(2*np.pi*np.arange(n)/n)]); W = np.roll(V, -1, 0)
+a = np.linalg.norm(W - V, axis=1); h = np.abs((W[:, 0]*V[:, 1] - W[:, 1]*V[:, 0]))/a
+close("o3 equality for regular polygon about centre", n**2 - h.sum()**2, a.sum()**2/4)
 finish()

@@ -114,3 +114,52 @@ which is the claim. Equality iff $\mathbf u\cdot\mathbf w=|\mathbf u||\mathbf w|
 $(a,b,c)=\lambda\big(\tfrac23S-x,\tfrac23S-y,\tfrac23S-z\big)$ for some $\lambda\ge0$.
 \Lesson{When Cauchy--Schwarz in its plain form points the wrong way, apply it to a transformed vector of the same length
 (here a reflection) that turns the unwanted term into the wanted one.}
+
+\asol{c1cs-o1} \textit{Signal:} an upper bound for a sum of fractions, each of which is $1$ minus a fraction: take
+complements. Since $\frac{a-bc}{a+bc}=1-\frac{2bc}{a+bc}$, the claim is $\sum\frac{bc}{a+bc}\ge\frac34$. By Engel's form
+(Theorem~\ref{thm:engel}) with $bc$ on top,
+\[ \sum_{\text{cyc}}\frac{bc}{a+bc}=\sum_{\text{cyc}}\frac{(bc)^2}{abc+b^2c^2}\ \ge\ \frac{(ab+bc+ca)^2}{3abc+a^2b^2+b^2c^2+c^2a^2}. \]
+With $a+b+c=1$ we have $(ab+bc+ca)^2=\sum a^2b^2+2abc$, so the bound is at least $\frac34$ iff
+$4\sum a^2b^2+8abc\ge9abc+3\sum a^2b^2$, that is, $\sum a^2b^2\ge abc=abc(a+b+c)$. This is
+$X^2+Y^2+Z^2\ge XY+YZ+ZX$ for $X=ab$, $Y=bc$, $Z=ca$. Equality needs $ab=bc=ca$, so $a=b=c=\frac13$, where each fraction
+is $\frac12$.
+\Lesson{An upper bound on fractions of the form $\frac{u-v}{u+v}$ is a lower bound on $\sum\frac{v}{u+v}$; put the
+numerator on top as a square and Engel's form applies.}
+
+\asol{c1cs-o2} \textit{Signal:} a Cauchy--Schwarz product is nearly at its minimum $n^2$, and the spread of the variables is
+asked for: isolate the two extreme variables and apply Cauchy--Schwarz to the rest. Let $M=a_1$ be the largest and $m=a_2$
+the smallest (relabel). Apply Cauchy--Schwarz to the $n-1$ pairs formed by the block $(a_1+a_2,\frac1{a_1}+\frac1{a_2})$ and
+the pairs $(a_i,\frac1{a_i})$, $i\ge3$:
+\[ \Big(n+\frac12\Big)^2\ \ge\ \Big(\sum a_i\Big)\Big(\sum\frac1{a_i}\Big)\ \ge\ \Big(\sqrt{(a_1+a_2)\big(\tfrac1{a_1}+\tfrac1{a_2}\big)}+(n-2)\Big)^2 . \]
+So $(a_1+a_2)(\frac1{a_1}+\frac1{a_2})\le\frac{25}4$. With $t=\frac Mm\ge1$ the left side is $2+t+\frac1t$, so
+$t+\frac1t\le\frac{17}4$, that is, $(t-4)(4t-1)\le0$, and $t\le4$. The constant is sharp: $a_1=4$, $a_2=1$ and
+$a_3=\dots=a_n=2$ give equality in both steps.
+\Lesson{To bound the ratio of two variables under a near-equality $(\sum a)(\sum\frac1a)\le K$, treat those two as one
+block and let Cauchy--Schwarz absorb all the others; the block then satisfies a two-variable inequality.}
+
+\asol{c1cs-o3} \textit{Signal:} each radical on the left has a natural partner with which its radicand adds up to the radicand
+on the right: $\frac{a^2+b^2}{a+b}+\frac{2ab}{a+b}=a+b$. By Cauchy--Schwarz with the weights $(1,1)$,
+$\sqrt u+\sqrt v\le\sqrt2\,\sqrt{u+v}$, so
+\[ \sqrt{\frac{a^2+b^2}{a+b}}+\sqrt{\frac{2ab}{a+b}}\ \le\ \sqrt2\,\sqrt{a+b}, \]
+and the claim follows once $\sum\sqrt{h_c}\ge3$, where $h_c=\frac{2ab}{a+b}$ and so on. Now
+$\frac1{h_c}=\frac12(\frac1a+\frac1b)$, so $\sum\frac1{h}=\frac1a+\frac1b+\frac1c=\frac{ab+bc+ca}{abc}\le3$. With
+$s_i=\sqrt{h_i}$, AM--GM gives $\sum s_i\ge3\sqrt[3]{s_1s_2s_3}$ and $\sum\frac1{s_i^2}\ge3(s_1s_2s_3)^{-2/3}$, so
+\[ \Big(\sum s_i\Big)^2\sum\frac1{s_i^2}\ \ge\ 27,\qquad\text{hence}\qquad \Big(\sum s_i\Big)^2\ \ge\ \frac{27}{3}=9 . \]
+Equality needs $\frac{a^2+b^2}{a+b}=\frac{2ab}{a+b}$ in each pair, so $a=b=c$, and then $ab+bc+ca=3abc$ gives $a=b=c=1$,
+where both sides equal $6$.
+\Lesson{For a root sum bounded above by $\sqrt2\sum\sqrt{w_i}$, look for partner radicands that complete each $u_i$ to
+$w_i$; the leftover partners carry the constraint.}
+
+\asol{c1cs-o4} \textit{Signal:} an equation between a single root and a sum of roots, which suggests the equality case of
+Cauchy--Schwarz. Put $x=1+p$, $y=1+q$, $z=1+r$ with $p,q,r\ge0$. The three radicands share the term $xyz$, so the minimum is
+the root at the smallest variable; by symmetry let $p\le q\le r$, and note $x+xyz=x(1+yz)$. Then the equation is
+$\sqrt{(1+p)\big(1+(1+q)(1+r)\big)}=\sqrt p+\sqrt q+\sqrt r$. Two applications of Cauchy--Schwarz give
+\[ (1+q)(r+1)\ \ge\ (\sqrt r+\sqrt q)^2,\qquad (p+1)\big(1+S^2\big)\ \ge\ (\sqrt p+S)^2\quad\text{with }S=\sqrt q+\sqrt r, \]
+so the left side is always at least the right side. Equality needs $(1,\sqrt q)\parallel(\sqrt r,1)$, that is $qr=1$, and
+$(\sqrt p,1)\parallel(1,S)$, that is $p=\frac1{S^2}$. With $r=t^2$ ($t\ge1$) we get $q=\frac1{t^2}$, $S=t+\frac1t$ and
+$p=\frac{t^2}{(t^2+1)^2}$; this $p$ is indeed at most $q$, since $t^4\le(t^2+1)^2$. Conversely, for such $p,q,r$ both
+equalities hold. The solutions are
+\[ (x,y,z)=\Big(1+\frac{t^2}{(t^2+1)^2},\ 1+\frac1{t^2},\ 1+t^2\Big)\quad(t>0) \]
+and their permutations.
+\Lesson{When an equation asserts that a square root of a product equals a sum of roots, prove the inequality by
+Cauchy--Schwarz first; the solutions are exactly its equality cases.}

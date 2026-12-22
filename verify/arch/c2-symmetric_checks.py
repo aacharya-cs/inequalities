@@ -132,4 +132,54 @@ ident("21 pqr nesbitt", nes(a,b,c) - ((a+b+c)**3-2*(a+b+c)*q_(a,b,c)+3*a*b*c)/((
 ident("21 zero case", (1-2*q)/q-(R(7,2)-6*q) - (4*q-1)*(3*q-2)/(2*q))
 ident("21 two-equal", nes(t,t,1-2*t)-R(3,2)-2*(S2(t,t,1-2*t)-q_(t,t,1-2*t)) - (2*t-1)**2*(3*t-1)**2/(2*t*(1-t)))
 true("21 k>2 fails", nes(1,1,0)-1.5 < 2.01*0.25)
+# Olympiad problems
+# o1 ISL 2006 A4
+for n in [2, 3, 4, 6]:
+    An = pos(n, N//4)
+    def o1(*c):
+        A = np.column_stack(c); S = A.sum(1); L = 0; Q = 0
+        for i in range(n):
+            for j in range(i+1, n):
+                L = L + A[:,i]*A[:,j]/(A[:,i]+A[:,j]); Q = Q + A[:,i]*A[:,j]
+        return n/(2*S)*Q - L
+    chk(f"o1 ISL2006A4 n={n}", o1, An)
+ident("o1 term SOS", a*b/(a+b) - ((a+b)/4 - (a-b)**2/(4*(a+b))))
+ident("o1 n=3 SOS form", 3/(2*(a+b+c))*(a*b+b*c+c*a) - (a*b/(a+b)+b*c/(b+c)+c*a/(c+a))
+      - R(1,4)*((a-b)**2*(1/(a+b)-1/(a+b+c)) + (b-c)**2*(1/(b+c)-1/(a+b+c)) + (c-a)**2*(1/(c+a)-1/(a+b+c))))
+# o2 Balkan 2005
+bal = lambda a,b,c: a*a/b+b*b/c+c*c/a-(a+b+c)-4*(a-b)**2/(a+b+c)
+chk("o2 Balkan2005", bal, X)
+ident("o2 SOS", a**2/b+b**2/c+c**2/a-(a+b+c) - ((a-b)**2/b+(b-c)**2/c+(c-a)**2/a))
+ph = (np.sqrt(5)-1)/2
+close("o2 equality golden", bal(ph**2, 1.0, ph), 0); close("o2 equality a=b=c", bal(2.0,2.0,2.0), 0)
+close("o2 phi^2+phi=1", ph**2+ph, 1)
+# o3 ISL 2009 A2 : sample a,b>0, solve for c from 1/a+1/b+1/c=a+b+c
+A2 = np.exp(rng.uniform(-3, 3, (N, 2))); A2[:N//5] = 1+0.05*rng.standard_normal((N//5, 2))
+aa, bb = np.abs(A2[:,0]), np.abs(A2[:,1]); k = 1/aa+1/bb-aa-bb    # c - 1/c = k  ->  c^2 - k c - 1 = 0
+cc = (k+np.sqrt(k*k+4))/2
+true("o3 constraint holds", np.max(np.abs(1/aa+1/bb+1/cc-aa-bb-cc)) < 1e-6)
+v = 1/(2*aa+bb+cc)**2+1/(2*bb+cc+aa)**2+1/(2*cc+aa+bb)**2
+true("o3 ISL2009A2 <= 3/16", v.max() <= 3/16+1e-12, f"max={v.max():.8f}")
+close("o3 equality", 3/16, 3/(4*4))
+ident("o3 sum of term bounds", 1/(4*(a+b)*(a+c))+1/(4*(b+c)*(b+a))+1/(4*(c+a)*(c+b)) - (a+b+c)/(2*(a+b)*(b+c)*(c+a)))
+ident("o3 (a+b)(b+c)(c+a)=pq-r", (a+b)*(b+c)*(c+a) - ((a+b+c)*(a*b+b*c+c*a)-a*b*c))
+pp, rr = sp.symbols('pp rr', positive=True)
+ident("o3 3r(p^2-1) split", 3*rr*(pp**2-1) - (3*pp*(pp*rr) - 3*rr))
+# o4 Vietnam 1996: sample w,x,y >= 0, solve for z (constraint linear in z)
+W = np.exp(rng.uniform(-4, 2, (N, 3))); W[:N//5] = 1+0.05*rng.standard_normal((N//5, 3)); W[N//5:N//4, 2] = 0
+w_, x_, y_ = np.abs(W.T)
+e2a = w_*x_+w_*y_+x_*y_; e3a = w_*x_*y_; s3 = w_+x_+y_
+# 2(e2a + z s3) + e3a + z e2a = 16
+z_ = (16-2*e2a-e3a)/(2*s3+e2a); ok = z_ >= 0
+w_, x_, y_, z_ = w_[ok], x_[ok], y_[ok], z_[ok]
+E1 = w_+x_+y_+z_; E2 = w_*x_+w_*y_+w_*z_+x_*y_+x_*z_+y_*z_
+true("o4 constraint", np.max(np.abs(2*E2+w_*x_*y_+x_*y_*z_+y_*z_*w_+z_*w_*x_-16)) < 1e-8, f"{ok.sum()} samples")
+true("o4 Vietnam1996", np.min(3*E1-2*E2) >= -1e-9, f"min={np.min(3*E1-2*E2):.3e}")
+m_, s_, Y_, P_s = sp.symbols('m s Y P', real=True)
+msol = sp.solve(sp.Eq(2*(m_+s_*Y_+P_s)+m_*Y_+s_*P_s, 16), m_)[0]
+true("o4 f linear in s", sp.diff(3*(s_+Y_)-2*(msol+s_*Y_+P_s), s_, 2) == 0)
+close("o4 k=2 value", 12*np.sqrt(2)-16, 6*np.sqrt(8)-2*8); true("o4 k=2 positive", 12*np.sqrt(2)-16 > 0)
+t3 = [r for r in np.roots([1, 6, 0, -16]) if abs(r.imag) < 1e-12 and r.real > 0][0].real
+true("o4 k=3 root < 3/2", t3 < 1.5 and 9*t3-6*t3*t3 > 0, f"t={t3:.6f}")
+ident("o4 k=4 factor", t**3+3*t**2-4 - (t-1)*(t+2)**2)
 finish()

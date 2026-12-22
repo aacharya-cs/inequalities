@@ -123,3 +123,28 @@ and $a^t+b^t\ge2(ab)^{t/2}$ for each pair. Both steps are tight when $a=b=c$, an
 $(s,s,0)$; Schur's equality cases show these are the only ones. Equality iff $a=b=c$ or a permutation of $(s,s,0)$.
 \Lesson{The relay works for every exponent: Schur's middle sum $\cyc ab(a^t+b^t)$ is always a sum of AM--GM pairs that are
 tight at $a=b$.}
+
+\asol{c2schur-o2} \textit{Signal:} with $a+b+c=3$, the factor $3-2a$ equals $b+c-a$, the factor of Schur's product form. Both
+Schur points are tight in the closure: $(1,1,1)$ gives $1=1$, and $(\frac32,\frac32,0)$ gives $0=0$. Put $q=ab+bc+ca$ and $r=abc$. Expanding,
+$(3-2a)(3-2b)(3-2c)=27-18p+12q-8r=12q-27-8r$, so the claim is
+\[ r^2+8r+27-12q\ \ge\ 0 . \]
+If $q\le\frac94$, every term is $\ge0$ and $r>0$, so the inequality is strict. Let $\frac94<q\le3$ and put $u=4q-9\in(0,3]$. The degree-$4$
+Schur bound $r\ge\frac{(4q-p^2)(p^2-q)}{6p}$ becomes $r\ge R=\frac{u(27-u)}{72}>0$. Since $r^2+8r$ increases for $r\ge0$, it suffices that
+$R^2+8R-3u\ge0$ (note $27-12q=-3u$). Here $8R-3u=\frac{u(27-u)}9-3u=-\frac{u^2}9$, so
+\[ R^2+8R-3u=u^2\left(\frac{(27-u)^2}{5184}-\frac19\right)=\frac{u^2\big((27-u)^2-576\big)}{5184}\ \ge\ 0, \]
+because $27-u\ge24$. Equality needs $u=3$, i.e.\ $q=3$, hence $a=b=c=1$. So equality holds iff $a=b=c=1$; the second Schur point
+$(\frac32,\frac32,0)$ is excluded by $c>0$. The $t=1$ bound $r\ge\frac{4q-9}3=\frac u3$ is too weak: it gives only
+$\frac{u^2}9+\frac{8u}3-3u=\frac{u(u-3)}9$, which is negative for $0<u<3$.
+\Lesson{A degree-$6$ target tight at both Schur points needs the strongest available lower bound on $r$; when the $t=1$ bound leaves a negative remainder, switch to the $t=2$ bound before trying anything heavier.}
+
+\asol{c2schur-o3} \textit{Signal:} symmetric, of degree $0$, tight at $a=b=c$ and in the limit $(1,1,0)$, where the left side is
+$1\cdot(1+1+\frac14)=\frac94$: the Schur fingerprint. Normalise $p=a+b+c=1$ and put $x=a+b$, $y=b+c$, $z=c+a$. Then $x+y+z=2$,
+$xy+yz+zx=1+q$ and $xyz=q-r>0$, so
+\[ \frac1{x^2}+\frac1{y^2}+\frac1{z^2}=\frac{(xy+yz+zx)^2-2xyz(x+y+z)}{(xyz)^2}=\frac{(1-q)^2+4r}{(q-r)^2}. \]
+The claim is $F(r)=4q(1-q)^2+16qr-9(q-r)^2\ge0$. As $F'(r)=16q+18(q-r)>0$, the function $F$ increases in $r$, so a lower bound on $r$
+is wanted. If $q\le\frac14$, then $F(r)>F(0)=q(4q^2-17q+4)=q(1-4q)(4-q)\ge0$. If $\frac14<q\le\frac13$, Schur gives
+$r\ge\frac{4q-1}9$, and
+\[ F(r)\ \ge\ F\Big(\frac{4q-1}9\Big)=\frac{(3q-1)^2(4q-1)}9\ \ge\ 0 . \]
+Equality needs $q=\frac13$, i.e.\ $a=b=c$, where Schur is tight too; the branch $q=\frac14$, $r=0$ would need a zero variable. So
+equality holds iff $a=b=c$. For $a,b,c\ge0$ with at most one zero the same proof also gives equality at $(t,t,0)$.
+\Lesson{After clearing denominators, check how the target moves with $r$; if it increases, Schur's lower bound on $r$ reduces the problem to one variable, and the factor $(4q-1)$ marks the boundary point.}

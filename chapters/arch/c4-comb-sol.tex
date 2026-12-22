@@ -149,3 +149,92 @@ $m=\binom n2$ lines through pairs, every $k_\ell=2$ and every pair is on a line,
 indeed $\frac m2+\sqrt{\frac{m^2}4+2m^2}=2m$.
 \Lesson{If the total of the $r_x$ is the unknown, Pattern~\ref{pat:c4comb-cherry} ends with a quadratic inequality for that
 total rather than with Jensen at a given mean.}
+
+\asol{c4comb-o1} \textit{Signal:} ``some rotation is good'' and nothing but totals is known: average over all rotations. There
+are $200$ positions in which the sectors line up. Fix a sector $s$ of the small circle. As the position runs through all $200$,
+$s$ lies once over each sector of the large circle, so it lies over a sector of its own colour in exactly $100$ positions. Summing
+over the $200$ sectors $s$, the number of pairs (position, matching sector) is $200\cdot100$, so the average number of matching
+sectors per position is $100$, and some position has at least $100$. The bound is sharp: if the large circle has $100$
+consecutive white sectors and the small circle alternates colours, every position has exactly $50+50=100$ matches.
+\Lesson{When a configuration can be moved by a group of symmetries (rotations, shifts), average the good count over the whole
+group: each single object contributes a known amount, so the total is free.}
+
+\asol{c4comb-o2} \textit{Signal:} a bound on an average, and a closure property that controls sums of two elements: pair the
+terms. Order $a_1<a_2<\cdots<a_m$. We claim $a_k+a_{m+1-k}\ge n+1$ for every $k$. If not, then for $i=1,\dots,k$,
+\[a_i+a_{m+1-k}\ \le\ a_k+a_{m+1-k}\ \le\ n,\]
+so the $k$ distinct numbers $a_i+a_{m+1-k}$ belong to the set (the case $i=m+1-k$ is allowed, as $i=j$ is permitted), and each
+exceeds $a_{m+1-k}$. But only the $k-1$ elements $a_{m+2-k},\dots,a_m$ exceed $a_{m+1-k}$, a contradiction. Adding the claim
+over $k=1,\dots,m$ gives $2\sum a_i\ge m(n+1)$. Equality holds, for example, for the whole set $\{1,\dots,n\}$.
+\Lesson{To bound an average from below, pair the smallest with the largest; a lower bound for every pair is a lower bound for
+the mean, and the pairing turns a global claim into one about two terms.}
+
+\asol{c4comb-o3} \textit{Signal:} an extremal count on a board where each object must ``own'' a row or a column: pigeonhole on
+the lines. The answer is $n=1999$. Suppose no three coloured squares form such a triangle. A coloured square with another
+coloured square in its row and another in its column would be the right-angle vertex of one, so every coloured square is alone
+in its row or alone in its column. Let $R$ be the coloured squares alone in their row and $C$ the others (alone in their
+column). Distinct squares of $R$ lie in distinct rows, so $|R|\le1000$; likewise $|C|\le1000$. If $|R|=1000$, every row holds
+exactly one coloured square, so only $1000$ squares are coloured; similarly if $|C|=1000$. Hence a colouring without the
+triangle has at most $1000$ squares or at most $999+999=1998$, so $1999$ coloured squares always contain the triangle.
+Conversely, colour the $999$ squares of the first row other than the corner and the $999$ squares of the first column other
+than the corner. A square of the first row has no coloured square below it, and a square of the first column has none beside
+it, so no square is a right-angle vertex: $1998$ squares do not suffice.
+\Lesson{When each object needs a private line (row, column, box), the number of lines bounds the number of objects; the extremal
+case, where every line is used, usually forces a contradiction that lowers the bound by one or two.}
+
+\asol{c4comb-o4} \textit{Signal:} ``no two colours together in more than one box'' says that two boxes share at most one colour,
+a pair condition: count (colour; pair of boxes containing it). The answer is $n=23$. If a colour $c$ occurs in $m_c$ boxes,
+then $\sum_cm_c=48$, and since two boxes share at most one colour,
+\[\sum_c\binom{m_c}2\ \le\ \binom82=28.\]
+For integers, $\binom m2-(2m-3)=\frac{(m-2)(m-3)}2\ge0$ (the chord of $\binom x2$ through $x=2$ and $x=3$ lies below it at
+every integer). So $28\ge\sum_c(2m_c-3)=96-3n$, and $n\ge\frac{68}3$, that is $n\ge23$. Equality in the chord bound needs every
+$m_c\in\{2,3\}$: with $23$ colours, two colours occur three times and $21$ occur twice. Such an arrangement exists:
+\[\{1,4,10,11,15,19\},\ \{1,9,17,18,20,23\},\ \{2,3,4,9,14,21\},\ \{2,5,8,10,16,23\},\]
+\[\{3,5,6,11,13,18\},\ \{6,9,12,15,16,22\},\ \{7,10,13,14,20,22\},\ \{8,12,13,17,19,21\},\]
+in which any two boxes share at most one colour.
+\Lesson{For integer counts with a non-integer mean, replace Jensen by the chord of $\binom x2$ between the two integers around the
+mean: it is a linear lower bound that holds at every integer and gives the sharp answer.}
+
+\asol{c4comb-o5} \textit{Signal:} every girl--boy pair is covered, and each contestant covers few: count the pairs by what covers
+them. Suppose that no problem was solved by three girls and three boys. Call a problem \emph{girl-rare} if at most two girls solved
+it and \emph{boy-rare} if at most two boys solved it; by assumption every problem is one or the other.
+
+Fix a boy $b$. He shares a problem with each of the $21$ girls. If all his (at most six) problems were girl-rare, they would
+reach at most $12<21$ girls; so at least one of his problems is not girl-rare, and at most five are. These reach at most $10$
+girls. Hence at most $21\cdot10=210$ girl--boy pairs share a girl-rare problem. In the same way each girl has at most five
+boy-rare problems, and at most $210$ pairs share a boy-rare problem. Every pair shares some problem, which is girl-rare or
+boy-rare, so $21^2=441\le210+210=420$, a contradiction.
+\Lesson{To show some object is popular with two groups, assume each object is rare for one group and count the covered pairs
+from each side; the averaging only needs a per-person bound that is one better than the trivial one.}
+
+\asol{c4comb-o6} \textit{Signal:} a configuration ``seven teams beaten by the same seven'' is a point (the winner) together with
+a $7$-set: count (team $T$; $7$-set of teams beaten by $T$) and use convexity of $\binom x7$. Let $w_T$ be the number of wins of $T$.
+Then $\sum_Tw_T=\binom{799}2=799\cdot399$, so the mean is exactly $399$. The sequence $g(x)=\binom x7$ is convex on the integers
+(its second difference is $\binom x5\ge0$), so it lies above the line through $(399,g(399))$ and $(400,g(400))$ at every
+integer, and summing,
+\[N=\sum_T\binom{w_T}7\ \ge\ 799\binom{399}7.\]
+If every $7$-set were beaten entirely by at most six teams, then $N\le6\binom{799}7$. But
+\[\frac{\binom{799}7}{\binom{399}7}=\prod_{i=0}^6\frac{799-i}{399-i}=128\prod_{i=0}^6\Bigl(1+\frac{i+1}{2(399-i)}\Bigr)\le
+128\,e^{28/786}<128\Bigl(1+\frac1{28}+\frac1{28^2}\Bigr)<133<\frac{799}6,\]
+using $1+t\le e^t$, $\frac{28}{786}<\frac1{28}$ and $e^t<1+t+t^2$ for $0<t<1$. So $799\binom{399}7>6\binom{799}7$, and some
+$7$-set $B$ is beaten by at least seven teams; take seven of them as $A$. No team beats itself, so $A\cap B=\varnothing$.
+\Lesson{``Many objects all related to the same few'' is Pattern~\ref{pat:c4comb-cherry} with $\binom x2$ replaced by $\binom xk$:
+count stars, use convexity at the mean degree, and compare with the maximum allowed per $k$-set.}
+
+\asol{c4comb-o7} \textit{Signal:} a lower bound for every pair of problems: count (contestant; pair of problems both solved). Let
+there be $n$ contestants, contestant $i$ solving $k_i\le5$ problems, and let $c_p$ be the number of solvers of the pair $p$. Each
+$c_p>\frac{2n}5$ is an integer, so $c_p\ge\frac{2n+1}5$, and
+\[S=\sum_pc_p=\sum_i\binom{k_i}2\ \ge\ 15\cdot\frac{2n+1}5=6n+3.\]
+If nobody solved $5$ problems, $S\le6n$, a contradiction. Suppose exactly one contestant $X$ solved $5$. Then $S\le10+6(n-1)=6n+4$.
+If $5\nmid2n+1$, every $c_p\ge\frac{2n+2}5$ and $S\ge6n+6$, a contradiction. So let $2n+1=5c$. Write $S=6n+4-D$, where $D$ is a sum
+of terms $6-\binom{k_i}2\in\{0,3,5,6\}$ over the contestants other than $X$; since $S\ge6n+3$, $D\le1$, so $D=0$: every other
+contestant solved exactly $4$ problems and $S=15c+1$. Thus one pair has $c_p=c+1$ and the other $14$ pairs have $c_p=c$.
+
+For a problem $Q$ let $\varepsilon_Q=1$ if $Q$ lies in the exceptional pair and $0$ otherwise; exactly two problems have
+$\varepsilon_Q=1$. Counting (contestant; pair containing $Q$, both solved) in two ways, with $m_Q$ the number of four-problem
+solvers who solved $Q$,
+\[5c+\varepsilon_Q=3m_Q+4\ \ \text{if $X$ solved $Q$},\qquad 5c+\varepsilon_P=3m_P\ \ \text{for the problem $P$ that $X$ missed}.\]
+Modulo $3$, $\varepsilon_Q\equiv1+c$ for the five problems $Q\ne P$ and $\varepsilon_P\equiv c$. So the five problems $Q\ne P$ all
+have the same $\varepsilon$, different from $\varepsilon_P$ (or no value fits at all). Then the number of problems with
+$\varepsilon=1$ is $1$ or $5$, never $2$: a contradiction. Hence at least two contestants solved exactly $5$ problems.
+\Lesson{When the convexity count misses by a unit, the extremal case is rigid: read off the exact structure it forces, then
+refine the double count to single problems and look for a parity or residue obstruction.}

@@ -106,3 +106,48 @@ the lists $(a^p,b^p,c^p)$ and $(a^q,b^q,c^q)$ are similarly ordered, so the cycl
 $\sum a^pa^q$. If $p,q>0$, equality iff $a=b=c$ (shift lemma); if $p=0$ or $q=0$ both sides coincide. This contains
 \exref{e1-18} ($p=2$, $q=1$) and \exref{e1-54} ($p=3$, $q=1$).
 \Lesson{One rearrangement covers every cyclic monomial sum $\sum a^pb^q$ at once; only the signs of the exponents matter.}
+
+\asol{c1rearr-o1} \textit{Signal:} a cyclic sum with no symmetry to exploit; ask which two lists it pairs
+(Pattern~\ref{pat:c1rearr-cyclic}). It is $x\cdot xy+y\cdot yz+z\cdot zx$, a pairing of $(x,y,z)$ with $(xy,yz,zx)$. Let
+$a\ge b\ge c\ge0$ be $x,y,z$ in decreasing order; then the products are ordered $ab\ge ac\ge bc$. The sorted pairing is the largest, so
+\[x^2y+y^2z+z^2x\ \le\ a\cdot ab+b\cdot ac+c\cdot bc=b\,(a^2+ac+c^2)\ \le\ b\,(a+c)^2=4\cdot b\cdot\frac{a+c}2\cdot\frac{a+c}2\ \le\ \frac4{27},\]
+the last step by AM--GM, as $b+\frac{a+c}2+\frac{a+c}2=1$. Equality needs $ac=0$, so $c=0$, and $b=\frac{a+c}2$, so $(a,b,c)=\big(\frac23,\frac13,0\big)$;
+and the given pairing must be the sorted one, which happens iff $(x,y,z)$ is a cyclic shift of $\big(\frac23,\frac13,0\big)$
+(for $\big(\frac13,\frac23,0\big)$ the sum is only $\frac2{27}$). The centre $x=y=z=\frac13$ gives $\frac19<\frac4{27}$: the maximum is on the boundary.
+\Lesson{A cyclic cubic $\sum x^2y$ is the pairing of the variables with their pairwise products; rearrangement replaces it by a
+symmetric-looking bound in the sorted variables, and the equality case may sit on the boundary.}
+
+\asol{c1rearr-o2} \textit{Signal:} an order is to be chosen and the cost is a sum over neighbours; open the absolute values and
+the cost becomes a pairing of coefficients with the values $1,\dots,n$ (Pattern~\ref{pat:c1rearr-assign}). Each
+$|s_i-s_{i+1}|$ equals the larger of the two minus the smaller, so the sum is $\sum c_k s_k$, where $c_k$ is the number of
+neighbours of $s_k$ smaller than $s_k$ minus the number larger. Thus $c_k\in\{-2,0,2\}$ for the $n-2$ interior places and
+$c_k=\pm1$ at the two ends. Each of the $n-1$ terms gives one $+$ and one $-$, so the positive $c_k$ sum to $n-1$ and the
+negative $c_k$ sum to $-(n-1)$. This pins down the multiset of coefficients:
+\begin{itemize}
+\item $n=2m$: $n-1$ is odd, so one end has $+1$ and the other $-1$, and then there are $m-1$ coefficients $+2$, $m-1$
+coefficients $-2$ and no zeros;
+\item $n=2m+1$: $n-1$ is even, so both ends have the same sign; if both are $+1$ there are $m-1$ coefficients $+2$ and $m$
+coefficients $-2$ (the case $-1,-1$ is the mirror image under $s\mapsto n+1-s$).
+\end{itemize}
+By the rearrangement inequality, $\sum c_ks_k$ is at most the sorted pairing of this multiset with $1,\dots,n$. For $n=2m$:
+\[2\sum_{k=m+2}^{2m}k+(m+1)-m-2\sum_{k=1}^{m-1}k=2(m-1)(m+1)+1=2m^2-1;\]
+for $n=2m+1$ (both ends $+1$):
+\[2\sum_{k=m+3}^{2m+1}k+(m+2)+(m+1)-2\sum_{k=1}^{m}k=2m^2+2m-1.\]
+In both cases the bound is $\lfloor n^2/2\rfloor-1$. It is attained when every interior entry is a peak or a valley as the
+sorted pairing prescribes: for $n=2m$ the order $m,\,2m,\,1,\,2m-1,\,2,\,\dots,\,m+2,\,m-1,\,m+1$, and for $n=2m+1$ the
+order $m+1,\,1,\,2m+1,\,2,\,2m,\,\dots,\,m+3,\,m,\,m+2$ (for example $2,4,1,3$ gives $7$ and $3,1,5,2,4$ gives $11$).
+The maximum is $\lfloor n^2/2\rfloor-1$.
+\Lesson{An absolute value of a difference is ``larger minus smaller''; opening it turns a cost on neighbours into
+$\sum c_ks_k$ with a nearly fixed multiset of coefficients, and rearrangement then reads off the optimum.}
+
+\asol{c1rearr-o3} \textit{Signal:} a choice of pairing (which two numbers form $ab$, which form $cd$), so the first question is
+which of the three splittings into two pairs is best (Pattern~\ref{pat:c1rearr-assign}). Order $p\ge q\ge r\ge s$. The exchange test
+ranks the three sums of pair products:
+\[(pq+rs)-(pr+qs)=(p-s)(q-r)\ \ge\ 0,\qquad (pr+qs)-(ps+qr)=(p-q)(r-s)\ \ge\ 0.\]
+Their total is $\sum_{\mathrm{pairs}}=\frac12\big(9^2-21\big)=30$, so the largest satisfies $pq+rs\ge10$. Put $x=p+q\ge y=r+s$, with
+$x+y=9$. Then $x^2+y^2=21+2(pq+rs)\ge41$, i.e.\ $(x-4)(x-5)\ge0$ after substituting $y=9-x$; as $x\ge\frac92$, this forces $x\ge5$. Now
+\[2(pq-rs)=\big(x^2-p^2-q^2\big)-\big(y^2-r^2-s^2\big)=x^2-y^2-21+2(r^2+s^2)\ \ge\ x^2-21\ \ge\ 4,\]
+using $2(r^2+s^2)\ge(r+s)^2=y^2$. So $(a,b,c,d)=(p,q,r,s)$ works: $ab-cd\ge2$. Equality needs $x=5$ and $r=s$, which forces
+$r=s=2$ and $\{p,q\}=\{3,2\}$: the quadruple $(3,2,2,2)$ gives exactly $6-4=2$, so the constant $2$ is sharp.
+\Lesson{When a statement asks for a good pairing, rank the pairings by the exchange test first; the sorted pairing then carries
+the averaged information (here $pq+rs\ge\frac13\cdot30$) that the rest of the proof needs.}

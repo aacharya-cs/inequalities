@@ -145,4 +145,47 @@ allge("T19 sum ab >= 18Rr", (a*b+b*c+c*a - 18*R*r) / (a*b+b*c+c*a))
 allge("T19 Q/(16Rr) >= Q/(2 sum ab)", (Q/(16*R*r) - Q/(2*(a*b+b*c+c*a))) * r / R)
 # 20
 allge("T20 Delta <= 3sqrt3/4 R^2", (3*np.sqrt(3)/4*R*R - D) / (R*R))
+
+# ---- Olympiad problems o1..o5 ----
+def rel(u, w): return np.abs(u - w) / np.maximum(1, np.abs(w))
+# o1 Italy TST 2005
+allge("O1(a) sum of centroid distances >= 3r", ((ha + hb + hc)/3 - 3*r) / r)
+close("O1(a) equilateral equality", 3*(math.sqrt(3)/2)/3, 3*(math.sqrt(3)/6))
+# (b) random points of the triangle: sum of distances >= shortest altitude; equality at the vertex opposite the longest side
+uu = rng.uniform(0, 1, (len(a), 3)); uu = uu / uu.sum(1, keepdims=True)      # barycentric
+da_, db_, dc_ = uu[:, 0]*ha, uu[:, 1]*hb, uu[:, 2]*hc                       # distances to the sides
+true("O1(b) area identity a d_a + b d_b + c d_c = 2 Delta", rel(a*da_ + b*db_ + c*dc_, 2*D).max() < 1e-9)
+hmin = np.minimum(np.minimum(ha, hb), hc)
+allge("O1(b) d_a+d_b+d_c >= h_min", (da_ + db_ + dc_ - hmin) / hmin)
+true("O1(b) vertex opposite the longest side attains h_min", rel(np.where(a >= np.maximum(b, c), ha, np.where(b >= c, hb, hc)), hmin).max() < 1e-12)
+# o2 Turkey 2005
+allge("O2 sum 1/a^2 <= 1/(4r^2)", (1/(4*r*r) - (1/a**2 + 1/b**2 + 1/c**2)) * r*r)
+ident("O2 sum 1/(4yz) = (x+y+z)/(4xyz)", 1/(4*Y*Z) + 1/(4*Z*X) + 1/(4*X*Y) - (X+Y+Z)/(4*X*Y*Z))
+ident("O2 a^2 - 4yz = (y-z)^2", (Y+Z)**2 - 4*Y*Z - (Y-Z)**2)
+allge("O2 sharpens e3-07: sum 1/a^2 >= sum 1/ab", (1/a**2 + 1/b**2 + 1/c**2 - 1/(a*b) - 1/(b*c) - 1/(c*a)) * r*r)
+# o3 Moldova TST 2005: two independent triangles
+perm = rng.permutation(len(a)); a1, b1, c1, r1 = a[perm], b[perm], c[perm], r[perm]
+allge("O3 sum a/a1 <= 3R/(2 r1)", (3*R/(2*r1) - (a/a1 + b/b1 + c/c1)) / (3*R/(2*r1)))
+allge("O3 link sum a^2 <= 9R^2", (9*R*R - (a*a + b*b + c*c)) / (R*R))
+close("O3 equilateral pair equality", 3*1/2, 3*(1/math.sqrt(3))/(2*(math.sqrt(3)/6*2)))
+# o4 Sharygin 2008 P18
+F4 = a*a + b*b + c*c - 0.5*(np.abs(a-b) + np.abs(b-c) + np.abs(c-a))**2 - 4*np.sqrt(3)*D
+allge("O4 inequality", F4 / (a*a + b*b + c*c))
+srt = np.sort(T, 1)[:, ::-1]; A4, B4, C4 = srt.T          # A4 >= B4 >= C4
+s4 = srt.sum(1)/2; D4 = np.sqrt(s4*(s4-A4)*(s4-B4)*(s4-C4)); Bang = np.arccos(np.clip((A4**2 + C4**2 - B4**2)/(2*A4*C4), -1, 1))
+F4s = A4**2 + B4**2 + C4**2 - 2*(A4 - C4)**2 - 4*np.sqrt(3)*D4
+true("O4 identity = 4ac(1-cos(B-60))", (np.abs(F4s - 4*A4*C4*(1 - np.cos(Bang - np.pi/3))) / (A4*C4)).max() < 1e-7)
+allge("O4 stronger than HF: 2(a-c)^2 >= sum (a-b)^2", (2*(A4 - C4)**2 - ((A4-B4)**2 + (B4-C4)**2 + (A4-C4)**2)) / A4**2)
+close("O4 equality at (8,7,3)", 64 + 49 + 9 - 2*25 - 4*math.sqrt(3)*math.sqrt(9*1*2*6), 0)
+close("O4 (8,7,3) has middle angle 60", math.degrees(math.acos((64 + 9 - 49)/(2*8*3))), 60)
+# o5 India TST 2006
+Qf = (4*a*a - (b-c)**2)*(4*b*b - (c-a)**2)*(4*c*c - (a-b)**2)
+v5 = np.log(R/(2*r)) - 2*np.log(64*(a*b*c)**2/Qf)
+allge("O5 inequality (log form)", v5)
+ident("O5 4a^2-(b-c)^2 = (3y+z)(y+3z) = 3a^2+4yz", 4*(Y+Z)**2 - ((Z+X) - (X+Y))**2 - (3*Y+Z)*(Y+3*Z))
+ident("O5 (3y+z)(y+3z) = 3(y+z)^2+4yz", (3*Y+Z)*(Y+3*Z) - 3*(Y+Z)**2 - 4*Y*Z)
+true("O5 R/(2r) = abc/(8xyz)", rel(R/(2*r), a*b*c/(8*x*y*z)).max() < 1e-6)
+chk("O5 weighted AM-GM 3u+4v >= 16 (u/4)^(3/4) v^(1/4)", lambda u, v: 3*u + 4*v - 16*(u/4)**0.75*v**0.25, pos(2))
+close("O5 equilateral equality", math.log(1.0), 2*math.log(64*8**2/(16**3)))
+
 finish()

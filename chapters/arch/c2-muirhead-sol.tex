@@ -104,3 +104,30 @@ $(a^2+b^2+c^2)^2\ge3(a+b+c)\,abc$, i.e.\ $3[4,0,0]+6[2,2,0]\ge9[2,1,1]$, true si
 Equality iff $a=b=c=1$.
 \Lesson{Remove radicals by raising both (positive) sides to a power before homogenising; the constraint then supplies
 whole powers of $abc$.}
+
+\asol{c2muirhead-o1} \textit{Signal:} symmetric, with the common denominator $abc$; one multiplication gives polynomials. Multiplying
+by $abc>0$, the claim is $a^4+b^4+c^4\ge abc(a+b+c)$, that is,
+\[ 3\,[4,0,0]\ \ge\ 3\,[2,1,1], \]
+with equal weights $3$ and $(4,0,0)\succ(2,1,1)$. Muirhead's theorem applies. Written out with AM--GM, $\frac{2a^4+b^4+c^4}4\ge a^2bc$ and its
+two cyclic versions add up to the claim. Equality holds iff $a=b=c$.
+\Lesson{A sum of fractions over one symmetric monomial denominator is a bracket comparison in disguise; clear the denominator and read off the two exponent vectors.}
+
+\asol{c2muirhead-o2} \textit{Signal:} symmetric in four variables, and the right side is $\frac1{bcd}+\frac1{acd}+\frac1{abd}+\frac1{abc}$.
+Put $x=\frac1a$, $y=\frac1b$, $z=\frac1c$, $w=\frac1d$. The claim becomes
+\[ x^3+y^3+z^3+w^3\ \ge\ xyz+xyw+xzw+yzw, \]
+that is, $4[3,0,0,0]\ge4[1,1,1,0]$, with brackets averaged over the $24$ permutations of four variables. The weights agree and
+$(3,0,0,0)\succ(1,1,1,0)$ (partial sums $3\ge1$, $3\ge2$, $3\ge3$, $3=3$), so Muirhead's theorem in four variables applies. Explicitly,
+$\frac{x^3+y^3+z^3}3\ge xyz$ for each of the four triples, and the four inequalities add up to the claim, since each cube occurs in three
+triples. Equality holds iff $x=y=z=w$, i.e.\ $a=b=c=d$. Clearing denominators directly instead gives $4[3,3,3,0]\ge4[3,2,2,2]$, also a valid
+Muirhead pair; the substitution only lowers the degree.
+\Lesson{When every term is a reciprocal, substitute $x=\frac1a$ before expanding: the bracket comparison keeps its shape and drops in degree.}
+
+\asol{c2muirhead-o3} \textit{Signal:} a fixed sum, and a radical of degree $\frac32$ beside terms of degree $2$, so the constraint must
+homogenise. Since $1=(a+b+c)^2=a^2+b^2+c^2+2(ab+bc+ca)$, the claim is $\sqrt{3abc}\le ab+bc+ca$. Both sides are positive; square, and
+multiply the left side by $a+b+c=1$ to equalise degrees:
+\[ 3abc\,(a+b+c)\ \le\ (ab+bc+ca)^2 . \]
+In brackets, $(ab+bc+ca)^2=\sum a^2b^2+2abc\sum a=3[2,2,0]+6[2,1,1]$ and $3abc\sum a=9[2,1,1]$. The weights agree ($9=9$), and the
+claim reduces to $3[2,2,0]\ge3[2,1,1]$, which holds because $(2,2,0)\succ(2,1,1)$. Equality holds iff $a=b=c$, i.e.\ $a=b=c=\frac13$, where
+both sides equal $1$.
+\Lesson{With a sum constraint, first rewrite the constant through the constraint ($1=p^2$) so that matching terms cancel; only then homogenise what is left.}
+

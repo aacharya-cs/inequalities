@@ -189,4 +189,93 @@ true("20 (a) bound fails for some q<1", (Sm[qv < 1] > 1.5).any())
 true("20 (c) max 3", (Sm <= 3 + 1e-12).all()); close("20 (c) at 0", 3, 3)
 true("20 q never 1", (np.abs(qv - 1) > 1e-9).all())
 
+# ======== Olympiad problems (c2trig-o*) ========
+# o1 Baltic Way 2005: acute, sum sin = 1 => sum tan^2 >= 3/8
+S1 = norm_sum(pos3(), 1.0); S1 = S1[(S1 < 1).all(1)]
+chk("o1 BW2005 sum tan^2 >= 3/8", lambda p, q, r: sum(s*s/(1-s*s) for s in (p, q, r)) - 3/8, S1)
+close("o1 equality sin=1/3", 3*(1/9)/(8/9), 3/8)
+ident("o1 tangent line factor", (x**2 - (sp.Rational(1, 8) + sp.Rational(27, 32)*(x - sp.Rational(1, 3)))*(1-x**2)) - (3*x - 1)**2*(3*x + 5)/32)
+# o2 China Second Round 2006: |(a+cos t)+(2a-sin t)i| >= 2 for all t iff |a| >= 3/sqrt5
+ident("o2 modulus", sp.expand((a+sp.cos(t))**2 + (2*a-sp.sin(t))**2 - (5*a**2 + 1 + 2*a*(sp.cos(t) - 2*sp.sin(t)))))
+th = np.linspace(0, 2*pi, 20001)
+def minmod(av): return np.min(np.hypot(av+np.cos(th), 2*av-np.sin(th)))
+a0 = 3/math.sqrt(5)
+close("o2 boundary a=3/sqrt5", minmod(a0), 2, 1e-6)
+true("o2 a slightly smaller fails", minmod(a0 - 1e-3) < 2 and minmod(-a0 + 1e-3) < 2)
+true("o2 a larger works", minmod(a0 + 1e-3) >= 2 and minmod(-a0 - 1e-3) >= 2 and minmod(5) >= 2)
+# o3 Moldova 2002: E = ((1+x)^8+16x^4)/(1+x^2)^4 in [1/8, 17]
+E3 = lambda p: ((1+p)**8 + 16*p**4)/(1+p*p)**4
+X3 = R1
+chk("o3 E >= 1/8", lambda p: E3(p) - 1/8, X3); chk("o3 E <= 17", lambda p: 17 - E3(p), X3)
+close("o3 max at x=1", E3(1.0), 17); close("o3 min at sqrt3-2", E3(math.sqrt(3)-2), 1/8); close("o3 min at -2-sqrt3", E3(-2-math.sqrt(3)), 1/8)
+T3 = rng.uniform(-pi/2+1e-3, pi/2-1e-3, N)
+true("o3 sec form", np.allclose(E3(np.tan(T3)), (1+np.sin(2*T3))**4 + np.sin(2*T3)**4))
+ident("o3 f'(s)", sp.diff((1+u)**4 + u**4, u) - 4*((1+u)**3 + u**3))
+# o4 Iran 3rd round 2006: right triangle, best k = (3sqrt2-4)/2
+k4 = (3*math.sqrt(2)-4)/2
+tt = rng.uniform(0, pi/2, N)
+chk("o4 a^3+b^3+c^3 >= k (a+b+c)^3", lambda q: np.cos(q)**3 + np.sin(q)**3 + 1 - k4*(np.cos(q)+np.sin(q)+1)**3, tt[:, None])
+close("o4 isosceles equality", (2*(1/math.sqrt(2))**3 + 1)/(math.sqrt(2)+1)**3, k4)
+ident("o4 reduction", sp.factor((-u**3 + 3*u + 2)/(2*(u+1)**3)) - (2-u)/(2*(u+1)))
+# o5 China South East 2004: sqrt2(2a+3)cos(t-pi/4) + 6/(sin t+cos t) - 2 sin 2t < 3a+6 for all t in [0,pi/2] iff a>3
+def g5(av, q): return math.sqrt(2)*(2*av+3)*np.cos(q-pi/4) + 6/(np.sin(q)+np.cos(q)) - 2*np.sin(2*q) - 3*av - 6
+T5 = np.linspace(0, pi/2, 20001)
+true("o5 a=3.001 works", (g5(3.001, T5) < 0).all()); true("o5 a=3 fails at t=0", abs(g5(3, 0.0)) < 1e-12)
+true("o5 a=2.99 fails", (g5(2.99, T5) >= 0).any())
+ident("o5 reduction", sp.factor((2*u**2 - 3*u + 4 - 6/u)/(2*u - 3)) - (u + 2/u))
+# o6 Vietnam 1990: x_{n+1} = (sqrt(3-3x_n^2) - x_n)/2, all positive iff 0<a<sqrt3/2; periodic
+def seq6(a0, n=12):
+    s = [a0]
+    for _ in range(n): s.append((math.sqrt(max(0.0, 3-3*s[-1]**2)) - s[-1])/2)
+    return s
+ok6 = True
+for a0 in np.linspace(-0.999, 0.999, 4001):
+    s = seq6(a0); allpos = min(s) > 0
+    ok6 &= (allpos == (0 < a0 < math.sqrt(3)/2 - 1e-12)) or abs(a0 - math.sqrt(3)/2) < 1e-3
+    ok6 &= all(abs(s[i+2] - s[i]) < 1e-9 for i in range(1, 10))
+    if a0 >= -0.5: ok6 &= abs(s[2] - s[0]) < 1e-9
+true("o6 positivity iff 0<a<sqrt3/2, period 2", ok6)
+ident("o6 cos(t-2pi/3)", sp.expand_trig(sp.cos(t - 2*sp.pi/3)) - (sp.sqrt(3)*sp.sin(t) - sp.cos(t))/2)
+# o7 Russia 2000: sin^n 2x + (sin^n x - cos^n x)^2 <= 1
+X7 = rng.uniform(-10, 10, N)
+for n in range(1, 9):
+    chk(f"o7 Russia2000 n={n}", lambda q: 1 - np.sin(2*q)**n - (np.sin(q)**n - np.cos(q)**n)**2, X7[:, None])
+close("o7 n=3 equality sin2x=1", np.sin(pi/2)**3 + 0, 1)
+# o8 Hong Kong 1994: xy+yz+zx=1 => sum x(1-y^2)(1-z^2) = 4xyz <= 4sqrt3/9
+H = halftan()
+chk("o8 HK1994", lambda p, q, r: 4*math.sqrt(3)/9 - (p*(1-q*q)*(1-r*r) + q*(1-r*r)*(1-p*p) + r*(1-p*p)*(1-q*q)), H)
+ident("o8 identity at q=1", sp.expand((x*(1-y**2)*(1-z**2) + y*(1-z**2)*(1-x**2) + z*(1-x**2)*(1-y**2) - 4*x*y*z).subs(z, (1-x*y)/(x+y)) * (x+y)**3))
+close("o8 equality", 4/math.sqrt(27), 4*math.sqrt(3)/9)
+# o9 Mediterranean 2004: ab+bc+ca+2abc=1 => 2(a+b+c)+1 >= 32abc ; a = cosB cosC / cosA
+U9 = np.cos(AC); u9, v9, w9 = U9.T
+A9 = np.column_stack([v9*w9/u9, w9*u9/v9, u9*v9/w9])
+true("o9 constraint", np.allclose(A9[:, 0]*A9[:, 1] + A9[:, 1]*A9[:, 2] + A9[:, 2]*A9[:, 0] + 2*A9.prod(1), 1))
+chk("o9 Med2004", lambda p, q, r: 2*(p+q+r) + 1 - 32*p*q*r, A9)
+chk("o9 a+b+c >= 3/2", lambda p, q, r: p+q+r - 1.5, A9); chk("o9 abc <= 1/8", lambda p, q, r: 1/8 - p*q*r, A9)
+chk("o9 sum cos^2 >= 3/4", lambda p, q, r: p*p+q*q+r*r - 0.75, U9)
+ident("o9 cos identity", sp.expand(sp.expand_trig(sp.cos(a)**2 + sp.cos(b)**2 + sp.cos(sp.pi-a-b)**2 + 2*sp.cos(a)*sp.cos(b)*sp.cos(sp.pi-a-b) - 1)))
+# o10 China TST 2003: x+y+z=xyz => sum x^7(yz-1) >= 162 sqrt3
+X10 = tanacute()
+chk("o10 ChinaTST2003", lambda p, q, r: p**7*(q*r-1) + q**7*(r*p-1) + r**7*(p*q-1) - 162*math.sqrt(3), X10)
+ident("o10 yz-1=(y+z)/x", ((x*y*z)/(x) - 1 - (y+z)/x).subs(x, (y+z)/(y*z-1)))
+close("o10 equality", 3*math.sqrt(3)**7*(3-1), 162*math.sqrt(3))
+# o11 Vietnam 2003: f(cot x)=cos2x+sin2x, g=f(x)f(1-x) on [-1,1]: max 1/25, min 4-sqrt34
+f11 = lambda s: (s*s + 2*s - 1)/(s*s + 1)
+ident("o11 f(cot)", sp.simplify(((sp.cot(t)**2 + 2*sp.cot(t) - 1)/(sp.cot(t)**2 + 1)) - (sp.cos(2*t) + sp.sin(2*t))))
+xs11 = np.linspace(-1, 1, 400001); g11 = f11(xs11)*f11(1-xs11)
+close("o11 max", g11.max(), 1/25, 1e-8); close("o11 min", g11.min(), 4-math.sqrt(34), 1e-8)
+ident("o11 g in p=x(1-x)", sp.simplify((x**2+2*x-1)*((1-x)**2+2*(1-x)-1)/((x**2+1)*((1-x)**2+1)) - ((u**2+8*u-2)/(u**2-2*u+2)).subs(u, x*(1-x))))
+ident("o11 h'", sp.factor(sp.diff((u**2+8*u-2)/(u**2-2*u+2), u)*(u**2-2*u+2)**2) + 2*(5*u**2-4*u-6))
+# o13 ISL 2016 A1: min(ab,bc,ca)>1 => cbrt(prod(a^2+1)) <= ((a+b+c)/3)^2 + 1
+P12 = pos3(); P12 = P12[(P12[:, 0]*P12[:, 1] > 1) & (P12[:, 1]*P12[:, 2] > 1) & (P12[:, 2]*P12[:, 0] > 1)]
+chk("o13 ISL2016A1", lambda p, q, r: ((p+q+r)/3)**2 + 1 - np.cbrt((p*p+1)*(q*q+1)*(r*r+1)), P12)
+ident("o13 (1+a^2)(1+b^2)", (1+a**2)*(1+b**2) - ((a+b)**2 + (a*b-1)**2))
+ident("o13 lemma", (((a+b)/2)**2 + 1)**2 - (1+a**2)*(1+b**2) - ((((a+b)/2)**2 - 1)**2 - (a*b-1)**2))
+Q12 = pos(2); Q12 = Q12[Q12[:, 0]*Q12[:, 1] > 1]
+chk("o13 lemma numeric", lambda p, q: (((p+q)/2)**2 + 1)**2 - (1+p*p)*(1+q*q), Q12)
+# o12 Mediterranean 2012: acute triangle, (1/3) sum tan^2A/(tanB tanC) + 3 (1/sum tan)^(2/3) >= 2
+X13 = tanacute()
+chk("o12 Med2012", lambda p, q, r: (p*p/(q*r) + q*q/(r*p) + r*r/(p*q))/3 + 3*(1/(p+q+r))**(2/3) - 2, X13)
+chk("o12 u^3/27+3/u>=2 for u>=3", lambda s: s**3/27 + 3/s - 2, rng.uniform(3, 50, (N, 1)))
+
 finish()

@@ -133,3 +133,53 @@ and $\angle MIB=\frac A2+\frac B2$ as an exterior angle of triangle $ABI$. Since
 So $AI\ge MI$ iff $b+c-a\ge a$ iff $b+c\ge2a$, with $AI=MI$ exactly when $b+c=2a$.
 \Lesson{Once Ptolemy has expressed every length on the bisector chord in the sides, a comparison of lengths becomes a comparison of
 side sums.}
+
+\asol{c3ptolemy-o1} \textit{Signal:} a weighted sum of distances from a free point in which two products, $PA\cdot BC$ and $PC\cdot AB$, are the
+two ``side'' products of Ptolemy for $A,B,C,P$ (the diagonals being $PB$ and $AC$). Ptolemy gives $PA\cdot BC+PC\cdot AB\ge PB\cdot AC$,
+so the factor $AC=CA$ comes out of what is left:
+\[ f(P)\ \ge\ AC\,(PB+PD)\ \ge\ AC\cdot BD. \]
+(a) The first step is an equality iff $A,B,C,P$ lie on a circle in the order $A,B,C,P$, i.e.\ $P$ is on the arc $AC$ of the circle $ABC$
+not containing $B$; the second iff $P$ is on the segment $BD$. Since $\angle ADC<180^\circ-\angle B$, the point $D$ lies outside that circle,
+on the side of $AC$ away from $B$. The diagonals of the convex quadrilateral cross, so $BD$ passes through an inner point of $AC$ (inside the
+circle) and then reaches $D$ (outside): it crosses the arc at a point $P_0$, and $f(P_0)=AC\cdot BD$. Hence the minimum is
+$AC\cdot BD$, and it is attained only where the first step is an equality, which makes $P,A,B,C$ concyclic.
+
+(b) Let $\angle ECB=\theta$, so $\angle ACB=3\theta$, and let $R$ be the circumradius. By the law of sines in the circle, $AE=2R\sin2\theta$
+and $AB=2R\sin3\theta$, so $\sin2\theta=\frac{\sqrt3}2\sin3\theta$, whose root in $(0^\circ,60^\circ)$ is $\theta=30^\circ$ (the function
+$\sin2\theta/\sin3\theta$ is increasing there). So $\angle C=90^\circ$ and $\angle A+\angle B=90^\circ$. Next $\angle EBC=\angle EBA+\angle B
+=2\theta+\angle B$, so $EC=2R\sin(\angle B+60^\circ)=2R\sin(150^\circ-\angle A)$ and $BC=2R\sin A$. The condition $BC=(\sqrt3-1)EC$ becomes
+\[ \sin A=(\sqrt3-1)\Big(\tfrac12\cos A+\tfrac{\sqrt3}2\sin A\Big)\iff\tfrac{\sqrt3-1}{2}\sin A=\tfrac{\sqrt3-1}{2}\cos A, \]
+so $\angle A=\angle B=45^\circ$. With $AC=BC=\sqrt2$ the circle has diameter $AB=2$; take $A=(-1,0)$, $B=(1,0)$, $C=(0,1)$. The tangents at
+$A$ and $C$ are $x=-1$ and $y=1$, so $D=(-1,1)$, and $ABCD$ is convex with $\angle B+\angle D=135^\circ$. By (a) the minimum is
+\[ AC\cdot BD=\sqrt2\cdot\sqrt5=\sqrt{10}, \]
+attained at the point where $BD$ meets the arc $CA$ not containing $B$.
+\Lesson{When a weighted sum of distances contains two of the three products of Ptolemy's inequality, merge them into the third; the
+common factor then leaves a plain sum of two distances, which the triangle inequality finishes (Pattern~\ref{pat:c3ptolemy-linear}).}
+
+\asol{c3ptolemy-o2} \textit{Signal:} an angle bisector extended to the circumcircle, the shape of \aref{c3ptolemy-09}. That test bed
+gives $AY=\frac{b+c}{2\cos(A/2)}$, and the bisector length is $AX=\frac{2bc\cos(A/2)}{b+c}$, so
+\[ r_A=\frac{4bc\cos^2\frac A2}{(b+c)^2},\qquad \frac{r_A}{\sin^2A}=\frac{4bc\cos^2\frac A2}{(b+c)^2\cdot4\sin^2\frac A2\cos^2\frac A2}
+=\frac{bc}{(b+c)^2\sin^2\frac A2}. \]
+From $a^2=(b-c)^2+4bc\sin^2\frac A2$ (the law of cosines) we get $\sin^2\frac A2\le\frac{a^2}{4bc}$, with equality iff $b=c$. Hence
+\[ \frac{r_A}{\sin^2A}\ \ge\ x_A^2,\qquad x_A=\frac{2bc}{a(b+c)}=\frac{2p}{q+t},\quad p=\tfrac1a,\ q=\tfrac1b,\ t=\tfrac1c. \]
+By Nesbitt's inequality (Example~\ref{ex:nesbitt}) $x_A+x_B+x_C\ge3$, and by QM--AM $x_A^2+x_B^2+x_C^2\ge\frac13(x_A+x_B+x_C)^2\ge3$.
+Equality needs $b=c$, $c=a$ and $a=b$; the equilateral triangle has $r_A=\frac34=\sin^2A$, so each term is $1$ and the sum is $3$.
+\Lesson{Ptolemy on the completed quadrilateral $ABYC$ turns every length on an extended bisector into side lengths and $\cos\frac A2$;
+after that the problem is an algebraic inequality in $a,b,c$.}
+
+\asol{c3ptolemy-o3} \textit{Signal:} the left side is $c\cdot DA\cdot DB+a\cdot DB\cdot DC+b\cdot DC\cdot DA$, the expression of the test bed
+\aref{c3ptolemy-05}, which is always at least $abc$. So the condition says that $D$ is an \emph{equality case} of that inequality, and the
+answer is: $D$ is the orthocentre $H$.
+
+Let $A,B,C,D$ have affixes $u,v,w,z$. The identity of \aref{c3ptolemy-05} writes $1=T_A+T_B+T_C$ with
+$T_A=\frac{(z-v)(z-w)}{(u-v)(u-w)}$ and cyclic. Dividing the condition by $abc$ gives $|T_A|+|T_B|+|T_C|=1=|T_A+T_B+T_C|$, so each $T$ is a
+non-negative real. Now $\arg T_A=\arg\frac{z-v}{u-v}+\arg\frac{z-w}{u-w}$ is the directed angle from $BA$ to $BD$ plus the directed angle from
+$CA$ to $CD$. As $D$ is inside the triangle, these rotations have opposite senses (one turns towards $BC$, the other towards $CB$), and
+their sizes are $\angle ABD,\angle ACD\in(0^\circ,180^\circ)$; so $T_A\ge0$ gives $\angle ABD=\angle ACD$. In the same way
+$\angle BCD=\angle BAD$ and $\angle CAD=\angle CBD$. Call these three common values $x,y,z$; then
+$\angle A+\angle B+\angle C=2(x+y+z)=180^\circ$, so
+\[ \angle BAD+\angle ABC=y+(x+z)=90^\circ, \]
+which says $AD\perp BC$. Likewise $BD\perp CA$, so $D=H$. Conversely, the test bed shows that equality holds at $H$ in an acute triangle,
+and $H$ is inside it. So $D$ is exactly the orthocentre.
+\Lesson{An equation that equals the extreme value of a known inequality is a disguised equality case: solve ``all terms of the identity
+point the same way'' (Pattern~\ref{pat:c3ptolemy-identity}).}

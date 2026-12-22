@@ -125,3 +125,55 @@ as $\frac R{2r}\ge\frac{\sum a^2}{\sum ab}$ follow by comparing denominators.}
 Theorem~\ref{thm:sbounds}, $\Delta\le\frac{s^2}{3\sqrt3}\le\frac{1}{3\sqrt3}\cdot\frac{27R^2}{4}=\frac{3\sqrt3}{4}R^2$. (Equivalently $\Delta=2R^2\sin A\sin B\sin C$ and Exercise~\exref{e1-67}.)
 Equality iff the triangle is equilateral.
 \Lesson{An area against $R^2$ is two links of the chain: the isoperimetric bound, then $s\le\frac{3\sqrt3}2R$.}
+
+\asol{c3geomineq-o1} \textit{Signal:} distances to the sides against $r$, with equality at the equilateral triangle; the link between them is
+the area. (a) The distance from $G$ to $BC$ is $\frac{h_a}3$, because $[GBC]=\frac13\Delta$. With $h_a=\frac{2\Delta}a$ and $\Delta=rs$,
+\[ \frac{h_a+h_b+h_c}3=\frac{2rs}3\Big(\frac1a+\frac1b+\frac1c\Big)\ \ge\ \frac{2rs}3\cdot\frac9{a+b+c}=3r \]
+by AM--HM, with equality iff $a=b=c$.
+(b) For a point $P$ of the triangle (inside or on the boundary) with distances $d_a,d_b,d_c\ge0$ to the sides, splitting the area at $P$
+gives $a\,d_a+b\,d_b+c\,d_c=2\Delta$. Let $\ell$ be the longest side. Then
+\[ d_a+d_b+d_c\ \ge\ \frac{a\,d_a+b\,d_b+c\,d_c}{\ell}=\frac{2\Delta}{\ell}, \]
+the shortest altitude, with equality iff $d_i=0$ for every side shorter than $\ell$. So: if one side is strictly the longest, the only
+minimiser is the opposite vertex; if exactly two sides are longest, the minimisers are the points of the third (shortest) side; if the
+triangle is equilateral, every point is a minimiser (Viviani). Points strictly inside give a minimum only in the equilateral case.
+\Lesson{Distances to the sides are tied together by $\sum a\,d_a=2\Delta$; against $r$ the bridge is AM--HM on $\sum\frac1a$, and for a free point it
+is the linear bound by the longest side.}
+
+\asol{c3geomineq-o2} \textit{Signal:} $r$ and the sides with equality at the equilateral triangle: clear $r$ into Ravi variables. With
+$a=y+z$ and so on, AM--GM gives $a^2\ge4yz$, so
+\[ \frac1{a^2}+\frac1{b^2}+\frac1{c^2}\ \le\ \frac1{4yz}+\frac1{4zx}+\frac1{4xy}=\frac{x+y+z}{4xyz}=\frac{s}{4r^2s}=\frac1{4r^2}, \]
+using $xyz=r^2s$ (Theorem~\ref{thm:Rrs}). Equality iff $x=y=z$: equilateral. Since $\sum\frac1{a^2}\ge\sum\frac1{ab}$, this sharpens the
+bound $\sum\frac1{ab}\le\frac1{4r^2}$ of Exercise~\exref{e3-07}.
+\Lesson{A side squared is at least four times the product of its two tangent lengths, $a^2\ge4yz$, and $\sum\frac1{yz}$ is exactly $\frac1{r^2}$.}
+
+\asol{c3geomineq-o3} \textit{Signal:} two unrelated triangles, with $R$ of one and $r_1$ of the other: bridge each triangle separately to its own
+radius. By Cauchy--Schwarz,
+\[ \frac a{a_1}+\frac b{b_1}+\frac c{c_1}\ \le\ \sqrt{a^2+b^2+c^2}\,\sqrt{\frac1{a_1^2}+\frac1{b_1^2}+\frac1{c_1^2}}\ \le\ \sqrt{9R^2}\cdot\sqrt{\frac1{4r_1^2}}=\frac{3R}{2r_1}, \]
+by Example~\ref{ex:leibniz} ($a^2+b^2+c^2\le9R^2$) for $ABC$ and by \aref{c3geomineq-o2} for $A_1B_1C_1$. Equality needs both triangles
+equilateral; conversely two equilateral triangles give $\frac{3a}{a_1}=\frac{3\sqrt3R}{a_1}$ and $\frac{3R}{2r_1}=\frac{3R\sqrt3}{a_1}$, so equality
+holds exactly then.
+\Lesson{When the two sides of an inequality belong to different triangles, separate the variables first (Cauchy--Schwarz), then bridge each
+factor in its own triangle.}
+
+\asol{c3geomineq-o4} \textit{Signal:} the shape of Hadwiger--Finsler with a correction term, but test the correction before using
+Pattern~\ref{pat:c3geomineq-hf}. Order the sides $a\ge b\ge c$. Then $|a-b|+|b-c|+|c-a|=2(a-c)$ and the correction is $2(a-c)^2$, while
+\[ 2(a-c)^2-\big((a-b)^2+(b-c)^2+(c-a)^2\big)=2(a-b)(b-c)\ \ge\ 0, \]
+so the claim is \emph{stronger} than Theorem~\ref{thm:weitz}. Testing shows why no ``$k\sum(a-b)^2$'' argument can work: the triangle with
+sides $8,7,3$ (so $b^2=a^2+c^2-ac$) gives $64+49+9-2\cdot25=72$ and $4\sqrt3\cdot6\sqrt3=72$, an equality at a non-equilateral triangle. The gap
+vanishes along a curve, which is the \emph{Breaks} clause of the pattern. The right move is the cosine rule at the middle angle $B$:
+$b^2=a^2+c^2-2ac\cos B$ and $\Delta=\frac12ac\sin B$ give
+\[ a^2+b^2+c^2-2(a-c)^2-4\sqrt3\,\Delta=4ac-2ac\cos B-2\sqrt3\,ac\sin B=4ac\big(1-\cos(B-60^\circ)\big)\ \ge\ 0. \]
+Equality iff the angle opposite the middle side is $60^\circ$ (the equilateral triangle is one such case).
+\Lesson{Before strengthening by $k\sum(a-b)^2$, look for non-equilateral equality cases; if the gap vanishes on a whole family (here
+$B=60^\circ$), the correct proof is an identity built around that family.}
+
+\asol{c3geomineq-o5} \textit{Signal:} $R$, $r$ and factors $4a^2-(b-c)^2$ that are differences of squares: go to Ravi variables. First
+$\frac R{2r}=\frac{abc}{4\Delta}\cdot\frac s{2\Delta}=\frac{abc\,s}{8\,sxyz}=\frac{abc}{8xyz}$. Next
+\[ 4a^2-(b-c)^2=(2a-b+c)(2a+b-c)=(3y+z)(y+3z)=3a^2+4yz, \]
+and similarly for $b$, $c$. Call the product of the three factors $Q$. The claim is $\frac{abc}{8xyz}\ge\frac{2^{12}(abc)^4}{Q^2}$, that is
+$Q^2\ge2^{15}\,xyz\,(abc)^3$. At the equilateral triangle $a^2=4$ and $yz=1$ for $x=y=z=1$, so weighted AM--GM with weights $\frac34,\frac14$ is the move:
+\[ 3a^2+4yz=12\cdot\frac{a^2}4+4\cdot yz\ \ge\ 16\Big(\frac{a^2}4\Big)^{3/4}(yz)^{1/4}. \]
+Multiplying the three, $Q\ge2^{12}\cdot\frac{(abc)^{3/2}}{2^{9/2}}\,(xyz)^{1/2}$, and squaring gives $Q^2\ge2^{15}(abc)^3\,xyz$. Equality iff
+$a^2=4yz$ and its analogues, i.e.\ $y=z$, $z=x$, $x=y$: the equilateral triangle.
+\Lesson{After Ravi, factor each difference of squares; when the equality point makes the factor a sum of unequal terms ($12+4$), weighted
+AM--GM with the weights read off at that point is the precise tool.}

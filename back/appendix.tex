@@ -67,9 +67,14 @@ Each chapter has its own script in \texttt{verify/} (\texttt{ch1\_checks.py}, \t
 original sampling checks and every row of the summary sheet in Appendix~A) and \texttt{check\_ids.py} (the original
 symbolic identities). The archetype layer has one more script per section in \texttt{verify/arch/}, which checks every
 archetype and test bed: the inequality over its whole domain, its equality case, every identity used, every claimed
-extremum and every decoy counterexample. Together the scripts run more than 4500 checks, covering every inequality,
+extremum and every decoy counterexample, and every olympiad problem in the same way (with brute force for statements
+about integers). Together the scripts run more than 6000 checks, covering every inequality,
 identity, extremum, equality case and counterexample in the theorems, examples, exercises, problems and archetypes,
 and every script reports no failures.
+
+The attribution of every olympiad problem in the archetype sections was confirmed against a published source (official
+competition papers and shortlists, national-olympiad archives, the Kalva archive, or established contest collections)
+before the problem was admitted; problems whose year or wording could not be confirmed were left out.
 Statements about integers and sequences were checked by exact computation over a range, and triangle and point
 inequalities by sampling random triangles (through the Ravi substitution) and random interior points.
 

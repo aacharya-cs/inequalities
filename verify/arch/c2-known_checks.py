@@ -136,4 +136,64 @@ chk("T19 (ab)^(2/3)<=(2ab+1)/3", lambda a, b, c: (2*a*b+1)/3 - (a*b)**(2/3), P)
 chk("T20", lambda a, b, c: a**3/(b+2*c) + b**3/(c+2*a) + c**3/(a+2*b) - 1, Xs)
 ident("T20 sum a(b+2c)", a*(b+2*c) + b*(c+2*a) + c*(a+2*b) - 3*(a*b+b*c+c*a))
 
+# ---- Olympiad problems (c2known-o*) ----
+# O1 Baltic Way 1992
+for _n in [1, 2, 4, 7]:
+    Xn = pos(2*_n, 50000)
+    chk(f"O1 Baltic1992 n={_n}", lambda *c: (1/(np.column_stack(c)[:, :_n]*np.column_stack(c)[:, _n:])).sum(1)
+        - 4*_n**2/((np.column_stack(c)[:, :_n]+np.column_stack(c)[:, _n:])**2).sum(1), Xn)
+close("O1 equality x=y=t", (1/(np.full(3, 2.0)**2)).sum() - 4*9/((np.full(3, 4.0))**2).sum(), 0)
+# O2 Poland 1995 final: min = H_n under harmonic mean 1
+for _n in [1, 2, 3, 5]:
+    Y = np.exp(rng.uniform(-3, 3, (50000, _n))); Y = Y*((1/Y).mean(1, keepdims=True))      # harmonic mean 1
+    k_ = np.arange(1, _n+1)
+    H = sum(1/k for k in range(1, _n+1))
+    chk(f"O2 Poland1995 n={_n}", lambda *c: (np.column_stack(c)**k_/k_).sum(1) - H, Y)
+    true(f"O2 HM normalised n={_n}", np.allclose(_n/(1/Y).sum(1), 1))
+    close(f"O2 min at x=1, n={_n}", (1.0/k_).sum(), H)
+chk("O2 AM-GM step x^k/k >= x-(k-1)/k", lambda xx, kk: xx**np.round(kk)/np.round(kk) - xx + (np.round(kk)-1)/np.round(kk),
+    np.column_stack([np.exp(rng.uniform(-3, 2, N)), rng.integers(1, 9, N).astype(float)]))
+# O3 JBMO 2003
+Xj = np.concatenate([rng.uniform(-1, 6, (N, 3)), -1 + 1e-6 + rng.uniform(0, 0.1, (N//4, 3))])
+def jb(x, y, z): return (1+x*x)/(1+y+z*z) + (1+y*y)/(1+z+x*x) + (1+z*z)/(1+x+y*y) - 2
+chk("O3 JBMO2003 x,y,z>-1", jb, Xj); close("O3 equality (1,1,1)", jb(1.0, 1.0, 1.0), 0)
+ident("O3 sum p(q+2r)", a*(b+2*c) + b*(c+2*a) + c*(a+2*b) - 3*(a*b+b*c+c*a))
+# O4 Balkan 2006
+chk("O4 Balkan2006", lambda a, b, c: 1/(a*(b+1)) + 1/(b*(c+1)) + 1/(c*(a+1)) - 3/(1+a*b*c), P)
+ident("O4 splitting", (1+a*b*c)/(a*(1+b)) + 1 - ((1+a)/(a*(1+b)) + b*(1+c)/(1+b)))
+close("O4 equality (1,1,1)", 3*(1/(1*(1+1))) - 3/(1+1), 0)
+# O5 APMO 2005
+X8 = norm_prod(pos3(), 8.0)
+def ap(a, b, c):
+    return a*a/np.sqrt((1+a**3)*(1+b**3)) + b*b/np.sqrt((1+b**3)*(1+c**3)) + c*c/np.sqrt((1+c**3)*(1+a**3)) - 4/3
+chk("O5 APMO2005 abc=8", ap, X8); close("O5 equality (2,2,2)", ap(2.0, 2.0, 2.0), 0)
+ident("O5 lemma", (2+t**2)**2 - 4*(1+t**3) - t**2*(t-2)**2)
+ident("O5 expansion", (2+a)*(2+b)*(2+c) - (8 + 4*(a+b+c) + 2*(a*b+b*c+c*a) + a*b*c))
+# O6 ISL 2008 A5
+X4 = norm_prod(pos(4, N), 1.0)
+def isl08(a, b, c, d):
+    S = a+b+c+d; Xr = a/b+b/c+c/d+d/a; Yr = b/a+c/b+d/c+a/d
+    return np.where(S > Xr, Yr - S, 0.0)
+_h = X4.sum(1) > (X4[:, 0]/X4[:, 1]+X4[:, 1]/X4[:, 2]+X4[:, 2]/X4[:, 3]+X4[:, 3]/X4[:, 0])
+chk("O6 ISL2008A5 (S>X => Y>S)", isl08, X4[_h])
+true("O6 hypothesis occurs in samples", np.sum(X4.sum(1) > (X4[:, 0]/X4[:, 1]+X4[:, 1]/X4[:, 2]+X4[:, 2]/X4[:, 3]+X4[:, 3]/X4[:, 0])) > 1000)
+chk("O6 S <= 3X/4 + Y/4", lambda a, b, c, d: 0.75*(a/b+b/c+c/d+d/a) + 0.25*(b/a+c/b+d/c+a/d) - (a+b+c+d), X4)
+_d = sp.symbols('d', positive=True)
+ident("O6 exponent match", (a/b)**2*(b/c)*(a/_d) - a**3/(b*c*_d))
+# O7 ISL 1996: s^s <= k^{s'}
+_okc = True; _worst = 1e9
+for _tr in range(3000):
+    nn = int(rng.integers(1, 7)); av = rng.exponential(1.0, nn)*(rng.uniform(0, 1, nn) < 0.7)
+    if av.sum() == 0: av[rng.integers(0, nn)] = 1.0
+    i_ = np.arange(1, nn+1); phi = lambda xx: (av*xx**(-i_)).sum() - 1
+    lo, hi = 1e-9, 1e9
+    for _ in range(200):
+        mid = math.sqrt(lo*hi); (lo, hi) = (mid, hi) if phi(mid) > 0 else (lo, mid)
+    kroot = math.sqrt(lo*hi); s_ = av.sum(); s1 = (i_*av).sum()
+    gap = s1*math.log(kroot) - s_*math.log(s_); _worst = min(_worst, gap)
+    _okc = _okc and gap >= -1e-7
+true("O7 ISL1996 s^s <= k^{s'} (log form)", _okc, f"min gap {_worst:.2e}")
+# equality: single nonzero a_m
+_m, _A = 3, 5.0; kk_ = _A**(1/_m); close("O7 equality single a_m", (_m*_A)*math.log(kk_) - _A*math.log(_A), 0)
+
 finish()

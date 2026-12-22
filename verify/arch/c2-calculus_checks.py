@@ -179,4 +179,72 @@ close("T19 equality n=9", -1 + 8*0.5, 3); close("T19 cubes n=9", -1 + 8/8, 0)
 chk("T20", lambda v: np.tan(v) - v - v**3/3, Xa)
 ident("T20 h'", sp.diff(sp.tan(xr) - xr - xr**3/3, xr) - (sp.tan(xr)**2 - xr**2))
 
+# ---- Olympiad problems (c2calculus-o*) ----
+xo = sp.symbols('xo', real=True)
+# O1 Poland 1996 R2
+fo = xo/(xo**2+1)
+ident("O1 tangent at 1/3", tangent(fo.subs(xo, x), sp.Rational(1, 3)) - (36*x+3)/50)
+ident("O1 gap factor", (36*xo+3)/50 - fo - (3*xo-1)**2*(4*xo+3)/(50*(xo**2+1)))
+Ya = rng.uniform(-0.75, 2.5, (N, 2)); Yc = 1 - Ya.sum(1); Ym = Yc >= -0.75
+Y3 = np.column_stack([Ya[Ym], Yc[Ym]])
+chk("O1 Poland1996 a,b,c>=-3/4", lambda a, b, c: 0.9 - (a/(a*a+1) + b/(b*b+1) + c/(c*c+1)), Y3)
+close("O1 equality 1/3", 3*(1/3)/(1/9+1), 0.9)
+# O2 Poland 1995 R2
+for tt in [1.01, 1.5, 2, 3.7, 10]:
+    Z = np.exp(rng.uniform(-2, 1.5, (N, 4))); Z = Z[(Z**2).sum(1) >= Z.sum(1)]
+    chk(f"O2 Poland1995 t={tt}", lambda *c: (np.column_stack(c)**(tt+1) - np.column_stack(c)**tt).sum(1), Z)
+_t = sp.symbols('t_', positive=True)
+ident("O2 factor", (x**(_t+1) - x**_t) - (x**2 - x) - (x-1)*(x**_t - x))
+chk("O2 termwise x(x-1)(x^{t-1}-1)>=0", lambda xx, tt: xx*(xx-1)*(xx**(tt-1)-1),
+    np.column_stack([np.exp(rng.uniform(-3, 3, N)), 1 + rng.exponential(2, N)]))
+# O3 Poland 1998 R1: c = a/(a+1) works; c != a/(a+1) fails
+_okc = True
+for aa in [0.1, 0.5, 1, 2, 7]:
+    c0 = aa/(aa+1); T = np.exp(rng.uniform(-6, 6, N))
+    F = lambda cc: cc - T - (cc-1)*T**(aa+1)
+    _okc = _okc and np.all(F(c0) >= -1e-9*np.maximum(1, T**(aa+1)))
+    for dc in [1e-2, -1e-2]:
+        tt = np.array([1 + 1e-3, 1 - 1e-3]); Fv = (c0+dc) - tt - (c0+dc-1)*tt**(aa+1)
+        _okc = _okc and (Fv.min() < 0)
+true("O3 Poland1998 only c=a/(a+1)", _okc)
+_aa = sp.symbols('aa', positive=True)
+ident("O3 F for c=a/(a+1)", (_aa/(_aa+1) - x - (_aa/(_aa+1)-1)*x**(_aa+1)) - (x**(_aa+1) - (_aa+1)*x + _aa)/(_aa+1))
+# O4 Poland 1996 R1
+M = 400000
+abc = rng.dirichlet([0.7, 0.7, 0.7], M)
+pqr = rng.dirichlet([1, 1, 1], M*3).reshape(-1, 3); pqr = pqr[(pqr <= 0.5).all(1)][:M]
+abc = abc[:len(pqr)]
+chk("O4 Poland1996 8abc <= pa+qb+rc", lambda a, b, c, p, q, r: p*a+q*b+r*c - 8*a*b*c, np.column_stack([abc, pqr]))
+close("O4 equality (1/4,1/4,1/2;1/2,1/2,0)", 0.5*0.25+0.5*0.25 - 8*0.25*0.25*0.5, 0)
+close("O4 equality (0,0,1;1/2,1/2,0)", 0.5*0+0.5*0+0*1 - 8*0*0*1, 0)
+chk("O4 vertex reduction (1-max)/2 >= 8abc", lambda a, b, c: (1-np.maximum(np.maximum(a, b), c))/2 - 8*a*b*c, abc)
+# O5 Romania TST 2006
+ident("O5 gap factor", 1/xo**2 - xo**2 + 4*(xo-1) + (xo-1)**2*(xo**2-2*xo-1)/xo**2)
+true("O5 12/5 < 1+sqrt2 and R(12/5)<=0", 12/5 < 1+math.sqrt(2) and (12/5)**2 - 2*12/5 - 1 <= 0)
+chk("O5 Romania2006", lambda a, b, c: 1/a**2+1/b**2+1/c**2 - (a*a+b*b+c*c), X3)
+true("O5 case 2 constant", 8/(3/5)**2 > 9)
+# O6 China Western 2005
+fo6 = 10*x**3 - 9*x**5
+ident("O6 gap factor", fo6 - tangent(fo6, sp.Rational(1, 3)) + (3*x-1)**2*(27*x**3+18*x**2-21*x-16)/27)
+Rv = lambda v: 27*v**3+18*v**2-21*v-16
+true("O6 R<0 on [0,9/10]", np.all(Rv(np.linspace(0, 0.9, 100001)) < 0), f"R(0.9)={Rv(0.9):.4f}")
+true("O6 f>1 on (9/10,1)", np.all(10*np.linspace(0.9, 1, 10001)[1:-1]**3 - 9*np.linspace(0.9, 1, 10001)[1:-1]**5 > 1))
+X1s = norm_sum(pos3(), 1.0)
+chk("O6 ChinaW2005", lambda a, b, c: 10*(a**3+b**3+c**3) - 9*(a**5+b**5+c**5) - 1, X1s)
+# O7 ISL 2015 A3: brute force on vertices, plus random interior points
+import itertools as _it
+for nn in range(1, 6):
+    best = max(sum((s_-r_-nn)*v[r_-1]*v[s_-1] for r_ in range(1, 2*nn+1) for s_ in range(r_+1, 2*nn+1))
+               for v in _it.product([-1, 1], repeat=2*nn))
+    close(f"O7 ISL2015A3 max n={nn}", best, nn*(nn-1))
+    okid = True
+    for v in _it.product([-1, 1], repeat=2*nn):
+        Zv = sum((s_-r_-nn)*v[r_-1]*v[s_-1] for r_ in range(1, 2*nn+1) for s_ in range(r_+1, 2*nn+1))
+        Pk = np.cumsum(v); Sv = Pk[-1]
+        okid = okid and abs(Zv - (nn*nn - ((Pk - Sv/2)**2).sum())) < 1e-9
+    true(f"O7 identity Z=n^2-sum Q_k^2, n={nn}", okid)
+    Wm = np.array([[(s_-r_-nn) if s_ > r_ else 0 for s_ in range(1, 2*nn+1)] for r_ in range(1, 2*nn+1)], float)
+    U = rng.uniform(-1, 1, (20000, 2*nn))
+    true(f"O7 interior <= n(n-1), n={nn}", np.all(np.einsum('ij,jk,ik->i', U, Wm, U) <= nn*(nn-1) + 1e-9))
+
 finish()

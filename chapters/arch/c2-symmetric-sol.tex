@@ -160,3 +160,67 @@ $a=b=c$ and at $(t,t,0)$ and its permutations. A constant $k>2$ fails at $(1,1,0
 $\frac12$ and $\frac{a^2+b^2+c^2-ab-bc-ca}{(a+b+c)^2}=\frac14$.
 \Lesson{SOS with criterion (1) gives a constant quickly (\aref{c2symmetric-02}); $uvw$ finds the best one, because it
 sees both equality cases at once.}
+
+\asol{c2symmetric-o1} \textit{Signal:} every pair of variables appears in a symmetric way, and both sides are of degree
+$1$ with equality at $a_1=\dots=a_n$: write each side as a main term minus a sum over $(a_i-a_j)^2$. Let $S=\sum a_i$ and
+$D=\sum_{i<j}(a_i-a_j)^2$. Since $\frac{a_ia_j}{a_i+a_j}=\frac{a_i+a_j}4-\frac{(a_i-a_j)^2}{4(a_i+a_j)}$ and
+$\sum_{i<j}(a_i+a_j)=(n-1)S$,
+\[ \text{LHS}=\frac{(n-1)S}4-\frac14\sum_{i<j}\frac{(a_i-a_j)^2}{a_i+a_j}. \]
+From $D=n\sum a_i^2-S^2$ and $\sum_{i<j}a_ia_j=\frac12(S^2-\sum a_i^2)$ we get $\sum_{i<j}a_ia_j=\frac{(n-1)S^2-D}{2n}$, so
+$\text{RHS}=\frac{(n-1)S}4-\frac D{4S}$. Subtracting,
+\[ \text{RHS}-\text{LHS}=\frac14\sum_{i<j}(a_i-a_j)^2\Big(\frac1{a_i+a_j}-\frac1S\Big)\ \ge\ 0, \]
+because $a_i+a_j\le S$. For $n=2$ every coefficient is $0$ and the two sides are identical; for $n\ge3$ every coefficient is
+positive, so equality holds iff all $a_i$ are equal.
+\Lesson{With $n$ variables, SOS is the same computation as with three: express both sides through $S$ and
+$\sum_{i<j}(a_i-a_j)^2$, and the coefficient of each square is a difference of two denominators
+(Pattern~\ref{pat:c2symmetric-sos}).}
+
+\asol{c2symmetric-o2} \textit{Signal:} the left side minus $a+b+c$ is a standard SOS piece,
+\[ \frac{a^2}b+\frac{b^2}c+\frac{c^2}a-(a+b+c)=\frac{(a-b)^2}b+\frac{(b-c)^2}c+\frac{(c-a)^2}a, \]
+and the right side carries one square only. By Cauchy--Schwarz in Engel form, and then the triangle inequality
+$|b-c|+|c-a|\ge|a-b|$,
+\[ \frac{(a-b)^2}b+\frac{(b-c)^2}c+\frac{(c-a)^2}a\ \ge\ \frac{(|a-b|+|b-c|+|c-a|)^2}{a+b+c}\ \ge\ \frac{4(a-b)^2}{a+b+c}. \]
+\textit{Equality.} If $a=b$, the right side is $a+b+c$ and equality forces $(b-c)^2=(c-a)^2=0$, so $a=b=c$. If $a\ne b$,
+equality needs $c$ between $a$ and $b$ and $|a-b|=\lambda b$, $|b-c|=\lambda c$, $|c-a|=\lambda a$ for some $\lambda>0$.
+The case $a<c<b$ gives $b=a+c$, $c=\lambda b$, $a=\lambda c$, hence $\lambda^2+\lambda=1$; the case $b<c<a$ forces
+$a-b=(a-c)+(c-b)$, i.e.\ $\lambda b=\lambda a+\lambda c$, impossible as $b<a$. So, with $\varphi=\frac{\sqrt5-1}2$, equality
+holds iff $a=b=c$ or $(a,b,c)=t(\varphi^2,1,\varphi)$ for some $t>0$; the second family does satisfy all three conditions,
+since $c-a=t\varphi(1-\varphi)=t\varphi^3=\varphi a$.
+\Lesson{When the SOS form of one side has three squares and the target has one, Cauchy--Schwarz merges the three, and the
+triangle inequality for $|a-b|,|b-c|,|c-a|$ compares the merged square with the single one; expect an extra, non-symmetric
+equality case.}
+
+\asol{c2symmetric-o3} \textit{Signal:} a symmetric condition that is a relation among $p=a+b+c$, $q=ab+bc+ca$, $r=abc$:
+$\frac qr=p$, i.e.\ $q=pr$. First a term bound, tight at $a=b=c$: $(2a+b+c)^2=\big((a+b)+(a+c)\big)^2\ge4(a+b)(a+c)$, so
+\[ \sum\frac1{(2a+b+c)^2}\ \le\ \sum\frac1{4(a+b)(a+c)}=\frac{2(a+b+c)}{4(a+b)(b+c)(c+a)}=\frac p{2(pq-r)}. \]
+It remains to show $8p\le3(pq-r)=3r(p^2-1)$. Two standard $pqr$ facts finish it: $q^2\ge3pr$ becomes $p^2r^2\ge3pr$, so
+$pr\ge3$; and $p^2\ge3q=3pr$ gives $r\le\frac p3$. Hence
+\[ 3r(p^2-1)=3p\cdot pr-3r\ \ge\ 9p-p=8p. \]
+Equality needs $pr=3$ and $p=3r$, so $p=3$, $r=1$, $q=3$, i.e.\ $a=b=c=1$, where the term bound is also tight.
+\Lesson{When the constraint ties $r$ to $p$ and $q$, translate everything to $p,q,r$; then the two bounds $q^2\ge3pr$ and
+$p^2\ge3q$ do the work that the endpoint check does when $r$ is free (Pattern~\ref{pat:c2symmetric-uvw}).}
+
+\asol{c2symmetric-o4} \textit{Signal:} four variables, symmetric, and the constraint is \emph{linear} in the pair sum
+$s=w+x$ and the pair product $m=wx$ once $y,z$ are fixed. Write $e_1,e_2,e_3$ for the sums of the variables, of the
+products of two and of the products of three, and $f=3e_1-2e_2$. As $2e_2\le16$, $f\ge0$ whenever $e_1\ge\frac{16}3$;
+so if $f$ took a negative value, its minimum over the compact set $\{e_1\le\frac{16}3\}$ of admissible points would be
+the global minimum. Suppose this happens, and take a minimiser $P$ with the largest number of zero coordinates.
+
+\textit{The move.} Let two coordinates of $P$, say $w\ne x$, both be positive, and fix $y,z$, with $Y=y+z$. If $Y=0$, the
+constraint reads $wx=8$ and $f=3(w+x)-16\ge12\sqrt2-16>0$, a contradiction. If $Y>0$, the constraint
+$2(m+sY+yz)+mY+s\,yz=16$ gives
+\[ m=\frac{16-2yz-s(2Y+yz)}{2+Y}, \]
+which decreases strictly with $s$, and then $f=3(s+Y)-2(m+sY+yz)$ is a linear function of $s$. The admissible $s$, those
+with $0\le m\le\frac{s^2}4$, form an interval; it contains $s_0=\frac{16-2yz}{2Y+yz}\ge0$, where $m=0$ (as $yz\le e_2\le8$),
+and $P$ is an interior point of it, since $0<wx<\frac{(w+x)^2}4$. A linear function with a minimum at an interior point is
+constant, so moving to $s_0$ gives a minimiser with one more zero coordinate, contrary to the choice of $P$.
+
+\textit{The endpoints.} Hence all positive coordinates of $P$ are equal: $P$ has $k$ coordinates equal to $t>0$ and the
+rest $0$, where $k\ge2$ (for $k\le1$ the constraint fails). For $k=2$: $2t^2=16$ and $f=6t-2t^2=12\sqrt2-16>0$. For $k=3$:
+$6t^2+t^3=16$, which forces $t<\frac32$ (at $t=\frac32$ the left side is $16.875$), and $f=9t-6t^2=3t(3-2t)>0$. For $k=4$:
+$12t^2+4t^3=16$, i.e.\ $(t-1)(t+2)^2=0$, so $t=1$ and $f=0$. In no case is $f(P)<0$, so $f\ge0$ throughout.
+
+\textit{Equality.} The same move shows that a point with $f=0$ (a minimiser) and two unequal positive coordinates would lead
+to a minimiser with a zero, and those have $f>0$. So equality holds iff $w=x=y=z=1$.
+\Lesson{Mixing need not move a pair to its mean: when the constraint is linear in $(s,m)$ and the target is linear in $s$,
+the pair is pushed to an end of its interval, two equal or one zero (Pattern~\ref{pat:c2symmetric-mix}).}

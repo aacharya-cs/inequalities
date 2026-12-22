@@ -121,4 +121,47 @@ chk("T17 second step", lambda a,b,c: a*a*b+b*b*c+c*c*a-3*a*b*c, P)
 # ---- T19: a^p b^q + b^p c^q + c^p a^q <= sum a^{p+q}, p,q>=0
 for (pp, qq) in ((1, 1), (2, 1), (3, 1), (1, 3), (2.5, 0.7), (0.3, 2)):
     chk(f"T19 p={pp} q={qq}", lambda a,b,c, pp=pp, qq=qq: a**(pp+qq)+b**(pp+qq)+c**(pp+qq)-(a**pp*b**qq+b**pp*c**qq+c**pp*a**qq), P)
+# ---- Olympiad problems
+# O3 ISL 2005 A3: p+q+r+s=9, sum squares 21 => sorted (p>=q>=r>=s) gives pq-rs >= 2
+def quad_samples(N=200000):
+    out = []
+    X = rng.normal(size=(N, 4)); X -= X.mean(1, keepdims=True)
+    X *= np.sqrt((21 - 81/4) / (X**2).sum(1, keepdims=True)); X += 9/4
+    return -np.sort(-X, 1)
+Q = quad_samples()
+close("O3 constraint sum", float(Q.sum(1).mean()), 9); close("O3 constraint squares", float((Q**2).sum(1).mean()), 21)
+true("O3 pq-rs >= 2 for sorted quadruple", np.all(Q[:,0]*Q[:,1]-Q[:,2]*Q[:,3] >= 2-1e-9), f"min={np.min(Q[:,0]*Q[:,1]-Q[:,2]*Q[:,3]):.6f}")
+true("O3 pq+rs is the largest pairing", np.all((Q[:,0]*Q[:,1]+Q[:,2]*Q[:,3] >= Q[:,0]*Q[:,2]+Q[:,1]*Q[:,3]-1e-9) & (Q[:,0]*Q[:,2]+Q[:,1]*Q[:,3] >= Q[:,0]*Q[:,3]+Q[:,1]*Q[:,2]-1e-9)))
+true("O3 x=p+q >= 5", np.all(Q[:,0]+Q[:,1] >= 5-1e-9))
+close("O3 equality (3,2,2,2)", 3*2-2*2, 2); close("O3 (3,2,2,2) squares", 9+4+4+4, 21)
+p_, q_, r_, s_ = sp.symbols('p q r s')
+ident("O3 exchange 1", (p_*q_+r_*s_)-(p_*r_+q_*s_)-(p_-s_)*(q_-r_))
+ident("O3 exchange 2", (p_*r_+q_*s_)-(p_*s_+q_*r_)-(p_-q_)*(r_-s_))
+ident("O3 2(pq-rs) identity", 2*(p_*q_-r_*s_) - ((p_+q_)**2-(r_+s_)**2-(p_**2+q_**2+r_**2+s_**2)+2*(r_**2+s_**2)))
+# O2 Balkan 1994: max sum |s_i - s_{i+1}| = floor(n^2/2) - 1 (brute force) and the explicit orders
+def cost(sq): return sum(abs(sq[i]-sq[i+1]) for i in range(len(sq)-1))
+for n in range(2, 10):
+    best = max(cost(pm) for pm in permutations(range(1, n+1)))
+    true(f"O2 brute force n={n}", best == n*n//2-1, f"{best}")
+for n in range(2, 40):
+    m = n//2
+    if n % 2 == 0:
+        seq = [m]; hi = list(range(2*m, m+1, -1)); lo = list(range(1, m))
+        for h, l in zip(hi, lo): seq += [h, l]
+        seq += [m+1]
+    else:
+        seq = [m+1]; lo = list(range(1, m+1)); hi = list(range(2*m+1, m+2, -1))
+        for i, l in enumerate(lo):
+            seq.append(l)
+            if i < len(hi): seq.append(hi[i])
+        seq += [m+2]
+    true(f"O2 construction n={n}", sorted(seq) == list(range(1, n+1)) and cost(seq) == n*n//2-1)
+# O1 Canada 1999: x+y+z=1, x,y,z>=0: x^2y+y^2z+z^2x <= 4/27, equality at cyclic shifts of (2/3,1/3,0)
+Z3 = norm_sum(nonneg3(), 1.0)
+chk("O3", lambda x,y,z: 4/27-(x*x*y+y*y*z+z*z*x), Z3)
+Zb = rng.dirichlet([0.3, 0.3, 0.3], 200000)
+true("O1 near boundary", np.all(4/27-(Zb[:,0]**2*Zb[:,1]+Zb[:,1]**2*Zb[:,2]+Zb[:,2]**2*Zb[:,0]) >= -1e-12))
+close("O1 equality", (2/3)**2*(1/3), 4/27); close("O1 other orientation", (1/3)**2*(2/3), 2/27)
+S3 = -np.sort(-Z3, 1)
+true("O1 sorted pairing bound", np.all(S3[:,0]**2*S3[:,1]+S3[:,0]*S3[:,1]*S3[:,2]+S3[:,1]*S3[:,2]**2 - (Z3[:,0]**2*Z3[:,1]+Z3[:,1]**2*Z3[:,2]+Z3[:,2]**2*Z3[:,0]) >= -1e-12))
 finish()

@@ -109,3 +109,41 @@ $PA+PD\ge AD$, $PB+PE\ge BE$, $PC+PF\ge CF$, and add. Equality needs $P$ on all 
 $AD$, $BE$, $CF$ are concurrent, and then it is their common point.
 \Lesson{The pairing bound holds for every convex polygon with an even number of vertices, but it is the minimum only when the paired
 diagonals are concurrent.}
+
+\asol{c3beyond-o1} \textit{Signal:} many points, a small triangle wanted: cover by pieces in which every triangle is small. Cut the cube into
+$27$ closed cubes of edge $\frac13$. Since $75>2\cdot27$, some small cube contains three of the points, and they form a triangle (no three
+are collinear). It remains to bound the area of a triangle inside a cube of edge $\frac13$. For fixed $Y,Z$ the area $\frac12|\overrightarrow{YX}\times
+\overrightarrow{YZ}|$ is a convex function of $X$, so its maximum over the cube is at a vertex; doing this for each corner in turn, the largest
+triangle in a cube has its vertices at vertices of the cube. In a unit cube those triangles have areas $\frac12$, $\frac{\sqrt2}2$ and
+$\frac{\sqrt3}2$ (the equilateral triangle with sides $\sqrt2$), so the maximum is $\frac{\sqrt3}2$. Scaling by $\frac13$, our triangle has area at
+most
+\[ \frac{\sqrt3}{18}\approx0.0962\ <\ \frac7{72}\approx0.0972. \]
+\Lesson{For ``three points span a small triangle'', count to three in a piece ($N>2\times$ pieces) and bound the largest triangle in a piece by
+convexity: it sits on the piece's vertices (Pattern~\ref{pat:c3beyond-pigeon}).}
+
+\asol{c3beyond-o2} \textit{Signal:} a tetrahedron, four lengths and a product to compare: in space, AM--GM with four factors. Let $O$ and $R$ be
+the circumcentre and circumradius, and $\rho=R^2-OG^2>0$ ($G$ is inside the tetrahedron, hence inside the sphere). By the power of the point $G$,
+$GA\cdot GA'=\rho$, and likewise for the other vertices. With vectors from $O$, $|\mathbf a|=\dots=|\mathbf d|=R$ and
+$\mathbf g=\frac14(\mathbf a+\mathbf b+\mathbf c+\mathbf d)$, so
+\[ GA^2+GB^2+GC^2+GD^2=\sum|\mathbf a-\mathbf g|^2=4R^2-4|\mathbf g|^2=4\rho. \]
+\emph{The product.} $\prod GA'=\rho^4/\prod GA$, so the claim is $\prod GA^2\le\rho^4$, which is AM--GM on the four squares:
+$\prod GA^2\le\big(\frac14\sum GA^2\big)^4=\rho^4$.
+\emph{The reciprocals.} $\sum\frac1{GA'}=\frac1\rho\sum GA=\frac{4\sum GA}{\sum GA^2}$, so the claim is $\big(\sum GA^2\big)\big(\sum\frac1{GA}\big)\ge4\sum GA$.
+This follows from $\sum GA^2\ge\frac14(\sum GA)^2$ and $\sum\frac1{GA}\ge\frac{16}{\sum GA}$.
+Both inequalities are equalities iff $GA=GB=GC=GD$, i.e.\ iff $G=O$: the tetrahedra whose centroid is the circumcentre (for example the regular
+one).
+\Lesson{Two spheres' worth of data (the power $GA\cdot GA'$ and the sum $\sum GA^2$) turn a space problem into AM--GM on four numbers with a fixed
+sum of squares (Pattern~\ref{pat:c3beyond-space}).}
+
+\asol{c3beyond-o3} \textit{Signal:} a sum of distances from $O$ to vertices, bounded below: pair the terms, here the two ends of each side. Let
+the sides be $V_iV_{i+1}$ with length $a_i$, put $d_i=OV_i$ and let $h_i$ be the distance from $O$ to the line $V_iV_{i+1}$. Take that line as an
+axis, with $O=(0,h_i)$, $V_i=(x,0)$, $V_{i+1}=(y,0)$. The triangle inequality for the vectors $(x,h_i)$ and $(-y,h_i)$ gives
+\[ d_i+d_{i+1}=\big|(x,h_i)\big|+\big|(-y,h_i)\big|\ \ge\ \big|(x-y,\,2h_i)\big|=\sqrt{a_i^2+4h_i^2}, \]
+a sharpened pair bound: $O$ ``sees'' the side doubled in height. Each vertex is the end of two sides, so adding over the sides and then using
+Minkowski's inequality for the vectors $(a_i,2h_i)$,
+\[ 2d=\sum_i(d_i+d_{i+1})\ \ge\ \sum_i\sqrt{a_i^2+4h_i^2}\ \ge\ \sqrt{\Big(\sum a_i\Big)^2+\Big(2\sum h_i\Big)^2}=\sqrt{p^2+4h^2}. \]
+Squaring, $4d^2\ge p^2+4h^2$. Equality: in the second step all vectors $(a_i,2h_i)$ must be parallel, so $h_i/a_i$ is constant; in the first, if
+$h_i>0$, then $x=-y$, i.e.\ $O$ is equidistant from $V_i$ and $V_{i+1}$ (if all $h_i=0$, $O$ would lie on every side, impossible). So
+equality holds iff the vertices lie on a circle with centre $O$ and all sides are equal, as for a regular polygon and its centre.
+\Lesson{When the pair bound $OX+OY\ge XY$ is too weak, reflect: $OX+OY\ge\sqrt{XY^2+4h^2}$ keeps the height of $O$ above $XY$, and Minkowski
+adds such bounds without loss of direction (Pattern~\ref{pat:c3beyond-pair}).}

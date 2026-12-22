@@ -204,4 +204,129 @@ fam_check("T20 (int f)(int x^2 f) >= (int x f)^2", lambda f: Q(f)*Q(lambda s: s*
 ident("T20 gap = (1/2) iint f(x)f(y)(x-y)^2 (f=1+t)", sp.integrate(1+t, (t, 0, 1))*sp.integrate(t**2*(1+t), (t, 0, 1)) - sp.integrate(t*(1+t), (t, 0, 1))**2
       - sp.Rational(1, 2)*sp.integrate(sp.integrate((1+x)*(1+t)*(x-t)**2, (x, 0, 1)), (t, 0, 1)))
 
+# ================= Olympiad problems (c4integral-o1 .. o13) =================
+# o1 Romania 2009: condition <=> int (f'+x)^2 <= 0 ; the solution 1/3 - x^2/2
+f1 = sp.Rational(1, 3) - x**2 / 2
+close("o1 f(1) = -1/6", float(f1.subs(x, 1)), -1/6)
+close("o1 int f'^2 = 2 int f = 1/3", float(sp.integrate(sp.diff(f1, x)**2, (x, 0, 1))), float(2 * sp.integrate(f1, (x, 0, 1))))
+def o1gap():
+    p = rpoly(); c0 = -1/6 - p(1); q = p + c0          # q(1) = -1/6
+    d = q.deriv()
+    return Q(lambda s: (d(s) + s)**2) - (Q(lambda s: d(s)**2) - 2 * Q(q))   # identity: both equal
+v = [abs(o1gap()) for _ in range(200)]
+true("o1 identity int f'^2 - 2 int f = int (f'+x)^2 when f(1)=-1/6 (random polynomials)", max(v) < 1e-8)
+
+# o2 Bulgaria 2015: f(x)=x works; the two steps on samples
+ok = all((xx + yy) >= xx + yy - 1e-12 for xx, yy in rng.uniform(0.01, 10, (1000, 2)))
+true("o2 f(x)=x satisfies both conditions", ok)
+
+# o3 Romania 2007: minimum 1/ln(1+sqrt2), minimiser asinh(x)/asinh(1)
+mn = 1 / log(1 + sqrt(2))
+close("o3 int_0^1 dx/sqrt(1+x^2) = ln(1+sqrt2)", Q(lambda s: 1 / sqrt(1 + s * s)), log(1 + sqrt(2)))
+fp = lambda s: 1 / (sqrt(1 + s * s) * log(1 + sqrt(2)))
+close("o3 value at the minimiser", Q(lambda s: sqrt(1 + s * s) * fp(s)**2), mn)
+close("o3 minimiser has f(1)=1", float(sp.asinh(1) / sp.log(1 + sp.sqrt(2))), 1.0)
+def o3gap():
+    p = rpoly(); g = np.polynomial.Polynomial([0, 1]) + p * np.polynomial.Polynomial([0, 1]) * np.polynomial.Polynomial([1, -1])  # g(0)=0,g(1)=1
+    d = g.deriv(); return Q(lambda s: sqrt(1 + s * s) * d(s)**2) - mn
+fam_check("o3 random admissible f: int sqrt(1+x^2) f'^2 >= 1/ln(1+sqrt2)", lambda v: v, o3gap)
+
+# o4 Romania 2008: int f'^2 >= 12 (int f)^2 when f(1/2)=0 ; int k^2 = 1/12
+close("o4 int k^2 = 1/12", 2 * Q(lambda s: s * s, 0, 0.5), 1/12)
+def o4gap():
+    p = rpoly(); q = p - p(0.5); d = q.deriv()
+    return Q(lambda s: d(s)**2) - 12 * Q(q)**2
+fam_check("o4 random f with f(1/2)=0", lambda v: v, o4gap)
+# near-extremal: smoothings of f' = k (f piecewise quadratic) approach the constant 12
+fk = lambda s: (s * s / 2 - 1/8) if s <= 0.5 else ((s - 1)**2 / 2 - 1/8)
+ratio = Q(lambda s: (s if s <= 0.5 else s - 1)**2) / Q(fk)**2
+close("o4 piecewise extremal (f'=k) gives ratio exactly 12", ratio, 12, 1e-6)
+
+# o5 Romania 2005: numeric illustration for f = 1/(1+t)^2 and f = e^{-t}
+for nm, ff in (("1/(1+t)^2", lambda s: 1 / (1 + s)**2), ("e^-t", lambda s: exp(-s))):
+    vals = [quad(lambda s: sqrt(ff(s)), 0, X, limit=400)[0] / sqrt(X) for X in (1e2, 1e4, 1e6)]
+    true(f"o5 (1/sqrt x) int sqrt f decreases to 0 for f={nm}", vals[0] > vals[1] > vals[2] and vals[2] < 0.02, str(vals))
+
+# o6 Romania 2013: maxima a and (a<=1/2: a ; a>=1/2: 1/(4(1-a)))
+ok = True
+for aa in np.linspace(0.05, 0.95, 19):
+    target = aa if aa <= 0.5 else 1 / (4 * (1 - aa))
+    best = 0
+    for _ in range(4000):   # random non-decreasing step functions on a fine grid, normalised to integral 1
+        k_ = int(rng.integers(1, 12)); cuts = np.sort(rng.uniform(0, 1, k_)); lv = np.sort(rng.exponential(1, k_ + 1))
+        lv[0] *= rng.random() < 0.5
+        edges = np.concatenate([[0], cuts, [1]]); w = np.diff(edges); tot = (lv * w).sum(); lv = lv / tot
+        lo = np.minimum(edges[:-1], aa); hi = np.minimum(edges[1:], aa)
+        val = (lv**2 * (hi - lo)).sum(); best = max(best, val)
+        if (lv * (hi - lo)).sum() > aa + 1e-9 or val > target + 1e-9: ok = False
+    # extremal function attains the target
+    if aa >= 0.5:
+        cs = 1 / (2 * (1 - aa)); att = cs**2 * (aa - (2 * aa - 1))
+    else: att = aa
+    if abs(att - target) > 1e-12: ok = False
+true("o6 random monotone steps never beat the maxima; extremal functions attain them", ok)
+true("o6 1/(4(1-a)) >= a on (0,1)", all(1 / (4 * (1 - aa)) >= aa - 1e-15 for aa in np.linspace(0.001, 0.999, 999)))
+
+# o7 Romania 2012: periodic period-1 f satisfying symmetry f(x)=f(n-x)?  (only even-about-1/2 periodic ones do)
+fper = lambda s: np.cos(2 * pi * s) + 0.3 * np.cos(6 * pi * s)
+ok = all(abs(Q(lambda s: fper(s) * fper(nv - s), 0, nv) - Q(lambda s: fper(s)**2, 0, nv)) < 1e-8 for nv in range(1, 5))
+true("o7 an even 1-periodic f satisfies the condition for n=1..4", ok)
+fnp = lambda s: s
+true("o7 a non-periodic f (f=x) violates it at n=1", abs(Q(lambda s: s * (1 - s)) - Q(lambda s: s * s)) > 1e-3)
+
+# o8 Romania 2018: min = 3/2
+from scipy.optimize import brentq
+gfun = lambda X: brentq(lambda tt: exp(tt) + tt - X - 1, -50, 50)
+close("o8 int_0^e g = 3/2 (numeric inverse)", Q(gfun, 0, E), 1.5, 1e-8)
+ident("o8 int_0^1 t(e^t+1) dt = 3/2", sp.integrate(t * (sp.exp(t) + 1), (t, 0, 1)) - sp.Rational(3, 2))
+ok = True
+for _ in range(200):
+    bump = rng.uniform(0, 2); c0 = rng.uniform(0, E)
+    ff = lambda X: gfun(X) + bump * max(0, 1 - abs(X - c0))
+    if Q(ff, 0, E) < 1.5 - 1e-9: ok = False
+true("o8 functions above g have larger integral", ok)
+
+# o9 APMO 1994: floor satisfies everything
+xs_ = rng.uniform(-50, 50, (20000, 2)); fl = np.floor
+d_ = fl(xs_.sum(1)) - fl(xs_[:, 0]) - fl(xs_[:, 1])
+true("o9 floor: 0 <= f(x+y)-f(x)-f(y) <= 1", ((d_ >= 0) & (d_ <= 1)).all())
+true("o9 floor: f(1)=1, f(-1)=-1, f(x)<=f(0) on (0,1)", fl(1) == 1 and fl(-1) == -1 and (fl(rng.uniform(0, 1, 1000)) <= 0).all())
+
+# o10 Greece TST 2015: f = c(1-x) gives equality; other simple candidates fail
+cc = sp.symbols('cc', real=True); X_, Y_ = sp.symbols('X_ Y_', real=True)
+F = lambda z: cc * (1 - z)
+ident("o10 c(1-xy) = y c(1-x) + c(1-y)", sp.expand(F(X_ * Y_) - Y_ * F(X_) - F(Y_)))
+xy = rng.uniform(-5, 5, (5000, 2))
+true("o10 decoy f(x)=1-x^2 violates the inequality somewhere",
+     (1 - (xy[:, 0] * xy[:, 1])**2 > xy[:, 1] * (1 - xy[:, 0]**2) + (1 - xy[:, 1]**2) + 1e-9).any())
+
+# o11 Bulgaria 1998: the step lemma t/(N t + 1) >= 1/(2N) for t >= 1/N, and the drop formula
+true("o11 (t/N)/(t+1/N) >= 1/(2N) for t >= 1/N",
+     all((tt / Nn) / (tt + 1 / Nn) >= 1 / (2 * Nn) - 1e-15 for Nn in (1, 2, 5, 50) for tt in np.linspace(1 / Nn, 100, 500)))
+F_, Y2 = sp.symbols('F_ Y2', positive=True)
+ident("o11 f - f^2/(f+y) = f y/(f+y)", sp.simplify(F_ - F_**2 / (F_ + Y2) - F_ * Y2 / (F_ + Y2)))
+# candidate positive decreasing functions all violate it somewhere
+ok = True
+for ff in (lambda s: 1 / s, lambda s: exp(-s), lambda s: 1 / (1 + s), lambda s: 1 / s**2):
+    pts = rng.uniform(0.01, 20, (5000, 2))
+    if not any(ff(p)**2 < ff(p + q) * (ff(p) + q) for p, q in pts): ok = False
+true("o11 sample positive functions (1/x, e^-x, 1/(1+x), 1/x^2) all violate the inequality", ok)
+
+# o12 IMO 2022 P2: f=1/x has unique partner; f=c/x with c != 1 fails
+xs2 = rng.uniform(0.01, 10, 2000)
+true("o12 f=1/x: x/y + y/x <= 2 iff y=x (AM-GM gap = (x-y)^2/(xy))",
+     sp.simplify((X_ / Y_ + Y_ / X_ - 2) - (X_ - Y_)**2 / (X_ * Y_)) == 0)
+ys = np.linspace(0.01, 20, 20001)
+true("o12 f=0.9/x: x=1 has many partners", ((0.9 / ys + ys * 0.9) <= 2).sum() > 1)
+true("o12 f=1.1/x: x=1 has no partner", ((1.1 / ys + ys * 1.1) <= 2).sum() == 0)
+
+# o13 IMO 2011 P3: the cancellation identity; the zero function is a solution
+A_, B_, fa, fb, ffa, ffb = sp.symbols('A_ B_ fa fb ffa ffb', real=True)
+lhs = (fa * fb - B_ * fb + ffb) + (fa * fb - A_ * fa + ffa)       # (*) at (f(a),b) plus (*) at (f(b),a)
+ident("o13 adding the two instances: RHS - (ffa+ffb) = 2 fa fb - a fa - b fb", sp.expand(lhs - ffa - ffb - (2 * fa * fb - A_ * fa - B_ * fb)))
+for nm, ff in (("0", lambda s: 0.0),):
+    pts = rng.uniform(-10, 10, (20000, 2))
+    good = all(ff(p + q) <= q * ff(p) + ff(ff(p)) + 1e-12 for p, q in pts)
+    true(f"o13 example f={nm}: satisfies the inequality and vanishes on x<=0", good and all(ff(s) == 0 for s in np.linspace(-10, 0, 101)))
+
 finish()

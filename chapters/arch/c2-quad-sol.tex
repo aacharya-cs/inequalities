@@ -120,3 +120,74 @@ so $|z^3-3z|\le2$ and $(x^3+y^3+z^3)^2\le36$, i.e.\ $6(x^3+y^3+z^3)^2\le216=(x^2
 $z\in\{2,-1\}$ or $z\in\{-2,1\}$; with $x+y=-z$ and $xy=z^2-3$ this gives the permutations of $\pm(2,-1,-1)$. After scaling: equality iff
 $(x,y,z)$ is a permutation of $(2t,-t,-t)$ for some real $t$.
 \Lesson{A homogeneous inequality under $x+y+z=0$ is a range problem in disguise: normalise the sum of squares and the range of one variable bounds the product.}
+
+\asol{c2quad-o1} \textit{Signal:} ``has real roots'' is ``$\Delta\ge0$''. With $p=a+b+c$ and $q=ab+bc+ca>0$, $\Delta=p^2-4\lambda q$.
+(a) $p^2\ge3q\ge4\lambda q$ when $\lambda\le\frac34$, so $\Delta\ge0$. (b) For triangle sides, $a<b+c$ gives $a^2<a(b+c)$; adding,
+$a^2+b^2+c^2<2q$, i.e.\ $p^2<4q\le4\lambda q$, so $\Delta<0$. (In Ravi variables $4q-p^2=4(xy+yz+zx)$.) Both constants are sharp:
+$a=b=c$ gives $\Delta=3a^2(3-4\lambda)$, negative for every $\lambda>\frac34$; the triangles $(1,1,\varepsilon)$ give $\Delta\to4-4\lambda>0$ for $\lambda<1$.
+\Lesson{When the coefficients are symmetric functions, the discriminant is a symmetric inequality; the triangle condition is exactly what pushes $p^2$ below $4q$.}
+
+\asol{c2quad-o2} \textit{Signal:} a quadratic given as a sum of products of linear factors: evaluate at the roots of the factors.
+Let $f(x)=(x+a)(x+d)+(x+b)(x+c)$; its leading coefficient is $2>0$, so a point with $f\le0$ gives a real root. Now
+\[ f(-c)=(a-c)(d-c),\qquad f(-a)=(b-a)(c-a). \]
+If $a\ge c$, then $f(-c)=-(a-c)(c-d)\le0$. If $a<c$, then $f(-a)=-(a-b)(c-a)\le0$. Either way $f$ has a real root (a double root, for
+example, when $a=b=c=d$).
+\Lesson{To show that a quadratic with positive leading coefficient has a real root, find one point where it is $\le0$; the zeros of its building blocks are the first candidates (Pattern~\ref{pat:c2quad-values}).}
+
+\asol{c2quad-o3} \textit{Signal:} $x_n$ appears only to degree $2$. Let $s=x_1+\dots+x_{n-1}$; by the QM--AM inequality,
+$x_1^2+\dots+x_{n-1}^2\ge\frac{s^2}{n-1}$, with equality iff $x_1=\dots=x_{n-1}$. So the difference of the two sides is at least
+\[ x_n^2-s\,x_n+\frac{s^2}{n-1}, \]
+a quadratic in $x_n$ with discriminant $s^2\big(1-\frac4{n-1}\big)$, which is $\le0$ for all $s$ iff $n\le5$. So the inequality holds for
+$2\le n\le5$. For $n\ge6$ take $x_1=\dots=x_{n-1}=1$, $x_n=\frac{n-1}2$: the difference is $\frac{(n-1)(5-n)}4<0$.
+Answer: $n\in\{2,3,4,5\}$. (For $n=5$ equality holds at $x_1=\dots=x_4=t$, $x_5=2t$.)
+\Lesson{Reduce the other variables to one symmetric quantity with the equality case of a mean inequality, then read the answer from the discriminant in the remaining variable (Pattern~\ref{pat:c2quad-onevar}).}
+
+\asol{c2quad-o4} \textit{Signal:} values at three points determine a quadratic. By interpolation,
+\[ p(x)=p(-1)\,\frac{x(x-1)}2+p(0)\,(1-x^2)+p(1)\,\frac{x(x+1)}2. \]
+For $0\le x\le1$ the three weights have absolute values $\frac{x(1-x)}2$, $1-x^2$, $\frac{x(x+1)}2$, so
+\[ |p(x)|\le\frac{x(1-x)}2+(1-x^2)+\frac{x(1+x)}2=1+x-x^2=\frac54-\Big(x-\frac12\Big)^2\le\frac54. \]
+For $-1\le x\le0$ apply this to $p(-x)$. The bound is sharp: $p(x)=1+x-x^2$ has values $-1,1,1$ at $-1,0,1$ and $p(\frac12)=\frac54$.
+\Lesson{A bound on a quadratic at three nodes becomes a bound everywhere through Lagrange interpolation; the worst case takes the values $\pm1$ with the signs of the weights.}
+
+\asol{c2quad-o5} \textit{Signal:} a fixed sum and a fixed sum of squares: freeze one variable. Here $xy+yz+zx=\frac{144-54}2=45$, so for
+fixed $z$ the others have $x+y=12-z$ and $xy=45-z(12-z)=z^2-12z+45$. They are real iff
+$(12-z)^2\ge4(z^2-12z+45)$, i.e.\ $3z^2-24z+36\le0$, i.e.\ $2\le z\le6$. On $[2,6]$, $xy=(z-6)^2+9$ runs from $25$ (at $z=2$,
+$x=y=5$) down to $9$ (at $z=6$, $x=y=3$); by symmetry this proves (a).
+(b) The numbers are the roots of $P(t)=t^3-12t^2+45t-r$ with $r=xyz$. Two shifts of the same cubic help:
+\[ t^3-12t^2+45t=54+(t-3)^2(t-6)=50+(t-5)^2(t-2). \]
+Since each root lies in $[2,6]$, evaluating at a root gives $50\le r\le54$. Hence $P(3)=54-r\ge0$ and $P(5)=50-r\le0$. As
+$P(t)\to-\infty$ when $t\to-\infty$, $P$ has a root in $(-\infty,3]$; as $P(t)\to+\infty$ when $t\to+\infty$, it has a root in
+$[5,\infty)$. These are different roots, which proves (b).
+\Lesson{Freezing one variable turns a symmetric two-constraint problem into a quadratic whose discriminant gives each variable's range; the range then feeds the rest (Pattern~\ref{pat:c2quad-range}).}
+
+\asol{c2quad-o6} \textit{Signal:} a statement about a real root: find two points with values of opposite sign. Let $t>1$ be a root of the
+quadratic and $s=\sqrt t>1$. The quadratic says $at^2+ct+e=bt+d$, so splitting $P(x)=ax^4+bx^3+cx^2+dx+e$ into even and odd parts,
+\[ P(\pm s)=(at^2+ct+e)\pm s\,(bt+d)=(bt+d)(1\pm s),\qquad P(s)P(-s)=(bt+d)^2(1-t)\le0. \]
+By the intermediate value theorem $P$ has a root in $[-s,s]$.
+\Lesson{For a quartic, evaluating at $\pm s$ separates even and odd parts; a hypothesis about a quadratic in $t=s^2$ is then a sign statement about $P(s)P(-s)$.}
+
+\asol{c2quad-o7} \textit{Signal:} the roots of $f(f(x))=0$ are the roots of $f(x)=r_1$ and $f(x)=r_2$, where $r_1,r_2$ are the (real,
+distinct) roots of $f$; each such equation is a quadratic whose roots sum to $-a$, and it has two real roots iff its discriminant is
+positive. Let $u,v$ be the two roots with $u+v=-1$.
+
+\emph{Case 1: $u,v$ solve the same equation.} Then $u+v=-a$, so $a=1$. The equation $x^2+x+b=r$ has two real roots iff $r>b-\frac14$. For the
+smaller root $r_1=\frac{-1-D}2$ of $t^2+t+b$, where $D=\sqrt{1-4b}>0$ and $b=\frac{1-D^2}4$, this reads $\frac{-1-D}2>-\frac{D^2}4$, i.e.\
+$D^2-2D-2>0$, i.e.\ $D>1+\sqrt3$. Then $b=\frac{1-D^2}4<-\frac{3+2\sqrt3}4<-\frac14$.
+
+\emph{Case 2: $f(u)=r_1$ and $f(v)=r_2$.} Adding, $u^2+v^2+a(u+v)+2b=r_1+r_2=-a$; with $u+v=-1$ this is $u^2+v^2+2b=0$. Hence
+\[ b=-\frac{u^2+v^2}2\le-\frac{(u+v)^2}4=-\frac14. \]
+In both cases $b\le-\frac14$ (in fact $b<-\frac14$, as $u\ne v$).
+\Lesson{For a composed quadratic, split the roots into the layers $f(x)=r_i$; Vieta on each layer and the discriminant condition for real roots give the bound (Pattern~\ref{pat:c2quad-range}).}
+
+\asol{c2quad-o8} \textit{Signal:} a bound for $|p|$ on an interval and a bound wanted for the coefficients: rename coefficient combinations as
+values at well-chosen points. Replacing $p(x)$ by $-p(x)$ or by $p(-x)$ keeps the hypothesis and $|a|+|b|+|c|+|d|$, so we may take
+$a,b\ge0$. Then $|a|+|b|+|c|+|d|$ is the largest of $a+b\pm c\pm d$, and interpolation at $\pm1,\pm\frac12$ gives
+\[ \begin{aligned}
+a+b+c+d&=p(1),\\
+a+b+c-d&=\tfrac43p(1)+\tfrac13p(-1)-\tfrac43p(\tfrac12)-\tfrac43p(-\tfrac12),\\
+a+b-c+d&=\tfrac43p(1)-\tfrac13p(-1)-\tfrac83p(\tfrac12)+\tfrac83p(-\tfrac12),\\
+a+b-c-d&=\tfrac53p(1)-4p(\tfrac12)+\tfrac43p(-\tfrac12).
+\end{aligned} \]
+Each value has absolute value at most $1$, so the four right sides are at most $1$, $\frac{13}3$, $7$, $7$. Hence $|a|+|b|+|c|+|d|\le7$.
+The bound is attained by $p(x)=4x^3-3x$, which is $\cos3\theta$ at $x=\cos\theta$ (Pattern~\ref{pat:c2trig-circle}).
+\Lesson{The nodes $\pm1,\pm\frac12$ are where the Chebyshev polynomial $4x^3-3x$ takes the values $\pm1$; interpolating there turns a sup-norm bound into a coefficient bound (Pattern~\ref{pat:c2quad-values}).}

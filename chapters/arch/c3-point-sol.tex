@@ -99,3 +99,72 @@ $x^2+xy+y^2-\frac34(x+y)^2=\frac14(x-y)^2\ge0$, so $\sqrt{x^2+xy+y^2}\ge\frac{\s
 $x=y=z$. Read through the $120^\circ$ configuration, it says that in a triangle with all angles below $120^\circ$, $a+b+c\ge\sqrt3\,(FA+FB+FC)$ for the
 Fermat point $F$.
 \Lesson{The geometric reading is a guide, not an obligation: when the target is symmetric and the terms separate, a term-wise tangent bound is shorter than any rotation.}
+
+\asol{c3point-o1} \textit{Signal:} lines through $P$ parallel to the sides, and an area: area coordinates. Let $(\alpha,\beta,\gamma)$ be the area
+coordinates of $P$, so $\vec P-\vec C=\alpha(\vec A-\vec C)+\beta(\vec B-\vec C)$. The hexagon is the triangle minus three corners. At $C$ the corner is
+triangle $CA_2B_1$, and $CA_2PB_1$ is a parallelogram ($PA_2\parallel CA$, $PB_1\parallel CB$) with sides $\beta\,\vec{CB}$ and $\alpha\,\vec{CA}$, of
+area $2\alpha\beta\Delta$; the corner is half of it. Hence
+\[ [A_1A_2B_1B_2C_1C_2]=\big(1-(\alpha\beta+\beta\gamma+\gamma\alpha)\big)\Delta\ \ge\ \Big(1-\frac{(\alpha+\beta+\gamma)^2}3\Big)\Delta=\frac23\Delta, \]
+with equality iff $\alpha=\beta=\gamma$, that is $P=G$. This is stronger than the required bound: the hexagon always has area at
+least $\frac23\Delta>\frac12\Delta$, so the constant $\frac12$ of the problem is never attained. The three corners are half of the three parallelograms of \aref{c3point-13}.
+\Lesson{Pieces cut by parallels through $P$ are quadratic in the area coordinates; the constraint $\alpha+\beta+\gamma=1$ then bounds them by $(\sum\alpha)^2\ge3\sum\alpha\beta$.}
+
+\asol{c3point-o2} \textit{Signal:} angles at the vertices between $PA$ and a side are the sines that project vertex distances onto side
+distances. Let $\theta_1=\angle PAB$, $\theta_2=\angle PBC$, $\theta_3=\angle PCA$. The distances of $P$ to $AB$, $BC$, $CA$ are
+$p_c=PA\sin\theta_1$, $p_a=PB\sin\theta_2$, $p_b=PC\sin\theta_3$. Suppose all three angles exceed $30^\circ$. Since $\theta_1+\theta_2+\theta_3<A+B+C=180^\circ$,
+each is less than $120^\circ$, so each sine exceeds $\frac12$. Then
+\[ p_a+p_b+p_c\ >\ \tfrac12(PA+PB+PC), \]
+contradicting the Erd\H{o}s--Mordell inequality (Theorem~\ref{thm:em}). Equality cases: the bound $30^\circ$ is attained at the centre of an
+equilateral triangle, where all three angles are $30^\circ$.
+\Lesson{An angle condition at the vertices is a statement about the ratios $p/PA$; Erd\H{o}s--Mordell says these ratios cannot all exceed $\frac12$.}
+
+\asol{c3point-o4} \textit{Signal:} the right side is the Fermat value, so the hypothesis says that $G$ does at least as well as the Fermat point.
+By Theorem~\ref{thm:c3-fermat}, $x+y+z=GA+GB+GC\ge\sqrt{\frac12(a^2+b^2+c^2)+2\sqrt3F}$ for every triangle, so the hypothesis forces equality. If an
+angle is at least $120^\circ$, the least value of $PA+PB+PC$ is $b+c$ at the vertex $A$ (\aref{c3point-15}), and $(b+c)^2$ exceeds the Fermat value except at
+$A=120^\circ$, where it is attained only at $A\ne G$; so equality is impossible. Hence all angles are below $120^\circ$ and $G$ is the Fermat point:
+$\angle AGB=\angle BGC=\angle CGA=120^\circ$. The three triangles $GAB$, $GBC$, $GCA$ have equal areas $\frac F3$, so
+$\frac12xy\sin120^\circ=\frac12yz\sin120^\circ=\frac12zx\sin120^\circ$, which gives $x=y=z$. Equal distances from $G$ mean equal medians, and the triangle is
+equilateral. Conversely the equilateral triangle satisfies the hypothesis with equality.
+\Lesson{An inequality whose right side is the Fermat minimum is an equality statement in disguise: it says the given point is the Fermat point.}
+
+\asol{c3point-o5} \textit{Signal:} a line through a vertex and an interior point, and a product: cevian ratios through $O$. Let $AO$ meet $BC$ at $D$.
+The point $D$ is inside circle $BOC$ (on its chord $BC$), so $A'$ lies beyond $D$ and the power of $D$ with respect to circles $BOC$ and $ABC$ gives
+$DO\cdot DA'=DB\cdot DC=R^2-OD^2$. Hence $OA'=OD+DA'=\frac{R^2}{OD}$. With $\alpha=\frac{[OBC]}\Delta$, $\frac{OD}{AD}=\alpha$ and $AD=R+OD$, so
+$OD=\frac{\alpha R}{1-\alpha}$ and $OA'=R\,\frac{1-\alpha}\alpha=R\,\frac{\beta+\gamma}\alpha$. By \aref{c3point-10},
+\[ OA'\cdot OB'\cdot OC'=R^3\prod\frac{\beta+\gamma}\alpha\ \ge\ 8R^3, \]
+with equality iff $\alpha=\beta=\gamma$, i.e.\ $O=G$: the equilateral triangle.
+\Lesson{Any length along a cevian through an interior point is a function of one area coordinate; turn the target into the cevian product of \aref{c3point-10}.}
+
+\asol{c3point-o6} \textit{Signal:} distances to the sides against distances to the vertices, in a product. Let $p_a=PD$, $p_b=PE$, $p_c=PF$. The points
+$E,F$ lie on the circle with diameter $PA$, so $EF=PA\sin A$, while the cosine rule in $PEF$ (angle $180^\circ-A$ at $P$) gives
+\[ EF^2=p_b^2+p_c^2+2p_bp_c\cos A=(p_b+p_c)^2\cos^2\tfrac A2+(p_b-p_c)^2\sin^2\tfrac A2\ \ge\ 4p_bp_c\cos^2\tfrac A2. \]
+Hence $PA\ge\frac{\sqrt{p_bp_c}}{\sin(A/2)}$ (this is \aref{c3inscribed-06} followed by AM--GM). Multiplying the three bounds,
+\[ \frac{PD\cdot PE\cdot PF}{PA\cdot PB\cdot PC}\ \le\ \sin\frac A2\sin\frac B2\sin\frac C2=\frac r{4R}, \]
+with equality iff $p_a=p_b=p_c$, i.e.\ $P=I$. So the maximum is attained at the incentre and equals $\frac r{4R}$; it is largest, $\frac18$, exactly for the
+equilateral triangle, by Euler's inequality.
+\Lesson{Bound each vertex distance by the geometric mean of the two adjacent side distances; the product of the three bounds is then symmetric, and the
+optimal point is where the side distances are equal.}
+
+\asol{c3point-o7} \textit{Signal:} $F$ is the Fermat point, so lengths around it come from the $120^\circ$ cosine rule
+$N(u,v)=\sqrt{u^2+uv+v^2}$. Let $x=FA$, $y=FB$, $z=FC$. In triangle $AFC$ the ray $FD$ makes $60^\circ$ with $FA$ and $FC$, so it bisects the angle
+$120^\circ$, and $FD=\frac{2xz\cos60^\circ}{x+z}=\frac{xz}{x+z}\le\frac{x+z}4$; likewise $FE=\frac{xy}{x+y}\le\frac{x+y}4$. The angle $DFE$ equals $\angle BFC=120^\circ$, so
+$DE=N(FD,FE)$. Now $N(u,v)=|u\vec e_1+v\vec e_2|$ for unit vectors at $60^\circ$; it increases in each of $u,v\ge0$ and obeys the triangle inequality. Hence
+\[ 4DE\le N(x+z,\,x+y)\le N(z,x)+N(x,y)=AC+AB. \]
+Equality needs $x=z$, $x=y$ and parallel vectors, so $x=y=z$: the equilateral triangle.
+\Lesson{A radical $\sqrt{u^2+uv+v^2}$ is a Euclidean norm in an oblique frame; it inherits monotonicity and the triangle inequality, which replaces a
+rotation when the lengths are already on the three $120^\circ$ rays.}
+
+\asol{c3point-o8} \textit{Signal:} a side distance is a vertex distance times the sine of an angle at a vertex. If $P$ is a vertex, say $A$, then
+$d_a=h_a<\max(b,c)$ and $d_b=d_c=0$, so the inequality is strict. Otherwise let $M=\max(AP,BP,CP)$ and $\theta_c=\min(\angle PAB,\angle PBA)$, and define
+$\theta_a,\theta_b$ similarly. As $d_c=AP\sin\angle PAB=BP\sin\angle PBA$ and $\theta_c<90^\circ$, we get $d_c\le M\sin\theta_c$. Each $\theta$ is at most half of
+its pair, and the six angles at the vertices sum to $180^\circ$, so $\theta_a+\theta_b+\theta_c\le90^\circ$. Increasing $\theta_c$ to $\theta_c'=90^\circ-\theta_a-\theta_b$ and using
+\[ \sin^2\theta_a+\sin^2\theta_b+\sin^2\theta_c'+2\sin\theta_a\sin\theta_b\sin\theta_c'=1\qquad(\theta_a+\theta_b+\theta_c'=90^\circ), \]
+we obtain $d_a^2+d_b^2+d_c^2\le M^2(\sin^2\theta_a+\sin^2\theta_b+\sin^2\theta_c)\le M^2$.
+
+\emph{Equality.} If all three $\theta$ were positive, the last step would be strict. So one is $0$, say $\theta_c=0$, and $P$ lies on $AB$. Then
+$\sin^2\theta_a+\sin^2\theta_b=1$ with $\theta_a+\theta_b\le90^\circ$ forces $\theta_a+\theta_b=90^\circ$, so every $\theta$ is exactly half of its pair: $\angle PBC=\angle PCB$ and
+$\angle PCA=\angle PAC$, whence $PA=PB=PC$. So $P$ is a circumcentre lying on $AB$: the angle $C$ is right and $P$ is the midpoint of $AB$. Conversely
+then $d_a=\frac b2$, $d_b=\frac a2$, $d_c=0$ and $d_a^2+d_b^2=\frac{c^2}4=PA^2$. Equality holds exactly for a right triangle with $P$ the midpoint of
+the hypotenuse.
+\Lesson{Project with the smaller of the two angles at each side, so that the three angles share a budget of $90^\circ$; a trigonometric identity for
+angles summing to $90^\circ$ then caps the sum of the squared sines.}

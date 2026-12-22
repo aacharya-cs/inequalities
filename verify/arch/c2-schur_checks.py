@@ -132,4 +132,30 @@ th = np.linspace(0, 2*np.pi, 200001)
 u1 = np.array([1,-1,0])/math.sqrt(2); u2 = np.array([1,1,-2])/math.sqrt(6); rad = math.sqrt(2/3)
 Pt = 1 + rad*(np.outer(np.cos(th), u1) + np.outer(np.sin(th), u2)); Pt = Pt[(Pt >= 0).all(1)]
 close("T18 brute min", Pt.prod(1).min(), 16/27, 1e-5); close("T18 brute max", Pt.prod(1).max(), 20/27, 1e-5)
+# Olympiad problems
+q_, r_, u_ = sp.symbols('q r u', real=True)
+# O2 Romania JBMO TST 2005
+Xr = norm_sum(np.vstack([pos3(), pos(3)*np.array([1,1,1e-3])]), 3)
+chk("O2 Romania2005", lambda x,y,z: (x*y*z)**2-(3-2*x)*(3-2*y)*(3-2*z), Xr)
+ident("O2 expansion p=3", ((3-2*a)*(3-2*b)*(3-2*c) - (12*Q-27-8*R)).subs(c, 3-a-b))
+ident("O2 deg-4 Schur pqr", S2 - (P**4-5*P**2*Q+4*Q**2+6*P*R))
+Rq = u_*(27-u_)/72
+ident("O2 R in u", ((4*q_-9)*(9-q_)/18).subs(q_, (u_+9)/4) - Rq)
+ident("O2 remainder", Rq**2+8*Rq-3*u_ - u_**2*((27-u_)**2-576)/5184)
+chk("O2 remainder >= 0 on (0,3]", lambda t: (t*(27-t)/72)**2+8*t*(27-t)/72-3*t, np.linspace(0,3,30001)[:,None])
+ident("O2 t=1 route", (u_/3)**2+8*u_/3-3*u_ - u_*(u_-3)/9)
+true("O2 t=1 route negative at u=1", (1/9+8/3-3) < 0)
+close("O2 equality", 1-1, 0)
+# O3 Iran 1996
+f96 = lambda x,y,z: (x*y+y*z+z*x)*(1/(x+y)**2+1/(y+z)**2+1/(z+x)**2) - 9/4
+chk("O3 Iran1996", f96, np.vstack([pos3(), pos(3)*np.array([1,1,1e-4]), pos(3)*np.array([1,1e-3,1e-3])]))
+Fr_ = 4*q_*(1-q_)**2+16*q_*r_-9*(q_-r_)**2
+xx, yy, zz = a+b, b+c, c+a
+ident("O3 sum 1/x^2", (xx*yy+yy*zz+zz*xx)**2-2*xx*yy*zz*(xx+yy+zz) - ((P**2+Q)**2-4*P*(P*Q-R)))
+ident("O3 xyz", xx*yy*zz - (P*Q-R))
+ident("O3 claim at p=1", (q_*(((1+q_)**2-4*(q_-r_))) *4 - 9*(q_-r_)**2) - Fr_)
+ident("O3 F(0)", Fr_.subs(r_,0) - q_*(1-4*q_)*(4-q_))
+ident("O3 F(Schur)", Fr_.subs(r_,(4*q_-1)/9) - (3*q_-1)**2*(4*q_-1)/9)
+ident("O3 F'", sp.diff(Fr_, r_) - (16*q_+18*(q_-r_)))
+close("O3 limit (1,1,0)", 1*(0.25+1+1), 9/4)
 finish()

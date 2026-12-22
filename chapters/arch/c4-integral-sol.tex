@@ -132,3 +132,132 @@ $\frac12\iint f(x)f(y)(x-y)^2\,dx\,dy$, which is $\bigl(\int f\bigr)^2$ times th
 (Section~\ref{sec:c4-prob}).
 \Lesson{Moments $\int f,\int xf,\int x^2f$ of a non-negative function always satisfy ``variance $\ge0$''; spot the square of the
 middle moment.}
+
+\asol{c4integral-o1} \textit{Signal:} an energy bounded \emph{above} by a linear quantity, with a boundary value given: the
+condition can only hold with equality, so complete a square. Integrating by parts,
+$\int_0^1f=\bigl[xf\bigr]_0^1-\int_0^1xf'=-\frac16-\int_0^1xf'$. Since $\int_0^1x^2=\frac13$, the condition becomes
+\[\int_0^1\bigl(f'(x)^2+2xf'(x)+x^2\bigr)\,dx\le0,\qquad\text{that is}\qquad\int_0^1\bigl(f'(x)+x\bigr)^2\,dx\le0.\]
+The integrand is continuous and non-negative, so $f'(x)=-x$ and $f(x)=C-\frac{x^2}2$; $f(1)=-\frac16$ gives $C=\frac13$. The only
+solution is $f(x)=\frac13-\frac{x^2}2$, for which both sides equal $\frac13$.
+\Lesson{When a quadratic functional is bounded by a linear one, integrate by parts until both involve the same function, then
+complete the square; the condition becomes $\int(\cdots)^2\le0$.}
+
+\asol{c4integral-o2} \textit{Signal:} two one-sided inequalities pointing at $f(x)=x$: derive $f(x)\le x$ from one and
+$f(x)\ge x$ from the other. If $f(x)>x$ for some $x$, then with $y=f(x)-x>0$,
+$f(f(x))=f(x+y)\ge f(x)+f(x)-x>x$, contradicting $f(f(x))\le x$. So $f(x)\le x$ for all $x$. For $0<t<x$,
+$f(x)=f\bigl(t+(x-t)\bigr)\ge f(t)+x-t>x-t$, and letting $t\to0^+$ gives $f(x)\ge x$. Hence $f(x)=x$, which satisfies both
+conditions (with equality).
+\Lesson{A functional inequality with a shift $f(x+y)\ge f(x)+y$ is a lower bound with slope $1$; feed it the special shift that
+makes the other condition bite, and let the free variable tend to the edge of the domain.}
+
+\asol{c4integral-o3} \textit{Signal:} a weighted energy $\int wf'^2$ with the linear datum $\int_0^1f'=f(1)-f(0)=1$:
+Pattern~\ref{pat:c4integral-cs}, as in \aref{c4integral-16}, with $w=\sqrt{1+x^2}$. By Cauchy--Schwarz,
+\[1=\Bigl(\int_0^1f'\,(1+x^2)^{1/4}\cdot(1+x^2)^{-1/4}\,dx\Bigr)^2\le\int_0^1\sqrt{1+x^2}\,f'^2\,dx\cdot\int_0^1\frac{dx}{\sqrt{1+x^2}},\]
+and $\int_0^1\frac{dx}{\sqrt{1+x^2}}=\ln(1+\sqrt2)$. So the minimum is at least $\frac1{\ln(1+\sqrt2)}$. Equality needs
+$f'(1+x^2)^{1/4}$ proportional to $(1+x^2)^{-1/4}$, that is $f'=\frac c{\sqrt{1+x^2}}$; with $f(0)=0$, $f(1)=1$,
+\[f(x)=\frac{\ln\bigl(x+\sqrt{1+x^2}\bigr)}{\ln(1+\sqrt2)},\]
+which lies in $\mathcal F$ and attains the minimum $\frac1{\ln(1+\sqrt2)}$. It is the only minimiser.
+\Lesson{For $\int wf'^2$ with fixed endpoints the partner is $\frac1{\sqrt w}$, the minimum is $\bigl(\int\frac1w\bigr)^{-1}$, and the
+minimiser has $f'\propto\frac1w$, whatever the weight.}
+
+\asol{c4integral-o4} \textit{Signal:} an energy in $f'$ against $\int f$, with $f$ pinned at an interior point: integrate by parts
+on each side of the pin to bring in $f'$, then Pattern~\ref{pat:c4integral-cs} (compare \aref{c4integral-03}, pinned at an
+end). Let $k(x)=x$ on $[0,\frac12]$ and $k(x)=x-1$ on $(\frac12,1]$. Since $f(\frac12)=0$,
+\[\int_0^{1/2}xf'=\bigl[xf\bigr]_0^{1/2}-\int_0^{1/2}f=-\int_0^{1/2}f,\qquad\int_{1/2}^1(x-1)f'=\bigl[(x-1)f\bigr]_{1/2}^1-\int_{1/2}^1f=-\int_{1/2}^1f,\]
+so $\int_0^1f=-\int_0^1kf'$. Cauchy--Schwarz gives $\bigl(\int f\bigr)^2\le\int_0^1k^2\int_0^1f'^2=\frac1{12}\int_0^1f'^2$. Equality would
+need $f'=ck$, which is continuous only for $c=0$; so for $f\not\equiv0$ the inequality is strict, although $f'\to ck$ shows that
+$12$ cannot be increased.
+\Lesson{A value of $f$ fixed at an interior point splits the integration by parts into pieces; the partner is a kernel with a jump
+there, and the sharp constant is $\bigl(\int k^2\bigr)^{-1}$.}
+
+\asol{c4integral-o5} \textit{Signal:} $\int\sqrt f$ against the finite $\int f$: Cauchy--Schwarz with partner $1$. Over $[0,x]$
+directly it only gives $\int_0^x\sqrt f\le\sqrt{xL}$, with $L=\int_0^\infty f$, which is bounded after division by $\sqrt x$
+but not small. So split off the tail. Given $\varepsilon>0$, choose $A$ with $\int_A^\infty f<\varepsilon^2$. For $x>A$,
+\[\int_0^x\sqrt f=\int_0^A\sqrt f+\int_A^x\sqrt f\cdot1\ \le\ C_A+\sqrt{x-A}\,\Bigl(\int_A^xf\Bigr)^{1/2}\ \le\ C_A+\varepsilon\sqrt x,\]
+with $C_A=\int_0^A\sqrt f$. Dividing by $\sqrt x$, the quotient is at most $\frac{C_A}{\sqrt x}+\varepsilon$, which is below
+$2\varepsilon$ for large $x$; it is positive, so the limit is $0$.
+\Lesson{When Cauchy--Schwarz gives a bound of the right order but not $o(\cdot)$, apply it only on the tail, where the energy is
+small, and absorb the fixed initial piece in the limit.}
+
+\asol{c4integral-o6} \textit{Signal:} the integral over an initial segment of a monotone function with given total: the
+Chebyshev comparison of \aref{c4integral-19}, reversed for increasing $f$. (a) The maximum is $a$. With $x=at$,
+$\int_0^af=a\int_0^1f(at)\,dt\le a\int_0^1f=a$, since $at\le t$; $f\equiv1$ attains it.
+
+(b) The maximum is $a$ if $a\le\frac12$ and $\frac1{4(1-a)}$ if $a\ge\frac12$. Let $c=f(a)$, so $0\le f\le c$ on $[0,a]$ and $f\ge c$ on
+$[a,1]$. With $J=\int_0^af$ we have $\int_0^af^2\le cJ$, $J\le ac$, and $J=1-\int_a^1f\le1-(1-a)c$. If $c\le1$, then
+$cJ\le ac^2\le a$. If $c\ge1$, then $cJ\le c-(1-a)c^2$, a downward parabola in $c$ with vertex $c^*=\frac1{2(1-a)}$: for $a\le\frac12$
+the vertex is at most $1$, so the bound is at most its value $a$ at $c=1$; for $a\ge\frac12$ it is at most $\frac1{4(1-a)}$, which
+is $\ge a$ because $4a(1-a)\le1$. Attainment: $f\equiv1$ gives $a$; for $a\ge\frac12$ the step function $f=0$ on $[0,2a-1)$ and
+$f=c^*$ on $[2a-1,1]$ is non-decreasing, has $\int_0^1f=c^*(2-2a)=1$, and $\int_0^af^2=(c^*)^2(1-a)=\frac1{4(1-a)}$.
+\Lesson{For monotone $f$, the value $f(a)$ at the cut point bounds $f$ on both sides of the cut; that single number turns an
+optimisation over functions into a one-variable problem.}
+
+\asol{c4integral-o7} \textit{Signal:} a Cauchy--Schwarz expression $\int f(x)f(n-x)$ that equals its upper bound $\int f^2$: the
+condition forces equality, and equality in Cauchy--Schwarz forces proportionality. Since $\int_0^nf(n-x)^2\,dx=\int_0^nf^2$,
+\[\int_0^n\bigl(f(x)-f(n-x)\bigr)^2\,dx=2\int_0^nf^2-2\int_0^nf(x)f(n-x)\,dx=0,\]
+so, by continuity, $f(x)=f(n-x)$ for $0\le x\le n$ and every integer $n\ge1$. For $x\in[0,n]$, applying this with $n+1$ at the point
+$x+1$ and then with $n$ at $x$,
+\[f(x+1)=f\bigl(n+1-(x+1)\bigr)=f(n-x)=f(x).\]
+As $n$ is arbitrary, $f(x+1)=f(x)$ for all $x\ge0$: $f$ is periodic with period $1$.
+\Lesson{An integral identity of the form ``Cauchy--Schwarz with equality'' is a hidden $\int(\cdots)^2=0$; write it so, and read off a
+symmetry; two symmetries compose to a translation.}
+
+\asol{c4integral-o8} \textit{Signal:} a pointwise inequality $\varphi(f(x))\ge x+1$ with $\varphi(t)=e^t+t$ increasing: it forces
+$f\ge g$ for an explicit $g$, and the minimum of the integral is $\int g$. The answer is $\frac32$. The map $\varphi$ is a continuous
+increasing bijection of $\mathbb R$, so $g(x)=\varphi^{-1}(x+1)$ is continuous, lies in $\mathcal F$ (with equality), and every
+$f\in\mathcal F$ satisfies $f\ge g$. Hence the minimum is $\int_0^eg$. Substitute $x=\varphi(t)-1=e^t+t-1$, so that $g(x)=t$; $x=0$
+corresponds to $t=0$ and $x=e$ to $t=1$:
+\[\int_0^eg(x)\,dx=\int_0^1t\,(e^t+1)\,dt=\Bigl[(t-1)e^t\Bigr]_0^1+\frac12=\frac32.\]
+It is attained exactly by the $f\in\mathcal F$ that coincide with $g$ on $[0,e]$.
+\Lesson{If the constraint is $\varphi(f)\ge h$ with $\varphi$ increasing, the extremal function is $\varphi^{-1}(h)$; to integrate an
+inverse function, substitute the variable of the forward function.}
+
+\asol{c4integral-o9} \textit{Signal:} a two-sided additive inequality (super- and sub-additive up to $1$) plus values at $\pm1$:
+the guess is $f(x)=\lfloor x\rfloor$, and special substitutions turn inequalities into equalities. With $x=y=0$, $f(0)\ge2f(0)$, so
+$f(0)\le0$; and $f(0)=f\bigl(1+(-1)\bigr)\ge f(1)+f(-1)=0$. So $f(0)=0$. For $0<x<1$, $f(x)\le0$ and $f(1-x)\le0$, while
+$1=f(1)=f\bigl(x+(1-x)\bigr)\le f(x)+f(1-x)+1$ gives $f(x)+f(1-x)\ge0$; hence $f(x)=0$ on $[0,1)$. Finally
+$f(x+1)\ge f(x)+f(1)=f(x)+1$ and $f(x)=f\bigl((x+1)+(-1)\bigr)\ge f(x+1)-1$, so $f(x+1)=f(x)+1$. Therefore $f(x)=\lfloor x\rfloor$,
+which satisfies every condition, since $\lfloor x+y\rfloor-\lfloor x\rfloor-\lfloor y\rfloor\in\{0,1\}$.
+\Lesson{With a sandwich $f(x)+f(y)\le f(x+y)\le f(x)+f(y)+1$, each substitution yields two inequalities; pair them with values at
+symmetric points ($1$ and $-1$, $x$ and $1-x$) to close them to equalities.}
+
+\asol{c4integral-o10} \textit{Signal:} a one-sided inequality in which replacing $y$ by $-y$ flips the sign of the term $yf(x)$:
+adding the two versions removes it, and the even part of $f$ is forced. The answer is $f(x)=c(1-x)$, $c$ any real constant.
+Replacing $y$ by $-y$ gives $f(-xy)\le-yf(x)+f(-y)$; adding, $g(xy)\le g(y)$ for $g(t)=f(t)+f(-t)$. With $y=1$, $g(x)\le g(1)$;
+with $x=\frac1y$, $g(1)\le g(y)$ for $y\ne0$. So $g(t)=g(1)$ for $t\ne0$. Now for $x,y\ne0$, the second inequality reads
+$g(1)-f(xy)\le-yf(x)+g(1)-f(y)$, that is $f(xy)\ge yf(x)+f(y)$; so $f(xy)=yf(x)+f(y)$. With $x=y=1$, $f(1)=0$; exchanging $x$ and $y$
+and subtracting, $(y-1)f(x)=(x-1)f(y)$, and $y=2$ gives $f(x)=a(x-1)$ for $x\ne0$, where $a=f(2)$. Finally $x=0$ in the original gives
+$f(0)\le yf(0)+a(y-1)$, that is $(y-1)\bigl(a+f(0)\bigr)\ge0$ for all $y\ne0$, so $a=-f(0)$. Thus $f(x)=f(0)(1-x)$, and these functions
+satisfy the inequality with equality: $c(1-xy)=yc(1-x)+c(1-y)$.
+\Lesson{When the inequality contains a term odd in one variable, add the versions at $y$ and $-y$: the odd term cancels, the
+resulting inequality is usually forced to be an equality, and substituting back gives the reverse of the original.}
+
+\asol{c4integral-o11} \textit{Signal:} a positive function that the inequality makes decrease by a definite amount: iterate until it
+becomes negative. Suppose $f$ exists. Then $f(x+y)\le\frac{f(x)^2}{f(x)+y}<f(x)$, so $f$ is decreasing, and
+\[f(x)-f(x+y)\ \ge\ f(x)-\frac{f(x)^2}{f(x)+y}=\frac{f(x)\,y}{f(x)+y}.\]
+Fix $x>0$ and choose an integer $N$ with $\frac1N\le f(x+1)$. Put $x_k=x+\frac kN$. Every $f(x_k)\ge f(x+1)\ge\frac1N$ for $k\le N$, and for
+$t\ge\frac1N$, $\frac{t/N}{t+1/N}\ge\frac1{2N}$. Hence $f(x_k)-f(x_{k+1})\ge\frac1{2N}$, and summing over $k=0,\dots,N-1$,
+$f(x+1)\le f(x)-\frac12$. Iterating, $f(x+m)\le f(x)-\frac m2$, which is negative for $m>2f(x)$: a contradiction.
+\Lesson{To show that no positive function satisfies a decreasing-type inequality, prove a uniform drop over a fixed step (here
+$\frac12$ per unit length) by subdividing the step finely, then iterate.}
+
+\asol{c4integral-o12} \textit{Signal:} ``exactly one $y$'' and AM--GM in $\frac xy+\frac yx\ge2$: the guess is $f(x)=\frac1x$, and the
+uniqueness clause must force both $f\le\frac1x$ and $f\ge\frac1x$. For $f(x)=\frac1x$ the condition is $\frac xy+\frac yx\le2$, which
+holds only for $y=x$. Conversely, call $y$ the partner of $x$; the condition is symmetric, so partnership is mutual. If some $x$ had a
+partner $y\ne x$, then $x$ is not its own partner, so $2xf(x)>2$, i.e.\ $f(x)>\frac1x$; likewise $f(y)>\frac1y$; and then
+$xf(y)+yf(x)>\frac xy+\frac yx\ge2$, a contradiction. So every $x$ is its own partner: $f(x)\le\frac1x$ for all $x$. If $f(x)<\frac1x$ for
+some $x$, the continuous function $h(y)=\frac xy+yf(x)$ has $h(x)=1+xf(x)<2$, so $h(y)<2$ for some $y\ne x$ near $x$, and then
+$xf(y)+yf(x)\le h(y)<2$: a second partner. Hence $f(x)=\frac1x$.
+\Lesson{An ``exactly one'' clause in a functional inequality supplies two inequalities: existence (the solution is its own partner)
+gives one bound, and uniqueness, through a perturbation, gives the reverse.}
+
+\asol{c4integral-o13} \textit{Signal:} a one-sided inequality with a free linear term $yf(x)$: substitute to make two instances
+cancel, obtain a sign condition on $xf(x)$, and squeeze. Putting $y=t-x$ gives
+\[f(t)\ \le\ tf(x)-xf(x)+f(f(x))\qquad\text{for all real }t,x.\tag{$*$}\]
+Apply $(*)$ with $(t,x)=(f(a),b)$ and with $(t,x)=(f(b),a)$ and add: the terms $f(f(a))+f(f(b))$ cancel and
+$af(a)+bf(b)\le2f(a)f(b)$. With $b=2f(a)$ this gives $af(a)\le0$: so $f(a)\ge0$ for $a<0$ and $f(a)\le0$ for $a>0$. Next, $f(x)\le0$
+for every $x$: if $f(x)>0$, the right side of $(*)$ is negative for all sufficiently negative $t$, so $f(t)<0$ for some $t<0$, a
+contradiction. Hence $f(x)=0$ for all $x<0$. Finally, $y=0$ in the original gives $f(x)\le f(f(x))$; at any $x<0$ this reads $0\le f(0)$,
+and with $f(0)\le0$, $f(0)=0$.
+\Lesson{In a functional inequality with a term linear in a free variable, two instances with roles exchanged often cancel the
+awkward terms; a sign condition such as $xf(x)\le0$ plus a global bound then forces the values.}

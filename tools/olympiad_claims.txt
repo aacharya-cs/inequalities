@@ -1,0 +1,313 @@
+# source | section | key   (one line per claimed problem; append with >>, grep before claiming)
+IMO Shortlist 1998 A2 | c1-jensen | c1jensen-o*
+USAMO 1991 | c1-jensen | c1jensen-o*
+IMO Shortlist 1990 | c1-jensen | c1jensen-o*
+IMO Shortlist 1998 A1 | c1-jensen | c1jensen-o*
+APMO 1990 | c1-symm | c1symm-o1
+Vietnam 2002 | c1-symm | c1symm-o2
+Russia 2001 | c1-symm | c1symm-o3
+USAMO 1999 | c1-symm | c1symm-o4
+IMO Shortlist 1998 A3 | c2-intro | c2intro-o*
+Russia 1999 | c2-intro | c2intro-o*
+APMO 2002 | c2-intro | c2intro-o*
+IMO Shortlist 1993 | c2-intro | c2intro-o*
+APMO 2003 | c2-intro | c2intro-o*
+APMO 1990 | already in book | -
+APMO 1991 | already in book | -
+APMO 1998 | already in book | -
+APMO 2002 | already in book | -
+APMO 2003 | already in book | -
+APMO 2004 | already in book | -
+IMO 1961, Hungary | already in book | -
+IMO 1961, Problem 2 | already in book | -
+IMO 1964 | already in book | -
+IMO 1972 | already in book | -
+IMO 1974 | already in book | -
+IMO 1975 | already in book | -
+IMO 1982 | already in book | -
+IMO 1983 | already in book | -
+IMO 1984 | already in book | -
+IMO 1988 | already in book | -
+IMO 1995 | already in book | -
+IMO 1997 | already in book | -
+IMO 1998 | already in book | -
+IMO 1999 | already in book | -
+IMO 2003 | already in book | -
+IMO 2004 | already in book | -
+IMO 2006 | already in book | -
+IMO 2007 | already in book | -
+IMO 2008 | already in book | -
+IMO 2014 | already in book | -
+IMO 2020 | already in book | -
+IMO 2023 | already in book | -
+IMO Shortlist 1990 | already in book | -
+IMO Shortlist 1993 | already in book | -
+IMO Shortlist 1998 | already in book | -
+IMO shortlist 1996 | already in book | -
+Iran 1998 | already in book | -
+Japan 1997 | already in book | -
+Russia 1999 | already in book | -
+Russia 2001 | already in book | -
+Russia 2002 | already in book | -
+USAMO 1977 | already in book | -
+USAMO 1978 | already in book | -
+USAMO 1991 | already in book | -
+USAMO 1997 | already in book | -
+USAMO 1998 | already in book | -
+USAMO 1999 | already in book | -
+USAMO 2001 | already in book | -
+USAMO 2003 | already in book | -
+USAMO 2004 | already in book | -
+USAMO 2017 | already in book | -
+Vietnam 2002 | already in book | -
+IMO 1991 P5 | c3-point | c3point-o*
+Iran 1996 | c2-schur | c2schur-o*
+IMO 1992 P1 | c4-nt | c4nt-o*
+IMO 1994 P4 | c4-nt | c4nt-o*
+IMO 1998 P4 | c4-nt | c4nt-o*
+IMO 2002 P4 | c4-nt | c4nt-o*
+IMO 2007 P5 | c4-nt | c4nt-o*
+IMO 2011 P1 | c4-nt | c4nt-o*
+IMO 2019 P4 | c4-nt | c4nt-o*
+IMO 2022 P5 | c4-nt | c4nt-o*
+IMO 2001 P3 | c4-comb | c4comb-o*
+IMO 2005 P6 | c4-comb | c4comb-o*
+USAMO 2001 P1 | c4-comb | c4comb-o*
+IMO 1994 P1 | c4-comb | c4comb-o*
+Iran TST 2008 | c4-comb | c4comb-o*
+IMO Shortlist 2019 A2 | c4-prob | c4prob-o*
+IMO Shortlist 1999 C4 | c4-prob | c4prob-o*
+USAMO 2012 P2 | c4-prob | c4prob-o*
+IMO 2011 P3 | c4-integral | c4integral-o*
+IMO 2022 P2 | c4-integral | c4integral-o*
+APMO 2003 P1 | c4-poly | c4poly-o*
+Vietnam 1992 B3 | c4-poly | c4poly-o*
+IMO Shortlist 2010 A2 | c4-poly | c4poly-o*
+IMO Shortlist 1994 A1 | c4-seq | c4seq-o*
+IMO Shortlist 2001 A2 | c4-seq | c4seq-o*
+Vietnam 1998 A1 | c4-seq | c4seq-o*
+Vietnam 1993 B3 | c4-seq | c4seq-o*
+IMO Shortlist 2007 N1 | c4-nt | c4nt-o*
+IMO Shortlist 2008 N3 | c4-nt | c4nt-o*
+IMO Shortlist 2012 N2 | c4-nt | c4nt-o*
+IMO Shortlist 2015 N2 | c4-nt | c4nt-o*
+IMO Shortlist 2019 N2 | c4-nt | c4nt-o*
+IMO Shortlist 2023 N2 | c4-nt | c4nt-o*
+IMO Shortlist 2023 N3 | c4-nt | c4nt-o*
+USAMO 2014 P1 | c4-poly | c4poly-o*
+Vietnam 1990 A1 | c2-trig | c2trig-o*
+Russia 2000 P21 | c2-trig | c2trig-o*
+Vietnam 2003 A1 | c2-trig | c2trig-o*
+IMO Shortlist 2016 A1 | c2-trig | c2trig-o*
+All-Russian 2001 P18 (quadratics negative on disjoint intervals) | c2-quad | c2quad-o*
+IMO Shortlist 1996 P5 (cubic |p|<=1, sum |coeff| <= 7) | c2-quad | c2quad-o*
+APMO 1996 P5 | c2-ravi | c2ravi-o*
+APMO 1992 P1 | c2-ravi | c2ravi-o*
+IMO Shortlist 2006 A5 | c2-ravi | c2ravi-o*
+Poland 2005 (ab+bc+ca=3, a^3+b^3+c^3+6abc>=9) | c2-schur | c2schur-o*
+Romania 2005 (Szasz, a^2b^2c^2>=(3-2a)(3-2b)(3-2c)) | c2-schur | c2schur-o*
+IMO Shortlist 1991 P27 (max sum x_ix_j(x_i+x_j)) | c2-major | c2major-o*
+Canada 2002 P3 | c2-muirhead | c2muirhead-o*
+Poland 1999 (a^2+b^2+c^2+2sqrt(3abc)<=1) | c2-muirhead | c2muirhead-o*
+Iran 1997 (x1x2x3x4=1, sum x^3>=max) | c2-muirhead | c2muirhead-o*
+Balkan 2001 (a+b+c>=abc => a^2+b^2+c^2>=sqrt3 abc) | c2-muirhead | c2muirhead-o*
+Vietnam 1996 B3 | c2-symmetric | c2symmetric-o*
+IMO Shortlist 2006 A4 | c2-symmetric | c2symmetric-o*
+Balkan 2005 P3 | c2-symmetric | c2symmetric-o*
+IMO Shortlist 2009 A2 | c2-symmetric | c2symmetric-o*
+IMO Shortlist 1997 P19 | c2-local | c2local-o*
+Russia 2000 P6 | c2-local | c2local-o*
+APMO 1999 P2 | c2-local | c2local-o*
+IMO Shortlist 1995 A3 | c2-local | c2local-o*
+IMO Shortlist 2010 A3 | c4-opt | c4opt-o*
+IMO Shortlist 2020 A3 | c4-opt | c4opt-o*
+IMO Shortlist 2018 A7 | c4-opt | c4opt-o*
+Vietnam 1999 B1 | c4-opt | c4opt-o*
+Greece 2007 P2 | c2-ravi | c2ravi-o*
+China Northern MO 2007 Day 1 P2 | c2-ravi | c2ravi-o*
+China Northern MO 2007 Day 2 P1 | c2-trig | c2trig-o*
+Baltic Way 2005 P2 | c2-trig | c2trig-o*
+Hong Kong 1994 (xy+yz+zx=1, sum x(1-y^2)(1-z^2)) | c2-trig | c2trig-o*
+IMO Shortlist 1995 S4 | c4-poly | c4poly-o*
+All-Russian 1997 (p(xy)^2<=p(x^2)p(y^2)) | c4-poly | c4poly-o*
+USAMO 2016 P2 | c4-nt | c4nt-o*
+India 2003 P5 (INMO; triangle with sides (a+b)/2.., area >= 9S/4) | c2-ravi | c2ravi-o*
+Canada 2009 P2 | c4-comb | c4comb-o*
+USAMO 2000 P4 | c4-comb | c4comb-o*
+USAMO 2012 P6 | c4-prob | c4prob-o*
+Romania 2012 Grade 12 P3 | c4-prob | c4prob-o*
+Romania 2004 Grade 12 P3 | already in book (e4-14, unattributed) | -
+Romania 2005 Grade 12 P3 | c4-integral | c4integral-o*
+Romania 2007 Grade 12 P1 | c4-integral | c4integral-o*
+Romania 2008 Grade 12 P2 | c4-integral | c4integral-o*
+Romania 2009 Grade 12 P1 | c4-integral | c4integral-o*
+Romania 2012 Grade 12 P1 | c4-integral | c4integral-o*
+Romania 2013 Grade 12 P3 | c4-integral | c4integral-o*
+Romania 2018 Grade 12 P2 | c4-integral | c4integral-o*
+APMO 1994 P1 | c4-integral | c4integral-o*
+Bulgaria 1998 (no f with f(x)^2>=f(x+y)(f(x)+y)) | c4-integral | c4integral-o*
+Bulgaria 2015 (f(x+y)>=f(x)+y, f(f(x))<=x) | c4-integral | c4integral-o*
+Greece TST 2015 (f(xy)<=yf(x)+f(y)) | c4-integral | c4integral-o*
+Poland 1995 first round P12 (x_n=(2n-3)/(2n) x_{n-1}, sum<1) | c2-induction | c2induction-o*
+Poland 1994 second round P2 (sum a=prod a, b>=a) | c2-induction | c2induction-o*
+IMO Shortlist 2001 A3 (sum x_k/(1+x_1^2+..+x_k^2)<sqrt n) | c2-induction | c2induction-o*
+IMO Shortlist 2015 A1 | c2-induction | c2induction-o*
+IMO Shortlist 2020 A1 | c2-induction | c2induction-o*
+IMO Shortlist 2021 A5 | c2-induction | c2induction-o*
+USAMO 1994 P4 | c2-induction | c2induction-o*
+APMO 1997 P1 | c2-induction | c2induction-o*
+Poland 1995 final round P4 (harmonic mean 1, min x1+x2^2/2+..) | c2-known | c2known-o*
+IMO Shortlist 2008 A5 | c2-known | c2known-o*
+IMO Shortlist 1996 P4 (s^s<=k^{s'}) | c2-known | c2known-o*
+APMO 2005 P2 | c2-known | c2known-o*
+Balkan 2006 P1 | c2-known | c2known-o*
+Poland 1996 second round P3 (a,b,c>=-3/4, sum a/(a^2+1)<=9/10) | c2-calculus | c2calculus-o*
+China Western 2005 P7 | c2-calculus | c2calculus-o*
+Romania TST 2006 Day 3 P4 | c2-calculus | c2calculus-o*
+Poland 1995 second round P4 (sum x<=sum x^2 => sum x^t<=sum x^{t+1}) | c2-calculus | c2calculus-o*
+IMO Shortlist 2015 A3 | c2-calculus | c2calculus-o*
+Poland 1996 first round P7 (8abc<=pa+qb+rc) | c2-calculus | c2calculus-o*
+Poland 1998 first round P4 ((c-1)x^{a+1}<=(cy-x)y^a) | c2-calculus | c2calculus-o*
+Japan 2005 P3 | c2-homog | c2homog-o*
+Baltic Way 2005 P5 | c2-homog | c2homog-o*
+Baltic Way 2004 P3 | c2-homog | c2homog-o*
+Czech-Slovak 2005 (54th MO, regional A1) | c2-homog | c2homog-o*
+IMO Shortlist 2004 A5 | c2-homog | c2homog-o*
+Ireland 2010 P3 | c2-homog | c2homog-o*
+Ireland 2015 P6 | c2-homog | c2homog-o*
+Ireland 2008 P10 | c2-homog | c2homog-o*
+USAMO 2011 P1 | c2-homog | c2homog-o*
+Ireland 2000 P1 | c2-normal | c2normal-o*
+Ireland 2001 P5 | c2-normal | c2normal-o*
+Ireland 2012 P5 | c2-normal | c2normal-o*
+Ireland 2005 P5 | c2-normal | c2normal-o*
+Ireland 2023 P8 | c2-normal | c2normal-o*
+Ireland 2024 P8 | c2-normal | c2normal-o*
+Ireland 2018 P7 | c2-stolarsky | c2stolarsky-o*
+IMO Shortlist 2015 A3 | c4-opt | c4opt-o*
+Vietnam 1999 B1 | RELEASED by c4-opt (trig substitution; belongs to c2-trig) | -
+IMO Shortlist 2015 A3 | WITHDRAWN by c4-opt (already claimed by c2-calculus) | -
+Austria 2005 (1/a^3+1/b^3+1/c^3+1/d^3>=(a+b+c+d)/abcd) | c2-muirhead | c2muirhead-o*
+China 1998 Day 2 P2 (DA.DB.AB+DB.DC.BC+DC.DA.CA=AB.BC.CA, orthocentre) | c3-ptolemy | c3ptolemy-o*
+China Second Round 2008 P1 (f(P)=PA.BC+PD.CA+PC.AB) | c3-ptolemy | c3ptolemy-o*
+APMO 1997 P3 (r_A=AX/AY, sum r_A/sin^2A>=3) | c3-ptolemy | c3ptolemy-o*
+INMO 2012 P1 (India; cyclic quad, AB subtends 135 deg, max area) | c3-iso | c3iso-o*
+Vietnam 1997 A1 (perpendicular chords through P, max/min perimeter) | c3-iso | c3iso-o*
+Vietnam 1997 B3 (75 points in unit cube, triangle area <= 7/72) | c3-beyond | c3beyond-o*
+IMO Shortlist 1996 (polygon U, D^2-H^2>=P^2/4) | c3-beyond | c3beyond-o*
+IMO Shortlist 1995 G6 (tetrahedron centroid, GA.GB.GC.GD<=GA'.GB'.GC'.GD') | c3-beyond | c3beyond-o*
+Canada 2012 P1 (x^2+xy^2+xyz^2>=4xyz-4) | c1-intro | c1intro-o*
+APMO 1995 P1 (2sqrt(x_n-n+1)>=x_{n+1}-n+1 system) | c1-intro | c1intro-o*
+Canada 2017 P1 (sum a^2/(b-c)^2>2) | c1-intro | c1intro-o*
+USAJMO 2012 P3 ((a^3+3b^3)/(5a+b)) | c1-intro | c1intro-o*
+USAJMO 2014 P1 (min (10a^2-5a+1)/(b^2-5b+10) <= abc) | c1-intro | c1intro-o*
+IMO Shortlist 2022 A1 (a_{n+1}^2+a_na_{n+2}<=a_n+a_{n+2}) | c1-intro | c1intro-o*
+Canada 2014 P1 (telescoping sum >= (2^n-1)/2^n) | c1-amgm | c1amgm-o*
+Canada 2021 P2 (min sum a_k/(1+a_1+..+a_{k-1})) | c1-amgm | c1amgm-o*
+APMO 1996 P2 ((n+1)^m n^m >= (n+m)!/(n-m)! >= 2^m m!) | c1-amgm | c1amgm-o*
+USAMO 2010 P3 (a_ia_j<=i+j, max product) | c1-amgm | c1amgm-o*
+Canada 2008 P3 (sum (a-bc)/(a+bc)<=3/2) | c1-cs | c1cs-o*
+USAMO 2009 P4 ((sum a)(sum 1/a)<=(n+1/2)^2 => max<=4min) | c1-cs | c1cs-o*
+IMO Shortlist 2009 A4 (ab+bc+ca<=3abc, sqrt((a^2+b^2)/(a+b))) | c1-cs | c1cs-o*
+USAMO 2013 P4 (min sqrt(x+xyz) = sum sqrt(x-1)) | c1-cs | c1cs-o*
+Baltic Way 1992 P13 (sum 1/(x_iy_i)>=4n^2/sum(x_i+y_i)^2) | c2-known | c2known-o*
+JBMO 2003 P4 | c2-known | c2known-o*
+USAMO 2018 P1 (a+b+c=4cbrt(abc), 2sum ab+4min^2>=sum a^2) | c1-intro | c1intro-o*
+Balkan 1996 P1 (OG^2<=R^2-2Rr) | c3-rrs | c3rrs-o*
+IMO Shortlist 1993 P2 (orthic inradius p<=1-(1+r)^2/3) | c3-rrs | c3rrs-o*
+Turkey 2000 (tangents to circle DEF, sum t_a^2/h_a<=3R/2) | c3-rrs | c3rrs-o*
+Canada 2005 P4 (max KP/R^3) | c3-rrs | c3rrs-o*
+Korea 2007 P5 (FKMO; l_al_bl_c/l^3<=1/64) | c3-rrs | c3rrs-o*
+Iran 1991 second round P5 (IA'/IA sum>=3) | c3-rrs | c3rrs-o*
+India TST 2003 P8 (a>r_a => acute, 2s>r+r_a+r_b+r_c) | c3-rrs | c3rrs-o*
+JBMO Shortlist 2018 G4 (sum R^4/P_i^2>=16) | c3-rrs | c3rrs-o*
+Nordic 2004 P4 (sum 1/ab>=1/R^2) | c3-rrs | c3rrs-o*
+Balkan 1999 P3 (pedal triangle of G, 4/27<ratio<=1/4) | c3-inscribed | c3inscribed-o*
+IMO Shortlist 1996 G4 (equilateral, A1B1.B1C1.C1A1>=A1B.B1C.C1A) | c3-inscribed | c3inscribed-o*
+IMO Shortlist 1999 G1 (k+PA+PB+PC<=perimeter) | c3-inscribed | c3inscribed-o*
+China TST 2002 Quiz 3 P1 (PR+PQ+RQ<b) | c3-inscribed | c3inscribed-o*
+Korea 2003 P4 (FKMO; BC/PQ+CA/QR+AB/RP>=6, contact triangle) | c3-inscribed | c3inscribed-o*
+Belarus 2019 B10.8 (AM+AL>=2AN) | c3-inscribed | c3inscribed-o*
+IMO Shortlist 2001 G3 (min AP.AG+BP.BG+CP.CG) | c3-point | c3point-o*
+IMO Shortlist 2001 G4 (max PD.PE.PF/PA.PB.PC) | c3-point | c3point-o*
+IMO Shortlist 2002 G2 (AB+AC>=4DE, Fermat point) | c3-point | c3point-o*
+IMO Shortlist 1996 G7 (OA'.OB'.OC'>=8R^3) | c3-point | c3point-o*
+Bulgaria TST 2008 (max(AP,BP,CP)>=sqrt(da^2+db^2+dc^2)) | c3-point | c3point-o*
+Austrian-Polish 2003 P5 (centroid distances, equilateral) | c3-point | c3point-o*
+Mediterranean 2006 P2 (hexagon through P >= 2/3 area) | c3-point | c3point-o*
+Baltic Way 1997 P14 (2b^2=a^2+c^2 => cot^2B>=cotAcotC) | c3-identities | c3identities-o*
+Italy TST 1999 P2 (DE tangent to incircle, DE<=perimeter/8) | c3-identities | c3identities-o*
+Sharygin 2008 P3 (sum 1/sqrt(2sinA)<=sqrt(p/r)) | c3-identities | c3identities-o*
+Iran 1997 3rd round P2 (prod sin(A/2)<=abc/prod(a+b)) | c3-identities | c3identities-o*
+Moldova TST 2006 P3 (sum a sqrt((p-b)(p-c)/bc)>=p) | c3-identities | c3identities-o*
+INMO 2004 P4 (India; 2R<=r_a => a>b,a>c,2R>r_b,2R>r_c) | c3-identities | c3identities-o*
+INMO 2009 P5 (India; acute, AH+BH+CH<=2h_max) | c3-identities | c3identities-o*
+IMO Shortlist 1990 P5 (unequal sides => angle GIH>90) | c3-identities | c3identities-o*
+China 2000 P1 (sign of a+b-2R-2r by angle C) | c3-identities | c3identities-o*
+Morocco 2011 P2 (sum cot^2>=3(9R^2/p^2-1)) | c3-identities | c3identities-o*
+Turkey 2005 second round P5 (sum 1/a^2<=1/(4r^2)) | c3-geomineq | c3geomineq-o*
+Italy TST 2005 P2 (centroid distances to sides >=3r; min sum of distances) | c3-geomineq | c3geomineq-o*
+Moldova TST 2005 P1 (sum a/a1<=3R/(2r1)) | c3-geomineq | c3geomineq-o*
+India TST 2006 P1 (R/2r>=(64a^2b^2c^2/prod(4a^2-(b-c)^2))^2) | c3-geomineq | c3geomineq-o*
+Sharygin 2008 P18 (sum a^2-(1/2)(sum|a-b|)^2>=4sqrt3 S) | c3-geomineq | c3geomineq-o*
+APMO 1994 P2 (OH<3R) | c3-leibniz | c3leibniz-o*
+India RMO 1996 P5 ((b+c)^2>=a^2+4h_a^2) | c3-leibniz | c3leibniz-o*
+Germany TST 2002 P2 (bisectors, perimeter 6, sum 1/w^2>=1) | c3-leibniz | c3leibniz-o*
+Macedonia 2000 P3 (sum (a^2+b^2)/m_c<=6D) | c3-leibniz | c3leibniz-o*
+Germany TST 2007 AIMO 6 (sum AP^2 sin2A>=2F) | c3-leibniz | c3leibniz-o*
+Romania District Olympiad 2007 Grade 10 P3 (min sum a d_A^2 => line through I) | c3-leibniz | c3leibniz-o*
+Moldova TST 2003 P2 (sum l_al_b<=p sqrt(3r^2+12Rr)) | c3-leibniz | c3leibniz-o*
+JBMO Shortlist 2006 G1 (acute, sum m_a^2/(b^2+c^2-a^2)>=9/4) | c3-leibniz | c3leibniz-o*
+Baltic Way 1995 P17 (max h <= alpha min m, least alpha) | c3-leibniz | c3leibniz-o*
+Vietnam 1991 B2 (GD,GE,GF: 3/R<=sum 1/GD<=sqrt3 sum 1/AB) | c3-leibniz | c3leibniz-o*
+Germany TST 2007 AIMO 7 (a max => R/(2r)>=m_a/h_a) | c3-leibniz | c3leibniz-o*
+Czech-Slovak 2008 P3 (bounds of (a+m_b)/(b+m_a)) | c3-leibniz | c3leibniz-o*
+Romania TST 2012 P1 (bisector feet DE<=(3-2sqrt2) perimeter) | c3-leibniz | c3leibniz-o*
+Sharygin 2011 P6 (l1^2>sqrt3 S>l2^2) | c3-leibniz | c3leibniz-o*
+China Girls MO 2012 (sum a1..a_{k-1}/((1+a1)..(1+ak)) <= 1) | c4-prob | c4prob-o*
+Baltic Way 2003 P3 | c2-homog | c2homog-o*
+JBMO 2004 P1 | c2-normal | c2normal-o*
+Mediterranean 2004 P3 (ab+bc+ca+2abc=1) | c2-trig | c2trig-o*
+China TST 2003 (x+y+z=xyz, min x^7(yz-1)+...) | c2-trig | c2trig-o*
+China South East MO 2004 P5 | c2-trig | c2trig-o*
+China Second Round 2006 (|(a+cos t)+(2a-sin t)i|>=2) | c2-trig | c2trig-o*
+Mediterranean 2012 P2 | c2-trig | c2trig-o*
+Moldova 2002 Grade 9 ((1+x)^8+16x^4)/(1+x^2)^4 | c2-trig | c2trig-o*
+Iran 3rd Round 2006 (right triangle a^3+b^3+c^3>=k(a+b+c)^3) | c2-trig | c2trig-o*
+South Africa 1998 P2 (max sin2a+sin2b+sin2c) | c2-trig | c2trig-o*
+Iran 2nd Round 2009 P1 (|p|<=1 at -1,0,1 => <=5/4) | c2-quad | c2quad-o*
+India TST 2012 ((x+a)(x+d)+(x+b)(x+c)=0 real roots) | c2-quad | c2quad-o*
+Greece 1995 P3 (ax^4+bx^3+... real root) | c2-quad | c2quad-o*
+Baltic Way 2009 P4 | c2-quad | c2quad-o*
+Czech-Slovak 2011 (III A, x+y+z=12, squares 54) | c2-quad | c2quad-o*
+All-Russian 2006 Grade 10 P8 (f(f(x))=0, b<=-1/4) | c2-quad | c2quad-o*
+Romania District Olympiad 2001 (x^2+(a+b+c)x+lambda(ab+bc+ca)) | c2-quad | c2quad-o*
+Korea 2009 P1 (AB>=9 triangle) | c2-ravi | c2ravi-o*
+Romania 2004 (sqrt a, sqrt b, sqrt c triangle; sqrt(ab)+..<=a+b+c<2..) | c2-ravi | c2ravi-o*
+Romania TST 2001 (sum(-a+b+c)(a-b+c)<=sqrt(abc)(sqrt a+..)) | c2-ravi | c2ravi-o*
+China Northern MO 2007 Day 2 P1 | released (statement unbounded) | -
+Ireland 2006 P8 | c2-homog | c2homog-o*
+Ireland 2008 P2 | c2-homog | c2homog-o*
+Turkey TST 1997 Day 2 P3 (sum x^5/(S-x), sum x^2=1) | c1-cheb | c1cheb-o*
+IMO Shortlist 2005 A3 (p+q+r+s=9, squares 21, ab-cd>=2) | c1-rearr | c1rearr-o*
+Vietnam 1998 B2 (min of three distances, Minkowski) | c1-holder | c1holder-o*
+Romania TST 2012 P1 | RELEASED by c3-leibniz | -
+Sharygin 2011 P6 | RELEASED by c3-leibniz | -
+Germany TST 2007 AIMO 5 P3 (correct number of the sum AP^2 sin2A claim above) | c3-leibniz | c3leibniz-o*
+Germany TST 2007 AIMO 6 P3 (correct number of the R/(2r)>=m_a/h_a claim above) | c3-leibniz | c3leibniz-o*
+Balkan 1994 P3 (max sum |s_i-s_{i+1}| over permutations) | c1-rearr | c1rearr-o*
+South Africa 1998 P2 | released by c2-trig (pattern fit weak) | -
+Australia 1993 B3 (sum x_i/(s-x_i)>=n/(n-1), sum (s-x_i)/x_i>=n(n-1)) | c1-cheb | c1cheb-o*
+Poland 2001 P1 (x1+2x2+..+nxn <= n(n-1)/2 + x1+x2^2+..+xn^n) | c1-holder | c1holder-o*
+Canada 1995 P2 (x^x y^y z^z >= (xyz)^{(x+y+z)/3}) | c1-cheb | c1cheb-o*
+Canada 1998 P3 ((1+1/3+..+1/(2n-1))/(n+1) > (1/2+..+1/(2n))/n) | c1-cheb | c1cheb-o*
+Canada 1999 P5 (x+y+z=1, x^2y+y^2z+z^2x<=4/27) | c1-rearr | c1rearr-o*
+Czech-Polish-Slovak Match 2001 P1 (prod(a_i^3+1)>=prod(a_i^2a_{i+1}+1)) | c1-holder | c1holder-o*
+JBMO 2002 P4 (sum 2/(b(a+b)) >= 27/(a+b+c)^2) | c1-holder | c1holder-o*
+Canada 1995 P2 | RELEASED by integrity editor (duplicate of e1-16, now attributed) | -
+Poland 2005 (ab+bc+ca=3, a^3+b^3+c^3+6abc>=9) | RELEASED by integrity editor (duplicate of c2homog-15; source unconfirmed) | -
+Balkan MO 2001 P3 | RELEASED by integrity editor (duplicate of c2homog-18, now attributed) | -
+Ireland 2000 Paper 2 P1 | RELEASED by integrity editor (duplicate of e2-a09 and p28, now attributed) | -
+APMO 1996 P5 | RELEASED by integrity editor (duplicate of e2-a32, now attributed) | -
+IMO Shortlist 1998 A3 | RELEASED by integrity editor (duplicate of c1amgm-06, now attributed) | -
+IMO Shortlist 2001 G3 | RELEASED by integrity editor (duplicate of c3leibniz-20, now attributed) | -

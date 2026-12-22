@@ -149,4 +149,25 @@ chk("T18", lambda x,y,z: x*x/(y*y+y*z+z*z)+y*y/(z*z+z*x+x*x)+z*z/(x*x+x*y+y*y) -
 # T19
 true("T19 brackets", brackets((a*a+b*b+c*c)**2 - 3*P*R) == {(4,0,0):3, (2,2,0):6, (2,1,1):-9})
 chk("T19", lambda x,y,z: x*x+y*y+z*z - np.sqrt(3*(x+y+z)), norm_prod(X3))
+# Olympiad problems
+# O1 Canada 2002
+chk("O1 Canada2002", lambda x,y,z: x**3/(y*z)+y**3/(z*x)+z**3/(x*y)-(x+y+z), X3)
+true("O1 brackets", brackets(a**4+b**4+c**4 - R*P) == {(4,0,0):3, (2,1,1):-3})
+true("O1 maj", maj((4,0,0),(2,1,1)))
+ident("O1 AM-GM sum", sp.Rational(1,4)*((2*a**4+b**4+c**4)+(2*b**4+c**4+a**4)+(2*c**4+a**4+b**4)) - (a**4+b**4+c**4))
+# O2 Austria 2005
+X4 = pos(4)
+chk("O2 Austria2005", lambda x,y,z,w: 1/x**3+1/y**3+1/z**3+1/w**3-(x+y+z+w)/(x*y*z*w), X4)
+ident("O2 rhs as reciprocals", (a+b+c+d)/(a*b*c*d) - (1/(b*c*d)+1/(a*c*d)+1/(a*b*d)+1/(a*b*c)))
+V4 = (a, b, c, d)
+true("O2 brackets", brackets(a**3+b**3+c**3+d**3 - (a*b*c+a*b*d+a*c*d+b*c*d), V4) == {(3,0,0,0):4, (1,1,1,0):-4})
+true("O2 maj", maj((3,0,0,0),(1,1,1,0)) and maj((3,3,3,0),(3,2,2,2)))
+true("O2 cleared brackets", brackets(b**3*c**3*d**3+a**3*c**3*d**3+a**3*b**3*d**3+a**3*b**3*c**3 - (a+b+c+d)*(a*b*c*d)**2, V4) == {(3,3,3,0):4, (3,2,2,2):-4})
+close("O2 equality", 4 - 4, 0)
+# O3 Poland 1999
+Xs = norm_sum(np.vstack([X3, pos(3)*np.array([1,1,1e-4])]), 1)
+chk("O3 Poland1999", lambda x,y,z: 1-(x*x+y*y+z*z+2*np.sqrt(3*x*y*z)), Xs)
+true("O3 brackets", brackets(Q**2 - 3*R*P) == {(2,2,0):3, (2,1,1):-3})
+true("O3 maj", maj((2,2,0),(2,1,1)))
+close("O3 equality", 3/9+2*math.sqrt(3/27), 1)
 finish()

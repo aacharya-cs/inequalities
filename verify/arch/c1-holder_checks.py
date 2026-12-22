@@ -105,4 +105,34 @@ X6 = pos(6)
 chk("T19", lambda a,b,c,x,y,z: (a+x)*(b+y)*(c+z)-(np.cbrt(a*b*c)+np.cbrt(x*y*z))**3, X6)
 # ---- T20: (sum a^3)^2 >= (sum a^2)^3/3
 chk("T20", lambda a,b,c: 3*(a**3+b**3+c**3)**2-(a*a+b*b+c*c)**3, P)
+# ---- Olympiad problems
+# O1 Poland 2001: sum k x_k <= n(n-1)/2 + sum x_k^k
+for n in (1, 2, 3, 5, 8):
+    Xn = rng.uniform(0, 3, (40000, n)); Xn[:2000] = rng.uniform(0.9, 1.1, (2000, n))
+    K = np.arange(1, n+1)
+    true(f"O1 n={n}", np.all(n*(n-1)/2 + (Xn**K).sum(1) - (K*Xn).sum(1) >= -1e-9))
+    for k in K:
+        true(f"O1 termwise k={k} n={n}", np.all(Xn[:, k-1]**k + (k-1) - k*Xn[:, k-1] >= -1e-9)) if n == 8 else None
+close("O1 equality x=(7,1,1,1)", 7+2+3+4 - (3*2/2*2 + 7+1+1+1), 0)
+# O3 Vietnam 1998: min of three distances = 2 sqrt2 + sqrt6 at x=y=-1/sqrt3
+F = lambda x, y: np.hypot(x+1, y-1)+np.hypot(x-1, y+1)+np.hypot(x+2, y+2)
+XY = rng.uniform(-6, 6, (400000, 2))
+mval = 2*math.sqrt(2)+math.sqrt(6)
+true("O3 lower bound", np.all(F(XY[:,0], XY[:,1]) >= mval-1e-9), f"min={F(XY[:,0], XY[:,1]).min():.6f}")
+close("O3 equality", float(F(-1/math.sqrt(3), -1/math.sqrt(3))), mval)
+pp, qq, xx, yy = sp.symbols('p q x y', real=True)
+ident("O3 rotation 1", ((xx+1)**2+(yy-1)**2) - ((xx+yy)**2+(xx-yy+2)**2)/2)
+ident("O3 rotation 2", ((xx-1)**2+(yy+1)**2) - ((xx+yy)**2+(xx-yy-2)**2)/2)
+ident("O3 rotation 3", ((xx+2)**2+(yy+2)**2) - ((xx+yy+4)**2+(xx-yy)**2)/2)
+Pg = rng.uniform(-10, 10, 200000)
+true("O3 CS step 2sqrt(p^2+4) >= 2sqrt3 - p", np.all(2*np.sqrt(Pg**2+4) - (2*math.sqrt(3)-Pg) >= -1e-9))
+# O4 Czech-Polish-Slovak 2001: prod(a_i^3+1) >= prod(a_i^2 a_{i+1}+1)
+for n in (2, 3, 4, 7):
+    A = rng.uniform(0.01, 4, (50000, n)); B = np.roll(A, -1, axis=1)
+    true(f"O4 n={n}", np.all(np.log(A**3+1).sum(1) - np.log(A**2*B+1).sum(1) >= -1e-10))
+    chk(f"O4 Hoelder step n={n}", lambda *c: (lambda Y: (np.log(Y**3+1)*2 + np.log(np.roll(Y,-1,1)**3+1) - 3*np.log(Y**2*np.roll(Y,-1,1)+1)).min(1))(np.column_stack(c)), A)
+e5 = np.full(5, 1.7); close("O4 equality at equal a_i", float(np.prod(e5**3+1)), float(np.prod(e5**2*np.roll(e5,-1)+1)))
+# O2 JBMO 2002: sum 2/(b(a+b)) >= 27/(a+b+c)^2
+chk("O2", lambda a,b,c: (2/(b*(a+b))+2/(c*(b+c))+2/(a*(c+a)))*(a+b+c)**2 - 27, P)
+close("O2 equality", (3*2/(1*2))*9, 27)
 finish()

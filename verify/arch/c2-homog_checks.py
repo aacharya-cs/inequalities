@@ -139,4 +139,73 @@ chk("T21", lambda a, b, c: cyc3(lambda a, b, c: a/(1-a)**2, a, b, c) - 2.25, S1)
 chk("T21 CS", lambda a, b, c: cyc3(lambda a, b, c: a/(b+c)**2, a, b, c)*(a+b+c) - cyc3(lambda a, b, c: a/(b+c), a, b, c)**2, P3)
 # T22
 chk("T22", lambda a, b, c: 1/(2-a)+1/(2-b)+1/(2-c) - 2.25, S2)
+# ---- Olympiad problems (o1..o12) ----
+X2 = pos(2); u_, v_ = sp.symbols('u v', positive=True)
+# o1 Ireland 2015 P6: x,y>=0, x+y<=1
+Q = rng.uniform(0, 1, (N, 2)); Q = Q[Q.sum(1) <= 1]
+chk("o1", lambda x, y: 5*x*(1-x)+5*y*(1-y)-8*x*y, Q)
+chk("o1 padded: rhs >= 10xy", lambda x, y: 5*x*(1-x)+5*y*(1-y)-10*x*y, Q)
+for pt in [(0,0),(1,0),(0,1)]: close(f"o1 equality {pt}", 5*pt[0]*(1-pt[0])+5*pt[1]*(1-pt[1])-8*pt[0]*pt[1], 0)
+true("o1 no other equality (x+y=1, xy>0)", 5*0.3*0.7+5*0.7*0.3-8*0.21 > 0)
+# o2 Ireland 2010 P3
+chk("o2a", lambda a, b, c: a*b+b*c+c*a-9*a*b*c, S1)
+chk("o2b", lambda a, b, c: 0.25+3*a*b*c-(a*b+b*c+c*a), S1n)
+ident("o2b padded minus Schur", p_**3+12*r_-4*p_*q_ - (schur + 3*r_))
+close("o2b approached at (1/2,1/2,0)", 0.25+0-(0.25), 0)
+# o3 Czech-Slovak 2005
+chk("o3", lambda a, b, c: a/((a+1)*(b+1))+b/((b+1)*(c+1))+c/((c+1)*(a+1))-0.75, Pr1)
+ident("o3 cleared", 4*(a*(c+1)+b*(a+1)+c*(b+1)) - 3*(a+1)*(b+1)*(c+1) - (p_+q_-3*r_-3))
+close("o3 equality", 3*(1/4), 0.75)
+# o4 Ireland 2008 P2
+d_ = sp.symbols('d', positive=True)
+P4 = pos(4); P4 = P4/np.sqrt((P4**2).sum(1, keepdims=True))
+chk("o4", lambda a, b, c, d: 3/32-a*b*c*d*(a*b+a*c+a*d+b*c+b*d+c*d), P4)
+ident("o4 factor", (lambda d: a**2*b**2*c*d+a*b**2*c**2*d+a*b*c**2*d**2+a**2*b*c*d**2+a**2*b*c**2*d+a*b**2*c*d**2 - a*b*c*d*(a*b+a*c+a*d+b*c+b*d+c*d))(d_))
+ident("o4 3S-2e2", 3*(a*a+b*b+c*c+d_*d_)-2*(a*b+a*c+a*d_+b*c+b*d_+c*d_) - ((a-b)**2+(a-c)**2+(a-d_)**2+(b-c)**2+(b-d_)**2+(c-d_)**2))
+close("o4 equality 1/2", (1/16)*(6/4), 3/32)
+# o5 Japan 2005 P3
+chk("o5", lambda a, b, c: 1-(a*np.cbrt(1+b-c)+b*np.cbrt(1+c-a)+c*np.cbrt(1+a-b)), S1)
+ident("o5 AM-GM sum", sum(w*(w2+2*w3+2) for w, w2, w3 in [(a,a,b),(b,b,c),(c,c,a)]) - (p_**2+2*p_))
+# o6 Baltic Way 2005 P5
+chk("o6", lambda a, b, c: 1-(a/(a*a+2)+b/(b*b+2)+c/(c*c+2)), Pr1)
+chk("o6 a^2+2>=2a+1 step", lambda a, b, c: 1-(a/(2*a+1)+b/(2*b+1)+c/(2*c+1)), Pr1)
+ident("o6 split", a/(2*a+1) - (sp.Rational(1,2) - 1/(2*(2*a+1))))
+# o7 Baltic Way 2004 P3
+for n in [1, 2, 3, 5]:
+    chk(f"o7 n={n}", lambda a, b, c, n=n: 1-(1/(a**n+b**n+1)+1/(b**n+c**n+1)+1/(c**n+a**n+1)), Pr1)
+chk("o7 x^3+y^3>=xy(x+y)", lambda x, y: x**3+y**3-x*y*(x+y), X2)
+# o8 Baltic Way 2003 P3
+chk("o8", lambda x, y, z: (1+x)*(1+y)*(1+z)-2*(1+np.cbrt(y/x)+np.cbrt(z/y)+np.cbrt(x/z)), Pr1)
+chk("o8 2cbrt(y/x) <= ((2y+z)+(2/x+1/z))/3", lambda x, y, z: (2*y+z+2/x+1/z)/3-2*np.cbrt(y/x), Pr1)
+ident("o8 y/x = y^2 z on xyz=1", (y/x - y**2*z).subs(z, 1/(x*y)))
+ident("o8 y/x = 1/(x^2 z) on xyz=1", (y/x - 1/(x**2*z)).subs(z, 1/(x*y)))
+ident("o8 expansion", ((1+x)*(1+y)*(1+z) - (2+x+y+z+1/x+1/y+1/z)).subs(z, 1/(x*y)))
+# o9 Ireland 2006 P8
+Y = rng.uniform(1e-6, 1, N); Xv = 1-2*Y*0.5*2; Y = Y[(1-2*Y) > 0]; Xv = 1-2*Y
+chk("o9", lambda x, y: 1/x+2/y-25/(1+48*x*y*y), np.column_stack([Xv, Y]))
+L9 = (2*t+1)*(t+2)/t; R9 = 25*(t+2)**3/((t+2)**3+48*t)
+ident("o9 homogenised lhs", ((x+2*y)/x+2*(x+2*y)/y).subs(x, t*y) - L9)
+ident("o9 homogenised rhs", (25*(x+2*y)**3/((x+2*y)**3+48*x*y**2)).subs(x, t*y) - R9)
+ident("o9 difference", L9 - R9 - 2*(t+2)*(t-1)**2*(t-2)**2/(t*((t+2)**3+48*t)))
+close("o9 equality x=y=1/3", 1/(1/3)+2/(1/3) - 25/(1+48/27), 0)
+close("o9 equality x=1/2,y=1/4", 2+8 - 25/(1+48*0.5/16), 0)
+# o10 Ireland 2008 P10
+G1 = np.vstack([Pr1, Pr1*np.exp(rng.uniform(0, 3, (N, 1)))])
+F10 = lambda x, y, z: (1+x+y)**2+(1+y+z)**2+(1+z+x)**2
+chk("o10a", lambda x, y, z: F10(x, y, z)-27, G1)
+chk("o10b", lambda x, y, z: 3*(x+y+z)**2-F10(x, y, z), G1)
+ident("o10 expansion", (1+a+b)**2+(1+b+c)**2+(1+c+a)**2 - (3+4*p_+p_**2+(a*a+b*b+c*c)))
+ident("o10b reduces", 3*p_**2-((1+a+b)**2+(1+b+c)**2+(1+c+a)**2) - ((p_-2)**2+2*q_-7))
+# o11 ISL 2004 A5
+Qc = P3/np.sqrt((P3[:,0]*P3[:,1]+P3[:,1]*P3[:,2]+P3[:,2]*P3[:,0]))[:, None]
+chk("o11", lambda a, b, c: 1/(a*b*c)-(np.cbrt(1/a+6*b)+np.cbrt(1/b+6*c)+np.cbrt(1/c+6*a)), Qc)
+s3 = 1/math.sqrt(3); close("o11 equality", 3*np.cbrt(math.sqrt(3)+6*s3), 1/s3**3)
+chk("o11 q^2>=3pr", sp.lambdify((a, b, c), q_**2-3*p_*r_), P3)
+chk("o11 q^3>=27r^2", sp.lambdify((a, b, c), q_**3-27*r_**2), P3)
+# o12 USAMO 2011 P1
+Cn = P3*np.sqrt(4/(2*(P3**2).sum(1)+2*(P3[:,0]*P3[:,1]+P3[:,1]*P3[:,2]+P3[:,2]*P3[:,0])))[:, None]
+Cn = np.vstack([Cn, Cn*rng.uniform(0.05, 1, (N, 1))])
+chk("o12", lambda a, b, c: (a*b+1)/(a+b)**2+(b*c+1)/(b+c)**2+(c*a+1)/(c+a)**2-3, Cn)
+ident("o12 padded numerator", 2*a*b + (a*a+b*b+c*c) + q_ - ((a+b)**2+(c+a)*(c+b)))
+sa = 1/math.sqrt(3); close("o12 equality", 3*(sa*sa+1)/(4*sa*sa), 3)
 finish()

@@ -126,3 +126,48 @@ of $\ln$ at $1$),
 Equality needs $x_k-1=\ln x_k$ for every $k$, so $x_k=1$: equality iff $b_k=a_k$ for all $k$.
 \Lesson{A tangent line converts the target to logarithms and Abel summation handles the prefix constraint; two local tools
 chained give a global inequality.}
+
+\asol{c2local-o1} \textit{Signal:} a cyclic sum of terms in three consecutive variables, to be compared with a linear
+form; the target $2\sum x_i-2n$ is the cyclic sum of $x_i+x_{i+1}-2$. So bound each term by that linear form, a supporting
+plane at the corner $(2,2,2)$ of the box rather than a tangent plane at an interior point. For $a,b,c\in[2,3]$ the
+denominator $a+b-c\ge1$ is positive, and
+\[ (a+b-2)(a+b-c)-(a^2+b^2-c^2)=2(a-2)(b-2)+(c-2)(c+4-a-b)\ \ge\ 0, \]
+since $a,b\ge2$, $c\ge2$ and $a+b\le6\le c+4$. Hence
+$\frac{a^2+b^2-c^2}{a+b-c}\le a+b-2$; applying this with $(a,b,c)=(x_i,x_{i+1},x_{i+2})$ and summing gives the claim.
+\textit{Equality.} If some $x_k>2$, the term with $c=x_k$ is strict, since $c+4-a-b\ge x_k-2>0$. So equality holds iff
+every $x_i=2$.
+\Lesson{The right side of a cyclic inequality names the linear form that each term must sit below; when the variables live
+in a box, the plane may touch at a corner of the box rather than at $a=b=c$ (Pattern~\ref{pat:c2local-tan}).}
+
+\asol{c2local-o2} \textit{Signal:} the target is a weighted sum $T_n=\sum_{j\le n}\frac{x_j}j$ whose partial sums are the
+objects of the claim; summing the claims $T_k\ge x_k$ and exchanging the order of summation is Abel summation. We prove
+$T_k\ge x_k$ by induction on $k$; $k=1$ is an equality. Suppose it holds for $k<n$. Each $x_j/j$ with $j<n$ occurs in
+$T_j,\dots,T_{n-1}$, that is $n-j$ times, so
+\[ \sum_{k=1}^{n-1}T_k=\sum_{j=1}^{n-1}\frac{n-j}j\,x_j=nT_{n-1}-\sum_{j=1}^{n-1}x_j . \]
+The hypothesis bounds the left side below by $\sum_{j<n}x_j$, so
+\[ nT_{n-1}\ \ge\ 2\sum_{j=1}^{n-1}x_j=\sum_{j=1}^{n-1}(x_j+x_{n-j})\ \ge\ (n-1)x_n, \]
+by subadditivity. Then $nT_n=nT_{n-1}+x_n\ge nx_n$. Equality holds, for instance, for every additive sequence $x_k=kc$.
+\Lesson{When the claim is about every partial sum, add the claims for all shorter prefixes and swap the order of summation:
+the induction hypothesis then enters with non-negative weights (Pattern~\ref{pat:c2local-dom}).}
+
+\asol{c2local-o3} \textit{Signal:} a sum of products with one factor increasing ($y_i$) and the other, $d_i=x_i-x_i^{13}$,
+of total $0$; Abel summation needs only the sign of the partial sums $D_k=d_1+\dots+d_k$. Since $t-t^{13}$ is negative on
+$(-1,0)$, zero at $0$ and positive on $(0,1)$, and the $x_i$ increase, the $d_i$ are first negative, then (possibly one
+zero) positive. So $D_k$ decreases and then increases up to $D_n=0$, whence $D_k\le0$ for all $k$. By
+Lemma~\ref{lem:c2b-abel},
+\[ \sum_{i=1}^n(x_i-x_i^{13})y_i=\sum_{k=1}^{n-1}D_k(y_k-y_{k+1})+D_ny_n=\sum_{k=1}^{n-1}D_k(y_k-y_{k+1})\ \ge\ 0, \]
+each term being a product of two non-positive numbers. If the sum were $0$, every $D_k$ with $k<n$ would vanish, so
+$d_1=d_2=0$ and $x_1=x_2=0$, contradicting $x_1<x_2$. Hence the inequality is strict.
+\Lesson{For $\sum d_iy_i$ with $\sum d_i=0$ and $y$ monotone, the sign of the sum is the sign pattern of the partial sums
+$D_k$; a sequence that changes sign once has partial sums of one sign (Pattern~\ref{pat:c2local-dom}).}
+
+\asol{c2local-o4} \textit{Signal:} differences of a decreasing sequence multiplied by increasing weights $\sqrt k$: undo
+the telescoping by Abel summation. Put $u_k=\sqrt{x_k}$ (decreasing, $u_{n+1}=0$) and $c_k=\sqrt k-\sqrt{k-1}$. Then
+\[ \sum_{k=1}^n\sqrt k\,(u_k-u_{k+1})=\sum_{k=1}^nc_ku_k , \]
+and the claim is $\big(\sum c_ku_k\big)^2\ge\sum u_k^2$. Expanding, and using $u_iu_j\ge u_j^2$ for $i<j$,
+\[ \Big(\sum_kc_ku_k\Big)^2\ \ge\ \sum_jc_j^2u_j^2+2\sum_{i<j}c_ic_ju_j^2=\sum_ju_j^2\big(c_j^2+2c_j\sqrt{j-1}\big)=\sum_ju_j^2, \]
+because $c_1+\dots+c_{j-1}=\sqrt{j-1}$ and $(c_j+\sqrt{j-1})^2-(j-1)=1$. Equality needs $u_iu_j=u_j^2$ for all $i<j$, that
+is, every $u_j$ is $0$ or equal to all earlier terms: equality holds iff $x_1=\dots=x_m$ and $x_{m+1}=\dots=x_n=0$ for some
+$m$.
+\Lesson{A sum $\sum w_k(u_k-u_{k+1})$ is $\sum(w_k-w_{k-1})u_k$ in disguise; after the rewrite the weights $c_k$ are the
+increments of the extremal sequence $\sqrt k$, as in \aref{c2local-09} (Pattern~\ref{pat:c2local-dom}).}

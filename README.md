@@ -13,7 +13,8 @@
 
 Every section ends with an *archetypes and meta-strategies* layer: pattern boxes (signal, move, why it works,
 when it breaks), worked test beds, and about twenty archetype problems in growing disguise with deliberate decoys,
-about 770 in all. Appendix C, the Pattern Atlas, groups the patterns into cross-chapter families. Every chapter
+about 770 in all, followed by about 230 sourced olympiad problems (IMO, shortlists, national and regional
+olympiads, 1990 onwards) each tagged with its pattern. Appendix C, the Pattern Atlas, groups the patterns into cross-chapter families. Every chapter
 opens with its learning outcomes and closes with a summary, problem types, review questions and a one-page revision
 sheet. Every inequality, identity, extremum and counterexample is machine-checked
 (`verify/`).

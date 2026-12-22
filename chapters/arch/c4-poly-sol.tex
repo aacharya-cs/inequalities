@@ -160,3 +160,67 @@ the roots are $\pm1$ with product $1$, so $P$ is $(x-1)^4$, $(x+1)^4$ or $(x^2-1
 (for instance $(x^2-1)^2$ has $a=c=0$, $b=-2$).
 \Lesson{A sum of two squares of coefficient combinations is often $|P(i)|^2$; for a real-rooted $P$ it factors as
 $\prod(1+r_k^2)$, and each factor yields to AM--GM.}
+
+\paragraph{Olympiad problems}
+
+\asol{c4poly-o1} \textit{Signal:} all roots real, only the two top coefficients given, and a request for a coefficient that
+looks undetermined. By Vieta, $\sum r_i=4$ and $\sum_{i<j}r_ir_j=7$, so $\sum r_i^2=16-14=2$, and
+\[ \sum_{i=1}^8\Big(r_i-\frac12\Big)^2=\sum r_i^2-\sum r_i+8\cdot\frac14=2-4+2=0 . \]
+Every root equals $\frac12$, so the polynomial is $(x-\frac12)^8$ and $a_0=\frac1{256}$; indeed $(x-\frac12)^8$ has
+$a_7=-4$ and $a_6=\binom82\frac14=7$. The only possible value is $a_0=\frac1{256}$. Positivity of the roots was not needed.
+\Lesson{Two top coefficients fix the mean and the quadratic mean of the roots; when they coincide, the roots are pinned and
+every other coefficient follows (Pattern~\ref{pat:c4poly-pin}, as in \aref{c4poly-01}).}
+
+\asol{c4poly-o2} \textit{Signal:} non-negative coefficients and a product of two values against the square of a ``geometric
+mean'' value: the inequality of \aref{c4poly-10}, but with no hypothesis on the roots. So the coefficient route replaces the
+factor route. Let $p(t)=\alpha t^2+\beta t+\gamma$ with $\alpha,\beta,\gamma\ge0$. By Cauchy--Schwarz applied to
+$(\sqrt\alpha\,x^2,\sqrt\beta\,x,\sqrt\gamma)$ and $(\sqrt\alpha\,y^2,\sqrt\beta\,y,\sqrt\gamma)$,
+\[ p(xy)^2=\big(\alpha x^2y^2+\beta xy+\gamma\big)^2\le\big(\alpha x^4+\beta x^2+\gamma\big)\big(\alpha y^4+\beta y^2+\gamma\big)=p(x^2)\,p(y^2). \]
+Equality holds iff the two vectors are proportional; it always holds for $x=y$, and when $\alpha,\beta,\gamma>0$ it holds
+only then. The same argument proves $p(xy)^2\le p(x^2)p(y^2)$ for every polynomial with non-negative coefficients.
+\Lesson{When the roots are unknown, the factor-by-factor proof is unavailable, but Cauchy--Schwarz on the coefficient vector
+gives the same multiplicative inequality (the fallback named in Pattern~\ref{pat:c4poly-factor}).}
+
+\asol{c4poly-o3} \textit{Signal:} real roots and a product $\prod(x_k^2+1)$, which factors over $\pm i$. Since
+$P(x)=\prod(x-x_k)$,
+\[ \prod_{k=1}^4(x_k^2+1)=\prod_{k=1}^4(i-x_k)(-i-x_k)=P(i)\,P(-i)=|P(i)|^2=(b-d-1)^2+(a-c)^2, \]
+because $P(i)=(1-b+d)+(c-a)i$. As $b-d-1\ge4$, the product is at least $16$, with equality iff $b-d=5$ and $a=c$. This is
+attained: $(x-1)^4=x^4-4x^3+6x^2-4x+1$ has four real roots, $b-d=5$ and $a=c=-4$. The smallest value is $16$. (Compare
+\aref{c4poly-20}, where $d=1$ is fixed and AM--GM on the factors does the work instead of the hypothesis $b-d\ge5$.)
+\Lesson{A product of $x_k^2+1$ over the roots is $|P(i)|^2$; evaluating at a well-chosen complex point turns a symmetric
+function of the roots into an explicit sum of squares of coefficients (Pattern~\ref{pat:c4poly-factor}).}
+
+\asol{c4poly-o4} \textit{Signal:} four real numbers with known sum and sum of squares, and a higher power sum to bound: the
+extremes are one number against three equal ones. Shift by $1$: put $x=a-1$ and so on. Then
+$4a^3-a^4=-(a-1)^4+6a^2-4a+1$, so the middle expression equals $-\sum x^4+6\cdot12-4\cdot6+4=52-\sum x^4$, with
+$\sum x=2$ and $\sum x^2=12-12+4=4$. Now
+\[ \frac{(\sum x^2)^2}4\ \le\ \sum x^4\ \le\ \Big(\sum x^2\Big)^2,\qquad\text{that is}\qquad 4\le\sum x^4\le16, \]
+by QM--AM on the four squares and by dropping the cross terms of $(\sum x^2)^2$. So the expression lies in $[36,48]$. The
+upper bound $48$ needs all $x^2$ equal to $1$ with $\sum x=2$: $(a,b,c,d)$ a permutation of $(2,2,2,0)$. The lower bound $36$
+needs a single non-zero $x$, so $x=(2,0,0,0)$: a permutation of $(3,1,1,1)$. Both extremes are ``one against three equal''.
+\Lesson{With two power sums fixed, shift to make the quartic expression a pure $\sum x^4$; its range is then decided by the
+configurations with all but one variable equal (Pattern~\ref{pat:c4poly-spread}).}
+
+\asol{c4poly-o5} \textit{Signal:} where can the roots be? Coefficients are $0$ or $1$ and the constant term is $1$: near
+$0$ the constant term dominates. For $x\ge0$, $p(x)\ge1>0$. For $\frac{1-\sqrt5}2<x<0$ put $t=-x$, so
+$0<t<\frac{\sqrt5-1}2$ and $t^2+t<1$. The even-degree terms are non-negative, and the odd-degree terms are at least
+$-(t+t^3+t^5+\cdots)$, a finite part of a geometric series, so
+\[ p(x)\ >\ 1-\frac t{1-t^2}=\frac{1-t-t^2}{1-t^2}\ >\ 0 . \]
+Hence $p$ has no root in $\big(\frac{1-\sqrt5}2,\infty\big)$. The bound is sharp in the limit: $1+x+x^3+\cdots+x^{2m+1}$ at
+$x=-t$ tends to $\frac{1-t-t^2}{1-t^2}$, which is negative for $t$ just above $\frac{\sqrt5-1}2$.
+\Lesson{To keep roots out of a region, let the constant term fight the worst case of all other terms; the balance point,
+here $t^2+t=1$, is the boundary of the safe region (Pattern~\ref{pat:c4poly-dominant}).}
+
+\asol{c4poly-o6} \textit{Signal:} the leading term $x^n$ must balance all the others: locate the root where the balance
+changes sign. For $n=1$, $x=1$ and both bounds hold (the left one with equality). Let $n\ge2$. If $x\le1$, then
+$x^n\le x^{n-1}<1+x^{n-1}\le1+x+\cdots+x^{n-1}$; so $x>1$, and multiplying by $x-1$ gives $x^n-1=x^n(x-1)$, that is
+$g(x)=1$ with $g(t)=t^n(2-t)$. So $x<2$. Since $g'(t)=t^{n-1}\big(2n-(n+1)t\big)$, $g$ increases on $[1,t^*]$ and decreases on
+$[t^*,2]$, where $t^*=\frac{2n}{n+1}$; as $g(1)=1$, $g>1$ on $(1,t^*]$, so $x>t^*$ and $x$ is the unique solution of $g=1$
+on the decreasing branch. Put $u=2-2^{1-n}$ and $v=2-2^{-n}$. Then $u\ge t^*$ (equivalent to $2^n\ge n+1$), and by
+Bernoulli
+\[ g(u)=2\big(1-2^{-n}\big)^n\ \ge\ 2\big(1-n2^{-n}\big)\ \ge\ 1,\qquad g(v)=\big(1-2^{-n-1}\big)^n<1, \]
+the middle step being $2^{n-1}\ge n$. On the decreasing branch $g(u)\ge1=g(x)>g(v)$ gives $u\le x<v$. For $n\ge2$ the first
+Bernoulli step is strict, so equality on the left holds only for $n=1$.
+\Lesson{For a root defined by ``top term equals the rest'', clear the geometric sum, isolate a unimodal function, and test
+the proposed bounds by the sign of $g-1$ there; the dominant-term balance becomes a monotonicity argument
+(Pattern~\ref{pat:c4poly-dominant}).}

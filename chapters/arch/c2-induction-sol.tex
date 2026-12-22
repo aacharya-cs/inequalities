@@ -168,3 +168,92 @@ that is, $(2n+1)(2n+3)\ge3(n+1)^2$, or $n^2+2n\ge0$, which is strict for $n\ge1$
 the limit $\frac{\pi^2}6$.
 \Lesson{For a lower bound $\sum_{k\le n}t_k\ge G(n)$ the inductive step is exactly $G(n+1)-G(n)\le t_{n+1}$: choose $G$ with
 increments that the terms dominate.}
+
+\asol{c2induction-o1} \textit{Signal:} a constant bound $1$ for the partial sums of a recursively defined sequence, so we look for
+the exact slack. The recursion reads $2nx_n=(2n-3)x_{n-1}$, which suggests the slack $g(n)=(2n-1)x_n$. We prove
+\[ x_1+\cdots+x_n=1-(2n-1)x_n\qquad(n\ge1). \]
+For $n=1$ both sides equal $\frac12$. If it holds for $n$, then
+$x_1+\cdots+x_{n+1}=1-(2n-1)x_n+x_{n+1}$, and $(2n-1)x_n=(2n+2)x_{n+1}$ by the recursion (with $n+1$ in place of $n$), so the sum is
+$1-(2n+1)x_{n+1}$, as claimed. Every $x_n$ is positive, because $x_1>0$ and $2n-3>0$ for $n\ge2$. Hence the sum is less than $1$
+for every $n$. The slack $(2n-1)x_n$ tends to $0$ (it behaves like $\frac1{\sqrt{\pi n}}$), so the constant $1$ cannot be lowered.
+\Lesson{When the recursion has the shape $c_nx_n=d_nx_{n-1}$, try a slack of the form (linear in $n$)$\,\cdot\,x_n$; often it makes the
+inequality an identity (Pattern~\ref{pat:c2induction-slack}).}
+
+\asol{c2induction-o2} \textit{Signal:} a sum of reciprocals of triangular numbers, which telescopes. Since
+$\frac1{T_k}=\frac2{k(k+1)}=2\big(\frac1k-\frac1{k+1}\big)$, we get $S_n=2\big(1-\frac1{n+1}\big)=\frac{2n}{n+1}$, so
+\[ \frac1{S_n}=\frac12+\frac1{2n},\qquad \sum_{n=1}^{1996}\frac1{S_n}=998+\frac12H_{1996},\qquad H_m=1+\frac12+\cdots+\frac1m. \]
+It remains to show $H_{1996}>6$. Grouping the terms $\frac1{2^{j-1}+1},\dots,\frac1{2^j}$, each group has $2^{j-1}$ terms, each at least
+$2^{-j}$, so it contributes at least $\frac12$. Hence $H_{2^m}\ge1+\frac m2$, and $H_{1996}>H_{1024}\ge1+5=6$. So the sum exceeds
+$998+3=1001$. (In fact $H_{1996}\approx8.17$, so the sum is about $1002.1$.)
+\Lesson{Telescope exactly where an exact sum exists, and keep the crude grouping bound for the harmonic part that does not telescope
+(Pattern~\ref{pat:c2induction-tele}).}
+
+\asol{c2induction-o3} \textit{Signal:} each $a_i$ is replaced by a larger $b_i$, so we raise the variables one at a time and watch an
+invariant. For $n=1$ the claim is $b_1\le b_1$. Let $n\ge2$ and call a tuple of positive reals \emph{good} if its sum is at most its
+product. Raising one entry of a good tuple keeps it good: if $x_j$ becomes $x_j+h$ with $h\ge0$, then, writing
+$\Pi=x_1\cdots x_n$ and $\Sigma=x_1+\cdots+x_n$,
+\[ (\Pi+h\tfrac{\Pi}{x_j})-(\Sigma+h)=(\Pi-\Sigma)+h\Big(\frac{\Pi}{x_j}-1\Big)\ \ge\ 0, \]
+because $\Pi\ge\Sigma>x_j$ (here $n\ge2$ and all entries are positive). The tuple $(a_i)$ is good, and replacing $a_1,\dots,a_n$ by
+$b_1,\dots,b_n$ one at a time keeps every entry positive, since $b_i\ge a_i>0$. So $(b_i)$ is good. The bracket is strictly positive
+when $h>0$, so for $n\ge2$ equality holds iff $b_i=a_i$ for every $i$.
+\Lesson{To compare two tuples that differ entrywise, move one coordinate at a time and prove that the property survives a single
+move; the step needs only the aggregate $\Pi/x_j$ (Pattern~\ref{pat:c2induction-merge}).}
+
+\asol{c2induction-o4} \textit{Signal:} a recursive inequality and a bound on partial sums, with no closed form in sight. Inverting,
+$\frac1{a_{k+1}}\le\frac{a_k}k+\frac{k-1}{ka_k}$, that is,
+\[ \frac k{a_{k+1}}-\frac{k-1}{a_k}\ \le\ a_k\qquad(k\ge1). \]
+Summing over $k=1,\dots,m$ telescopes the left side: $\frac m{a_{m+1}}\le s_m$, where $s_m=a_1+\cdots+a_m$. So
+$a_{m+1}\ge\frac m{s_m}$ and
+\[ s_{m+1}\ \ge\ s_m+\frac m{s_m}=\varphi_m(s_m),\qquad\varphi_m(s)=s+\frac ms . \]
+The map $\varphi_m$ is increasing on $[\sqrt m,\infty)$. Base: $s_2\ge a_1+\frac1{a_1}\ge2$. Step: if $s_m\ge m$ ($m\ge2$), then
+$s_m\ge m\ge\sqrt m$, so $s_{m+1}\ge\varphi_m(s_m)\ge\varphi_m(m)=m+1$. Equality is attained: $a_k=1$ for all $k$ satisfies the
+hypothesis with equality and gives $s_n=n$.
+\Lesson{Telescope the recursion into a one-step inequality $s_{m+1}\ge\varphi(s_m)$, then check that $\varphi$ is increasing on the
+range the induction hypothesis guarantees (Pattern~\ref{pat:c2induction-map}).}
+
+\asol{c2induction-o5} \textit{Signal:} the denominators are the partial sums $S_k=1+x_1^2+\cdots+x_k^2$, and
+$x_k^2=S_k-S_{k-1}$ is a difference, which invites a telescope. Put $S_0=1$. By Cauchy--Schwarz,
+\[ \Big(\sum_{k=1}^n\frac{x_k}{S_k}\Big)^2\le n\sum_{k=1}^n\frac{x_k^2}{S_k^2}. \]
+Since $S_k\ge S_{k-1}>0$,
+\[ \frac{x_k^2}{S_k^2}=\frac{S_k-S_{k-1}}{S_k^2}\ \le\ \frac{S_k-S_{k-1}}{S_kS_{k-1}}=\frac1{S_{k-1}}-\frac1{S_k}, \]
+and summing gives $\sum\frac{x_k^2}{S_k^2}\le1-\frac1{S_n}<1$. Hence the square of the sum is less than $n$, and the sum is less
+than $\sqrt n$. Equality is never attained, since $1-\frac1{S_n}<1$.
+\Lesson{When a denominator is a running total, write each numerator as a difference of totals and compare with
+$\frac1{S_{k-1}}-\frac1{S_k}$, the discrete form of $\int\frac{dS}{S^2}$ (Pattern~\ref{pat:c2induction-tele}).}
+
+\asol{c2induction-o6} \textit{Signal:} the hypothesis bounds the partial sums $s_k=x_1+\cdots+x_k\ge\sqrt k$, so we move to partial
+sums by Abel summation and compare each gap with a difference of $\sqrt k$. With $s_0=0$,
+\[ \sum_{k=1}^n\frac{x_k}{\sqrt k}=\sum_{k=1}^{n-1}s_k\Big(\frac1{\sqrt k}-\frac1{\sqrt{k+1}}\Big)+\frac{s_n}{\sqrt n}
+\ \ge\ \sum_{k=1}^{n-1}\Big(1-\sqrt{\tfrac k{k+1}}\Big)+1, \]
+as every bracket is positive. Rationalising,
+$1-\sqrt{\frac k{k+1}}=\frac1{\sqrt{k+1}(\sqrt{k+1}+\sqrt k)}>\frac1{2(k+1)}$, so with $H_n=1+\frac12+\cdots+\frac1n$,
+\[ \sum_{k=1}^n\frac{x_k}{\sqrt k}\ \ge\ 1+\frac{H_n-1}2=\frac{1+H_n}2 . \]
+By Cauchy--Schwarz, $\big(\sum\frac{x_k}{\sqrt k}\big)^2\le H_n\sum x_k^2$. Hence
+$\sum x_k^2\ge\frac{(1+H_n)^2}{4H_n}>\frac{H_n}4$.
+\Lesson{A hypothesis on partial sums enters through Abel summation; after that, each coefficient is compared with a difference of
+the guessed antiderivative, here $\sqrt k$ (Pattern~\ref{pat:c2induction-tele}).}
+
+\asol{c2induction-o7} \textit{Signal:} with $s_k=a_1+\cdots+a_k$ ($s_0=0$, $s_n=1$), the term is $\frac{a_k}{1-a_k}s_{k-1}^2$, a
+Riemann-type sum for $\int_0^1t^2\,dt=\frac13$. So we compare each term with the increment of $\frac{s^3}3$:
+\[ \frac{s_k^3-s_{k-1}^3}3=a_k\Big(s_{k-1}^2+s_{k-1}a_k+\frac{a_k^2}3\Big). \]
+Since $s_{k-1}+a_k=s_k\le1$, we have $s_{k-1}\le1-a_k$, so
+\[ \frac{s_{k-1}^2}{1-a_k}=s_{k-1}^2+\frac{a_k}{1-a_k}\,s_{k-1}^2\ \le\ s_{k-1}^2+a_ks_{k-1}. \]
+Hence each term is at most $a_k(s_{k-1}^2+s_{k-1}a_k)<\frac{s_k^3-s_{k-1}^3}3$, the last step strict because $a_k>0$. (For $k=1$ the term is $0$.) Summing,
+the total is less than $\frac{s_n^3-s_0^3}3=\frac13$. The constant is sharp: for $a_k=\frac1n$ the sum tends to $\frac13$.
+\Lesson{A sum that looks like $\sum f(s_{k-1})\,\Delta s_k$ is bounded by the increments of an antiderivative of $f$; the side factor
+(here $\frac1{1-a_k}$) is absorbed by the extra terms of that increment (Pattern~\ref{pat:c2induction-tele}).}
+
+\asol{c2induction-o8} \textit{Signal:} only $N=2^n$ is asked for, and $x^{4N}=(x^2)^{2N}$ links $N$ to $2N$: a doubling
+(forward) induction. The answer is $a_n=\frac N2$. Put $B_N(x)=\frac N2(x-1)^2+x$ and $L_N(x)=\big(\frac{x^{2N}+1}2\big)^{1/N}$.
+
+\emph{The bound $L_N\le B_N$, for $N=1,2,4,\dots$} For $N=1$ it is the equality $\frac{x^2+1}2=\frac{x^2+1}2$. Note
+$B_N(x)\ge\frac12(x-1)^2+x=\frac{x^2+1}2>0$. Doubling step: with $y=x^2$,
+\[ L_{2N}(x)=\sqrt{L_N(y)}\le\sqrt{B_N(x^2)}\le B_{2N}(x), \]
+where the last step holds because $B_{2N}(x)>0$ and
+\[ B_{2N}(x)^2-B_N(x^2)=\big(N(x-1)^2+x\big)^2-\tfrac N2(x^2-1)^2-x^2=N\big(N-\tfrac12\big)(x-1)^4\ \ge0 . \]
+
+\emph{No smaller constant works.} Near $x=1$, with $g=\frac{x^{2N}+1}2$, $g(1)=1$, $g'(1)=N$, $g''(1)=N(2N-1)$, so $L_N=g^{1/N}$ has
+$L_N(1)=1$, $L_N'(1)=1$ and $L_N''(1)=\frac1N\big((\frac1N-1)N^2+N(2N-1)\big)=N$. Hence
+$a(x-1)^2+x-L_N(x)=\big(a-\frac N2\big)(x-1)^2+O\big((x-1)^3\big)$, which is negative for $x$ close to $1$ when $a<\frac N2$.
+\Lesson{When the statement is only for powers of $2$, the forward step of Pattern~\ref{pat:c2induction-fb} alone suffices; the
+constant comes from the second-order (tangency) condition at the equality point.}

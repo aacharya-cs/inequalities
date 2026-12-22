@@ -129,3 +129,104 @@ $r_a+r_b=\frac{\Delta(x+y)}{xy}=\frac{\Delta c}{xy}$, so $\prod(r_a+r_b)=\frac{\
 products is $\frac{s^2}{r^2}\ge27$ (Theorem~\ref{thm:sbounds}), with equality iff the triangle is equilateral.
 \Lesson{Combining two fractions $\frac\Delta x\pm\frac\Delta y$ puts a side in the numerator; products of such combinations always reduce to
 $abc=4Rrs$ over $xyz=r^2s$.}
+
+\asol{c3identities-o1} \textit{Signal:} cotangents together with a relation between the squared sides, so move the cotangents into the side
+world. From $\cos A=\frac{b^2+c^2-a^2}{2bc}$ and $\sin A=\frac{2\Delta}{bc}$,
+\[ \cot A=\frac{b^2+c^2-a^2}{4\Delta},\qquad\text{and similarly for }B,\ C. \]
+With $a^2+c^2=2b^2$ the three numerators are $b^2+c^2-a^2=2c^2-b^2$, $\ c^2+a^2-b^2=b^2$, $\ a^2+b^2-c^2=2a^2-b^2$. So the claim reads
+\[ b^4\ \ge\ (2c^2-b^2)(2a^2-b^2)=4a^2c^2-2b^2(a^2+c^2)+b^4=4a^2c^2-3b^4, \]
+that is $b^4\ge a^2c^2$, or $b^2\ge ac$. This is AM--GM: $b^2=\frac{a^2+c^2}{2}\ge ac$. Equality iff $a=c$, and then $b=a$: the triangle is
+equilateral. (The translation needs no sign discussion: $\cot A\cot C$ may be negative, and then the claim is trivially true.)
+\Lesson{A hypothesis on $a^2,b^2,c^2$ is a hypothesis on the numerators of the cosines, so put every cotangent over the common denominator $4\Delta$.}
+
+\asol{c3identities-o2} \textit{Signal:} a tangent to the incircle cut off at a vertex, so tangent lengths. The two tangents from $A$ have length
+$x=s-a$. The incircle is the excircle of triangle $ADE$ opposite $A$, so the perimeter of $ADE$ is twice the tangent length from $A$:
+$AD+DE+EA=2x$. Triangle $ADE$ is similar to $ABC$ (as $DE\parallel BC$) with ratio $\frac{2x}{2s}$, hence
+\[ DE=\frac{a(s-a)}{s}\ \le\ \frac1s\Big(\frac{a+(s-a)}2\Big)^2=\frac s4=\frac{AB+BC+CA}{8} \]
+by AM--GM. Equality iff $a=s-a$, that is $b+c=3a$.
+\Lesson{A segment cut off by a tangent to the incircle sits in a similar triangle of perimeter $2(s-a)$; the length is a product of a side and a
+tangent length, and the bound is AM--GM with equality at a non-equilateral triangle.}
+
+\asol{c3identities-o3} \textit{Signal:} each sine appears alone under a root, and the right side has $s$ and $r$: both become sides and $\Delta$.
+Since $\Delta=\frac12bc\sin A$ and $\Delta=rs$,
+\[ \frac1{\sqrt{2\sin A}}=\sqrt{\frac{bc}{4\Delta}}=\frac{\sqrt{bc}}{2\sqrt\Delta},\qquad \sqrt{\frac sr}=\frac{s}{\sqrt{rs}}=\frac{s}{\sqrt\Delta}. \]
+So the claim is $\sqrt{bc}+\sqrt{ca}+\sqrt{ab}\le2s=a+b+c$, which is the sum of the three AM--GM inequalities $\sqrt{bc}\le\frac{b+c}2$.
+Equality iff $a=b=c$.
+\Lesson{A single $\sin A$ is $\frac{2\Delta}{bc}$; once the common factor $\sqrt\Delta$ cancels, the inequality is about the sides alone.}
+
+\asol{c3identities-o4} \textit{Signal:} half-angle sines against ratios of sides of the same degree, so move the sides into angles. By the sine rule
+and the sum-to-product formula,
+\[ \frac{a}{b+c}=\frac{\sin A}{\sin B+\sin C}=\frac{2\sin\frac A2\cos\frac A2}{2\cos\frac A2\cos\frac{B-C}2}=\frac{\sin\frac A2}{\cos\frac{B-C}2}\ \ge\ \sin\frac A2, \]
+since $\sin\frac{B+C}2=\cos\frac A2$ and $0<\cos\frac{B-C}2\le1$. Multiplying the three inequalities gives the claim, with equality iff $B=C$,
+$C=A$ and $A=B$: the equilateral triangle. (In the dictionary the claim reads $\frac r{4R}\le\frac{2Rr}{s^2+r^2+2Rr}$, i.e.\
+$s^2\le8R^2-2Rr-r^2$; Gerretsen's $s^2\le4R^2+4Rr+3r^2$ implies it, since the difference is $2(2R+r)(R-2r)\ge0$. The switch is shorter.)
+\Lesson{$\frac{a}{b+c}=\frac{\sin(A/2)}{\cos((B-C)/2)}$ is the switch for ``side over the sum of the other two''; it is an equality exactly when the
+triangle is isosceles at $A$.}
+
+\asol{c3identities-o5} \textit{Signal:} squares of cotangents and $\frac Rs$. Since $1+\cot^2A=\frac1{\sin^2A}=\frac{4R^2}{a^2}$, the left side is
+$4R^2\big(\frac1{a^2}+\frac1{b^2}+\frac1{c^2}\big)-3$, and with $s=\frac{a+b+c}2$ the claim becomes
+\[ \frac1{a^2}+\frac1{b^2}+\frac1{c^2}\ \ge\ \frac{27}{4s^2}=\frac{27}{(a+b+c)^2}. \]
+By QM--AM and AM--HM, $\sum\frac1{a^2}\ge\frac13\big(\sum\frac1a\big)^2\ge\frac13\Big(\frac9{a+b+c}\Big)^2$, which is the claim. Equality iff $a=b=c$,
+the equilateral triangle (then both sides equal $1$).
+\Lesson{$1+\cot^2A=\frac{4R^2}{a^2}$ turns a sum of squared cotangents into $R^2\sum\frac1{a^2}$, and the factor $R^2$ then cancels against the
+right side.}
+
+\asol{c3identities-o6} \textit{Signal:} exradii, which are $\frac\Delta x$, $\frac\Delta y$, $\frac\Delta z$ in tangent lengths. Two facts follow from
+$x=s-a$, $y=s-b$, $z=s-c$. First, $\frac1x-\frac1y=\frac{y-x}{xy}=\frac{a-b}{xy}$, so
+\[ r_a-r_b=\frac{\Delta(a-b)}{xy}\qquad\text{has the sign of }a-b. \]
+Second, $r_a+r_b=\frac{\Delta(x+y)}{xy}=\frac{\Delta c}{xy}$, and with $\Delta^2=sxyz$, $4R\Delta=abc$ and $\cos^2\frac C2=\frac{sz}{ab}$,
+\[ r_a+r_b=\frac{c\,sz}{\Delta}=\frac{abc}{\Delta}\cdot\frac{sz}{ab}=4R\cos^2\frac C2\ <\ 4R. \]
+Now let $2R\le r_a$. Then $r_b<4R-r_a\le2R\le r_a$, so $2R>r_b$ and $r_a>r_b$, that is $a>b$. The same argument with $C$ and $B$ exchanged
+gives $2R>r_c$ and $a>c$.
+\Lesson{Sums and differences of two exradii combine their fractions $\frac\Delta x$: the difference carries the sign of $a-b$, and the sum is
+$4R\cos^2\frac C2$, so at most one exradius can reach $2R$.}
+
+\asol{c3identities-o7} \textit{Signal:} distances from the orthocentre in an acute triangle, which are signed lengths of positive sign. With $O$ at
+the origin, $\vec H=\vec A+\vec B+\vec C$, so $\vec H-\vec A=2\vec M_a$, where $M_a$ is the midpoint of $BC$; hence $AH=2\,OM_a=2d_a$, with $d_a$ the
+distance from $O$ to $BC$ (Test bed~\aref{c3identities-14}). In an acute triangle $O$ is inside, so $d_a,d_b,d_c>0$, and splitting the
+area at $O$ gives $a\,d_a+b\,d_b+c\,d_c=2\Delta$. Let $a$ be the shortest side, so that $h_{\max}=h_a=\frac{2\Delta}a$. Then
+\[ AH+BH+CH=2(d_a+d_b+d_c)\ \le\ \frac2a\,(a\,d_a+b\,d_b+c\,d_c)=\frac{4\Delta}{a}=2h_{\max}. \]
+Equality needs $(b-a)d_b+(c-a)d_c=0$, so $b=c=a$ because $d_b,d_c>0$: the equilateral triangle. (The sum is also $2(R+r)$, by Carnot; the
+proof shows $R+r\le h_{\max}$ for acute triangles.)
+\Lesson{In an acute triangle the vertex distances from $H$ are twice the side distances from $O$, and the area identity $\sum a\,d_a=2\Delta$
+compares any sum of these distances with an altitude.}
+
+\asol{c3identities-o8} \textit{Signal:} an angle at $I$ between two named centres, so its cosine is a combination of the squared distances
+$IG^2$, $IH^2$, $GH^2$, each a symmetric function of the sides, hence a polynomial in $R,r,s$. From Section~\ref{sec:c3-rrs},
+$IG^2=\frac{s^2+5r^2-16Rr}9$ and $IH^2=4R^2+4Rr+3r^2-s^2$; and $GH=2\,OG=\frac23OH$ with $OH^2=9R^2-\sum a^2=9R^2-2(s^2-r^2-4Rr)$
+(Theorems~\ref{thm:dist} and~\ref{thm:Rrs}). Then
+\[ GH^2=4R^2-\tfrac89s^2+\tfrac89r^2+\tfrac{32}9Rr,\qquad GH^2-IG^2-IH^2=\tfrac{12}9Rr-\tfrac{24}9r^2=\tfrac43\,r\,(R-2r). \]
+The sides are unequal, so $R>2r$ (Theorem~\ref{thm:euler}) and $GH^2>IG^2+IH^2$. In particular $I\ne G$ and $I\ne H$ (either coincidence would
+make $GH^2$ equal to the other squared distance), so $GIH$ is a genuine triangle, and by the cosine rule
+$\cos\angle GIH=\frac{IG^2+IH^2-GH^2}{2\,IG\cdot IH}<0$. Hence $\angle GIH>90^\circ$. For the equilateral triangle the three points coincide.
+\Lesson{An angle between centres is decided by the sign of $GH^2-IG^2-IH^2$; written in $R,r,s$, the $s^2$ terms cancel and Euler's $R-2r$ is
+all that is left.}
+
+\asol{c3identities-o9} \textit{Signal:} the radicals are $\sqrt{\frac{yz}{bc}}=\sin\frac A2$ in tangent lengths, and the inequality becomes an
+equality in the limit of every degenerate triangle (when $c\to a+b$ the third term tends to $c=s$ and the others to $0$), so crude bounds are
+useless. In Ravi variables $a=y+z$, $b=z+x$, $c=x+y$, $s=x+y+z$, the first term is $(y+z)\sqrt{\frac{y}{x+y}\cdot\frac{z}{x+z}}$. The geometric
+mean of two numbers is at least their harmonic mean:
+\[ \sqrt{\frac{y}{x+y}\cdot\frac{z}{x+z}}\ \ge\ \frac{2}{\frac{x+y}{y}+\frac{x+z}{z}}=\frac{2yz}{2yz+x(y+z)}=\frac{2yz}{\sigma+yz},\qquad
+\sigma=xy+yz+zx, \]
+with equality iff $y=z$. The harmonic mean keeps the degenerate equality (it tends to $1$ when $z\to0$ in the third term). Summing,
+\[ \sum\frac{2yz(y+z)}{\sigma+yz}-(x+y+z)=\frac{xyz\,P}{(\sigma+yz)(\sigma+zx)(\sigma+xy)}, \]
+where, as a direct expansion confirms,
+\begin{align*}
+P&=3\sum_{\mathrm{sym}}x^3y-4\sum x^2y^2-2xyz\sum x\\
+&=3\big[xy(x-y)^2+yz(y-z)^2+zx(z-x)^2\big]+(xy-yz)^2+(yz-zx)^2+(zx-xy)^2\ \ge\ 0.
+\end{align*}
+So the left side is at least $s$. Equality needs $P=0$, i.e.\ $x=y=z$: the equilateral triangle (and it is approached at degenerate ones).
+\Lesson{Read $\sqrt{\frac{(s-b)(s-c)}{bc}}$ as $\sin\frac A2$; when an inequality is also tight at degenerate triangles, bound the root by the
+harmonic mean, which is exact at both ends, and finish with a sum of squares.}
+
+\asol{c3identities-o10} \textit{Signal:} sides and $R$, $r$ in one linear expression, so move everything to angles with $a=2R\sin A$ and
+$r=R(\cos A+\cos B+\cos C-1)$ (Theorem~\ref{thm:trigid}):
+\[ \frac f{2R}=\sin A+\sin B-\cos A-\cos B-\cos C. \]
+With $\sin A+\sin B=2\cos\frac C2\cos\frac{A-B}2$, $\cos A+\cos B=2\sin\frac C2\cos\frac{A-B}2$ and $\cos C=\big(\cos\frac C2-\sin\frac C2\big)\big(\cos\frac C2+\sin\frac C2\big)$,
+\[ \frac f{2R}=\Big(\cos\frac C2-\sin\frac C2\Big)\Big(2\cos\frac{B-A}2-\cos\frac C2-\sin\frac C2\Big). \]
+The second factor is positive: $a\le b\le c$ gives $A\le B\le C$, so $B<90^\circ$ (as $B+C<180^\circ$ and $B\le C$), hence $0\le\frac{B-A}2<45^\circ$ and
+$2\cos\frac{B-A}2>\sqrt2\ge\sqrt2\sin\big(\frac C2+45^\circ\big)=\cos\frac C2+\sin\frac C2$. So $f$ has the sign of $\cos\frac C2-\sin\frac C2$:
+\[ f>0\iff C<90^\circ,\qquad f=0\iff C=90^\circ,\qquad f<0\iff C>90^\circ. \]
+(For $C=90^\circ$ this is the familiar $a+b=c+2r$ with $c=2R$.)
+\Lesson{After the switch to angles, factor through half-angles: writing $\cos C$ as $(\cos\frac C2-\sin\frac C2)(\cos\frac C2+\sin\frac C2)$
+exposes the factor whose sign is the answer.}

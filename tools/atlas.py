@@ -28,7 +28,8 @@ CHAPTERS = {1: 'Some Basic Inequalities', 2: 'Techniques for Proving Inequalitie
 TOKEN = re.compile(r'\\begin\{pattern\}\{((?:[^{}]|\{[^{}]*\})*)\}\{([^}]*)\}'
                    r'|\\begin\{testbed\}\{(?:[^{}]|\{[^{}]*\})*\}\{([^}]*)\}'
                    r'|\\arch\{([^}]*)\}'
-                   r'|\\(?:sub)*section\*?\{Pattern drill\}|\\paragraph\{Pattern drill\}')
+                   r'|\\(?:sub)*section\*?\{Pattern drill\}|\\paragraph\{Pattern drill\}'
+                   r'|(\\(?:sub)*section\*?\{Olympiad problems\}|\\paragraph\{Olympiad problems\})')
 
 
 def signal(src, start):
@@ -47,32 +48,41 @@ def main():
         if n != chap:
             chap = n
             out.append(f'\\section*{{Chapter {n}: {CHAPTERS[n]}}}')
-        pats = []          # [title, key, signal, [archetype keys]]
+        pats = []          # [title, key, signal, [archetype keys], [olympiad keys]]
         drill = []
         cur = None
-        for m in TOKEN.finditer(src):
+        olymp = False
+        tokens = list(TOKEN.finditer(src))
+        for i, m in enumerate(tokens):
             if m.group(2):
-                cur = [m.group(1), m.group(2), signal(src, m.end()), []]
+                cur = [m.group(1), m.group(2), signal(src, m.end()), [], []]
                 pats.append(cur)
+            elif m.group(5):
+                olymp, cur = True, None
             elif m.group(3) or m.group(4):
                 k = m.group(3) or m.group(4)
-                (cur[3] if cur is not None else drill).append(k)
+                if olymp:
+                    end = tokens[i + 1].start() if i + 1 < len(tokens) else len(src)
+                    t = re.search(r'\\ref\{pat:([^}]*)\}', src[m.end():end])
+                    owner = next((q for q in pats if t and q[1] == t.group(1)), None)
+                    (owner[4] if owner else drill).append(k)
+                else:
+                    (cur[3] if cur is not None else drill).append(k)
             else:
                 cur = None
-                drill = drill  # following \arch go to the drill
-                cur_drill = True
-                cur = None
-        # archetypes after "Pattern drill" heading were appended to `drill` because cur was reset
         if not pats:
             continue
         out.append(f'\\subsection*{{{name} \\normalfont\\small(Section~\\ref{{sec:{key.replace("-", "")}-arch}})}}')
         out.append('\\begin{atlaslist}')
-        for title, pk, sig, ks in pats:
+        for title, pk, sig, ks, ok in pats:
             total_p += 1
-            total_a += len(ks)
+            total_a += len(ks) + len(ok)
             refs = ', '.join(f'\\aref{{{k}}}' for k in ks)
             out.append(f'\\item[\\ref{{pat:{pk}}}] \\textbf{{{title}}} \\hfill p.\\,\\pageref{{pat:{pk}}}\\par')
-            out.append(f'{sig}\\par\\textit{{Archetypes:}} {refs}.')
+            line = f'{sig}\\par\\textit{{Archetypes:}} {refs}.'
+            if ok:
+                line += ' \\textit{Olympiad:} ' + ', '.join(f'\\aref{{{k}}}' for k in ok) + '.'
+            out.append(line)
         if drill:
             total_a += len(drill)
             out.append('\\item[Drill] \\textit{Mixed recognition practice:} ' +

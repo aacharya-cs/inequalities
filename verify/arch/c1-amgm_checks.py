@@ -143,4 +143,63 @@ close("T21 at 1/2", 2*0.5**0.5*0.5**0.5, 1)
 chk("T21 wAMGM 1", lambda a: a*a + (1 - a)**2 - a**a*(1 - a)**(1 - a), A[:, None])
 chk("T21 wAMGM 2", lambda a: 2*a*(1 - a) - a**(1 - a)*(1 - a)**a, A[:, None])
 
+
+# ---- Olympiad problems ----
+# O1 Canada 2014: telescoping and bound, n = 2..6
+for nn in range(2, 7):
+    Xn = norm_prod(pos(nn, N//4))
+    def lhs14(*cols):
+        Pk = np.ones_like(cols[0]); s = np.zeros_like(cols[0])
+        for ak in cols:
+            Pk = Pk*(1 + ak); s = s + ak/Pk
+        return s
+    def tele(*cols):
+        Pk = np.ones_like(cols[0])
+        for ak in cols: Pk = Pk*(1 + ak)
+        return 1 - 1/Pk
+    chk(f"O1 Canada2014 n={nn}", lambda *c: lhs14(*c) - (2**nn - 1)/2**nn, Xn)
+    v = lhs14(*Xn.T) - tele(*Xn.T)
+    true(f"O1 telescoping n={nn}", np.max(np.abs(v)) < 1e-9, f"{np.max(np.abs(v)):.1e}")
+    close(f"O1 equality n={nn}", lhs14(*[np.array([1.0])]*nn)[0], (2**nn - 1)/2**nn)
+# O2 Canada 2021: min n at a_k = 2^{k-1}
+for nn in range(2, 7):
+    Xn = norm_sum(pos(nn, N//4), 2**nn - 1)
+    def f21(*cols):
+        S = np.ones_like(cols[0]); s = np.zeros_like(cols[0])
+        for ak in cols:
+            s = s + ak/S; S = S + ak
+        return s
+    chk(f"O2 Canada2021 n={nn}", lambda *c: f21(*c) - nn, Xn)
+    close(f"O2 minimiser n={nn}", f21(*[np.array([2.0**(k)]) for k in range(nn)])[0], nn)
+# O3 APMO 1996: all n>=m up to 30
+okA = True; eqU = []; eqL = []
+for nn in range(1, 31):
+    for mm in range(1, nn + 1):
+        P = math.factorial(nn + mm)//math.factorial(nn - mm)
+        U = (nn + 1)**mm*nn**mm; L = 2**mm*math.factorial(mm)
+        okA &= (U >= P >= L)
+        if U == P: eqU.append((nn, mm))
+        if P == L: eqL.append((nn, mm))
+true("O3 APMO1996 n<=30", okA)
+true("O3 upper equality iff m=1", all(m == 1 for _, m in eqU) and len(eqU) == 30)
+true("O3 lower equality iff n=m=1", eqL == [(1, 1)], str(eqL))
+kk, n = sp.symbols('kk n')
+ident("O3 pair identity", (n + kk)*(n + 1 - kk) - (n*(n + 1) - kk*(kk - 1)))
+# O4 USAMO 2010: construction satisfies all constraints, product = prod(4k-1)
+M = 2010
+av = np.empty(M + 1)
+for k in range(1, M//2 + 1):
+    av[2*k] = math.sqrt(4*k); av[2*k - 1] = (4*k - 1)/math.sqrt(4*k)
+idx = np.arange(1, M + 1); A1 = av[1:]
+prodm = np.outer(A1, A1); summ = idx[:, None] + idx[None, :]
+mask = ~np.eye(M, dtype=bool)
+slack = (summ - prodm)[mask]
+true("O4 USAMO2010 construction a_ia_j<=i+j", slack.min() >= -1e-9*4020, f"min slack {slack.min():.3e}")
+logp = np.sum(np.log(A1)); logt = sum(math.log(4*k - 1) for k in range(1, 1006))
+close("O4 product equals prod(4k-1) (logs)", logp, logt)
+rr, mm_ = sp.symbols('rr mm_', positive=True)
+ident("O4 odd-even factor", mm_ - 1 + mm_*rr**2 - (2*mm_ - 1)*rr - (rr - 1)*(mm_*rr - mm_ + 1))
+ii, jj = sp.symbols('ii jj', positive=True)
+ident("O4 odd-odd expansion", (ii + jj)**2 - (2*ii + 1/(2*ii + 2))*(2*jj + 1/(2*jj + 2)) - ((jj - ii)**2 - jj/(ii + 1) - ii/(jj + 1) - 1/(4*(ii + 1)*(jj + 1))))
+
 finish()

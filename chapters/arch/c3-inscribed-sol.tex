@@ -95,3 +95,63 @@ angles are the longest:
 So every inscribed triangle has perimeter greater than $2h_a$. Conversely, take $D$ the foot of the altitude from $A$ (inside $BC$, since $B,C$ are
 acute) and $E,F\to A$: the perimeter tends to $AD+0+DA=2h_a$. The infimum is $2h_a$, and it is not attained.
 \Lesson{A reflection argument needs the straightened segment to meet the mirrors; when an angle is obtuse it does not, the extremal object degenerates, and the infimum must be found by a separate lower bound (Pattern~\ref{pat:c3inscribed-reflect}).}
+
+\asol{c3inscribed-o1} \textit{Signal:} three feet of perpendiculars from one point $A$ to the three side lines of triangle $FBC$: a pedal
+configuration, so each distance is a vertex distance times a sine. By the tangent--chord angle, line $FB$ makes the angle $C$ with $BA$, and line
+$FC$ makes the angle $B$ with $CA$. Hence
+\[ AM=c\sin C,\qquad AL=b\sin B,\qquad AN=c\sin B=b\sin C. \]
+So $AM\cdot AL=(c\sin B)(b\sin C)=AN^2$, and AM--GM gives $AM+AL\ge2\sqrt{AM\cdot AL}=2AN$. Equality iff $c\sin C=b\sin B$, i.e.\ $b=c$.
+\Lesson{Distances from a point to lines through a vertex are vertex distances times sines; once the product of two of them is a square of the
+third, AM--GM is the whole proof.}
+
+\asol{c3inscribed-o2} \textit{Signal:} the pedal triangle of a named point, whose area Euler's formula gives. By Example~\ref{ex:c3-pedalG},
+$\frac{[MNP]}{[ABC]}=\frac{a^2+b^2+c^2}{36R^2}$, and the upper bound $\frac14$ is $a^2+b^2+c^2\le9R^2$. For the lower bound,
+$a^2+b^2+c^2=4R^2(\sin^2A+\sin^2B+\sin^2C)=4R^2(2+2\cos A\cos B\cos C)>8R^2$ in an acute triangle. So
+\[ \frac{[MNP]}{[ABC]}\ >\ \frac{8}{36}=\frac29\ >\ \frac4{27}. \]
+The upper bound is attained only by the equilateral triangle; the true lower bound $\frac29$ is approached by acute triangles tending to a right
+triangle and is not attained, so $\frac4{27}$ is far from sharp.
+\Lesson{The pedal-area formula turns a pedal problem into a bound on $a^2+b^2+c^2$ in terms of $R$; acuteness enters only through the sign of
+$\cos A\cos B\cos C$.}
+
+\asol{c3inscribed-o3} \textit{Signal:} the contact triangle is the pedal triangle of $I$. With $x,y,z$ the tangent lengths ($BP=BQ=y$ and so on),
+$PQ=BI\sin B=2y\sin\frac B2$. The chord is bounded above by $\sin\frac B2=\frac{\sin B}{2\cos(B/2)}\le\frac{\sin B}{\sin A+\sin C}=\frac b{a+c}$, because
+$\sin A+\sin C=2\cos\frac B2\cos\frac{A-C}2\le2\cos\frac B2$. So $PQ\le\frac{2y(z+x)}{2y+z+x}$ and
+\[ \frac{BC}{PQ}\ \ge\ \frac{(y+z)(2y+z+x)}{2y(z+x)}=\frac{y+z}{2y}+\frac{y+z}{z+x}. \]
+Summing cyclically, $\sum\frac{y+z}{2y}=\frac32+\frac12\big(\frac zy+\frac xz+\frac yx\big)\ge3$ and $\sum\frac{y+z}{z+x}=\frac ab+\frac bc+\frac ca\ge3$, by AM--GM on
+three numbers with product $1$. The total is at least $6$, with equality iff $x=y=z$: the equilateral triangle.
+\Lesson{Write each pedal side in the variables of the side it is compared with (here tangent lengths), and the sum splits into two cyclic sums with
+product one.}
+
+\asol{c3inscribed-o4} \textit{Signal:} cevians through one point and a product of segments on the sides: Ceva. Let the side be $1$. In triangle
+$A_1CB_1$ the angle at $C$ is $60^\circ$, so
+\[ A_1B_1^2=CA_1^2+CB_1^2-CA_1\cdot CB_1\ \ge\ CA_1\cdot CB_1, \]
+and similarly $B_1C_1^2\ge AB_1\cdot AC_1$ and $C_1A_1^2\ge BC_1\cdot BA_1$. Multiplying and regrouping the six segments,
+\[ (A_1B_1\cdot B_1C_1\cdot C_1A_1)^2\ \ge\ (A_1B\cdot B_1C\cdot C_1A)\,(A_1C\cdot B_1A\cdot C_1B)=(A_1B\cdot B_1C\cdot C_1A)^2, \]
+since Ceva's theorem says the two triple products are equal. Equality needs $CA_1=CB_1$, $AB_1=AC_1$, $BC_1=BA_1$; with $BA_1=u$ these give
+$CB_1=1-u$, $AC_1=u$, $BA_1=1-u$, so $u=\frac12$: the midpoints, and $P$ is the centre.
+\Lesson{When the target is a product over the three sides, bound each factor by a product of two segments at one vertex; Ceva then makes the
+two halves of the six-segment product equal.}
+
+\asol{c3inscribed-o5} \textit{Signal:} the point $P$ moves in a triangle and the target is convex in $P$: push $P$ to the vertices of $AEF$. The
+distances $PR$, $PQ$ to the lines $AB$, $AC$ are affine in $P$ on that region, and $R,Q$ lie on the circle with diameter $AP$, so $RQ=AP\sin A$, a
+convex function of $P$. The sum is convex, so its supremum over the open triangle $AEF$ is its largest value at $A$, $E$ or $F$. At $A$ it is
+$0$. At $E$ it is $0+AE\sin A+AE\sin A$, and at $F$ it is $2AF\sin A$. By the bisector theorem $AE=\frac{bc}{a+c}$ and $AF=\frac{bc}{a+b}$, so we need
+\[ 2c\sin A<a+c\qquad\text{and}\qquad2c\sin A<a+b. \]
+Both hold: $2c\sin A\le2c\le a+c\le a+b$, and equality throughout would need $\sin A=1$ and $a=c$, impossible since then $a$ would be the
+hypotenuse. Since $P$ is interior and the vertex values are below $b$, so is the value at $P$.
+\Lesson{A sum of distances to fixed lines plus a pedal chord is convex in the point; its maximum over a polygon sits at a vertex.}
+
+\asol{c3inscribed-o6} \textit{Signal:} a convex function of $P$ (a sum of distances) plus a minimum, which is not convex. Split the triangle into
+the regions where one distance is the smallest. On $R_A=\{PA\le PB,\ PA\le PC\}$ the target is $g=2PA+PB+PC$, which is convex, and $R_A$ is a convex
+polygon, so $g$ is largest at a vertex of $R_A$. The vertices of the three regions are points of the boundary of the triangle and, when it is
+inside, the circumcentre $O$ (where two perpendicular bisectors meet). It suffices to prove $g<2s$ at these points.
+
+\emph{At $O$.} If $O$ is inside, the triangle is acute, so $s>2R+r$ (\aref{c3rrs-o4}) and $g(O)=4R<2s$.
+
+\emph{On the boundary,} say $P$ on $BC$. Then $PB+PC=a$, and we need $h(P)=PA+\min(PB,PC)<b+c$. On the half $BM$ ($M$ the midpoint of $BC$),
+$h=PA+PB$ is convex, so it is at most $\max\big(h(B),h(M)\big)=\max\big(c,\,m_a+\frac a2\big)$, and $m_a<\frac{b+c}2$, $\frac a2<\frac{b+c}2$; the other half is the
+same. So $g<2s$ on the boundary.
+
+Hence $k+PA+PB+PC<AB+BC+CA$ for every point of the closed triangle; the inequality of the problem is never an equality.
+\Lesson{When the target is a minimum of convex functions, cut the domain where the minimum switches; on each convex piece push to the corners,
+which now include the points where the cuts meet.}

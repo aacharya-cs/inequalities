@@ -117,4 +117,26 @@ chk("T18 step", lambda a,b,c: a/(b+c-a)+b/(c+a-b)+c/(a+b-c)-3, T)
 # ---- T19: A cosA + B cosB + C cosC <= pi/2
 chk("T19", lambda A,B,C: math.pi/2-(A*np.cos(A)+B*np.cos(B)+C*np.cos(C)), Ang)
 close("T19 equilateral", 3*(math.pi/3)*0.5, math.pi/2)
+# ---- Olympiad problems
+# O1 Australia 1993: sum x/(s-x) >= n/(n-1), sum (s-x)/x >= n(n-1)
+for n in (2, 3, 4, 7):
+    Xn = pos(n, 40000)
+    chk(f"O1a n={n}", lambda *c, n=n: (lambda Y: (Y/(Y.sum(1,keepdims=True)-Y)).sum(1) - n/(n-1))(np.column_stack(c)), Xn)
+    chk(f"O1b n={n}", lambda *c, n=n: (lambda Y: ((Y.sum(1,keepdims=True)-Y)/Y).sum(1) - n*(n-1))(np.column_stack(c)), Xn)
+chk("O1b Chebyshev step (both factors decrease)", lambda a,b,c: (lambda Y: ((Y.sum(1,keepdims=True)-Y)/Y).sum(1)
+    - ((Y.sum(1,keepdims=True)-Y).sum(1)*(1/Y).sum(1))/3)(np.column_stack((a,b,c))), P)
+# O3 Turkey TST 1997: sum x^2 = 1 => sum x^5/(S-x) >= 1/(n(n-1)), equality at x_i = 1/sqrt(n)
+for n in (2, 3, 4, 6):
+    Xn = norm_sq(pos(n, 40000), 1.0)
+    chk(f"O3 n={n}", lambda *c, n=n: (lambda Y: (Y**5/(Y.sum(1,keepdims=True)-Y)).sum(1) - 1/(n*(n-1)))(np.column_stack(c)), Xn)
+    e = np.full((1, n), 1/math.sqrt(n))
+    close(f"O3 equality n={n}", float((e**5/(e.sum(1,keepdims=True)-e)).sum()), 1/(n*(n-1)))
+    chk(f"O3 power-mean step n={n}", lambda *c, n=n: (lambda Y: (Y**5).sum(1) - n**-1.5)(np.column_stack(c)), Xn)
+# O4 Canada 1998: O/(n+1) > E/n for n > 1, equality n = 1
+from fractions import Fraction as Fr
+for n in range(1, 60):
+    O = sum(Fr(1, 2*k-1) for k in range(1, n+1)); E = sum(Fr(1, 2*k) for k in range(1, n+1))
+    true(f"O4 n={n}", (O/(n+1) > E/n) if n > 1 else (O/(n+1) == E/n))
+    w = [Fr(1, 2*k*(2*k-1)) for k in range(1, n+1)]
+    true(f"O4 reversed Chebyshev n={n}", sum((2*k-1)*w[k-1] for k in range(1, n+1)) <= n*sum(w) and E == sum((2*k-1)*w[k-1] for k in range(1, n+1)))
 finish()

@@ -135,3 +135,73 @@ $ab+bc+ca\le a^2+b^2+c^2=3$. Both steps are sharp at $a=b=c=1$, and the second f
 $a=b=c=1$.
 \Lesson{Choose the missing term so that the product cancels the denominator and the leftover is a symmetric function
 that the constraint bounds sharply ($q\le\sum a^2$).}
+
+\asol{c2known-o1} \textit{Signal:} two steps are needed (remove the products, then compare a sum of reciprocals with a reciprocal of a
+sum), and both must be sharp at the same point $x_i=y_i=t$. Step one is AM--GM, $x_iy_i\le\frac{(x_i+y_i)^2}4$, sharp iff
+$x_i=y_i$. Step two is the AM--HM inequality for $u_i=(x_i+y_i)^2$, $\sum\frac1{u_i}\ge\frac{n^2}{\sum u_i}$, sharp iff all $u_i$ are equal.
+Together,
+\[ \sum\frac1{x_iy_i}\ \ge\ 4\sum\frac1{(x_i+y_i)^2}\ \ge\ \frac{4n^2}{\sum(x_i+y_i)^2}. \]
+Both steps are equalities at once iff $x_i=y_i=t$ for every $i$ and some $t>0$, so this is the equality case.
+\Lesson{Before chaining two estimates, check that their equality sets meet; here both contain the diagonal $x_i=y_i=t$
+(Pattern~\ref{pat:c2known-same}).}
+
+\asol{c2known-o2} \textit{Signal:} the term $\frac{x^k}k$ has degree $k$, while the constraint and the expected answer are linear. To
+lower the degree by AM--GM we add the missing terms: $k-1$ ones, which equal $x^k$ at the equality point $x=1$:
+\[ \frac{x^k+(k-1)\cdot1}k\ \ge\ \sqrt[k]{x^k}=x,\qquad\text{so}\qquad \frac{x_k^k}k\ \ge\ x_k-\frac{k-1}k. \]
+Summing over $k$ and subtracting the added constants,
+\[ \sum_{k=1}^n\frac{x_k^k}k\ \ge\ \sum_{k=1}^nx_k-\sum_{k=1}^n\Big(1-\frac1k\Big)\ \ge\ n-n+\Big(1+\frac12+\cdots+\frac1n\Big), \]
+where $\sum x_k\ge n$ is the AM--HM inequality with harmonic mean $1$. All steps are equalities at $x_1=\cdots=x_n=1$, which has harmonic
+mean $1$. So the smallest value is $1+\frac12+\cdots+\frac1n$, attained only there.
+\Lesson{To bound $x^k$ below by a linear function, add $k-1$ copies of the equality value and apply AM--GM; the added constants are
+subtracted at the end (Pattern~\ref{pat:c2known-missing}).}
+
+\asol{c2known-o3} \textit{Signal:} a lower bound for fractions whose denominators contain the linear term $y$; the estimate
+$y\le\frac{1+y^2}2$ makes each denominator larger, which points the right way, and it is sharp at $y=1$, where we expect equality.
+Every numerator and denominator is positive, since $1+y+z^2>z^2\ge0$ for $y>-1$. Put $p=1+x^2$, $q=1+y^2$, $r=1+z^2$. Then
+$1+y+z^2\le\frac q2+r$, and cyclically, so by the Engel form of Cauchy--Schwarz
+\[ \cyc\frac{1+x^2}{1+y+z^2}\ \ge\ \cyc\frac{2p}{q+2r}=2\cyc\frac{p^2}{pq+2pr}\ \ge\ \frac{2(p+q+r)^2}{3(pq+qr+rp)}\ \ge\ 2, \]
+the last step being $(p+q+r)^2\ge3(pq+qr+rp)$. Equality needs $x=y=z=1$ in the first step, and then the other two steps are
+equalities as well. So equality holds iff $x=y=z=1$.
+\Lesson{A denominator may be enlarged by an AM--GM step only if that step is sharp at the point where the whole chain is sharp
+(Pattern~\ref{pat:c2known-same}).}
+
+\asol{c2known-o4} \textit{Signal:} the right side has $1+abc$ in the denominator, while the left side does not; multiplying by $1+abc$
+and adding the missing $1$ to each term produces numerators that split. Since
+$1+abc+a(1+b)=(1+a)+ab(1+c)$,
+\[ \frac{1+abc}{a(1+b)}+1=\frac{1+a}{a(1+b)}+\frac{b(1+c)}{1+b}. \]
+Adding the three cyclic versions, the six fractions pair as $u+\frac1u$:
+\[ (1+abc)\cyc\frac1{a(1+b)}+3=\cyc\Big(\frac{1+a}{a(1+b)}+\frac{a(1+b)}{1+a}\Big)\ \ge\ 6, \]
+which is the claim. Equality needs $a(1+b)=1+a$, $b(1+c)=1+b$, $c(1+a)=1+c$, that is, $ab=bc=ca=1$, so $a=b=c=1$.
+\Lesson{When the target has a denominator the terms lack, multiply through by it and add the missing constant to each term; the
+pieces often pair into $u+\frac1u$ (Pattern~\ref{pat:c2known-missing}).}
+
+\asol{c2known-o5} \textit{Signal:} the roots are the obstacle, and the equality point is $a=b=c=2$ (from $abc=8$), not $1$. So the
+estimate for $\sqrt{1+a^3}$ must be sharp at $a=2$. Factor $1+a^3=(1+a)(1-a+a^2)$; the two factors are both $3$ at $a=2$, so AM--GM
+on them is sharp there:
+\[ \sqrt{1+a^3}\ \le\ \frac{(1+a)+(1-a+a^2)}2=\frac{2+a^2}2 . \]
+Hence the sum is at least $\cyc\frac{4a^2}{(2+a^2)(2+b^2)}$. With $x=a^2$, $y=b^2$, $z=c^2$ ($xyz=64$), it remains to show
+$3\cyc x(2+z)\ge(2+x)(2+y)(2+z)$. With $S=x+y+z$ and $Q=xy+yz+zx$ this reads $6S+3Q\ge8+4S+2Q+64$, that is, $2S+Q\ge72$, and AM--GM
+gives $S\ge3\sqrt[3]{64}=12$ and $Q\ge3\sqrt[3]{64^2}=48$. Every step is an equality iff $a=b=c=2$.
+\Lesson{An AM--GM step must be sharp at the true equality point; factor the radicand so that its factors are equal there
+(Pattern~\ref{pat:c2known-same}).}
+
+\asol{c2known-o6} \textit{Signal:} the expression is not symmetric and the constraint is $abcd=1$; to bound $a$ by the six ratios we
+look for weights in a weighted AM--GM. We want $a=\sqrt[4]{a^4/(abcd)}=\sqrt[4]{a^3/(bcd)}$ as a product of the ratios. Since
+$\big(\frac ab\big)^2\cdot\frac bc\cdot\frac ad=\frac{a^3}{bcd}$, AM--GM on four numbers gives
+\[ a\ \le\ \frac14\Big(2\,\frac ab+\frac bc+\frac ad\Big), \]
+and cyclically $b\le\frac14\big(2\frac bc+\frac cd+\frac ba\big)$, $c\le\frac14\big(2\frac cd+\frac da+\frac cb\big)$,
+$d\le\frac14\big(2\frac da+\frac ab+\frac dc\big)$. With $S=a+b+c+d$, $X=\frac ab+\frac bc+\frac cd+\frac da$ and
+$Y=\frac ba+\frac cb+\frac dc+\frac ad$, adding gives $S\le\frac34X+\frac14Y$. If $S>X$, then $S<\frac34S+\frac14Y$, so $S<Y$.
+\Lesson{To bound a variable by monomials under a product constraint, solve for exponents that reproduce it, and read off the AM--GM
+weights from them (Pattern~\ref{pat:c2known-weights}).}
+
+\asol{c2known-o7} \textit{Signal:} $s$ and $s'$ are the zeroth and first moments of the weights $a_i$, and $s^s\le k^{s'}$ is, after
+logarithms, $\ln s\le\sum\frac{a_i}s\,i\ln k$: a weighted AM--GM with the weights $\frac{a_i}s$ supplied by the data. For $x>0$ the
+equation is equivalent to $\varphi(x)=\sum_ia_ix^{-i}=1$, and $\varphi$ is continuous and strictly decreasing from $+\infty$ to $0$ on
+$(0,\infty)$, because some $a_i>0$. So there is exactly one positive root $k$. Now apply weighted AM--GM to the numbers $sk^{-i}$
+with weights $\frac{a_i}s$ (over the $i$ with $a_i>0$):
+\[ 1=\sum_i\frac{a_i}s\,\big(sk^{-i}\big)\ \ge\ \prod_i\big(sk^{-i}\big)^{a_i/s}=s\,k^{-s'/s}. \]
+Hence $k^{s'/s}\ge s$, that is, $s^s\le k^{s'}$. Equality holds iff all $sk^{-i}$ with $a_i>0$ are equal, that is, iff exactly one
+$a_m$ is non-zero; then $k^m=a_m=s$ and $s'=ms$, and indeed $k^{s'}=(k^m)^s=s^s$.
+\Lesson{When an inequality compares $\sum w_i$ and $\sum iw_i$ in exponents, take logarithms and use the $w_i$ themselves as the
+weights of a weighted AM--GM (Pattern~\ref{pat:c2known-weights}).}

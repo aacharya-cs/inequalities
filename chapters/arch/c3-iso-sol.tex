@@ -126,3 +126,38 @@ Equality iff the octagon is the regular octagon of side $1$, i.e.\ the pentagon 
 longest diagonal of the octagon.
 \Lesson{A free side that ``faces a wall'' is removed by reflection: the reflected figure has only given sides, and the regular polygon
 answers it (compare \aref{c3iso-06}).}
+
+\asol{c3iso-o1} \textit{Signal:} a polygon in a circle, one central angle frozen, area to maximise: central angles and Jensen. First the
+radius: $AB^2=2R^2(1-\cos135^\circ)=R^2(2+\sqrt2)$, so $R=1$. Let $\theta_1,\theta_2,\theta_3,\theta_4$ be the central angles of the arcs
+$AB,BC,CD,DA$ that do not contain the other vertices, so $\sum\theta_i=360^\circ$ and $\theta_1\in\{135^\circ,225^\circ\}$; as in
+\aref{c3iso-11}, $[ABCD]=\frac12\sum\sin\theta_i$.
+
+If $\theta_1=135^\circ$, then $\theta_2+\theta_3+\theta_4=225^\circ$. If all three are at most $180^\circ$, Jensen for the concave $\sin$ on
+$[0^\circ,180^\circ]$ gives $\sum_{i\ge2}\sin\theta_i\le3\sin75^\circ$. If one exceeds $180^\circ$, its sine is negative and the other two sum
+to less than $45^\circ$, so $\sum_{i\ge2}\sin\theta_i<2\sin22.5^\circ<3\sin75^\circ$. If $\theta_1=225^\circ$ (the vertices $C,D$ on the
+short arc), then $\sin\theta_1<0$ and the other three sum to $135^\circ$, so the area is below $\frac32\sin45^\circ$, smaller still. Hence
+\[ [ABCD]\ \le\ \frac12\sin135^\circ+\frac32\sin75^\circ=\frac{\sqrt2}4+\frac{3(\sqrt6+\sqrt2)}8=\frac{5+3\sqrt3}{4\sqrt2}, \]
+with equality iff $\theta_2=\theta_3=\theta_4=75^\circ$, i.e.\ $BC=CD=DA=2\sin37.5^\circ$.
+\Lesson{A frozen side freezes its central angle; Jensen then averages only the free angles, and the free sides come out equal
+(Pattern~\ref{pat:c3iso-central}).}
+
+\asol{c3iso-o2} \textit{Signal:} a quadrilateral in a circle and its perimeter; parametrise by arcs. Let the arcs $AB$ and $BC$ (not containing
+the other vertices) have central angles $\alpha$ and $\beta$. The angle between the chords is half the sum of the intercepted arcs, so
+$\angle APB=90^\circ$ forces arc $AB+$ arc $CD=180^\circ$; hence the arcs are $\alpha,\beta,\pi-\alpha,\pi-\beta$ with $\alpha,\beta\in(0,\pi)$, and
+\[ AB+CD=2R\Big(\sin\frac\alpha2+\cos\frac\alpha2\Big)=2R\sqrt{1+\sin\alpha},\qquad BC+DA=2R\sqrt{1+\sin\beta}. \]
+\emph{The constraint.} The chord $AC$ spans the arc $\alpha+\beta$, so its distance from $O$ is $R|\cos\frac{\alpha+\beta}2|$; the chord $BD$ spans
+$\pi+\beta-\alpha$, at distance $R|\sin\frac{\alpha-\beta}2|$. The chords are perpendicular lines through $P$, so $OP^2$ is the sum of the
+squares of these distances:
+\[ d^2=R^2\Big(\cos^2\frac{\alpha+\beta}2+\sin^2\frac{\alpha-\beta}2\Big)=R^2\big(1-\sin\alpha\sin\beta\big). \]
+So with $x=\sin\alpha$, $y=\sin\beta\in(0,1]$ and $k=\frac{\sqrt{R^2-d^2}}{R}\in(0,1]$, the data are $xy=k^2$ and the perimeter is
+$L=2R\big(\sqrt{1+x}+\sqrt{1+y}\big)$. Then
+\[ \frac{L^2}{4R^2}=2+(x+y)+2\sqrt{1+(x+y)+k^2} \]
+increases with $x+y$. Under $xy=k^2$ with $x,y\le1$ (so $x,y\in[k^2,1]$), $x+y$ is smallest, $2k$, at $x=y=k$ (AM--GM), and largest, $1+k^2$, at
+$\{x,y\}=\{1,k^2\}$, because $(1-x)(1-y)\ge0$ gives $x+y\le1+xy$. Therefore
+\[ L_{\min}=4R\sqrt{1+k}=4\sqrt{R\big(R+\sqrt{R^2-d^2}\big)},\qquad L_{\max}=2R\big(\sqrt2+\sqrt{1+k^2}\big)=2\sqrt2\,R+2\sqrt{2R^2-d^2}. \]
+Both are attained: every pair $\alpha,\beta\in(0,\pi)$ with $\sin\alpha\sin\beta=k^2$ gives an inscribed quadrilateral with perpendicular
+diagonals meeting at distance $d$ from $O$, and a rotation moves that point to $P$. The maximum needs $\alpha=90^\circ$ (or $\beta=90^\circ$),
+so one pair of opposite sides both equal $R\sqrt2$; the minimum needs $\sin\alpha=\sin\beta$, and then one diagonal is a diameter. For
+$d=0$ both values are $4\sqrt2R$, the square.
+\Lesson{With perpendicular diagonals, opposite arcs are supplementary, so each pair of opposite sides is a single function of one angle;
+the point $P$ becomes a product constraint, and AM--GM with the box $[k^2,1]$ gives both extremes.}
