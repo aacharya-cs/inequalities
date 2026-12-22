@@ -145,4 +145,28 @@ chk("T20 sum x^2y^2 <= 1/16", lambda x,y,z: 1/16-(x*x*y*y+y*y*z*z+z*z*x*x), S1n)
 close("T20 centre", 3/81, 1/27)
 O = np.sort(S1n, 1)[:, ::-1]
 chk("T20 mixing step", lambda x,y,z: (x+z/2)**2*(y+z/2)**2-(x*x*y*y+y*y*z*z+z*z*x*x), O)
+
+# Olympiad problems
+R1o = norm_prod(pos3())
+chk("O1 ISL1998 A3", lambda x,y,z: x**3/((1+y)*(1+z))+y**3/((1+z)*(1+x))+z**3/((1+x)*(1+y))-0.75, R1o)
+close("O1 step", 0.75*3-(6+2*3)/8, 0.75)
+P2 = rng.uniform(0, 2, (N, 2)); P2 = P2[P2[:,0]**2+P2[:,1]**3 >= P2[:,0]**3+P2[:,1]**4]
+chk("O2 Russia1999", lambda x,y: 2-(x**3+y**3), P2)
+for ex_, rhs in [(t**4-t**3-(t**3-t**2), t**2*(t-1)**2), (t**3-t**2-(t**2-t), t*(t-1)**2), (t**2-t-(t-1), (t-1)**2)]:
+    ident("O2 rung", ex_-rhs)
+Za = pos3(); Za = Za*(1/Za).sum(1, keepdims=True)
+chk("O3 APMO2002", lambda a,b,c: np.sqrt(a+b*c)+np.sqrt(b+c*a)+np.sqrt(c+a*b)-np.sqrt(a*b*c)-np.sqrt(a)-np.sqrt(b)-np.sqrt(c), Za)
+ident("O3 factor", x*(x+y+t)+y*t - (x+y)*(x+t))
+close("O3 equality", 3*math.sqrt(3+9), math.sqrt(27)+3*math.sqrt(3))
+D4 = norm_sum(np.column_stack([nonneg3(), pos(2)[:, 0]]), 1.0)
+def isl93(a, b, c, d): return 1/27+176/27*a*b*c*d-(a*b*c+b*c*d+c*d*a+d*a*b)
+chk("O4 ISL1993", isl93, D4)
+close("O4 centre", 1/16-176/(27*256), 1/27)
+true("O4 coefficient nonzero", abs(2/3-176/243) > 0.01)
+T3 = triangles(); T3 = T3/T3.sum(1, keepdims=True)
+for n in [2, 3, 4, 7]:
+    chk(f"O5 APMO2003 n={n}", lambda a,b,c: 1+2**(1/n)/2-((a**n+b**n)**(1/n)+(b**n+c**n)**(1/n)+(c**n+a**n)**(1/n)), T3)
+    Y = rng.uniform(0, 1, (N, 2)); xx = np.maximum(Y[:,0], Y[:,1]); yy = np.minimum(Y[:,0], Y[:,1])
+    true(f"O5 chord n={n}", np.all((xx**n+yy**n)**(1/n) <= xx+(2**(1/n)-1)*yy+1e-12))
+ident("O5 sum identity", ((a+k*b)+(b+k*c)+(a+k*c) - ((1+k)+(1-k)*(a-c))).subs(b, 1-a-c))
 finish()

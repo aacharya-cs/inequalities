@@ -114,3 +114,37 @@ $a$'s. This is the log-sum inequality (\aref{c1jensen-04}) with $b_1=\frac{b+c}2
 $A=B=a+b+c$ and the sum is at least $A\ln\frac AB=0$. Equality iff $\frac{2a}{b+c}=\frac{2b}{c+a}=\frac{2c}{a+b}=t$; adding
 $2a=t(b+c)$ and its cyclic versions gives $t=1$, then $2a=b+c$ and $2b=c+a$ give $a=b$, and so $a=b=c$.
 \Lesson{If the denominators inside a logarithm sum to the same total as the numerators, the log-sum inequality gives $0$ at once (Pattern~\ref{pat:c1jensen-weights}).}
+
+\asol{c1jensen-o1} \textit{Signal:} a product inside, and every variable at least $1$. Put $x_i=e^{t_i}$ with $t_i\ge0$; the
+right side is $nf(\bar t)$ and the left side $\sum f(t_i)$ for $f(t)=\frac1{1+e^t}$, under the linear constraint ``mean of the
+$t_i$ is $\bar t$''. From the table of Section~\ref{sec:jensen}, $f''(t)=\frac{e^t(e^t-1)}{(1+e^t)^3}>0$ for $t>0$: $f$ is
+convex exactly on the reachable interval $[0,\infty)$. Jensen gives $\sum f(t_i)\ge nf(\bar t)=\frac n{1+\sqrt[n]{x_1\cdots x_n}}$,
+with equality iff all $x_i$ are equal. The hypothesis $x_i\ge1$ is the reach: with $n=3$ and $(x_1,x_2,x_3)=(\frac1{16},4,4)$ the
+left side is $\frac{16}{17}+\frac25<\frac32$.
+\Lesson{A hypothesis such as $x_i\ge1$ that looks technical is often the statement that the variables stay where the function is convex; translate it into the variable in which the constraint is linear before testing $f''$.}
+
+\asol{c1jensen-o2} \textit{Signal:} $c$ is a weighted mean of $a$ and $b$ with weights $a^a$ and $b^b$:
+$c=\frac{a^a\cdot a+b^b\cdot b}{a^a+b^b}$. Each of $x^a$, $x^b$ is convex on $x>0$, so it lies above its tangent at its own point:
+$x^a\ge a^a+a^a(x-a)$ and $x^b\ge b^b+b^b(x-b)$. At $x=c$, adding,
+\[ c^a+c^b\ \ge\ a^a+b^b+c\,(a^a+b^b)-(a^{a+1}+b^{b+1})=a^a+b^b, \]
+by the definition of $c$. Equality needs $c=a$ or $a=1$ (where the tangent is exact), and likewise for $b$; as $c$ lies strictly
+between $a$ and $b$ when $a\ne b$, equality holds iff $a=b$.
+\Lesson{When the constraint defines a weighted mean whose weights are the slopes of the tangents, weighted tangent lines at different points add up to exactly the constraint (Pattern~\ref{pat:c1jensen-weights}).}
+
+\asol{c1jensen-o3} \textit{Signal:} each term is $f(w)=\frac{w^3}{S-w}$ with $S=w+x+y+z$, so the sum is separable once $S$ is fixed.
+The hidden constraint is a product: $wx+xy+yz+zw=(w+y)(x+z)=1$, so $S^2\ge4(w+y)(x+z)=4$. (No denominator vanishes: three zero
+variables would make the constraint $0=1$.) On $[0,S)$, $f$ is the product of the positive, increasing, convex functions $t^3$ and
+$\frac1{S-t}$, hence convex (as in \aref{c1jensen-15}). Jensen gives
+\[ \sum f\ \ge\ 4f\Big(\frac S4\Big)=4\cdot\frac{S^3/64}{3S/4}=\frac{S^2}{12}\ \ge\ \frac13. \]
+Equality iff $w=x=y=z$ and $S=2$, i.e.\ all four equal $\frac12$.
+\Lesson{If the denominators are the total minus one variable, fix the total and the sum separates; the constraint is then needed only to bound the total.}
+
+\asol{c1jensen-o4} \textit{Signal:} put $x_{n+1}=1-x_1-\cdots-x_n>0$, so that $n+1$ positive variables sum to $1$ and the claim is
+$\prod_{i=1}^{n+1}\frac{1-x_i}{x_i}\ge n^{n+1}$, a product of identical factors. The logarithmic route of
+Pattern~\ref{pat:c1jensen-separate} needs $g(u)=\ln\frac{1-u}u$ to be convex, but $g''(u)=\frac1{u^2}-\frac1{(1-u)^2}$ is negative
+for $u>\frac12$. Only one variable can exceed $\frac12$, so Pattern~\ref{pat:c1jensen-partial} would apply; it is shorter to factor,
+as in \aref{c1jensen-18}. Each $1-x_i$ is the sum of the other $n$ variables, so by AM--GM
+$1-x_i\ge n\big(\prod_{j\ne i}x_j\big)^{1/n}$. Multiplying the $n+1$ inequalities, each $x_j$ appears $n$ times on the right:
+\[ \prod_{i=1}^{n+1}(1-x_i)\ \ge\ n^{n+1}\prod_{j=1}^{n+1}x_j, \]
+which is the claim. Equality iff all $n+1$ variables are equal, i.e.\ $x_1=\cdots=x_n=\frac1{n+1}$.
+\Lesson{For a product of factors $\frac{1-x_i}{x_i}$ under $\sum x_i=1$, read $1-x_i$ as a sum of the other variables and apply AM--GM to each factor; logarithms are not needed.}

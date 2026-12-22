@@ -119,4 +119,26 @@ close("T18 min value", (2/3)**3*2+(-1/3)**3, 5/9)
 chk("T19 p>=3,q>=3 | r=1", lambda a,b,c: np.minimum(a+b+c-3, a*b+b*c+c*a-3), R1)
 # T20
 chk("T20 q^3 >= 27 r^2", lambda a,b,c: (a*b+b*c+c*a)**3-27*(a*b*c)**2, P3)
+
+# Olympiad problems
+for n in [3, 4, 5]:
+    Xn = pos(n, N//4)
+    for kk in range(1, n):
+        chk(f"O1 APMO1990 n={n} k={kk}", lambda *c: e(kk, np.column_stack(c))*e(n-kk, np.column_stack(c)) - math.comb(n, kk)**2*e(n, np.column_stack(c)), Xn)
+U = reals(3)
+def viet(u, v, w):
+    A = -(u+v+w); Bc = u*v+v*w+w*u; Cc = -u*v*w
+    return 6*A**3 + 10*(A*A-2*Bc)**1.5 - (12*A*Bc + 27*Cc)
+chk("O2 Vietnam2002", viet, U)
+ident("O2 CS product", (9+2*t)*(t**2-4*t+8) - (100+(t+2)**2*(2*t-7)))
+close("O2 equality", viet(np.array([2.0]), np.array([2.0]), np.array([-1.0]))[0], 0)
+ident("O2 6p^3-12pq = 6pQ", 6*(a+b+c)**3 - 12*(a+b+c)*(a*b+b*c+c*a) - 6*(a+b+c)*(a**2+b**2+c**2))
+Rr = rng.uniform(-50, 2001-0.25, (N, 3))
+true("O3 Russia2001 roots below 2001-1/4", np.min(np.prod(2001-Rr, 1)) > 1/64)
+close("O3 vertex", 2001-0.25, sp.Rational(8003, 4))
+# O4: no n-tuple with all < 2, sum >= n, squares >= n^2 (sample)
+for n in [4, 5, 7]:
+    Z = rng.uniform(-3*n, 2, (N, n)); m = Z.sum(1) >= n
+    true(f"O4 USAMO1999 n={n}", not np.any((Z[m]**2).sum(1) >= n*n), f"{m.sum()} samples")
+close("O4 sharp", 3*4+4, 16)
 finish()

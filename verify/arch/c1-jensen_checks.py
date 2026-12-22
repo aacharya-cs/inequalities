@@ -139,4 +139,28 @@ chk("T20 sum a^a >= 3", lambda a,b,c: a**a+b**b+c**c-3, S3)
 ident("T20 (x^x)''", sp.diff(x**x, x, 2) - x**x*((1+sp.log(x))**2+1/x))
 # T21
 chk("T21 a ln(2a/(b+c)) sum >= 0", lambda a,b,c: a*np.log(2*a/(b+c))+b*np.log(2*b/(c+a))+c*np.log(2*c/(a+b)), P3)
+
+# Olympiad problems
+X = np.exp(rng.uniform(0, 4, (N//2, 4))); X[:N//10] = 1 + 1e-6*rng.random((N//10, 4))
+chk("O1 ISL1998 A2 (n=4)", lambda *c: sum(1/(1+ci) for ci in c) - 4/(1+np.prod(c, 0)**0.25), X)
+X3 = np.exp(rng.uniform(0, 5, (N//2, 3)))
+chk("O1 ISL1998 A2 (n=3)", lambda *c: sum(1/(1+ci) for ci in c) - 3/(1+np.prod(c, 0)**(1/3)), X3)
+ident("O1 f''", sp.diff(1/(1+sp.exp(t)), t, 2) - sp.exp(t)*(sp.exp(t)-1)/(1+sp.exp(t))**3)
+true("O1 reach needed", 16/17+2/5 < 1.5)
+ok = True
+for A_ in range(1, 9):
+    for B_ in range(1, 9):
+        cc = sp.Rational(A_**(A_+1)+B_**(B_+1), A_**A_+B_**B_)
+        lhs = cc**A_+cc**B_; rhs = A_**A_+B_**B_
+        ok &= (lhs >= rhs) and ((lhs == rhs) == (A_ == B_))
+true("O2 USAMO1991 all a,b<=8 (and equality iff a=b)", ok)
+ident("O2 tangent sum", (a_**a_ + a_**a_*(t-a_)) + (b_**b_ + b_**b_*(t-b_)) - (a_**a_+b_**b_) - (t*(a_**a_+b_**b_)-(a_**(a_+1)+b_**(b_+1))))
+W = nonneg3(); W = np.column_stack([W, pos(2)[:, 0]]); kk = W[:,0]*W[:,1]+W[:,1]*W[:,2]+W[:,2]*W[:,3]+W[:,3]*W[:,0]
+W = W/np.sqrt(kk)[:, None]; Sw = W.sum(1, keepdims=True)
+chk("O3 ISL1990", lambda w,x,y,z: w**3/(x+y+z)+x**3/(w+y+z)+y**3/(w+x+z)+z**3/(w+x+y)-1/3, W)
+ident("O3 constraint factor", a_*b_+b_*c_+c_*t+t*a_ - (a_+c_)*(b_+t))
+close("O3 equality", 4*(0.125/1.5), 1/3)
+for n in [2, 3, 5]:
+    Xn = pos(n+1, N//4); Xn = Xn/Xn.sum(1, keepdims=True)
+    chk(f"O4 ISL1998 A1 n={n}", lambda *c: np.prod([(1-ci)/ci for ci in c], 0) - n**(n+1), Xn)
 finish()

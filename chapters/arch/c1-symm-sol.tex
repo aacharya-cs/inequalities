@@ -92,3 +92,35 @@ roots, i.e.\ the cubic $(t-1)^3=t^3-3t^2+3t-1$.
 \asol{c1symm-20} Maclaurin $\sqrt{S_2}\ge\sqrt[3]{S_3}$ with $S_2=\frac q3$, $S_3=r$: raising to the sixth power,
 $\big(\frac q3\big)^3\ge r^2$, i.e.\ $q^3\ge27r^2$. Equality iff $a=b=c$.
 \Lesson{An inequality between powers of two symmetric functions with matching degrees ($q^3$ and $r^2$ both of degree $6$) is a single Maclaurin link raised to a power.}
+
+\asol{c1symm-o1} \textit{Signal:} $n$ positive variables and products of elementary symmetric functions at the two ends of the
+chain. With $S_k=e_k/\binom nk$ and $\binom n{n-k}=\binom nk$, the claim is $S_kS_{n-k}\ge S_n$. Maclaurin gives
+$S_k\ge S_n^{k/n}$ and $S_{n-k}\ge S_n^{(n-k)/n}$; multiplying, $S_kS_{n-k}\ge S_n$. Equality iff all $x_i$ are equal.
+\Lesson{A product $e_ie_j$ against $e_{i+j}$ is settled by placing both means against the last link $\sqrt[n]{S_n}$ of the chain, when the exponents add up.}
+
+\asol{c1symm-o2} \textit{Signal:} real roots and a coefficient inequality. Let the roots be $u,v,w$, so $a=-(u+v+w)$,
+$b=uv+vw+wu$, $c=-uvw$, and put $p=u+v+w$, $Q=u^2+v^2+w^2=a^2-2b$. Since $6p^3-12pb=6pQ$, the claim reads
+\[ 6pQ-27uvw\ \le\ 10\,Q^{3/2}, \]
+which is homogeneous of degree $3$ in $u,v,w$. If $Q=0$ all roots vanish and equality holds. Otherwise scale to $Q=9$: the claim
+becomes $2(u+v+w)-uvw\le10$ for real $u,v,w$ with $u^2+v^2+w^2=9$. Let $u^2$ be the largest square, so $v^2+w^2\le6$ and
+$t=vw\in[-3,3]$. By Cauchy--Schwarz,
+\[ \big(u(2-t)+2(v+w)\big)^2\le\big(u^2+(v+w)^2\big)\big((2-t)^2+4\big)=(9+2t)(t^2-4t+8)=100+(t+2)^2(2t-7)\le100, \]
+as $t\le3<\frac72$. Equality needs $t=-2$ and $(u,v+w)=\lambda(4,2)$ with $\lambda>0$; with $u^2+v^2+w^2=9$ this gives $u=2$, $v+w=1$,
+$vw=-2$, so the roots are $2,2,-1$. Undoing the scaling, equality holds iff the roots are $2\lambda,2\lambda,-\lambda$ for some
+$\lambda\ge0$, i.e.\ the polynomial is $(x-2\lambda)^2(x+\lambda)$. (Compare \aref{c2intro-03} for the same grouping.)
+\Lesson{For a coefficient inequality of a real-rooted cubic, pass to the roots, use homogeneity to fix $\sum u^2$, and the problem becomes a constrained inequality in three real variables.}
+
+\asol{c1symm-o3} \textit{Signal:} real roots, and a value of $P$: factor. $P(t)=(t-r_1)(t-r_2)(t-r_3)$ with real $r_i$. The quadratic
+$x^2+x+2001=(x+\frac12)^2+2001-\frac14$ takes every value in $[2001-\frac14,\infty)$, so if some $r_i\ge2001-\frac14$, then
+$P(x^2+x+2001)$ would vanish somewhere. Hence every $r_i<2001-\frac14$, so $2001-r_i>\frac14$, and
+\[ P(2001)=(2001-r_1)(2001-r_2)(2001-r_3)>\Big(\frac14\Big)^3=\frac1{64}. \]
+The bound is not attained, but it is approached when all three roots tend to $2001-\frac14$.
+\Lesson{With real roots, write the polynomial as a product of linear factors; a statement about where the roots cannot lie becomes a lower bound on each factor.}
+
+\asol{c1symm-o4} \textit{Signal:} two power sums constrained, and the range of one variable is asked for. Suppose every
+number is less than $2$, and put $y_i=2-x_i>0$. Then $S=\sum y_i=2n-\sum x_i\le n$, and
+\[ \sum x_i^2-4n=\sum(x_i-2)(x_i+2)=\sum y_i(y_i-4)=\sum y_i^2-4S\ <\ S^2-4S, \]
+strictly, because $\sum y_i^2<(\sum y_i)^2$ for $n\ge2$ positive numbers. The convex function $S^2-4S$ on $(0,n]$ is at most
+$\max(0,\,n^2-4n)=n^2-4n$, as $n\ge4$. So $\sum x_i^2<4n+n^2-4n=n^2$, contradicting the hypothesis. Hence the largest number is
+at least $2$. The bound is sharp: for $n=4$, the numbers $(2,2,2,-2)$ have sum $4$ and sum of squares $16$.
+\Lesson{To bound the largest of $n$ variables from below under power-sum constraints, assume the opposite, shift so that every variable becomes positive, and compare $\sum y_i^2$ with $(\sum y_i)^2$.}
